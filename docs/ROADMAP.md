@@ -13,7 +13,7 @@
 - E007 uses CAD-derived plate mass and inertia and an external signed rocker torque in inverse dynamics. Next: pin/spacer mass, general joint graph, external Project Chrono comparison (not available in current runtime), forward dynamics and sampled peak convergence.
 
 ## E004 — Agent loop
-- Versioned local execution CLI implemented for nine tasks (including physical_screen, shaft_screen and stage_screen); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
+- Versioned local execution CLI implemented for eleven tasks (including assembly_screen and beam_fem); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
 - Next: actual Codex/MCP adapter, bounded iterative revisions, stderr retention and independent evaluation of agent decisions. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
 
 ## E005 — Structural and manufacturing checks
@@ -58,6 +58,14 @@
 ## E014 — Coupled local stage compatibility
 - Enumerate common bore with gear tooth/module grid and both isolated shaft load screens. Example 36 candidates/15 accepted; selects 5 mm common diameter, maintaining compact 36/18 pair. Nominal mismatch resolved in isolated model only.
 - Next: integrated physical drivetrain graph with actual geometry, shaft fits, bearings, supports and inertia/loss feedback; coupled motor/startup and structural validation.
+
+## E015 — Drivetrain inertia feedback
+- Single-stage pitch-radius annulus and shaft equivalents update the graph mass, COM, inertia and center distance; re-screen loads, shafts, motor and short startup. Two bore candidates tested, 5 mm selected. No physical layout/contact check.
+- Next: actual gear geometry, complete shaft loads including linkage and startup, bearings/fit, structural and external validation.
+
+## E016 — Independent beam FEM
+- Euler-Bernoulli element stiffness, simple/cantilever constraints, point and uniform loads, refinement, energy and reaction diagnostics; closed-form comparisons and shaft deflection cross-check.
+- Next: solid/shell FEM, mesh convergence, published external benchmark cases and independent external solver comparison.
 
 ## Non-goals
 - Universal mechanical engineering automation claims without evidence.

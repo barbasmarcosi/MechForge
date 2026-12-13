@@ -42,3 +42,6 @@ From E012 factored gear mesh forces, independently screen an illustrative center
 
 ## E014 — Local stage compatibility (local execution)
 36 gear/bore candidates, 15 passes; minimum center-distance winner 36/18 teeth, 0.5 mm module, 5 mm bore and shaft diameter. Driver/driven nominal stresses 95.960107/76.401004 MPa. Two tests passed after correcting erroneous initial expected diameter using closed-form stress verification. Run manifest verified. See docs/STAGE_SCREEN.md. No full assembly claim.
+
+## E015/E016 — Drivetrain feedback and beam FEM (local execution)
+See docs/ASSEMBLY_AND_FEM.md. 4 mm bore rejected, 5 mm passed with equivalent moving mass 31.878985 g, worst torque 0.633361 N*m, final startup speed 73.529165 rpm; shaft FEM/analytical deflection discrepancy below 4e-19 m. Three beam and three assembly tests passed before final minor budget/status edits; both final execution manifests verified. Full historical regression not run; clone DNS failure. No CI or paid service.

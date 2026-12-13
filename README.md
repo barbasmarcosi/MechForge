@@ -66,3 +66,6 @@ See [shaft screen](docs/SHAFT_SCREEN.md). `shaft_screen` checks explicit static 
 
 ## E014 — Local gear/shaft compatibility search
 `stage_screen` couples gear geometry and isolated shaft screening through a common nominal bore. See [stage screen](docs/STAGE_SCREEN.md). No full assembly verification.
+
+## E015/E016 — Coupled drivetrain feedback and beam FEM
+See [assembly and FEM](docs/ASSEMBLY_AND_FEM.md). Two new tasks, `assembly_screen` and `beam_fem`, update equivalent drivetrain masses and inertia, recalculate ideal loads and compare shaft deflection with independent beam FEM. Not a complete assembly validation.

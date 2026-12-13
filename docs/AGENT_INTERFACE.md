@@ -38,3 +38,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E014 extension
 `stage_screen` accepts stage load report, gear options, shaft support parameters for driver/driven, and nominal diameter options. Returns geometry and isolated shaft screens with common bore. No CAD or complete drivetrain verification.
+
+## E015/E016 extensions
+`assembly_screen` and `beam_fem` inputs are documented in docs/ASSEMBLY_AND_FEM.md. Both preserve source and artifact hashes. `beam_solved` indicates numerical solution only. `assembly_screen` performs a bounded local equivalent-model search, not a physical assembly certification.
