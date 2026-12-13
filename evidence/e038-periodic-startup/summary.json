@@ -1,0 +1,111 @@
+{
+ "status": "candidate_found",
+ "winner_motor": "large",
+ "periodic": [
+  {
+   "motor_id": "large",
+   "failures": [],
+   "phases": [
+    {
+     "complete_revolutions": 5,
+     "cycle_change_fraction": 1.7264581519940175e-05,
+     "duration_s": 4.0,
+     "failures": [],
+     "last_revolution_max_speed_error_fraction": 0.22384474617687544,
+     "last_revolution_mean_rad_s": 9.203371669289986,
+     "last_revolution_mean_rpm": 87.88572565676456,
+     "last_revolution_speed_band_rpm": [
+      69.93182355049883,
+      110.14602715591879
+     ],
+     "phase_deg": 0,
+     "previous_revolution_mean_rpm": 87.88566532256878,
+     "segment_max_energy_error_j": [
+      0.000559725905650732,
+      7.394606066357667e-09,
+      7.2777383564037734e-09,
+      8.244998572770612e-09
+     ]
+    },
+    {
+     "complete_revolutions": 5,
+     "cycle_change_fraction": 1.6900213918743722e-05,
+     "duration_s": 4.0,
+     "failures": [],
+     "last_revolution_max_speed_error_fraction": 0.22384116022818915,
+     "last_revolution_mean_rad_s": 9.203369139241746,
+     "last_revolution_mean_rpm": 87.88570149658355,
+     "last_revolution_speed_band_rpm": [
+      69.93130362634878,
+      110.14570442053703
+     ],
+     "phase_deg": 90,
+     "previous_revolution_mean_rpm": 87.88573125832364,
+     "segment_max_energy_error_j": [
+      0.0005577786783374714,
+      8.331026202235137e-09,
+      8.320418465324053e-09,
+      8.277452126503881e-09
+     ]
+    },
+    {
+     "complete_revolutions": 5,
+     "cycle_change_fraction": 1.726458152031713e-05,
+     "duration_s": 4.0,
+     "failures": [],
+     "last_revolution_max_speed_error_fraction": 0.2238447461768756,
+     "last_revolution_mean_rad_s": 9.203371669290064,
+     "last_revolution_mean_rpm": 87.88572565676533,
+     "last_revolution_speed_band_rpm": [
+      69.93182355049883,
+      110.14602715591882
+     ],
+     "phase_deg": 180,
+     "previous_revolution_mean_rpm": 87.88566532256866,
+     "segment_max_energy_error_j": [
+      0.0005597259056494483,
+      7.394616391431796e-09,
+      7.277750180278986e-09,
+      8.245005012064155e-09
+     ]
+    },
+    {
+     "complete_revolutions": 5,
+     "cycle_change_fraction": 1.6900213918932197e-05,
+     "duration_s": 4.0,
+     "failures": [],
+     "last_revolution_max_speed_error_fraction": 0.22384116022818915,
+     "last_revolution_mean_rad_s": 9.203369139241621,
+     "last_revolution_mean_rpm": 87.88570149658236,
+     "last_revolution_speed_band_rpm": [
+      69.93130362634881,
+      110.14570442053703
+     ],
+     "phase_deg": 270,
+     "previous_revolution_mean_rpm": 87.88573125832364,
+     "segment_max_energy_error_j": [
+      0.0005577786783290788,
+      8.331041571885134e-09,
+      8.320405989192814e-09,
+      8.277455901262165e-09
+     ]
+    }
+   ],
+   "phase_spread_fraction": 2.6844647749157957e-07,
+   "refinement_fraction": 2.9096182458943075e-07,
+   "refined_first_phase": {
+    "complete_revolutions": 5,
+    "cycle_change_fraction": 4.591143860460981e-06,
+    "failures": [],
+    "last_revolution_max_speed_error_fraction": 0.22385309780420873,
+    "last_revolution_mean_rad_s": 9.203368927039394,
+    "last_revolution_mean_rpm": 87.88569947020035,
+    "last_revolution_speed_band_rpm": [
+     69.93120146514822,
+     110.14677880237879
+    ],
+    "previous_revolution_mean_rpm": 87.8857156427548
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+  "artifacts_sha256": {
+    "request.json": "877476809c4db51cba24964297438dfa5326eee1be7d6a3ddb4d3846c8fc2483",
+    "result.json": "56b006d5306b199523333e40a346ffa8cb2ed4ec4b37a3a1ee3980525b76b063"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Preliminary ideal graph gate; gear geometry and explicit allowable mesh force only, no tooth strength, shafts, bearings, actual gear geometry, losses, inertia or layout feedback.",
+    "Illustrative motor envelope, equivalent rotor inertia and saturated proportional speed controller; no current, thermal or electrical model, real motor validation or catalog data. RMS torque is a screening assumption.",
+    "Startup is one specified phase and case, two sampled time steps; no guaranteed bounds, no certification. Ranking is proxy moving mass then coarse torque then motor input order. Motor mass excluded."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "actuation.py": "2a4bd9994418f7ab00ba7a3137f3ff61e2b48f46776e81f66900e3c76f7e4458",
+    "compiler.py": "3ac4dceab28e1bad6c142ecb47506d12024490ec180568b38ea3edf91b63f1a5",
+    "drivetrain.py": "75c2e7b202d173e75c9327d9a9b952067ff756e7482d6be62b32ae3a85cc1d1a",
+    "forward.py": "66518c970f9eabdc237c1964a7c5d3bea1e134260c01dc804e981a46a0a9b52b",
+    "graph_search.py": "f449178a67a536bdc4e1b0f39a747c56798d575e4e94ff53889214a4ff396528",
+    "physical.py": "9ae6d5e8a2487f299634a98c892366b2baa25f11edfa9af30fbafb68119ea8cd",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df"
+  },
+  "status": "candidate_found",
+  "task": "physical_screen"
+}

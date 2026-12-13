@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from mechforge.drivetrain import gear_pair, screen, stage_loads
-from mechforge.actuation import capacity
+from mechforge.actuation import capacity, periodic
 from mechforge.physical_examples import example
 
 
@@ -36,3 +36,16 @@ class PhysicalTests(unittest.TestCase):
             self.assertEqual(w['startup']['failures'],[])
             self.assertGreater(w['startup']['refined']['revolutions'],.1)
             self.assertLess(w['startup']['refinement_delta']['rpm'],.1)
+
+    def test_periodic_spec_and_short_run(self):
+        from mechforge.physical import search
+        ex=example(); w=search(ex)['winner']; case=next(c for c in ex['compiler']['cases'] if c['id']=='loaded')
+        motor=ex['motors'][1]
+        good=dict(dt_s=.002,segment_steps=100,segments=1,phases_deg=[0],speed_tolerance_fraction=.25,max_cycle_change_fraction=.01,
+                  max_phase_spread_fraction=.01,max_energy_error_j=.001,max_refinement_fraction=.01)
+        with self.assertRaises(ValueError): periodic(w['mechanism'],case,motor,{**good,'phases_deg':[0,0]})
+        with self.assertRaises(ValueError): periodic(w['mechanism'],case,motor,{**good,'segments':11})
+        # 0.2 s is far too short for two revolutions: the gate must say so instead of passing
+        r=periodic(w['mechanism'],case,motor,good)
+        self.assertIn('phase0:too_few_revolutions',r['failures'])
+
