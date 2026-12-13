@@ -110,7 +110,7 @@ def execute(request, output):
             step['path']='cad/assembly.step'
             result['step']=step
         (stage/'result.json').write_bytes(canonical(result))
-        artifacts={str(p.relative_to(stage)):digest(p.read_bytes()) for p in sorted(stage.rglob('*')) if p.is_file()}
+        artifacts={p.relative_to(stage).as_posix():digest(p.read_bytes()) for p in sorted(stage.rglob('*')) if p.is_file()}
         manifest={'schema_version':1,'task':task,'status':result['summary']['status'] if task in SUMMARY_TASKS else {'planar_graph':'graph_solved','forward_graph':'trajectory_solved','beam_fem':'beam_solved'}.get(task,'candidate_found' if result['winner'] is not None else 'no_candidate'),
                   'python':platform.python_version(),'platform':platform.system(),'backend':result.get('backend',{}),
                   'source_sha256':{name:digest((Path(__file__).parent/name).read_bytes()) for name in sources},
@@ -123,9 +123,15 @@ def execute(request, output):
 
 def verify(output):
     output=Path(output)
-    manifest=json.loads((output/'manifest.json').read_text())
-    expected=manifest['artifacts_sha256']
-    actual={str(p.relative_to(output)):digest(p.read_bytes()) for p in sorted(output.rglob('*')) if p.is_file() and p!=output/'manifest.json'}
+    manifest=json.loads((output/'manifest.json').read_bytes())
+    artifacts=manifest['artifacts_sha256']
+    if not isinstance(artifacts,dict) or not {'request.json','result.json'} <= artifacts.keys():
+        raise ValueError('Expected artifact hashes for request.json and result.json')
+    # Older Windows manifests used native separators. Never transform file contents.
+    expected={name.replace('\\','/'):value for name,value in artifacts.items()}
+    if len(expected)!=len(artifacts):
+        raise ValueError('Duplicate artifact paths after separator conversion')
+    actual={p.relative_to(output).as_posix():digest(p.read_bytes()) for p in sorted(output.rglob('*')) if p.is_file() and p!=output/'manifest.json'}
     return {'valid':actual==expected,'missing':sorted(set(expected)-set(actual)),
             'unexpected':sorted(set(actual)-set(expected)),'modified':sorted(k for k in set(actual)&set(expected) if actual[k]!=expected[k])}
 

@@ -1,0 +1,4 @@
+# Never transform solver artifacts on checkout or add. Manifests hash raw bytes.
+evidence/** -text
+# Solver source hashes should also survive a cross-platform checkout.
+mechforge/**/*.py text eol=lf
