@@ -1,0 +1,26 @@
+{
+  "artifacts_sha256": {
+    "request.json": "693a6b0737415126378593515506818916bc17d0ed3bf8523255888b27c68114",
+    "result.json": "5a57812b02a45cc705baf0d3e15f0282f2b8895a9d05e2f9695ec2cfd68c9418"
+  },
+  "backend": {
+    "numpy": "2.3.5",
+    "pydy": "0.9.4",
+    "sympy": "1.14.0"
+  },
+  "limitations": [
+    "Checks the native equations of motion and inverse dynamics against independently written reduced-coordinate models of the example families only (rotor, pendulum, slider-crank, four-bar, scotch yoke, geared yoke); a new mechanism family needs its own hand-written model.",
+    "Instantaneous checks use the native states; they verify the equations, not the integrator. The PyDy trajectory check covers the unconstrained families only."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "forward.py": "1fd34fca800422d269e1f4cf0b625248f48d13dfb87ab967dcde08d7befb763a",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "29ed7c408e9f49511155065e7b0f3d5d9abaa751378c9d64293db663823f9f44",
+    "symbolic.py": "c8786c122e3b6a3b8311f1faf35c9c6898e3c8422fb2641ab50a0fafaaa548d5"
+  },
+  "status": "checks_passed",
+  "task": "symbolic_crosscheck"
+}

@@ -1,0 +1,1395 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "cases": [
+      {
+        "forward": {
+          "dt_s": 0.002,
+          "initial_omega_rad_s": 1.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 0.02,
+                "mass_kg": 1.0,
+                "pose": [
+                  0.0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              0
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.0,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.01,
+          "motor_torque_nm": 0.04,
+          "steps": 100
+        },
+        "id": "forward_rotor",
+        "mode": "forward",
+        "split": "development"
+      },
+      {
+        "forward": {
+          "dt_s": 0.002,
+          "initial_omega_rad_s": 1.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 0.02,
+                "mass_kg": 1.0,
+                "pose": [
+                  0.1,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              -9.81
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.1,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.01,
+          "motor_torque_nm": 0.04,
+          "steps": 100
+        },
+        "id": "forward_pendulum",
+        "mode": "forward",
+        "split": "development"
+      },
+      {
+        "forward": {
+          "dt_s": 0.001,
+          "initial_omega_rad_s": 1.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 2.6041666666666674e-06,
+                "mass_kg": 0.05,
+                "pose": [
+                  0.0125,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "coupler",
+                "inertia_kg_m2": 0.000121,
+                "mass_kg": 0.12,
+                "pose": [
+                  0.074,
+                  0.0249799919935936,
+                  0.4714534680987937
+                ]
+              },
+              {
+                "id": "rocker",
+                "inertia_kg_m2": 2.0166666666666668e-05,
+                "mass_kg": 0.08,
+                "pose": [
+                  0.1115,
+                  0.0249799919935936,
+                  1.1393535330500923
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              -9.81
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.0125,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              },
+              {
+                "a": "crank",
+                "anchor_a_m": [
+                  0.0125,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.055,
+                  0
+                ],
+                "b": "coupler",
+                "kind": "revolute"
+              },
+              {
+                "a": "coupler",
+                "anchor_a_m": [
+                  0.055,
+                  0
+                ],
+                "anchor_b_m": [
+                  0.0275,
+                  0
+                ],
+                "b": "rocker",
+                "kind": "revolute"
+              },
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0.1,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.0275,
+                  0
+                ],
+                "b": "rocker",
+                "kind": "revolute"
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.01,
+          "motor_torque_nm": 0.2,
+          "steps": 100
+        },
+        "id": "forward_fourbar",
+        "mode": "forward",
+        "split": "development"
+      },
+      {
+        "forward": {
+          "dt_s": 0.001,
+          "initial_omega_rad_s": 1.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 1.6666666666666669e-06,
+                "mass_kg": 0.05,
+                "pose": [
+                  0.01,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "rod",
+                "inertia_kg_m2": 2.3999999999999997e-05,
+                "mass_kg": 0.08,
+                "pose": [
+                  0.05,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "slider",
+                "inertia_kg_m2": 1e-05,
+                "mass_kg": 0.1,
+                "pose": [
+                  0.08,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              -9.81
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.01,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              },
+              {
+                "a": "crank",
+                "anchor_a_m": [
+                  0.01,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.03,
+                  0
+                ],
+                "b": "rod",
+                "kind": "revolute"
+              },
+              {
+                "a": "rod",
+                "anchor_a_m": [
+                  0.03,
+                  0
+                ],
+                "anchor_b_m": [
+                  0,
+                  0
+                ],
+                "b": "slider",
+                "kind": "revolute"
+              },
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  0,
+                  0
+                ],
+                "axis_a": [
+                  1,
+                  0
+                ],
+                "b": "slider",
+                "kind": "prismatic",
+                "relative_angle_rad": 0
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [
+              {
+                "body": "slider",
+                "wrench_com": [
+                  15,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.01,
+          "motor_torque_nm": 0.2,
+          "steps": 100
+        },
+        "id": "forward_slider_crank",
+        "mode": "forward",
+        "split": "development"
+      },
+      {
+        "forward": {
+          "dt_s": 0.001,
+          "initial_omega_rad_s": 1.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 2e-05,
+                "mass_kg": 0.04,
+                "pose": [
+                  0.11,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "driven",
+                "inertia_kg_m2": 1.6666666666666669e-06,
+                "mass_kg": 0.05,
+                "pose": [
+                  0.01,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "slider",
+                "inertia_kg_m2": 1e-05,
+                "mass_kg": 0.1,
+                "pose": [
+                  0.02,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              -9.81
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.01,
+                  0
+                ],
+                "b": "driven",
+                "kind": "revolute"
+              },
+              {
+                "a": "slider",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  0.01,
+                  0
+                ],
+                "axis_a": [
+                  0,
+                  1
+                ],
+                "b": "driven",
+                "kind": "point_on_line"
+              },
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  0,
+                  0
+                ],
+                "axis_a": [
+                  1,
+                  0
+                ],
+                "b": "slider",
+                "kind": "prismatic",
+                "relative_angle_rad": 0
+              },
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0.1,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.01,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              },
+              {
+                "a": "crank",
+                "b": "driven",
+                "kind": "angle_ratio",
+                "offset_rad": 0.0,
+                "ratio": -2.0
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [
+              {
+                "body": "slider",
+                "wrench_com": [
+                  15,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.01,
+          "motor_torque_nm": 0.2,
+          "steps": 100
+        },
+        "id": "forward_geared_yoke",
+        "mode": "forward",
+        "split": "development"
+      },
+      {
+        "id": "prescribed_fourbar",
+        "mechanism": {
+          "bodies": [
+            {
+              "id": "crank",
+              "inertia_kg_m2": 2.6041666666666674e-06,
+              "mass_kg": 0.05,
+              "pose": [
+                0.0125,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "coupler",
+              "inertia_kg_m2": 0.000121,
+              "mass_kg": 0.12,
+              "pose": [
+                0.074,
+                0.0249799919935936,
+                0.4714534680987937
+              ]
+            },
+            {
+              "id": "rocker",
+              "inertia_kg_m2": 2.0166666666666668e-05,
+              "mass_kg": 0.08,
+              "pose": [
+                0.1115,
+                0.0249799919935936,
+                1.1393535330500923
+              ]
+            }
+          ],
+          "driver_body": "crank",
+          "gravity_m_s2": [
+            0,
+            -9.81
+          ],
+          "joints": [
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                -0.0125,
+                0
+              ],
+              "b": "crank",
+              "kind": "revolute"
+            },
+            {
+              "a": "crank",
+              "anchor_a_m": [
+                0.0125,
+                0
+              ],
+              "anchor_b_m": [
+                -0.055,
+                0
+              ],
+              "b": "coupler",
+              "kind": "revolute"
+            },
+            {
+              "a": "coupler",
+              "anchor_a_m": [
+                0.055,
+                0
+              ],
+              "anchor_b_m": [
+                0.0275,
+                0
+              ],
+              "b": "rocker",
+              "kind": "revolute"
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0.1,
+                0
+              ],
+              "anchor_b_m": [
+                -0.0275,
+                0
+              ],
+              "b": "rocker",
+              "kind": "revolute"
+            }
+          ],
+          "length_scale_m": 0.1,
+          "loads": [],
+          "schema_version": 1
+        },
+        "mode": "prescribed_speed",
+        "rpm": 60,
+        "samples": 360,
+        "split": "development"
+      },
+      {
+        "id": "prescribed_slider_crank",
+        "mechanism": {
+          "bodies": [
+            {
+              "id": "crank",
+              "inertia_kg_m2": 1.6666666666666669e-06,
+              "mass_kg": 0.05,
+              "pose": [
+                0.01,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "rod",
+              "inertia_kg_m2": 2.3999999999999997e-05,
+              "mass_kg": 0.08,
+              "pose": [
+                0.05,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "slider",
+              "inertia_kg_m2": 1e-05,
+              "mass_kg": 0.1,
+              "pose": [
+                0.08,
+                0,
+                0
+              ]
+            }
+          ],
+          "driver_body": "crank",
+          "gravity_m_s2": [
+            0,
+            -9.81
+          ],
+          "joints": [
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                -0.01,
+                0
+              ],
+              "b": "crank",
+              "kind": "revolute"
+            },
+            {
+              "a": "crank",
+              "anchor_a_m": [
+                0.01,
+                0
+              ],
+              "anchor_b_m": [
+                -0.03,
+                0
+              ],
+              "b": "rod",
+              "kind": "revolute"
+            },
+            {
+              "a": "rod",
+              "anchor_a_m": [
+                0.03,
+                0
+              ],
+              "anchor_b_m": [
+                0,
+                0
+              ],
+              "b": "slider",
+              "kind": "revolute"
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0,
+                0
+              ],
+              "axis_a": [
+                1,
+                0
+              ],
+              "b": "slider",
+              "kind": "prismatic",
+              "relative_angle_rad": 0
+            }
+          ],
+          "length_scale_m": 0.1,
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                15,
+                0,
+                0
+              ]
+            }
+          ],
+          "schema_version": 1
+        },
+        "mode": "prescribed_speed",
+        "rpm": 60,
+        "samples": 360,
+        "split": "development"
+      },
+      {
+        "id": "prescribed_scotch_yoke",
+        "mechanism": {
+          "bodies": [
+            {
+              "id": "crank",
+              "inertia_kg_m2": 1.6666666666666669e-06,
+              "mass_kg": 0.05,
+              "pose": [
+                0.01,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "slider",
+              "inertia_kg_m2": 1e-05,
+              "mass_kg": 0.1,
+              "pose": [
+                0.02,
+                0,
+                0
+              ]
+            }
+          ],
+          "driver_body": "crank",
+          "gravity_m_s2": [
+            0,
+            -9.81
+          ],
+          "joints": [
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                -0.01,
+                0
+              ],
+              "b": "crank",
+              "kind": "revolute"
+            },
+            {
+              "a": "slider",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0.01,
+                0
+              ],
+              "axis_a": [
+                0,
+                1
+              ],
+              "b": "crank",
+              "kind": "point_on_line"
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0,
+                0
+              ],
+              "axis_a": [
+                1,
+                0
+              ],
+              "b": "slider",
+              "kind": "prismatic",
+              "relative_angle_rad": 0
+            }
+          ],
+          "length_scale_m": 0.1,
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                15,
+                0,
+                0
+              ]
+            }
+          ],
+          "schema_version": 1
+        },
+        "mode": "prescribed_speed",
+        "rpm": 60,
+        "samples": 360,
+        "split": "development"
+      },
+      {
+        "id": "prescribed_geared_yoke",
+        "mechanism": {
+          "bodies": [
+            {
+              "id": "crank",
+              "inertia_kg_m2": 2e-05,
+              "mass_kg": 0.04,
+              "pose": [
+                0.11,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "driven",
+              "inertia_kg_m2": 1.6666666666666669e-06,
+              "mass_kg": 0.05,
+              "pose": [
+                0.01,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "slider",
+              "inertia_kg_m2": 1e-05,
+              "mass_kg": 0.1,
+              "pose": [
+                0.02,
+                0,
+                0
+              ]
+            }
+          ],
+          "driver_body": "crank",
+          "gravity_m_s2": [
+            0,
+            -9.81
+          ],
+          "joints": [
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                -0.01,
+                0
+              ],
+              "b": "driven",
+              "kind": "revolute"
+            },
+            {
+              "a": "slider",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0.01,
+                0
+              ],
+              "axis_a": [
+                0,
+                1
+              ],
+              "b": "driven",
+              "kind": "point_on_line"
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0,
+                0
+              ],
+              "axis_a": [
+                1,
+                0
+              ],
+              "b": "slider",
+              "kind": "prismatic",
+              "relative_angle_rad": 0
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0.1,
+                0
+              ],
+              "anchor_b_m": [
+                -0.01,
+                0
+              ],
+              "b": "crank",
+              "kind": "revolute"
+            },
+            {
+              "a": "crank",
+              "b": "driven",
+              "kind": "angle_ratio",
+              "offset_rad": 0.0,
+              "ratio": -2.0
+            }
+          ],
+          "length_scale_m": 0.1,
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                15,
+                0,
+                0
+              ]
+            }
+          ],
+          "schema_version": 1
+        },
+        "mode": "prescribed_speed",
+        "rpm": 60,
+        "samples": 360,
+        "split": "development"
+      },
+      {
+        "forward": {
+          "dt_s": 0.001,
+          "initial_omega_rad_s": 4.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 1.6666666666666669e-06,
+                "mass_kg": 0.05,
+                "pose": [
+                  0.01,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "rod",
+                "inertia_kg_m2": 2.3999999999999997e-05,
+                "mass_kg": 0.08,
+                "pose": [
+                  0.05,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "slider",
+                "inertia_kg_m2": 1e-05,
+                "mass_kg": 0.1,
+                "pose": [
+                  0.08,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              -9.81
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.01,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              },
+              {
+                "a": "crank",
+                "anchor_a_m": [
+                  0.01,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.03,
+                  0
+                ],
+                "b": "rod",
+                "kind": "revolute"
+              },
+              {
+                "a": "rod",
+                "anchor_a_m": [
+                  0.03,
+                  0
+                ],
+                "anchor_b_m": [
+                  0,
+                  0
+                ],
+                "b": "slider",
+                "kind": "revolute"
+              },
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  0,
+                  0
+                ],
+                "axis_a": [
+                  1,
+                  0
+                ],
+                "b": "slider",
+                "kind": "prismatic",
+                "relative_angle_rad": 0
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [
+              {
+                "body": "slider",
+                "wrench_com": [
+                  15,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.02,
+          "motor_torque_nm": -0.05,
+          "steps": 100
+        },
+        "id": "heldout_forward_slider_crank_braking",
+        "mode": "forward",
+        "split": "held_out"
+      },
+      {
+        "forward": {
+          "dt_s": 0.001,
+          "initial_omega_rad_s": 2.0,
+          "mechanism": {
+            "bodies": [
+              {
+                "id": "crank",
+                "inertia_kg_m2": 2.6041666666666674e-06,
+                "mass_kg": 0.05,
+                "pose": [
+                  0.0125,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "coupler",
+                "inertia_kg_m2": 0.000121,
+                "mass_kg": 0.12,
+                "pose": [
+                  0.074,
+                  0.0249799919935936,
+                  0.4714534680987937
+                ]
+              },
+              {
+                "id": "rocker",
+                "inertia_kg_m2": 2.0166666666666668e-05,
+                "mass_kg": 0.08,
+                "pose": [
+                  0.1115,
+                  0.0249799919935936,
+                  1.1393535330500923
+                ]
+              }
+            ],
+            "driver_body": "crank",
+            "gravity_m_s2": [
+              0,
+              -9.81
+            ],
+            "joints": [
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.0125,
+                  0
+                ],
+                "b": "crank",
+                "kind": "revolute"
+              },
+              {
+                "a": "crank",
+                "anchor_a_m": [
+                  0.0125,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.055,
+                  0
+                ],
+                "b": "coupler",
+                "kind": "revolute"
+              },
+              {
+                "a": "coupler",
+                "anchor_a_m": [
+                  0.055,
+                  0
+                ],
+                "anchor_b_m": [
+                  0.0275,
+                  0
+                ],
+                "b": "rocker",
+                "kind": "revolute"
+              },
+              {
+                "a": "ground",
+                "anchor_a_m": [
+                  0.1,
+                  0
+                ],
+                "anchor_b_m": [
+                  -0.0275,
+                  0
+                ],
+                "b": "rocker",
+                "kind": "revolute"
+              }
+            ],
+            "length_scale_m": 0.1,
+            "loads": [
+              {
+                "body": "rocker",
+                "wrench_com": [
+                  0,
+                  0,
+                  -0.05
+                ]
+              }
+            ],
+            "schema_version": 1
+          },
+          "motor_damping_nms": 0.005,
+          "motor_torque_nm": 0.5,
+          "steps": 200
+        },
+        "id": "heldout_forward_loaded_fourbar",
+        "mode": "forward",
+        "split": "held_out"
+      },
+      {
+        "id": "heldout_prescribed_loaded_fourbar_120rpm",
+        "mechanism": {
+          "bodies": [
+            {
+              "id": "crank",
+              "inertia_kg_m2": 2.6041666666666674e-06,
+              "mass_kg": 0.05,
+              "pose": [
+                0.0125,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "coupler",
+              "inertia_kg_m2": 0.000121,
+              "mass_kg": 0.12,
+              "pose": [
+                0.074,
+                0.0249799919935936,
+                0.4714534680987937
+              ]
+            },
+            {
+              "id": "rocker",
+              "inertia_kg_m2": 2.0166666666666668e-05,
+              "mass_kg": 0.08,
+              "pose": [
+                0.1115,
+                0.0249799919935936,
+                1.1393535330500923
+              ]
+            }
+          ],
+          "driver_body": "crank",
+          "gravity_m_s2": [
+            0,
+            -9.81
+          ],
+          "joints": [
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                -0.0125,
+                0
+              ],
+              "b": "crank",
+              "kind": "revolute"
+            },
+            {
+              "a": "crank",
+              "anchor_a_m": [
+                0.0125,
+                0
+              ],
+              "anchor_b_m": [
+                -0.055,
+                0
+              ],
+              "b": "coupler",
+              "kind": "revolute"
+            },
+            {
+              "a": "coupler",
+              "anchor_a_m": [
+                0.055,
+                0
+              ],
+              "anchor_b_m": [
+                0.0275,
+                0
+              ],
+              "b": "rocker",
+              "kind": "revolute"
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0.1,
+                0
+              ],
+              "anchor_b_m": [
+                -0.0275,
+                0
+              ],
+              "b": "rocker",
+              "kind": "revolute"
+            }
+          ],
+          "length_scale_m": 0.1,
+          "loads": [
+            {
+              "body": "rocker",
+              "wrench_com": [
+                0,
+                0,
+                -0.05
+              ]
+            }
+          ],
+          "schema_version": 1
+        },
+        "mode": "prescribed_speed",
+        "rpm": 120,
+        "samples": 360,
+        "split": "held_out"
+      },
+      {
+        "id": "heldout_prescribed_geared_yoke_300rpm",
+        "mechanism": {
+          "bodies": [
+            {
+              "id": "crank",
+              "inertia_kg_m2": 2e-05,
+              "mass_kg": 0.04,
+              "pose": [
+                0.11,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "driven",
+              "inertia_kg_m2": 1.6666666666666669e-06,
+              "mass_kg": 0.05,
+              "pose": [
+                0.01,
+                0,
+                0
+              ]
+            },
+            {
+              "id": "slider",
+              "inertia_kg_m2": 1e-05,
+              "mass_kg": 0.1,
+              "pose": [
+                0.02,
+                0,
+                0
+              ]
+            }
+          ],
+          "driver_body": "crank",
+          "gravity_m_s2": [
+            0,
+            -9.81
+          ],
+          "joints": [
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                -0.01,
+                0
+              ],
+              "b": "driven",
+              "kind": "revolute"
+            },
+            {
+              "a": "slider",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0.01,
+                0
+              ],
+              "axis_a": [
+                0,
+                1
+              ],
+              "b": "driven",
+              "kind": "point_on_line"
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0,
+                0
+              ],
+              "anchor_b_m": [
+                0,
+                0
+              ],
+              "axis_a": [
+                1,
+                0
+              ],
+              "b": "slider",
+              "kind": "prismatic",
+              "relative_angle_rad": 0
+            },
+            {
+              "a": "ground",
+              "anchor_a_m": [
+                0.1,
+                0
+              ],
+              "anchor_b_m": [
+                -0.01,
+                0
+              ],
+              "b": "crank",
+              "kind": "revolute"
+            },
+            {
+              "a": "crank",
+              "b": "driven",
+              "kind": "angle_ratio",
+              "offset_rad": 0.0,
+              "ratio": -2.0
+            }
+          ],
+          "length_scale_m": 0.1,
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                15,
+                0,
+                0
+              ]
+            }
+          ],
+          "schema_version": 1
+        },
+        "mode": "prescribed_speed",
+        "rpm": 300,
+        "samples": 360,
+        "split": "held_out"
+      }
+    ],
+    "trajectory_refinement": 10
+  },
+  "task": "symbolic_crosscheck"
+}
