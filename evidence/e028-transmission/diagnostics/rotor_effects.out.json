@@ -1,0 +1,102 @@
+{
+ "as_run": {
+  "status": "checks_failed",
+  "ross_rest_rad_s": [
+   53404.08661245349,
+   228976.72798688093
+  ],
+  "native_eb_rad_s": [
+   55033.75636134998,
+   249081.75231877065
+  ],
+  "checks": {
+   "rest_frequency_vs_native_fe:mode1": [
+    0.029612184532637215,
+    false
+   ],
+   "rest_frequency_vs_native_fe:mode2": [
+    0.08071656853513562,
+    false
+   ],
+   "critical_speed_matches_rest_frequency:mode1": [
+    0.009561412631021152,
+    false
+   ]
+  }
+ },
+ "no_shear": {
+  "status": "checks_failed",
+  "ross_rest_rad_s": [
+   54738.611909356296,
+   242581.46978948129
+  ],
+  "native_eb_rad_s": [
+   55033.75636134998,
+   249081.75231877065
+  ],
+  "checks": {
+   "rest_frequency_vs_native_fe:mode1": [
+    0.005362971229072124,
+    true
+   ],
+   "rest_frequency_vs_native_fe:mode2": [
+    0.02609698409769663,
+    false
+   ],
+   "critical_speed_matches_rest_frequency:mode1": [
+    0.010529315260576268,
+    false
+   ]
+  }
+ },
+ "no_gyro": {
+  "status": "checks_failed",
+  "ross_rest_rad_s": [
+   53404.08661245349,
+   228976.72798688093
+  ],
+  "native_eb_rad_s": [
+   55033.75636134998,
+   249081.75231877065
+  ],
+  "checks": {
+   "rest_frequency_vs_native_fe:mode1": [
+    0.029612184532637215,
+    false
+   ],
+   "rest_frequency_vs_native_fe:mode2": [
+    0.08071656853513562,
+    false
+   ],
+   "critical_speed_matches_rest_frequency:mode1": [
+    2.458006163204169e-09,
+    true
+   ]
+  }
+ },
+ "no_shear_no_gyro": {
+  "status": "checks_failed",
+  "ross_rest_rad_s": [
+   54738.611909356296,
+   242581.46978948129
+  ],
+  "native_eb_rad_s": [
+   55033.75636134998,
+   249081.75231877065
+  ],
+  "checks": {
+   "rest_frequency_vs_native_fe:mode1": [
+    0.005362971229072124,
+    true
+   ],
+   "rest_frequency_vs_native_fe:mode2": [
+    0.02609698409769663,
+    false
+   ],
+   "critical_speed_matches_rest_frequency:mode1": [
+    1.239218985256781e-09,
+    true
+   ]
+  }
+ }
+}

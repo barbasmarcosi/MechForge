@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "ccd_steps": 0,
+    "extra_cases": [],
+    "floor_m": 5e-07,
+    "gear_runs": [
+      "evidence/e028-transmission/run/2_gears"
+    ],
+    "tessellation": {
+      "angular_rad": 0.05,
+      "linear_m": 5e-07
+    },
+    "timeout_s": 1800
+  },
+  "task": "collision_sweep"
+}

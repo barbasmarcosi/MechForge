@@ -1,0 +1,59 @@
+{
+ "failed": [
+  "3_hardware:bearing_625:step_reimport_volume_rel",
+  "4_rotor:rest_frequency_vs_native_fe:mode1",
+  "4_rotor:rest_frequency_vs_native_fe:mode2",
+  "4_rotor:critical_speed_matches_rest_frequency:mode1"
+ ],
+ "name": "e015_reduction_stage",
+ "notes": [],
+ "steps": [
+  {
+   "failed_checks": [],
+   "manifest_sha256": "2d7b33d7e184fc0201ed8f19b2ef3f06c6c3890588fb8920d17a7081666e8cb8",
+   "status": "candidate_found",
+   "step": "1_stage",
+   "task": "stage_screen"
+  },
+  {
+   "failed_checks": [],
+   "manifest_sha256": "9370e45f38915b749393be4f9cb69abe00ff6d7340aba7b8717bea7bbe82567a",
+   "status": "checks_passed",
+   "step": "2_gears",
+   "task": "gear_cad"
+  },
+  {
+   "failed_checks": [
+    "bearing_625:step_reimport_volume_rel"
+   ],
+   "manifest_sha256": "9df1bd683b873e151b36bee4c5301cbfa0c7b6d5d6801669eb059a8c8021d2ea",
+   "status": "checks_failed",
+   "step": "3_hardware",
+   "task": "components"
+  },
+  {
+   "failed_checks": [
+    "rest_frequency_vs_native_fe:mode1",
+    "rest_frequency_vs_native_fe:mode2",
+    "critical_speed_matches_rest_frequency:mode1"
+   ],
+   "manifest_sha256": "1f54a0f32ace68d89e331633e00a46f1ceb9dfe3d3a515bdd911421918babbb8",
+   "status": "checks_failed",
+   "step": "4_rotor",
+   "task": "rotor_modal"
+  },
+  {
+   "failed_checks": [],
+   "manifest_sha256": "d2277ad5740898054e73c15440b40fe3d4ee7959d5056b3bb700eb534ca948bd",
+   "status": "checks_passed",
+   "step": "5_clearance",
+   "task": "collision_sweep"
+  },
+  {
+   "failed_checks": [],
+   "status": "checks_passed",
+   "step": "6_units",
+   "task": "units_audit"
+  }
+ ]
+}

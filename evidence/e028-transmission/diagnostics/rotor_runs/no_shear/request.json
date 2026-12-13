@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "bearings": [
+      {
+        "damping_n_s_m": 0.0,
+        "node": 0,
+        "stiffness_n_m": 10000000000.0
+      },
+      {
+        "damping_n_s_m": 0.0,
+        "node": 20,
+        "stiffness_n_m": 10000000000.0
+      }
+    ],
+    "campbell_frequencies": 4,
+    "campbell_speeds_rad_s": [
+      0.0,
+      500.0,
+      1000.0,
+      1500.0,
+      2000.0
+    ],
+    "checks": [
+      {
+        "kind": "rest_frequency_vs_native_fe",
+        "mode": 1,
+        "tolerance_rel": 0.01
+      },
+      {
+        "kind": "rest_frequency_vs_native_fe",
+        "mode": 2,
+        "tolerance_rel": 0.02
+      },
+      {
+        "kind": "critical_speed_matches_rest_frequency",
+        "mode": 1,
+        "tolerance_rel": 0.005
+      }
+    ],
+    "disks": [
+      {
+        "Id_kg_m2": 1.084019828803082e-08,
+        "Ip_kg_m2": 1.8127100052260305e-08,
+        "mass_kg": 0.0013324861964255016,
+        "node": 10
+      }
+    ],
+    "modes": 3,
+    "shaft": {
+      "density_kg_m3": 7850.0,
+      "diameter_m": 0.005,
+      "elements": 20,
+      "gyroscopic": true,
+      "length_m": 0.03,
+      "poisson": 0.3,
+      "rotary_inertia": true,
+      "shear_effects": false,
+      "young_pa": 200000000000.0
+    },
+    "timeout_s": 900,
+    "tolerances": {}
+  },
+  "task": "rotor_modal"
+}

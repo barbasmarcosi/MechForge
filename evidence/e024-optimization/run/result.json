@@ -1,0 +1,1986 @@
+{
+  "checks": [
+    {
+      "id": "seed1",
+      "kind": "pymoo",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9974789750750617
+    },
+    {
+      "id": "seed2",
+      "kind": "pymoo",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9994214505681689
+    },
+    {
+      "id": "seed3",
+      "kind": "pymoo",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9961456502975443
+    },
+    {
+      "id": "seed4",
+      "kind": "pymoo",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.998198585496317
+    },
+    {
+      "id": "seed5",
+      "kind": "pymoo",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9919704177636148
+    },
+    {
+      "error": 0.00034842870352447264,
+      "exact": 0.3139051827,
+      "id": "S1_x1",
+      "kind": "salib_ishigami",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.31355675399647553
+    },
+    {
+      "error": 1.3957780490347904e-05,
+      "exact": 0.4424111947,
+      "id": "S1_x2",
+      "kind": "salib_ishigami",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.44239723691950966
+    },
+    {
+      "error": 0.00040988549553615,
+      "exact": 0.0,
+      "id": "S1_x3",
+      "kind": "salib_ishigami",
+      "limit": 0.02,
+      "passed": true,
+      "value": -0.00040988549553615
+    },
+    {
+      "error": 8.539524373729623e-05,
+      "exact": 0.5575888053,
+      "id": "ST_x1",
+      "kind": "salib_ishigami",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.5575034100562627
+    },
+    {
+      "error": 2.6854974214229888e-05,
+      "exact": 0.4424111947,
+      "id": "ST_x2",
+      "kind": "salib_ishigami",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.44243804967421424
+    },
+    {
+      "error": 3.913774481240084e-05,
+      "exact": 0.2436836226,
+      "id": "ST_x3",
+      "kind": "salib_ishigami",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.2436444848551876
+    },
+    {
+      "id": "native_equals_closed_form",
+      "kind": "salib_shaft",
+      "limit": 1e-12,
+      "passed": true,
+      "value": 8.732466632198938e-16
+    },
+    {
+      "error": 0.00017179431358371744,
+      "exact": 0.2821923577438015,
+      "id": "S1_tangential_force_n",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.28236415205738524
+    },
+    {
+      "error": 2.692426335215714e-07,
+      "exact": 0.6328231443668656,
+      "id": "S1_span_m",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.6328234136094991
+    },
+    {
+      "error": 7.1715586496684525e-06,
+      "exact": 0.01128797650910066,
+      "id": "S1_diameter_m",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.011280804950450992
+    },
+    {
+      "error": 0.00018025257853675203,
+      "exact": 0.07068949426336424,
+      "id": "S1_young_pa",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.07050924168482749
+    },
+    {
+      "error": 2.9660238272666284e-06,
+      "exact": 0.28457710074132997,
+      "id": "ST_tangential_force_n",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.28458006676515724
+    },
+    {
+      "error": 2.7484047721237914e-05,
+      "exact": 0.635547456327957,
+      "id": "ST_span_m",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.6355199722802357
+    },
+    {
+      "error": 1.1096814409271294e-06,
+      "exact": 0.01141979049904976,
+      "id": "ST_diameter_m",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.011418680817608834
+    },
+    {
+      "error": 1.9369682906347774e-05,
+      "exact": 0.07146482452018137,
+      "id": "ST_young_pa",
+      "kind": "salib_shaft",
+      "limit": 0.03,
+      "passed": true,
+      "value": 0.07148419420308771
+    },
+    {
+      "id": "diameter_vs_closed_form",
+      "kind": "openmdao",
+      "limit": 1e-06,
+      "passed": true,
+      "value": 3.7951350084008503e-16
+    },
+    {
+      "id": "check_partials",
+      "kind": "openmdao",
+      "limit": 1e-08,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "id": "native_brackets_optimum",
+      "kind": "openmdao",
+      "passed": true
+    },
+    {
+      "id": "fourbar",
+      "kind": "networkx",
+      "native": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "id": "loaded_fourbar",
+      "kind": "networkx",
+      "native": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "id": "slider_crank",
+      "kind": "networkx",
+      "native": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "id": "scotch_yoke",
+      "kind": "networkx",
+      "native": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "id": "geared_yoke",
+      "kind": "networkx",
+      "native": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "id": "poles",
+      "kind": "control",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "id": "step_response",
+      "kind": "control",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 2.220446049250313e-15
+    },
+    {
+      "id": "dc_gain",
+      "kind": "control",
+      "passed": true,
+      "value": 1.0
+    }
+  ],
+  "control": {
+    "max_step_error": 2.220446049250313e-15,
+    "phase_margin_deg": 79.115441022205,
+    "poles_analytic": [
+      [
+        -68.5078105935821,
+        0.0
+      ],
+      [
+        -36.49218940641789,
+        0.0
+      ]
+    ],
+    "poles_control": [
+      [
+        -68.5078105935821,
+        0.0
+      ],
+      [
+        -36.49218940641789,
+        0.0
+      ]
+    ]
+  },
+  "graphs": {
+    "fourbar": {
+      "native": {
+        "constraint_rows": 8,
+        "coordinates": 9,
+        "largest_dropped": 0.0,
+        "mobility": 1,
+        "rank": 8,
+        "smallest_kept_singular_value": 0.1619629174319418
+      },
+      "networkx": {
+        "connected": true,
+        "edges": 4,
+        "gruebler_mobility": 1,
+        "independent_loops": 1,
+        "nodes": 4,
+        "unreachable_from_ground": [],
+        "wall_time_s": 0.000850677490234375
+      }
+    },
+    "geared_yoke": {
+      "native": {
+        "constraint_rows": 8,
+        "coordinates": 9,
+        "largest_dropped": 0.0,
+        "mobility": 1,
+        "rank": 8,
+        "smallest_kept_singular_value": 0.6180339887498949
+      },
+      "networkx": {
+        "connected": true,
+        "edges": 5,
+        "gruebler_mobility": 1,
+        "independent_loops": 2,
+        "nodes": 4,
+        "unreachable_from_ground": [],
+        "wall_time_s": 3.123283386230469e-05
+      }
+    },
+    "loaded_fourbar": {
+      "native": {
+        "constraint_rows": 8,
+        "coordinates": 9,
+        "largest_dropped": 0.0,
+        "mobility": 1,
+        "rank": 8,
+        "smallest_kept_singular_value": 0.1619629174319418
+      },
+      "networkx": {
+        "connected": true,
+        "edges": 4,
+        "gruebler_mobility": 1,
+        "independent_loops": 1,
+        "nodes": 4,
+        "unreachable_from_ground": [],
+        "wall_time_s": 6.127357482910156e-05
+      }
+    },
+    "scotch_yoke": {
+      "native": {
+        "constraint_rows": 5,
+        "coordinates": 6,
+        "largest_dropped": 0.0,
+        "mobility": 1,
+        "rank": 5,
+        "smallest_kept_singular_value": 0.6180339887498947
+      },
+      "networkx": {
+        "connected": true,
+        "edges": 3,
+        "gruebler_mobility": 1,
+        "independent_loops": 1,
+        "nodes": 3,
+        "unreachable_from_ground": [],
+        "wall_time_s": 2.765655517578125e-05
+      }
+    },
+    "slider_crank": {
+      "native": {
+        "constraint_rows": 8,
+        "coordinates": 9,
+        "largest_dropped": 0.0,
+        "mobility": 1,
+        "rank": 8,
+        "smallest_kept_singular_value": 0.30945570129789146
+      },
+      "networkx": {
+        "connected": true,
+        "edges": 4,
+        "gruebler_mobility": 1,
+        "independent_loops": 1,
+        "nodes": 4,
+        "unreachable_from_ground": [],
+        "wall_time_s": 4.029273986816406e-05
+      }
+    }
+  },
+  "limitations": [
+    "The stage space is small enough to enumerate, so pymoo is scored here, not needed; the check shows the adapter and the scoring, for spaces that cannot be enumerated.",
+    "Sobol indices are for the stated uniform input ranges, which are illustrative, not measured tolerances.",
+    "The shaft model is the E013 static screen (centred load, nominal stress, no fatigue or stress concentration).",
+    "Gruebler counts are topological; the native Jacobian rank is checked at the initial pose only.",
+    "The PI loop uses illustrative inertia, damping and gains, with no motor, current loop, saturation or delay."
+  ],
+  "openmdao": {
+    "check_partials_worst_rel_error_vs_complex_step": 0.0,
+    "closed_form": {
+      "d_m": 0.004570913741242013,
+      "deflection_limited_m": 0.004235471530717292,
+      "stress_limited_m": 0.004570913741242013
+    },
+    "d_opt_m": 0.004570913741242012,
+    "deflection_m": 1.4744327218825427e-05,
+    "driver_success": true,
+    "native_bracket": {
+      "above": {
+        "diameter_m": 0.004570959450379424,
+        "peak_deflection_m": 1.4743737460480709e-05,
+        "peak_von_mises_pa": 99997000.05999897,
+        "within_limits": true
+      },
+      "below": {
+        "diameter_m": 0.004570868032104599,
+        "peak_deflection_m": 1.4744917006658805e-05,
+        "peak_von_mises_pa": 100003000.060001,
+        "within_limits": false
+      }
+    },
+    "stress_pa": 100000000.0,
+    "wall_time_s": 0.47885918617248535
+  },
+  "pymoo": {
+    "feasible_points": 1688,
+    "normalisation": {
+      "lower": [
+        0.0126,
+        4976928.649019753
+      ],
+      "reference_point": [
+        1.1,
+        1.1
+      ],
+      "upper": [
+        0.06,
+        99527526.78764199
+      ]
+    },
+    "runs": [
+      {
+        "all_feasible": true,
+        "hypervolume_ratio": 0.9974789750750617,
+        "returned": 40,
+        "seed": 1,
+        "true_front_points_found": 31,
+        "unique_evaluations": 1003
+      },
+      {
+        "all_feasible": true,
+        "hypervolume_ratio": 0.9994214505681689,
+        "returned": 40,
+        "seed": 2,
+        "true_front_points_found": 26,
+        "unique_evaluations": 991
+      },
+      {
+        "all_feasible": true,
+        "hypervolume_ratio": 0.9961456502975443,
+        "returned": 40,
+        "seed": 3,
+        "true_front_points_found": 28,
+        "unique_evaluations": 1018
+      },
+      {
+        "all_feasible": true,
+        "hypervolume_ratio": 0.998198585496317,
+        "returned": 40,
+        "seed": 4,
+        "true_front_points_found": 34,
+        "unique_evaluations": 1023
+      },
+      {
+        "all_feasible": true,
+        "hypervolume_ratio": 0.9919704177636148,
+        "returned": 40,
+        "seed": 5,
+        "true_front_points_found": 33,
+        "unique_evaluations": 1048
+      }
+    ],
+    "space_size": 4160,
+    "true_front": [
+      {
+        "center_distance_m": 0.0126,
+        "index": [
+          0,
+          19,
+          2
+        ],
+        "peak_von_mises_pa": 99527526.78764199
+      },
+      {
+        "center_distance_m": 0.013049999999999999,
+        "index": [
+          0,
+          20,
+          2
+        ],
+        "peak_von_mises_pa": 97667838.4083946
+      },
+      {
+        "center_distance_m": 0.0132,
+        "index": [
+          1,
+          13,
+          2
+        ],
+        "peak_von_mises_pa": 97082546.57145317
+      },
+      {
+        "center_distance_m": 0.013499999999999998,
+        "index": [
+          0,
+          21,
+          3
+        ],
+        "peak_von_mises_pa": 55532469.35954154
+      },
+      {
+        "center_distance_m": 0.0138,
+        "index": [
+          1,
+          14,
+          3
+        ],
+        "peak_von_mises_pa": 54917854.81745013
+      },
+      {
+        "center_distance_m": 0.013949999999999999,
+        "index": [
+          0,
+          22,
+          3
+        ],
+        "peak_von_mises_pa": 54622880.88390157
+      },
+      {
+        "center_distance_m": 0.014249999999999999,
+        "index": [
+          2,
+          10,
+          3
+        ],
+        "peak_von_mises_pa": 54056174.63931642
+      },
+      {
+        "center_distance_m": 0.0144,
+        "index": [
+          0,
+          23,
+          3
+        ],
+        "peak_von_mises_pa": 53783909.15371975
+      },
+      {
+        "center_distance_m": 0.014849999999999999,
+        "index": [
+          0,
+          24,
+          4
+        ],
+        "peak_von_mises_pa": 33381445.135691963
+      },
+      {
+        "center_distance_m": 0.015,
+        "index": [
+          1,
+          16,
+          4
+        ],
+        "peak_von_mises_pa": 33226883.20589441
+      },
+      {
+        "center_distance_m": 0.015299999999999998,
+        "index": [
+          0,
+          25,
+          4
+        ],
+        "peak_von_mises_pa": 32929265.210312746
+      },
+      {
+        "center_distance_m": 0.015600000000000003,
+        "index": [
+          1,
+          17,
+          4
+        ],
+        "peak_von_mises_pa": 32646166.812090687
+      },
+      {
+        "center_distance_m": 0.01575,
+        "index": [
+          2,
+          12,
+          4
+        ],
+        "peak_von_mises_pa": 32509772.777525045
+      },
+      {
+        "center_distance_m": 0.0162,
+        "index": [
+          0,
+          27,
+          5
+        ],
+        "peak_von_mises_pa": 21517842.837212574
+      },
+      {
+        "center_distance_m": 0.016649999999999998,
+        "index": [
+          0,
+          28,
+          5
+        ],
+        "peak_von_mises_pa": 21274734.330700316
+      },
+      {
+        "center_distance_m": 0.0168,
+        "index": [
+          1,
+          19,
+          5
+        ],
+        "peak_von_mises_pa": 21197427.977797806
+      },
+      {
+        "center_distance_m": 0.017099999999999997,
+        "index": [
+          0,
+          29,
+          5
+        ],
+        "peak_von_mises_pa": 21048076.721293736
+      },
+      {
+        "center_distance_m": 0.01725,
+        "index": [
+          2,
+          14,
+          5
+        ],
+        "peak_von_mises_pa": 20975927.88005049
+      },
+      {
+        "center_distance_m": 0.017400000000000002,
+        "index": [
+          1,
+          20,
+          5
+        ],
+        "peak_von_mises_pa": 20905397.438739516
+      },
+      {
+        "center_distance_m": 0.017549999999999996,
+        "index": [
+          0,
+          30,
+          5
+        ],
+        "peak_von_mises_pa": 20836438.05468162
+      },
+      {
+        "center_distance_m": 0.018,
+        "index": [
+          0,
+          31,
+          6
+        ],
+        "peak_von_mises_pa": 14495104.870260967
+      },
+      {
+        "center_distance_m": 0.018000000000000002,
+        "index": [
+          1,
+          21,
+          6
+        ],
+        "peak_von_mises_pa": 14495104.870260965
+      },
+      {
+        "center_distance_m": 0.018449999999999998,
+        "index": [
+          0,
+          32,
+          6
+        ],
+        "peak_von_mises_pa": 14364956.38228452
+      },
+      {
+        "center_distance_m": 0.018600000000000002,
+        "index": [
+          1,
+          22,
+          6
+        ],
+        "peak_von_mises_pa": 14323411.351696616
+      },
+      {
+        "center_distance_m": 0.018750000000000003,
+        "index": [
+          2,
+          16,
+          6
+        ],
+        "peak_von_mises_pa": 14282742.86265635
+      },
+      {
+        "center_distance_m": 0.018899999999999997,
+        "index": [
+          0,
+          33,
+          6
+        ],
+        "peak_von_mises_pa": 14242926.799302995
+      },
+      {
+        "center_distance_m": 0.019200000000000002,
+        "index": [
+          1,
+          23,
+          6
+        ],
+        "peak_von_mises_pa": 14165759.536942884
+      },
+      {
+        "center_distance_m": 0.01935,
+        "index": [
+          0,
+          34,
+          7
+        ],
+        "peak_von_mises_pa": 10299577.399572954
+      },
+      {
+        "center_distance_m": 0.019799999999999998,
+        "index": [
+          0,
+          35,
+          7
+        ],
+        "peak_von_mises_pa": 10221075.544001397
+      },
+      {
+        "center_distance_m": 0.020249999999999997,
+        "index": [
+          0,
+          36,
+          7
+        ],
+        "peak_von_mises_pa": 10147200.207942724
+      },
+      {
+        "center_distance_m": 0.0204,
+        "index": [
+          1,
+          25,
+          7
+        ],
+        "peak_von_mises_pa": 10123541.505837651
+      },
+      {
+        "center_distance_m": 0.020699999999999996,
+        "index": [
+          0,
+          37,
+          8
+        ],
+        "peak_von_mises_pa": 7571450.033517796
+      },
+      {
+        "center_distance_m": 0.021,
+        "index": [
+          1,
+          26,
+          8
+        ],
+        "peak_von_mises_pa": 7538254.084012626
+      },
+      {
+        "center_distance_m": 0.021149999999999995,
+        "index": [
+          0,
+          38,
+          8
+        ],
+        "peak_von_mises_pa": 7522130.690138716
+      },
+      {
+        "center_distance_m": 0.0216,
+        "index": [
+          1,
+          27,
+          8
+        ],
+        "peak_von_mises_pa": 7475565.770970542
+      },
+      {
+        "center_distance_m": 0.021750000000000002,
+        "index": [
+          2,
+          20,
+          8
+        ],
+        "peak_von_mises_pa": 7460621.400863115
+      },
+      {
+        "center_distance_m": 0.02205,
+        "index": [
+          0,
+          40,
+          8
+        ],
+        "peak_von_mises_pa": 7431556.793742397
+      },
+      {
+        "center_distance_m": 0.0222,
+        "index": [
+          1,
+          28,
+          8
+        ],
+        "peak_von_mises_pa": 7417423.3564346805
+      },
+      {
+        "center_distance_m": 0.0225,
+        "index": [
+          0,
+          41,
+          9
+        ],
+        "peak_von_mises_pa": 5692122.1462850245
+      },
+      {
+        "center_distance_m": 0.0228,
+        "index": [
+          1,
+          29,
+          9
+        ],
+        "peak_von_mises_pa": 5671695.732647497
+      },
+      {
+        "center_distance_m": 0.022949999999999998,
+        "index": [
+          0,
+          42,
+          9
+        ],
+        "peak_von_mises_pa": 5661755.036895591
+      },
+      {
+        "center_distance_m": 0.02325,
+        "index": [
+          2,
+          22,
+          9
+        ],
+        "peak_von_mises_pa": 5642397.701285876
+      },
+      {
+        "center_distance_m": 0.023399999999999997,
+        "index": [
+          0,
+          43,
+          9
+        ],
+        "peak_von_mises_pa": 5632973.032250253
+      },
+      {
+        "center_distance_m": 0.0234,
+        "index": [
+          1,
+          30,
+          9
+        ],
+        "peak_von_mises_pa": 5632973.032250252
+      },
+      {
+        "center_distance_m": 0.023849999999999996,
+        "index": [
+          0,
+          44,
+          9
+        ],
+        "peak_von_mises_pa": 5605669.196699551
+      },
+      {
+        "center_distance_m": 0.024,
+        "index": [
+          1,
+          31,
+          9
+        ],
+        "peak_von_mises_pa": 5596879.19856626
+      },
+      {
+        "center_distance_m": 0.0243,
+        "index": [
+          0,
+          45,
+          9
+        ],
+        "peak_von_mises_pa": 5579745.3725548405
+      },
+      {
+        "center_distance_m": 0.024600000000000004,
+        "index": [
+          1,
+          32,
+          9
+        ],
+        "peak_von_mises_pa": 5563184.637455909
+      },
+      {
+        "center_distance_m": 0.024749999999999994,
+        "index": [
+          0,
+          46,
+          9
+        ],
+        "peak_von_mises_pa": 5555111.334964001
+      },
+      {
+        "center_distance_m": 0.0252,
+        "index": [
+          0,
+          47,
+          9
+        ],
+        "peak_von_mises_pa": 5531684.03993316
+      },
+      {
+        "center_distance_m": 0.025500000000000002,
+        "index": [
+          2,
+          25,
+          9
+        ],
+        "peak_von_mises_pa": 5516698.21203667
+      },
+      {
+        "center_distance_m": 0.025649999999999996,
+        "index": [
+          0,
+          48,
+          9
+        ],
+        "peak_von_mises_pa": 5509386.953940745
+      },
+      {
+        "center_distance_m": 0.0258,
+        "index": [
+          1,
+          34,
+          9
+        ],
+        "peak_von_mises_pa": 5502193.38357208
+      },
+      {
+        "center_distance_m": 0.026099999999999998,
+        "index": [
+          0,
+          49,
+          9
+        ],
+        "peak_von_mises_pa": 5488149.455182661
+      },
+      {
+        "center_distance_m": 0.026250000000000002,
+        "index": [
+          2,
+          26,
+          9
+        ],
+        "peak_von_mises_pa": 5481294.330336153
+      },
+      {
+        "center_distance_m": 0.0264,
+        "index": [
+          1,
+          35,
+          9
+        ],
+        "peak_von_mises_pa": 5474547.355693063
+      },
+      {
+        "center_distance_m": 0.026549999999999997,
+        "index": [
+          0,
+          50,
+          9
+        ],
+        "peak_von_mises_pa": 5467906.297838442
+      },
+      {
+        "center_distance_m": 0.026999999999999996,
+        "index": [
+          0,
+          51,
+          9
+        ],
+        "peak_von_mises_pa": 5448597.131897678
+      },
+      {
+        "center_distance_m": 0.027000000000000003,
+        "index": [
+          1,
+          36,
+          9
+        ],
+        "peak_von_mises_pa": 5448597.131897676
+      },
+      {
+        "center_distance_m": 0.0276,
+        "index": [
+          1,
+          37,
+          9
+        ],
+        "peak_von_mises_pa": 5424208.4550879365
+      },
+      {
+        "center_distance_m": 0.027749999999999997,
+        "index": [
+          2,
+          28,
+          9
+        ],
+        "peak_von_mises_pa": 5418340.794256858
+      },
+      {
+        "center_distance_m": 0.027899999999999998,
+        "index": [
+          3,
+          22,
+          9
+        ],
+        "peak_von_mises_pa": 5412561.310115269
+      },
+      {
+        "center_distance_m": 0.028200000000000003,
+        "index": [
+          1,
+          38,
+          9
+        ],
+        "peak_von_mises_pa": 5401259.96946846
+      },
+      {
+        "center_distance_m": 0.028499999999999998,
+        "index": [
+          2,
+          29,
+          9
+        ],
+        "peak_von_mises_pa": 5390291.041877506
+      },
+      {
+        "center_distance_m": 0.0288,
+        "index": [
+          3,
+          23,
+          9
+        ],
+        "peak_von_mises_pa": 5379641.771644308
+      },
+      {
+        "center_distance_m": 0.029249999999999998,
+        "index": [
+          2,
+          30,
+          9
+        ],
+        "peak_von_mises_pa": 5364240.789065499
+      },
+      {
+        "center_distance_m": 0.0294,
+        "index": [
+          1,
+          40,
+          9
+        ],
+        "peak_von_mises_pa": 5359254.147147581
+      },
+      {
+        "center_distance_m": 0.029699999999999997,
+        "index": [
+          3,
+          24,
+          9
+        ],
+        "peak_von_mises_pa": 5349493.150436665
+      },
+      {
+        "center_distance_m": 0.03,
+        "index": [
+          1,
+          41,
+          9
+        ],
+        "peak_von_mises_pa": 5340006.465829092
+      },
+      {
+        "center_distance_m": 0.030599999999999995,
+        "index": [
+          3,
+          25,
+          9
+        ],
+        "peak_von_mises_pa": 5321816.213755188
+      },
+      {
+        "center_distance_m": 0.03075,
+        "index": [
+          2,
+          32,
+          9
+        ],
+        "peak_von_mises_pa": 5317424.907342728
+      },
+      {
+        "center_distance_m": 0.031200000000000006,
+        "index": [
+          1,
+          43,
+          9
+        ],
+        "peak_von_mises_pa": 5304608.1427260935
+      },
+      {
+        "center_distance_m": 0.0315,
+        "index": [
+          2,
+          33,
+          9
+        ],
+        "peak_von_mises_pa": 5296350.710617012
+      },
+      {
+        "center_distance_m": 0.0318,
+        "index": [
+          1,
+          44,
+          9
+        ],
+        "peak_von_mises_pa": 5288313.521417555
+      },
+      {
+        "center_distance_m": 0.03225,
+        "index": [
+          2,
+          34,
+          9
+        ],
+        "peak_von_mises_pa": 5276653.980118474
+      },
+      {
+        "center_distance_m": 0.0324,
+        "index": [
+          1,
+          45,
+          9
+        ],
+        "peak_von_mises_pa": 5272869.47455091
+      },
+      {
+        "center_distance_m": 0.033,
+        "index": [
+          1,
+          46,
+          9
+        ],
+        "peak_von_mises_pa": 5258218.39850544
+      },
+      {
+        "center_distance_m": 0.033299999999999996,
+        "index": [
+          3,
+          28,
+          9
+        ],
+        "peak_von_mises_pa": 5251173.536215075
+      },
+      {
+        "center_distance_m": 0.0336,
+        "index": [
+          1,
+          47,
+          9
+        ],
+        "peak_von_mises_pa": 5244307.443471143
+      },
+      {
+        "center_distance_m": 0.03375,
+        "index": [
+          2,
+          36,
+          9
+        ],
+        "peak_von_mises_pa": 5240939.570174382
+      },
+      {
+        "center_distance_m": 0.034199999999999994,
+        "index": [
+          3,
+          29,
+          9
+        ],
+        "peak_von_mises_pa": 5231088.053656719
+      },
+      {
+        "center_distance_m": 0.0345,
+        "index": [
+          2,
+          37,
+          9
+        ],
+        "peak_von_mises_pa": 5224723.5945717655
+      },
+      {
+        "center_distance_m": 0.034800000000000005,
+        "index": [
+          1,
+          49,
+          9
+        ],
+        "peak_von_mises_pa": 5218515.5582627375
+      },
+      {
+        "center_distance_m": 0.03509999999999999,
+        "index": [
+          3,
+          30,
+          9
+        ],
+        "peak_von_mises_pa": 5212458.908117245
+      },
+      {
+        "center_distance_m": 0.035250000000000004,
+        "index": [
+          2,
+          38,
+          9
+        ],
+        "peak_von_mises_pa": 5209485.833701567
+      },
+      {
+        "center_distance_m": 0.0354,
+        "index": [
+          1,
+          50,
+          9
+        ],
+        "peak_von_mises_pa": 5206548.806941119
+      },
+      {
+        "center_distance_m": 0.035625000000000004,
+        "index": [
+          6,
+          10,
+          9
+        ],
+        "peak_von_mises_pa": 5202209.601399127
+      },
+      {
+        "center_distance_m": 0.036,
+        "index": [
+          3,
+          31,
+          9
+        ],
+        "peak_von_mises_pa": 5195149.844319944
+      },
+      {
+        "center_distance_m": 0.036000000000000004,
+        "index": [
+          1,
+          51,
+          9
+        ],
+        "peak_von_mises_pa": 5195149.844319943
+      },
+      {
+        "center_distance_m": 0.036750000000000005,
+        "index": [
+          2,
+          40,
+          9
+        ],
+        "peak_von_mises_pa": 5181646.45024498
+      },
+      {
+        "center_distance_m": 0.036899999999999995,
+        "index": [
+          3,
+          32,
+          9
+        ],
+        "peak_von_mises_pa": 5179040.058337332
+      },
+      {
+        "center_distance_m": 0.037200000000000004,
+        "index": [
+          4,
+          22,
+          9
+        ],
+        "peak_von_mises_pa": 5173917.722271119
+      },
+      {
+        "center_distance_m": 0.037500000000000006,
+        "index": [
+          2,
+          41,
+          9
+        ],
+        "peak_von_mises_pa": 5168912.934246262
+      },
+      {
+        "center_distance_m": 0.03779999999999999,
+        "index": [
+          3,
+          33,
+          9
+        ],
+        "peak_von_mises_pa": 5164022.155061219
+      },
+      {
+        "center_distance_m": 0.038250000000000006,
+        "index": [
+          2,
+          42,
+          9
+        ],
+        "peak_von_mises_pa": 5156892.332293607
+      },
+      {
+        "center_distance_m": 0.038400000000000004,
+        "index": [
+          4,
+          23,
+          9
+        ],
+        "peak_von_mises_pa": 5154569.116621625
+      },
+      {
+        "center_distance_m": 0.0387,
+        "index": [
+          3,
+          34,
+          9
+        ],
+        "peak_von_mises_pa": 5150000.412210993
+      },
+      {
+        "center_distance_m": 0.03900000000000001,
+        "index": [
+          2,
+          43,
+          9
+        ],
+        "peak_von_mises_pa": 5145532.815675862
+      },
+      {
+        "center_distance_m": 0.039375,
+        "index": [
+          6,
+          12,
+          9
+        ],
+        "peak_von_mises_pa": 5140086.037262671
+      },
+      {
+        "center_distance_m": 0.039599999999999996,
+        "index": [
+          3,
+          35,
+          9
+        ],
+        "peak_von_mises_pa": 5136889.299630951
+      },
+      {
+        "center_distance_m": 0.03975,
+        "index": [
+          2,
+          44,
+          9
+        ],
+        "peak_von_mises_pa": 5134787.148760257
+      },
+      {
+        "center_distance_m": 0.040499999999999994,
+        "index": [
+          3,
+          36,
+          9
+        ],
+        "peak_von_mises_pa": 5124612.212038394
+      },
+      {
+        "center_distance_m": 0.0408,
+        "index": [
+          4,
+          25,
+          9
+        ],
+        "peak_von_mises_pa": 5120693.09544846
+      },
+      {
+        "center_distance_m": 0.04125,
+        "index": [
+          2,
+          46,
+          9
+        ],
+        "peak_von_mises_pa": 5114968.581666993
+      },
+      {
+        "center_distance_m": 0.04139999999999999,
+        "index": [
+          3,
+          37,
+          9
+        ],
+        "peak_von_mises_pa": 5113100.38091755
+      },
+      {
+        "center_distance_m": 0.042,
+        "index": [
+          2,
+          47,
+          9
+        ],
+        "peak_von_mises_pa": 5105820.158016781
+      },
+      {
+        "center_distance_m": 0.04229999999999999,
+        "index": [
+          3,
+          38,
+          9
+        ],
+        "peak_von_mises_pa": 5102291.937313757
+      },
+      {
+        "center_distance_m": 0.04275,
+        "index": [
+          2,
+          48,
+          9
+        ],
+        "peak_von_mises_pa": 5097133.836836832
+      },
+      {
+        "center_distance_m": 0.043125000000000004,
+        "index": [
+          6,
+          14,
+          9
+        ],
+        "peak_von_mises_pa": 5092954.366175734
+      },
+      {
+        "center_distance_m": 0.0432,
+        "index": [
+          3,
+          39,
+          9
+        ],
+        "peak_von_mises_pa": 5092131.1021783
+      },
+      {
+        "center_distance_m": 0.043500000000000004,
+        "index": [
+          2,
+          49,
+          9
+        ],
+        "peak_von_mises_pa": 5088879.217561359
+      },
+      {
+        "center_distance_m": 0.0441,
+        "index": [
+          3,
+          40,
+          9
+        ],
+        "peak_von_mises_pa": 5082567.484887679
+      },
+      {
+        "center_distance_m": 0.044250000000000005,
+        "index": [
+          2,
+          50,
+          9
+        ],
+        "peak_von_mises_pa": 5081028.34406136
+      },
+      {
+        "center_distance_m": 0.0444,
+        "index": [
+          4,
+          28,
+          9
+        ],
+        "peak_von_mises_pa": 5079504.316949257
+      },
+      {
+        "center_distance_m": 0.045,
+        "index": [
+          2,
+          51,
+          9
+        ],
+        "peak_von_mises_pa": 5073555.473799075
+      },
+      {
+        "center_distance_m": 0.0456,
+        "index": [
+          4,
+          29,
+          9
+        ],
+        "peak_von_mises_pa": 5067833.327428242
+      },
+      {
+        "center_distance_m": 0.045899999999999996,
+        "index": [
+          3,
+          42,
+          9
+        ],
+        "peak_von_mises_pa": 5065053.705353241
+      },
+      {
+        "center_distance_m": 0.0465,
+        "index": [
+          5,
+          22,
+          9
+        ],
+        "peak_von_mises_pa": 5059650.627121254
+      },
+      {
+        "center_distance_m": 0.046799999999999994,
+        "index": [
+          3,
+          43,
+          9
+        ],
+        "peak_von_mises_pa": 5057024.600412193
+      },
+      {
+        "center_distance_m": 0.046875,
+        "index": [
+          6,
+          16,
+          9
+        ],
+        "peak_von_mises_pa": 5056375.749142883
+      },
+      {
+        "center_distance_m": 0.04725,
+        "index": [
+          7,
+          12,
+          9
+        ],
+        "peak_von_mises_pa": 5053176.487126976
+      },
+      {
+        "center_distance_m": 0.04769999999999999,
+        "index": [
+          3,
+          44,
+          9
+        ],
+        "peak_von_mises_pa": 5049433.958313149
+      },
+      {
+        "center_distance_m": 0.048,
+        "index": [
+          4,
+          31,
+          9
+        ],
+        "peak_von_mises_pa": 5046995.710766493
+      },
+      {
+        "center_distance_m": 0.0486,
+        "index": [
+          3,
+          45,
+          9
+        ],
+        "peak_von_mises_pa": 5042250.60060448
+      },
+      {
+        "center_distance_m": 0.04875,
+        "index": [
+          6,
+          17,
+          9
+        ],
+        "peak_von_mises_pa": 5041090.935418912
+      },
+      {
+        "center_distance_m": 0.04920000000000001,
+        "index": [
+          4,
+          32,
+          9
+        ],
+        "peak_von_mises_pa": 5037673.802586448
+      },
+      {
+        "center_distance_m": 0.04949999999999999,
+        "index": [
+          3,
+          46,
+          9
+        ],
+        "peak_von_mises_pa": 5035446.0576617075
+      },
+      {
+        "center_distance_m": 0.0504,
+        "index": [
+          3,
+          47,
+          9
+        ],
+        "peak_von_mises_pa": 5028994.292408003
+      },
+      {
+        "center_distance_m": 0.050625,
+        "index": [
+          6,
+          18,
+          9
+        ],
+        "peak_von_mises_pa": 5027433.632955415
+      },
+      {
+        "center_distance_m": 0.051000000000000004,
+        "index": [
+          5,
+          25,
+          9
+        ],
+        "peak_von_mises_pa": 5024877.242712662
+      },
+      {
+        "center_distance_m": 0.05129999999999999,
+        "index": [
+          3,
+          48,
+          9
+        ],
+        "peak_von_mises_pa": 5022871.456221289
+      },
+      {
+        "center_distance_m": 0.0516,
+        "index": [
+          4,
+          34,
+          9
+        ],
+        "peak_von_mises_pa": 5020899.772074278
+      },
+      {
+        "center_distance_m": 0.051750000000000004,
+        "index": [
+          7,
+          14,
+          9
+        ],
+        "peak_von_mises_pa": 5019926.478542652
+      },
+      {
+        "center_distance_m": 0.052199999999999996,
+        "index": [
+          3,
+          49,
+          9
+        ],
+        "peak_von_mises_pa": 5017055.672828923
+      },
+      {
+        "center_distance_m": 0.052500000000000005,
+        "index": [
+          5,
+          26,
+          9
+        ],
+        "peak_von_mises_pa": 5015181.79108228
+      },
+      {
+        "center_distance_m": 0.0528,
+        "index": [
+          4,
+          35,
+          9
+        ],
+        "peak_von_mises_pa": 5013339.0770115405
+      },
+      {
+        "center_distance_m": 0.053099999999999994,
+        "index": [
+          3,
+          50,
+          9
+        ],
+        "peak_von_mises_pa": 5011526.846595234
+      },
+      {
+        "center_distance_m": 0.05399999999999999,
+        "index": [
+          3,
+          51,
+          9
+        ],
+        "peak_von_mises_pa": 5006266.492116691
+      },
+      {
+        "center_distance_m": 0.054000000000000006,
+        "index": [
+          4,
+          36,
+          9
+        ],
+        "peak_von_mises_pa": 5006266.49211669
+      },
+      {
+        "center_distance_m": 0.05437499999999999,
+        "index": [
+          6,
+          20,
+          9
+        ],
+        "peak_von_mises_pa": 5004149.818775452
+      },
+      {
+        "center_distance_m": 0.0552,
+        "index": [
+          4,
+          37,
+          9
+        ],
+        "peak_von_mises_pa": 4999641.072589243
+      },
+      {
+        "center_distance_m": 0.055499999999999994,
+        "index": [
+          5,
+          28,
+          9
+        ],
+        "peak_von_mises_pa": 4998050.195259794
+      },
+      {
+        "center_distance_m": 0.056249999999999994,
+        "index": [
+          6,
+          21,
+          9
+        ],
+        "peak_von_mises_pa": 4994181.656669603
+      },
+      {
+        "center_distance_m": 0.056400000000000006,
+        "index": [
+          4,
+          38,
+          9
+        ],
+        "peak_von_mises_pa": 4993426.061143297
+      },
+      {
+        "center_distance_m": 0.056999999999999995,
+        "index": [
+          5,
+          29,
+          9
+        ],
+        "peak_von_mises_pa": 4990461.991909734
+      },
+      {
+        "center_distance_m": 0.057600000000000005,
+        "index": [
+          4,
+          39,
+          9
+        ],
+        "peak_von_mises_pa": 4987588.3863310665
+      },
+      {
+        "center_distance_m": 0.058124999999999996,
+        "index": [
+          6,
+          22,
+          9
+        ],
+        "peak_von_mises_pa": 4985145.332526903
+      },
+      {
+        "center_distance_m": 0.058499999999999996,
+        "index": [
+          5,
+          30,
+          9
+        ],
+        "peak_von_mises_pa": 4983439.7081160685
+      },
+      {
+        "center_distance_m": 0.0588,
+        "index": [
+          4,
+          40,
+          9
+        ],
+        "peak_von_mises_pa": 4982098.229369739
+      },
+      {
+        "center_distance_m": 0.06,
+        "index": [
+          4,
+          41,
+          9
+        ],
+        "peak_von_mises_pa": 4976928.649019753
+      }
+    ],
+    "true_front_size": 150
+  },
+  "salib": {
+    "ishigami": {
+      "S1": [
+        0.31355675399647553,
+        0.44239723691950966,
+        -0.00040988549553615
+      ],
+      "S1_conf": [
+        0.015193949047493273,
+        0.01446082046723851,
+        0.014331257078231808
+      ],
+      "ST": [
+        0.5575034100562627,
+        0.44243804967421424,
+        0.2436444848551876
+      ],
+      "ST_conf": [
+        0.01944280378485078,
+        0.010533240238818223,
+        0.006213665572100609
+      ],
+      "max_abs_function_difference": 0.0,
+      "samples": 81920
+    },
+    "shaft": {
+      "bounds": [
+        [
+          95.00418940384529,
+          116.1162314935887
+        ],
+        [
+          0.028499999999999998,
+          0.0315
+        ],
+        [
+          0.004975,
+          0.005025
+        ],
+        [
+          190000000000.0,
+          210000000000.0
+        ]
+      ],
+      "deflection_exact": {
+        "S1": [
+          0.2821923577438015,
+          0.6328231443668656,
+          0.01128797650910066,
+          0.07068949426336424
+        ],
+        "ST": [
+          0.28457710074132997,
+          0.635547456327957,
+          0.01141979049904976,
+          0.07146482452018137
+        ]
+      },
+      "inputs": [
+        "tangential_force_n",
+        "span_m",
+        "diameter_m",
+        "young_pa"
+      ],
+      "native_closed_form_max_rel": 8.732466632198938e-16,
+      "samples": 24576,
+      "sobol": {
+        "deflection": {
+          "S1": [
+            0.28236415205738524,
+            0.6328234136094991,
+            0.011280804950450992,
+            0.07050924168482749
+          ],
+          "S1_conf": [
+            0.01983528503645182,
+            0.031241464418063053,
+            0.0043665832653742975,
+            0.011738092150301934
+          ],
+          "ST": [
+            0.28458006676515724,
+            0.6355199722802357,
+            0.011418680817608834,
+            0.07148419420308771
+          ],
+          "ST_conf": [
+            0.01100096140584076,
+            0.027537434533542383,
+            0.0005806550424093482,
+            0.0030685917036613218
+          ]
+        },
+        "von_mises": {
+          "S1": [
+            0.8431101668484245,
+            0.137384688336466,
+            0.018966298804108033,
+            0.0
+          ],
+          "S1_conf": [
+            0.03341404342922925,
+            0.015442333165817258,
+            0.006038712773823181,
+            0.0
+          ],
+          "ST": [
+            0.8436279076325557,
+            0.1378516138362896,
+            0.01904354159368535,
+            0.0
+          ],
+          "ST_conf": [
+            0.028137026066958757,
+            0.007068556884922089,
+            0.0009019350129680855,
+            0.0
+          ]
+        },
+        "wall_time_s": 1.000802993774414
+      }
+    }
+  },
+  "schema_version": 1,
+  "summary": {
+    "checks": 31,
+    "failed_checks": [],
+    "passed": true,
+    "status": "checks_passed"
+  },
+  "tolerances": {
+    "check_partials_rel": 1e-08,
+    "control_pole_rel": 1e-09,
+    "control_step_abs": 1e-09,
+    "ishigami_index_abs": 0.02,
+    "native_bracket_rel": 1e-05,
+    "native_closed_form_rel": 1e-12,
+    "openmdao_diameter_rel": 1e-06,
+    "pymoo_hypervolume_ratio_min": 0.99,
+    "shaft_index_abs": 0.03
+  },
+  "versions": {
+    "SALib": "1.6.0",
+    "control": "0.10.2",
+    "networkx": "3.7",
+    "numpy": "2.3.5",
+    "openmdao": "3.45.2",
+    "pymoo": "0.6.2",
+    "scipy": "1.17.0"
+  },
+  "worker": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/optimization/bin/python",
+    "profile": "optimization",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 900,
+    "wall_time_s": 3.1844163839996327,
+    "worker": "opt_tools.py",
+    "worker_sha256": "5c8a329dfa567b827af9f154f16567d9e11a1ce39c5afacd60419101dddc14c6"
+  },
+  "worker_analyze": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/optimization/bin/python",
+    "profile": "optimization",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 900,
+    "wall_time_s": 1.276299692000066,
+    "worker": "opt_tools.py",
+    "worker_sha256": "5c8a329dfa567b827af9f154f16567d9e11a1ce39c5afacd60419101dddc14c6"
+  }
+}

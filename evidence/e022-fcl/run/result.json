@@ -1,0 +1,7810 @@
+{
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "numpy": "2.3.5",
+    "python": "3.13.18",
+    "python-fcl": "0.7.0.11"
+  },
+  "bodies": {
+    "e015_pair_designed_backlash:driven": {
+      "deflection_m": 2.560403199011514e-07,
+      "max_vertex_radius_m": 0.009500000000000498,
+      "step_sha256": "92373c9285a90dc6027df290d962c4caf72ac6c9b09cebbeffda878cc782a11c",
+      "triangles": 16128,
+      "vertices": 16418
+    },
+    "e015_pair_designed_backlash:driver": {
+      "deflection_m": 2.585921227171478e-07,
+      "max_vertex_radius_m": 0.005000000032653073,
+      "step_sha256": "1ce95f33bb03bad4663501c2ca450129cc4c24727af092e0f07ead4619b37f5a",
+      "triangles": 17424,
+      "vertices": 17570
+    },
+    "e015_pair_zero_backlash:driven": {
+      "deflection_m": 2.5604031989842694e-07,
+      "max_vertex_radius_m": 0.009500000000000314,
+      "step_sha256": "726697ff3ef33d4917cc3f808af9e2f86e314e3af80f616fcec7bcc0677dbec0",
+      "triangles": 16128,
+      "vertices": 16418
+    },
+    "e015_pair_zero_backlash:driver": {
+      "deflection_m": 2.585921227174073e-07,
+      "max_vertex_radius_m": 0.0050000000371049,
+      "step_sha256": "2f8eebe48956a0702080f814b49120a7d66e3def8360dedf017b6344a0447dcd",
+      "triangles": 17496,
+      "vertices": 17642
+    },
+    "fixed60": {
+      "deflection_m": 6.557824615558133e-07,
+      "max_vertex_radius_m": 0.005999873077954391,
+      "step_sha256": "8a996fd10808f60e451245dfed87c3f5a0fb22d8233330f172cdb987324e4a06",
+      "triangles": 32204,
+      "vertices": 16230
+    },
+    "orbit": {
+      "deflection_m": 6.557824615557981e-07,
+      "max_vertex_radius_m": 0.006,
+      "step_sha256": "1ff26a682ce06f4f2176ae68fee3e84813fd13f052b51d1624712f5327d51796",
+      "triangles": 32204,
+      "vertices": 16230
+    }
+  },
+  "checks": [
+    {
+      "check": "orbit_validation:end_poses_clear",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": [
+        0.0030003046096870496,
+        0.0005881904510252572
+      ]
+    },
+    {
+      "check": "orbit_validation:sweep_stops",
+      "kind": "method",
+      "limit": "contact|below_floor",
+      "passed": true,
+      "value": "below_floor"
+    },
+    {
+      "check": "orbit_validation:exact_distance_at_stop_m",
+      "kind": "method",
+      "limit": [
+        0.0,
+        3.1231298462232227e-06
+      ],
+      "passed": true,
+      "value": 1.5594467759568777e-06
+    },
+    {
+      "check": "orbit_validation:fcl_ccd_exact_distance_at_contact_m",
+      "kind": "fcl_ccd",
+      "limit": 2.623129846223223e-06,
+      "passed": true,
+      "value": 2.3207259540556496e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.0000:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.862378533200005e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.0291:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.4144295715798086e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.0582:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.200525740854097e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.0873:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.9469621330577184e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.1164:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.0264868001051e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.1454:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.0591458186940083e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.1745:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.996066902402974e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.2036:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.6972829188395815e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.2327:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.793101757747118e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.2618:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 6.234912928283705e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.2909:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 8.525410997153591e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:pose_theta1_0.3200:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 8.79637688964028e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:sweep_certifies_clear",
+      "kind": "method",
+      "limit": "clear",
+      "passed": true,
+      "value": "clear"
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:certified_lower_bound_positive_m",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": 9.071768341045711e-06
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:min_distance_vs_gap_formula_m",
+      "kind": "method",
+      "limit": 5e-06,
+      "passed": true,
+      "value": 4.015461346709121e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:nominal:fcl_ccd_agrees_clear",
+      "kind": "fcl_ccd",
+      "limit": 0,
+      "passed": false,
+      "value": 12
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.0000:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.205001936280725e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.0291:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 8.424333306435538e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.0582:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.827892283566937e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.0873:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.0032077386199026e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.1164:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.2612454199309396e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.1454:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.2927400023041858e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.1745:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.8117676008383035e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.2036:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.1920320897596941e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.2327:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.702484864724457e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.2618:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 7.683490320574508e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.2909:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.139415567701116e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:pose_theta1_0.3200:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.0202824298060983e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:sweep_certifies_clear",
+      "kind": "method",
+      "limit": "clear",
+      "passed": true,
+      "value": "clear"
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:certified_lower_bound_positive_m",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": 5.352422936707864e-06
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:min_distance_vs_gap_formula_m",
+      "kind": "method",
+      "limit": 5e-06,
+      "passed": true,
+      "value": 3.2357792209049183e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:reduced_center:fcl_ccd_agrees_clear",
+      "kind": "fcl_ccd",
+      "limit": 0,
+      "passed": false,
+      "value": 10
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.0000:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 3.0561789491403155e-09
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.0291:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.8842785595210622e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.0582:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 7.842565001650999e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.0873:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.033460027327767e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.1164:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.001010966153201e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.1454:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.3443956500858064e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.1745:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.1673121251746621e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.2036:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.4088954146779074e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.2327:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 4.075418397531103e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.2618:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 3.511951567078281e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.2909:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 6.451529866640591e-09
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:pose_theta1_0.3200:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.0237350001233796e-08
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:sweep_certifies_clear",
+      "kind": "method",
+      "limit": "clear",
+      "passed": true,
+      "value": "clear"
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:certified_lower_bound_positive_m",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": 1.2852522243297486e-05
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:min_distance_vs_gap_formula_m",
+      "kind": "method",
+      "limit": 5e-06,
+      "passed": true,
+      "value": 3.6894686510219795e-07
+    },
+    {
+      "check": "e015_pair_designed_backlash:increased_center:fcl_ccd_agrees_clear",
+      "kind": "fcl_ccd",
+      "limit": 0,
+      "passed": false,
+      "value": 10
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.0000:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.0291:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.0582:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.0873:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.1164:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.1454:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.1745:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.1552014575231239e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.2036:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.2327:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.2618:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.2909:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:nominal:pose_theta1_0.3200:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.0000:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.0291:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.0582:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.0873:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.1164:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.1454:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.1745:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.2036:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.2327:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.2618:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.2909:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:pose_theta1_0.3200:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:sweep_finds_contact",
+      "kind": "method",
+      "limit": "contact|below_floor",
+      "passed": true,
+      "value": "contact"
+    },
+    {
+      "check": "e015_pair_zero_backlash:reduced_center:fcl_ccd_agrees_contact",
+      "kind": "fcl_ccd",
+      "limit": ">0",
+      "passed": true,
+      "value": 12
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.0000:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 4.721214030419128e-08
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.0291:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.9149044752769682e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.0582:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 9.10016814980106e-08
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.0873:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.9046250093130769e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.1164:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.3084375399265346e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.1454:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.1000633352760137e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.1745:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.1088268369737921e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.2036:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 1.07735860393816e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.2327:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 4.856570530634244e-08
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.2618:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 6.014587424580031e-08
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.2909:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 4.467595345644836e-08
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:pose_theta1_0.3200:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426158343e-07,
+      "passed": true,
+      "value": 4.376452698285105e-08
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:sweep_certifies_clear",
+      "kind": "method",
+      "limit": "clear",
+      "passed": true,
+      "value": "clear"
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:certified_lower_bound_positive_m",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": 2.534842761666683e-06
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:min_distance_vs_gap_formula_m",
+      "kind": "method",
+      "limit": 5e-06,
+      "passed": true,
+      "value": 3.3323179931635864e-07
+    },
+    {
+      "check": "e015_pair_zero_backlash:increased_center:fcl_ccd_agrees_clear",
+      "kind": "fcl_ccd",
+      "limit": 0,
+      "passed": false,
+      "value": 11
+    }
+  ],
+  "limitations": [
+    "Rigid bodies on fixed parallel axes with an exact angle ratio; no shaft deflection, bearing play, tooth deflection or manufacturing error.",
+    "Certified for the tessellated solids plus the deflection OpenCASCADE reports for its own triangulation; that deflection is an estimate from the mesher, not a proven bound.",
+    "Gear solids are the E018 CQ Gears STEP files; the gap formula is the E018 one."
+  ],
+  "pairs": [
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.6444343378812449,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 1.5707963267948966
+        }
+      ],
+      "id": "orbit_validation",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 0.0030003046096870496,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 0.0
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 0.0005881904510252572,
+          "theta_a_rad": 1.5707963267948966,
+          "theta_b_rad": 0.0
+        }
+      ],
+      "reference": {
+        "contact_theta_rad": 0.6444817096159361
+      },
+      "sweep": {
+        "certified_lower_bound_m": null,
+        "last_clear_theta_a_rad": 0.6439708254163813,
+        "min_mesh_distance_m": 1.650283495441465e-06,
+        "speed_bound_m_per_rad": 0.006000655782461556,
+        "status": "below_floor",
+        "steps": 8,
+        "stopped_at_theta_a_rad": 0.6441633837033695,
+        "tessellation_sum_m": 1.3115649231116114e-06,
+        "theta_a_at_min_rad": 0.6441633837033695,
+        "wall_time_s": 0.0042018890380859375
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.002432571219954138,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.03153792544824144,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0663940750160867,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.08981966487981745,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11898472878167386,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.1480514830792246,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.17710297740748956,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.20623482292870868,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23531831570823641,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2643457917555392,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2933720470592392,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.3244819390726582,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_designed_backlash:nominal",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7265063693018085e-05,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 3.0543261909900767
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7139129752958574e-05,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 3.039781780556791
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7163716362002617e-05,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 3.0252373701235045
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7570536570989283e-05,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 3.0106929596902186
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7969421292935362e-05,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.9961485492569326
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.8741332210700293e-05,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.9816041388236463
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.938408570596232e-05,
+          "theta_a_rad": 0.17453292519943295,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.870514592072235e-05,
+          "theta_a_rad": 0.2036217460660051,
+          "theta_b_rad": 2.952515317957074
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7977087442513937e-05,
+          "theta_a_rad": 0.23271056693257727,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7438189486969448e-05,
+          "theta_a_rad": 0.2617993877991494,
+          "theta_b_rad": 2.923426497090502
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7156965214567882e-05,
+          "theta_a_rad": 0.29088820866572157,
+          "theta_b_rad": 2.908882086657216
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7085650564698985e-05,
+          "theta_a_rad": 0.31997702953229373,
+          "theta_b_rad": 2.89433767622393
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": 1.7410251762389468e-05,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": 9.071768341045711e-06,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 1.7008705627718555e-05,
+        "speed_bound_m_per_rad": 0.00975038664493599,
+        "status": "clear",
+        "steps": 221,
+        "stopped_at_theta_a_rad": 0.3490658503988659,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.31005279550199966,
+        "wall_time_s": 1.209477186203003
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0014833823146938074,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.030561351387455384,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.06747948792767364,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0888279328290936,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11801510989484885,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.1471865765224172,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": false,
+          "theta_a_contact_rad": null,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2053735183952042,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23436795335253136,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.263358974282202,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": false,
+          "theta_a_contact_rad": null,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.32144866010318507,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_designed_backlash:reduced_center",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.0489490345850594e-05,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 3.0543261909900767
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.0290587871260887e-05,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 3.039781780556791
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.046700918623165e-05,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 3.0252373701235045
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.0688418657115557e-05,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 3.0106929596902186
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.1212382501633327e-05,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.9961485492569326
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.1961888358344246e-05,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.9816041388236463
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.2495843689455948e-05,
+          "theta_a_rad": 0.17453292519943295,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.1851817567096844e-05,
+          "theta_a_rad": 0.2036217460660051,
+          "theta_b_rad": 2.952515317957074
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.1183282808289724e-05,
+          "theta_a_rad": 0.23271056693257727,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.0664932786462161e-05,
+          "theta_a_rad": 0.2617993877991494,
+          "theta_b_rad": 2.923426497090502
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.0375614113554115e-05,
+          "theta_a_rad": 0.29088820866572157,
+          "theta_b_rad": 2.908882086657216
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.0308372781178813e-05,
+          "theta_a_rad": 0.31997702953229373,
+          "theta_b_rad": 2.89433767622393
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": 1.0569848895876372e-05,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": 5.352422936707864e-06,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 1.024627097378588e-05,
+        "speed_bound_m_per_rad": 0.00975038664493599,
+        "status": "clear",
+        "steps": 365,
+        "stopped_at_theta_a_rad": 0.3490658503988659,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.3029822363930648,
+        "wall_time_s": 2.199575662612915
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0033796401797271517,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": false,
+          "theta_a_contact_rad": null,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.06162811743326136,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": false,
+          "theta_a_contact_rad": null,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11984744320899447,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.1489472876402808,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.17796639137502293,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.20711988790212177,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23617541911959572,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2652981051231565,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.29435089325020997,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.32338480681485116,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_designed_backlash:increased_center",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.4052947729308693e-05,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 3.0543261909900767
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.4064154527658626e-05,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 3.039781780556791
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.402422047076715e-05,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 3.0252373701235045
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.4452654484862938e-05,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 3.0106929596902186
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.4846188032850513e-05,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.9961485492569326
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.5554462331091525e-05,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.9816041388236463
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.6296026783620982e-05,
+          "theta_a_rad": 0.17453292519943295,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.5560912307558135e-05,
+          "theta_a_rad": 0.2036217460660051,
+          "theta_b_rad": 2.952515317957074
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.4796932107166684e-05,
+          "theta_a_rad": 0.23271056693257727,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.4284427997804088e-05,
+          "theta_a_rad": 0.2617993877991494,
+          "theta_b_rad": 2.923426497090502
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.3952246350619714e-05,
+          "theta_a_rad": 0.29088820866572157,
+          "theta_b_rad": 2.908882086657216
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 2.3885964021709576e-05,
+          "theta_a_rad": 0.31997702953229373,
+          "theta_b_rad": 2.89433767622393
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": 2.4250654628902565e-05,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": 1.2852522243297486e-05,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 2.3881707763800367e-05,
+        "speed_bound_m_per_rad": 0.00975038664493599,
+        "status": "clear",
+        "steps": 158,
+        "stopped_at_theta_a_rad": 0.3490658503988659,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.3170506342666177,
+        "wall_time_s": 0.8233978748321533
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.02908882086657216,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.05817764173314432,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.08726646259971647,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11635528346628864,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.14544410433286079,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.17453292519943295,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2036217460660051,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23271056693257727,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2617993877991494,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.29088820866572157,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.31997702953229373,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_designed_backlash:center_minus_60um",
+      "note": "gap within the geometry tolerance of zero; recorded, not gated",
+      "poses": [],
+      "reference": {
+        "flank_gap_formula_m": -3.1109568371504114e-06,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": null,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 0.0,
+        "speed_bound_m_per_rad": 0.00975038664493599,
+        "status": "contact",
+        "steps": 1,
+        "stopped_at_theta_a_rad": 0.0,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.0,
+        "wall_time_s": 0.0006039142608642578
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.02908882086657216,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.05817764173314432,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.08726646259971647,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11635528346628864,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.14544410433286079,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": false,
+          "theta_a_contact_rad": null,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2036217460660051,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23271056693257727,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2617993877991494,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.29088820866572157,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.31997702953229373,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_zero_backlash:nominal",
+      "note": "gap within the geometry tolerance of zero; recorded, not gated",
+      "poses": [
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 3.0543261909900767
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 3.039781780556791
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 3.0252373701235045
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 3.0106929596902186
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.9961485492569326
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.9816041388236463
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.917596040889895e-07,
+          "theta_a_rad": 0.17453292519943295,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.2036217460660051,
+          "theta_b_rad": 2.952515317957074
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.23271056693257727,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.2617993877991494,
+          "theta_b_rad": 2.923426497090502
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.29088820866572157,
+          "theta_b_rad": 2.908882086657216
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.31997702953229373,
+          "theta_b_rad": 2.89433767622393
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": -1.3837551133561546e-06,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": null,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 0.0,
+        "speed_bound_m_per_rad": 0.009750386649387724,
+        "status": "contact",
+        "steps": 1,
+        "stopped_at_theta_a_rad": 0.0,
+        "tessellation_sum_m": 5.146324426158343e-07,
+        "theta_a_at_min_rad": 0.0,
+        "wall_time_s": 0.00021696090698242188
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.0,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.02908882086657216,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.05817764173314432,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.08726646259971647,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11635528346628864,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.14544410433286079,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.17453292519943295,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2036217460660051,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23271056693257727,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2617993877991494,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.29088820866572157,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.31997702953229373,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_zero_backlash:reduced_center",
+      "poses": [
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 3.0543261909900767
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 3.039781780556791
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 3.0252373701235045
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 3.0106929596902186
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.9961485492569326
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.9816041388236463
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.17453292519943295,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.2036217460660051,
+          "theta_b_rad": 2.952515317957074
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.23271056693257727,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.2617993877991494,
+          "theta_b_rad": 2.923426497090502
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.29088820866572157,
+          "theta_b_rad": 2.908882086657216
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.31997702953229373,
+          "theta_b_rad": 2.89433767622393
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": -8.22415797986925e-06,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": null,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 0.0,
+        "speed_bound_m_per_rad": 0.009750386649387724,
+        "status": "contact",
+        "steps": 1,
+        "stopped_at_theta_a_rad": 0.0,
+        "tessellation_sum_m": 5.146324426158343e-07,
+        "theta_a_at_min_rad": 0.0,
+        "wall_time_s": 0.00018525123596191406
+      }
+    },
+    {
+      "fcl_ccd": [
+        {
+          "collide": false,
+          "theta_a_contact_rad": null,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 0.02908882086657216
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.029839737182312497,
+          "theta_a_from_rad": 0.02908882086657216,
+          "theta_a_to_rad": 0.05817764173314432
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.058932832499123455,
+          "theta_a_from_rad": 0.05817764173314432,
+          "theta_a_to_rad": 0.08726646259971647
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.08808896397735755,
+          "theta_a_from_rad": 0.08726646259971647,
+          "theta_a_to_rad": 0.11635528346628864
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.11725168147470504,
+          "theta_a_from_rad": 0.11635528346628864,
+          "theta_a_to_rad": 0.14544410433286079
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.14644600704477348,
+          "theta_a_from_rad": 0.14544410433286079,
+          "theta_a_to_rad": 0.17453292519943295
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.1755159249940451,
+          "theta_a_from_rad": 0.17453292519943295,
+          "theta_a_to_rad": 0.2036217460660051
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.20462316718049817,
+          "theta_a_from_rad": 0.2036217460660051,
+          "theta_a_to_rad": 0.23271056693257727
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.23359658602025307,
+          "theta_a_from_rad": 0.23271056693257727,
+          "theta_a_to_rad": 0.2617993877991494
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.2626020128402054,
+          "theta_a_from_rad": 0.2617993877991494,
+          "theta_a_to_rad": 0.29088820866572157
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.29163872125839113,
+          "theta_a_from_rad": 0.29088820866572157,
+          "theta_a_to_rad": 0.31997702953229373
+        },
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.32070864576097446,
+          "theta_a_from_rad": 0.31997702953229373,
+          "theta_a_to_rad": 0.3490658503988659
+        }
+      ],
+      "id": "e015_pair_zero_backlash:increased_center",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.314898014034026e-06,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 3.0543261909900767
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.277024123416497e-06,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 3.039781780556791
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.238911729269052e-06,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 3.0252373701235045
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.6357571693624745e-06,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 3.0106929596902186
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 6.079209668532692e-06,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.9961485492569326
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 6.7211061822658655e-06,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.9816041388236463
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 7.482843292127361e-06,
+          "theta_a_rad": 0.17453292519943295,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 6.718835709137702e-06,
+          "theta_a_rad": 0.2036217460660051,
+          "theta_b_rad": 2.952515317957074
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.9969316198472275e-06,
+          "theta_a_rad": 0.23271056693257727,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.5054405426785095e-06,
+          "theta_a_rad": 0.2617993877991494,
+          "theta_b_rad": 2.923426497090502
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.192586001229051e-06,
+          "theta_a_rad": 0.29088820866572157,
+          "theta_b_rad": 2.908882086657216
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 5.129298202873152e-06,
+          "theta_a_rad": 0.31997702953229373,
+          "theta_b_rad": 2.89433767622393
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": 5.456647753156941e-06,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": 2.534842761666683e-06,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 5.1234159538405825e-06,
+        "speed_bound_m_per_rad": 0.009750386649387724,
+        "status": "clear",
+        "steps": 720,
+        "stopped_at_theta_a_rad": 0.3490658503988659,
+        "tessellation_sum_m": 5.146324426158343e-07,
+        "theta_a_at_min_rad": 0.3158986586448424,
+        "wall_time_s": 3.981163740158081
+      }
+    }
+  ],
+  "raw_samples": {
+    "e015_pair_designed_backlash:center_minus_60um": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "e015_pair_designed_backlash:increased_center": [
+      [
+        0.0,
+        2.4052947729308693e-05
+      ],
+      [
+        0.0021726814053085615,
+        2.4083133719964524e-05
+      ],
+      [
+        0.004348149099261825,
+        2.4122706134469237e-05
+      ],
+      [
+        0.006527269486626252,
+        2.4114778377251166e-05
+      ],
+      [
+        0.008705658110035455,
+        2.4091992597507077e-05
+      ],
+      [
+        0.010881943514104086,
+        2.4076605945851602e-05
+      ],
+      [
+        0.013056808668187335,
+        2.406875912479838e-05
+      ],
+      [
+        0.015230949529049704,
+        2.4068601476083394e-05
+      ],
+      [
+        0.017405075838300053,
+        2.4076291721305506e-05
+      ],
+      [
+        0.019579911988190774,
+        2.405172338422278e-05
+      ],
+      [
+        0.02175248038151146,
+        2.4031004658659283e-05
+      ],
+      [
+        0.023923136352926616,
+        2.4024341889151544e-05
+      ],
+      [
+        0.026093177323852527,
+        2.4031577225138656e-05
+      ],
+      [
+        0.028263886145462262,
+        2.405258589045391e-05
+      ],
+      [
+        0.030436534151585627,
+        2.408727501347608e-05
+      ],
+      [
+        0.03261238410362732,
+        2.4135582624891507e-05
+      ],
+      [
+        0.03479269304297456,
+        2.412279103707159e-05
+      ],
+      [
+        0.03697182126719151,
+        2.4080634989957313e-05
+      ],
+      [
+        0.039147058318290455,
+        2.405174372577336e-05
+      ],
+      [
+        0.041319628589218275,
+        2.4035911254916305e-05
+      ],
+      [
+        0.0434907374592509,
+        2.403296174703577e-05
+      ],
+      [
+        0.04566157407781401,
+        2.4042748195914896e-05
+      ],
+      [
+        0.04783331402506673,
+        2.406515123731787e-05
+      ],
+      [
+        0.05000712186336797,
+        2.4048653269508706e-05
+      ],
+      [
+        0.05217940687272212,
+        2.402927749159423e-05
+      ],
+      [
+        0.05434990341965339,
+        2.401913968397316e-05
+      ],
+      [
+        0.05651946420606652,
+        2.4018380778105952e-05
+      ],
+      [
+        0.058688954942408264,
+        2.4027155882914282e-05
+      ],
+      [
+        0.06085925565630424,
+        2.4045635218279352e-05
+      ],
+      [
+        0.06303126208736141,
+        2.407400511385234e-05
+      ],
+      [
+        0.06520588717416481,
+        2.4102634441778648e-05
+      ],
+      [
+        0.06738315486336666,
+        2.4121437167459647e-05
+      ],
+      [
+        0.06956215811995974,
+        2.4152376011424364e-05
+      ],
+      [
+        0.07174401715659337,
+        2.419537372236006e-05
+      ],
+      [
+        0.07392984505530922,
+        2.4250376380041944e-05
+      ],
+      [
+        0.07612074992109483,
+        2.4317352687341586e-05
+      ],
+      [
+        0.07831783697008657,
+        2.439629335565641e-05
+      ],
+      [
+        0.08052221056104537,
+        2.442926805529646e-05
+      ],
+      [
+        0.08272962784973194,
+        2.4425160399425598e-05
+      ],
+      [
+        0.08493666598521993,
+        2.4432544344602707e-05
+      ],
+      [
+        0.08714438568861917,
+        2.4451289250917624e-05
+      ],
+      [
+        0.08935383562244903,
+        2.4481285686419137e-05
+      ],
+      [
+        0.09156605434821859,
+        2.4522444539167802e-05
+      ],
+      [
+        0.0937820722020456,
+        2.4574696216143668e-05
+      ],
+      [
+        0.09600291309633148,
+        2.4591161548578418e-05
+      ],
+      [
+        0.09822527380718782,
+        2.4575898897950467e-05
+      ],
+      [
+        0.10044622571385357,
+        2.4572477761895358e-05
+      ],
+      [
+        0.10266686183586773,
+        2.4581056497504406e-05
+      ],
+      [
+        0.10488828980976729,
+        2.4601816843568883e-05
+      ],
+      [
+        0.10711163404731243,
+        2.4634965226059986e-05
+      ],
+      [
+        0.10933803801421277,
+        2.4680734187449874e-05
+      ],
+      [
+        0.11156866664078569,
+        2.472992245961676e-05
+      ],
+      [
+        0.11380383554320224,
+        2.47781899813597e-05
+      ],
+      [
+        0.11604345973248592,
+        2.4837146607525863e-05
+      ],
+      [
+        0.1182885258560725,
+        2.4906745314887056e-05
+      ],
+      [
+        0.12054001622096418,
+        2.4986955291090296e-05
+      ],
+      [
+        0.12279891029005875,
+        2.5077761369649395e-05
+      ],
+      [
+        0.12506618612632617,
+        2.517916351354602e-05
+      ],
+      [
+        0.12734282178931947,
+        2.526714879069345e-05
+      ],
+      [
+        0.12962757884814213,
+        2.527935426860657e-05
+      ],
+      [
+        0.13191346252178754,
+        2.530155635522777e-05
+      ],
+      [
+        0.13420139553754487,
+        2.533363283497313e-05
+      ],
+      [
+        0.13649228934171215,
+        2.537547618718651e-05
+      ],
+      [
+        0.13878704545599732,
+        2.5426992810785267e-05
+      ],
+      [
+        0.14108655676235102,
+        2.5488102299683326e-05
+      ],
+      [
+        0.1433917087209179,
+        2.554480413971472e-05
+      ],
+      [
+        0.14570209448793633,
+        2.555651943819719e-05
+      ],
+      [
+        0.14801356162423973,
+        2.558342301190847e-05
+      ],
+      [
+        0.15032751206886943,
+        2.5625762335024557e-05
+      ],
+      [
+        0.15264537060373107,
+        2.568382383827643e-05
+      ],
+      [
+        0.15496858844944153,
+        2.575793513896596e-05
+      ],
+      [
+        0.15729864706701566,
+        2.5848467531868286e-05
+      ],
+      [
+        0.15963706218947304,
+        2.5921088293916057e-05
+      ],
+      [
+        0.16198218050106777,
+        2.5987972427045588e-05
+      ],
+      [
+        0.1643334724878211,
+        2.6064114283215178e-05
+      ],
+      [
+        0.16669179267489592,
+        2.614945191309525e-05
+      ],
+      [
+        0.16905798986928222,
+        2.6243933203204246e-05
+      ],
+      [
+        0.17143290806768555,
+        2.6347515280116166e-05
+      ],
+      [
+        0.17381738730942137,
+        2.63112904399695e-05
+      ],
+      [
+        0.1761985228523564,
+        2.6263436033322644e-05
+      ],
+      [
+        0.1785752412406133,
+        2.6224148074730075e-05
+      ],
+      [
+        0.18094833319188663,
+        2.6143672053375305e-05
+      ],
+      [
+        0.18331399688191694,
+        2.6043302898115194e-05
+      ],
+      [
+        0.1856703960942374,
+        2.5952173175677305e-05
+      ],
+      [
+        0.1880183836657501,
+        2.5870316506335438e-05
+      ],
+      [
+        0.1903588155366439,
+        2.5797776021057588e-05
+      ],
+      [
+        0.19269255162826993,
+        2.572781665547463e-05
+      ],
+      [
+        0.19501983018838281,
+        2.5665717943286208e-05
+      ],
+      [
+        0.19734137678698435,
+        2.5619812419944666e-05
+      ],
+      [
+        0.19965868612069457,
+        2.5589770226933186e-05
+      ],
+      [
+        0.20197322243886245,
+        2.5575304272896733e-05
+      ],
+      [
+        0.20428642349114737,
+        2.5539966280842108e-05
+      ],
+      [
+        0.20659636270428605,
+        2.547319344253008e-05
+      ],
+      [
+        0.20890013851522654,
+        2.5416031031390214e-05
+      ],
+      [
+        0.21119863800514516,
+        2.5368542209709164e-05
+      ],
+      [
+        0.213492754085352,
+        2.533080262393253e-05
+      ],
+      [
+        0.2157833866496291,
+        2.5275678644315414e-05
+      ],
+      [
+        0.21806893104833264,
+        2.51817560459307e-05
+      ],
+      [
+        0.2203458060125179,
+        2.509816715960953e-05
+      ],
+      [
+        0.22261496538547296,
+        2.5024919174855495e-05
+      ],
+      [
+        0.224877363674106,
+        2.4962033296224626e-05
+      ],
+      [
+        0.22713395734259123,
+        2.4904896072772048e-05
+      ],
+      [
+        0.2293852770149797,
+        2.485141817386977e-05
+      ],
+      [
+        0.2316316604616815,
+        2.4811436585430467e-05
+      ],
+      [
+        0.23387435344656818,
+        2.4784673510908708e-05
+      ],
+      [
+        0.23611457609177025,
+        2.4770882038779968e-05
+      ],
+      [
+        0.23835352572848886,
+        2.4766978605792904e-05
+      ],
+      [
+        0.2405921150626045,
+        2.471033244664545e-05
+      ],
+      [
+        0.24282547572783866,
+        2.466427548645873e-05
+      ],
+      [
+        0.2450545851499501,
+        2.462886261243365e-05
+      ],
+      [
+        0.24728042582100754,
+        2.46041655060588e-05
+      ],
+      [
+        0.2495039868495701,
+        2.458397464157131e-05
+      ],
+      [
+        0.25172568417993274,
+        2.450706435500104e-05
+      ],
+      [
+        0.25394028238074967,
+        2.4441382157832857e-05
+      ],
+      [
+        0.2561488178499433,
+        2.4386937331455776e-05
+      ],
+      [
+        0.25835232784214573,
+        2.434375770636906e-05
+      ],
+      [
+        0.26055185218085636,
+        2.4307626743616915e-05
+      ],
+      [
+        0.2627480414860282,
+        2.4269228430382497e-05
+      ],
+      [
+        0.26494068647207,
+        2.4242088537702302e-05
+      ],
+      [
+        0.2671308263365918,
+        2.422598149488063e-05
+      ],
+      [
+        0.26931947945611906,
+        2.4220703544984124e-05
+      ],
+      [
+        0.27150764539959066,
+        2.4200352182207183e-05
+      ],
+      [
+        0.2736939328302231,
+        2.4163593391426157e-05
+      ],
+      [
+        0.27587682727625834,
+        2.413841085154366e-05
+      ],
+      [
+        0.27805739727232875,
+        2.4124879093975967e-05
+      ],
+      [
+        0.2802367182326168,
+        2.4123094467949372e-05
+      ],
+      [
+        0.28241587446472716,
+        2.4081031108980553e-05
+      ],
+      [
+        0.28459114807920904,
+        2.4030011508982463e-05
+      ],
+      [
+        0.28676171237890474,
+        2.3991445424943794e-05
+      ],
+      [
+        0.2889287168735487,
+        2.3965341452651667e-05
+      ],
+      [
+        0.2910933118663013,
+        2.3951196419312945e-05
+      ],
+      [
+        0.2932566012154452,
+        2.394540364063188e-05
+      ],
+      [
+        0.2954193558677609,
+        2.3949144578758942e-05
+      ],
+      [
+        0.29758245582374887,
+        2.396225919133431e-05
+      ],
+      [
+        0.29974676631135444,
+        2.3984602126117385e-05
+      ],
+      [
+        0.3019131391419252,
+        2.396965791884714e-05
+      ],
+      [
+        0.3040781325619112,
+        2.395217854740826e-05
+      ],
+      [
+        0.30624151256543813,
+        2.3947408993792067e-05
+      ],
+      [
+        0.3084044523199359,
+        2.3955457077266966e-05
+      ],
+      [
+        0.3105681349449876,
+        2.395770236349332e-05
+      ],
+      [
+        0.31273202481901075,
+        2.3921731769202105e-05
+      ],
+      [
+        0.3148925944621506,
+        2.3894324096747536e-05
+      ],
+      [
+        0.3170506342666177,
+        2.3881707763800367e-05
+      ],
+      [
+        0.3192075095326859,
+        2.3883517519560366e-05
+      ],
+      [
+        0.3213645518465075,
+        2.389267173126878e-05
+      ],
+      [
+        0.3235224391309787,
+        2.3909871584033202e-05
+      ],
+      [
+        0.32568191403120833,
+        2.3935191183911618e-05
+      ],
+      [
+        0.32784372603259304,
+        2.396850130193492e-05
+      ],
+      [
+        0.3300086126921747,
+        2.3988749363818808e-05
+      ],
+      [
+        0.33217536832950656,
+        2.3988151607855547e-05
+      ],
+      [
+        0.3343420687915529,
+        2.400151861261089e-05
+      ],
+      [
+        0.33651000308203277,
+        2.4028998795330155e-05
+      ],
+      [
+        0.3386804739041752,
+        2.407077468819297e-05
+      ],
+      [
+        0.34085480080966546,
+        2.4081196869646153e-05
+      ],
+      [
+        0.34303008972452514,
+        2.4063150083634485e-05
+      ],
+      [
+        0.34520371284827295,
+        2.405234628334267e-05
+      ],
+      [
+        0.34737633873769386,
+        2.4048606106015916e-05
+      ],
+      [
+        0.3490658503988659,
+        2.4052947729592862e-05
+      ]
+    ],
+    "e015_pair_designed_backlash:nominal": [
+      [
+        0.0,
+        1.7265063693018085e-05
+      ],
+      [
+        0.0015461323406276853,
+        1.7281523291503475e-05
+      ],
+      [
+        0.0030937839685591766,
+        1.7281431817427403e-05
+      ],
+      [
+        0.004641427153064631,
+        1.7288841823015675e-05
+      ],
+      [
+        0.006189754310962353,
+        1.726167163284207e-05
+      ],
+      [
+        0.007735573550759314,
+        1.721491517537249e-05
+      ],
+      [
+        0.009277076981014048,
+        1.7171973561047523e-05
+      ],
+      [
+        0.010814616727129902,
+        1.713286536327842e-05
+      ],
+      [
+        0.01234854662891097,
+        1.709762638714759e-05
+      ],
+      [
+        0.013879223831114815,
+        1.707704498555018e-05
+      ],
+      [
+        0.01540800128696888,
+        1.706503678153584e-05
+      ],
+      [
+        0.016935670337176436,
+        1.705983196308286e-05
+      ],
+      [
+        0.018462858961655424,
+        1.7058365723063384e-05
+      ],
+      [
+        0.01998991224626887,
+        1.705861704693131e-05
+      ],
+      [
+        0.021516988729088637,
+        1.7062586443026234e-05
+      ],
+      [
+        0.023044431603172214,
+        1.707033286002366e-05
+      ],
+      [
+        0.024572589502777503,
+        1.708191872015593e-05
+      ],
+      [
+        0.026101816823986133,
+        1.7097410122459264e-05
+      ],
+      [
+        0.027632474064087288,
+        1.7116877056582498e-05
+      ],
+      [
+        0.029164928180696926,
+        1.7140393628104323e-05
+      ],
+      [
+        0.030699552971674704,
+        1.716803829639016e-05
+      ],
+      [
+        0.03223672947699605,
+        1.7199894126162804e-05
+      ],
+      [
+        0.03377684640384523,
+        1.7220873159141786e-05
+      ],
+      [
+        0.035318899780023914,
+        1.7199735498146998e-05
+      ],
+      [
+        0.036859002064867655,
+        1.718528827930766e-05
+      ],
+      [
+        0.03839777081316265,
+        1.7177458249788923e-05
+      ],
+      [
+        0.039935816818163106,
+        1.717618295832571e-05
+      ],
+      [
+        0.04147374510861965,
+        1.718141041574572e-05
+      ],
+      [
+        0.04301215591447269,
+        1.7193098793784798e-05
+      ],
+      [
+        0.04455164560474521,
+        1.721121615991276e-05
+      ],
+      [
+        0.04609280760095892,
+        1.7235740246115456e-05
+      ],
+      [
+        0.047636233269208024,
+        1.7266658249732008e-05
+      ],
+      [
+        0.04918251279384951,
+        1.7258962198388013e-05
+      ],
+      [
+        0.05072808194192217,
+        1.72277028940228e-05
+      ],
+      [
+        0.05227076573016725,
+        1.720272421988389e-05
+      ],
+      [
+        0.053811143886077564,
+        1.7183938993625254e-05
+      ],
+      [
+        0.05534978808986388,
+        1.7171269764052783e-05
+      ],
+      [
+        0.05688726287267947,
+        1.7164648446614272e-05
+      ],
+      [
+        0.05842412648119894,
+        1.7164015993026558e-05
+      ],
+      [
+        0.05996093171170227,
+        1.7169322092726162e-05
+      ],
+      [
+        0.06149822671660158,
+        1.7180524904046875e-05
+      ],
+      [
+        0.06303655578615451,
+        1.7197590813222762e-05
+      ],
+      [
+        0.06457646010793257,
+        1.720078086440034e-05
+      ],
+      [
+        0.06611665888429631,
+        1.7208497250409897e-05
+      ],
+      [
+        0.06765756991420051,
+        1.7221068938368055e-05
+      ],
+      [
+        0.06919964136159114,
+        1.7238566584782112e-05
+      ],
+      [
+        0.0707433279122947,
+        1.726106688018323e-05
+      ],
+      [
+        0.07228909133098295,
+        1.7288652849064117e-05
+      ],
+      [
+        0.07383740104582301,
+        1.732141417067443e-05
+      ],
+      [
+        0.07538873476273837,
+        1.735944752261171e-05
+      ],
+      [
+        0.07694357911138457,
+        1.740285694910051e-05
+      ],
+      [
+        0.07850243032511854,
+        1.7451754256210372e-05
+      ],
+      [
+        0.08006579495744826,
+        1.74818813866324e-05
+      ],
+      [
+        0.08163194044538577,
+        1.7490763024903993e-05
+      ],
+      [
+        0.08319890574434571,
+        1.7505478042522067e-05
+      ],
+      [
+        0.08476722929876142,
+        1.752599477724009e-05
+      ],
+      [
+        0.0863374466305132,
+        1.755228917582106e-05
+      ],
+      [
+        0.08791009104127062,
+        1.7584344608001135e-05
+      ],
+      [
+        0.08948569429766286,
+        1.7622151701489795e-05
+      ],
+      [
+        0.09106478730121886,
+        1.7665708196788337e-05
+      ],
+      [
+        0.09264790074490675,
+        1.771501882068598e-05
+      ],
+      [
+        0.09423556575799635,
+        1.777009517737827e-05
+      ],
+      [
+        0.09582831454087151,
+        1.7783575477265632e-05
+      ],
+      [
+        0.09742230760977762,
+        1.777302755236918e-05
+      ],
+      [
+        0.09901532706268751,
+        1.7768003775329607e-05
+      ],
+      [
+        0.10060788280072124,
+        1.7768443772970763e-05
+      ],
+      [
+        0.10220047915231127,
+        1.7774294183577356e-05
+      ],
+      [
+        0.10379361552038861,
+        1.7785508402902005e-05
+      ],
+      [
+        0.10538778700612433,
+        1.7802046350530554e-05
+      ],
+      [
+        0.10698348501110568,
+        1.7823874255143257e-05
+      ],
+      [
+        0.10858119781969089,
+        1.7850964457328484e-05
+      ],
+      [
+        0.11018141116316303,
+        1.7883295228713815e-05
+      ],
+      [
+        0.11178460876718878,
+        1.7908702770422638e-05
+      ],
+      [
+        0.11339015158975514,
+        1.7924085400245347e-05
+      ],
+      [
+        0.11499711429107551,
+        1.794591084200474e-05
+      ],
+      [
+        0.11660609156866845,
+        1.7974273760266214e-05
+      ],
+      [
+        0.11821768685797365,
+        1.8009279103650896e-05
+      ],
+      [
+        0.11983251328161161,
+        1.8051042592632973e-05
+      ],
+      [
+        0.12145119464366921,
+        1.809969125030443e-05
+      ],
+      [
+        0.12307436647297686,
+        1.8155363979850683e-05
+      ],
+      [
+        0.12470267711968899,
+        1.8218212192825462e-05
+      ],
+      [
+        0.12633678890985697,
+        1.8288400492814054e-05
+      ],
+      [
+        0.12797737936310677,
+        1.832601910861895e-05
+      ],
+      [
+        0.1296214421662702,
+        1.8351218871047115e-05
+      ],
+      [
+        0.13126783100910888,
+        1.83816393949106e-05
+      ],
+      [
+        0.13291702778895295,
+        1.8417256996006077e-05
+      ],
+      [
+        0.13456951221698507,
+        1.8458053361367844e-05
+      ],
+      [
+        0.1362257623140273,
+        1.8504015387906563e-05
+      ],
+      [
+        0.13788625489143377,
+        1.8555135032529982e-05
+      ],
+      [
+        0.13955146601814875,
+        1.8611409172769795e-05
+      ],
+      [
+        0.14122187147490006,
+        1.8672839477016225e-05
+      ],
+      [
+        0.14289794719641474,
+        1.873943228353378e-05
+      ],
+      [
+        0.14458016970246712,
+        1.8740102456143694e-05
+      ],
+      [
+        0.14626245406815347,
+        1.874367615759373e-05
+      ],
+      [
+        0.1479450683008925,
+        1.875206966691144e-05
+      ],
+      [
+        0.14962845728838342,
+        1.876522932723601e-05
+      ],
+      [
+        0.15131306096558086,
+        1.8783106243771335e-05
+      ],
+      [
+        0.1529993147542526,
+        1.880565606904338e-05
+      ],
+      [
+        0.1546876499827158,
+        1.8832838799727276e-05
+      ],
+      [
+        0.15637849428681944,
+        1.886461858406691e-05
+      ],
+      [
+        0.1580722719931508,
+        1.8900402326263117e-05
+      ],
+      [
+        0.15976935268316367,
+        1.8932052308389236e-05
+      ],
+      [
+        0.16146935479413663,
+        1.8972215083404792e-05
+      ],
+      [
+        0.16317306409117618,
+        1.9021036842015827e-05
+      ],
+      [
+        0.16488127983338044,
+        1.9078681118401893e-05
+      ],
+      [
+        0.1665948163747116,
+        1.91453296665341e-05
+      ],
+      [
+        0.16831450484575625,
+        1.9223238803841436e-05
+      ],
+      [
+        0.17004138464429694,
+        1.9311890839139965e-05
+      ],
+      [
+        0.1717764473831326,
+        1.9405599685148596e-05
+      ],
+      [
+        0.17352015982628044,
+        1.9415415624837806e-05
+      ],
+      [
+        0.17526477832023857,
+        1.936238985521141e-05
+      ],
+      [
+        0.1770045023218651,
+        1.931402660186706e-05
+      ],
+      [
+        0.1787397622002117,
+        1.927034428920527e-05
+      ],
+      [
+        0.1804709900249765,
+        1.9210876882622866e-05
+      ],
+      [
+        0.18219672876834656,
+        1.9145753760071497e-05
+      ],
+      [
+        0.18391645638493462,
+        1.9089945748916142e-05
+      ],
+      [
+        0.18563103269708023,
+        1.9043256746536077e-05
+      ],
+      [
+        0.18734129942606034,
+        1.900551053316925e-05
+      ],
+      [
+        0.1890480820273574,
+        1.8976549758654232e-05
+      ],
+      [
+        0.1907521914323995,
+        1.895623502700094e-05
+      ],
+      [
+        0.19245442570580285,
+        1.8916063275750057e-05
+      ],
+      [
+        0.1941529519645969,
+        1.8872727013624576e-05
+      ],
+      [
+        0.1958474781116689,
+        1.88341442943672e-05
+      ],
+      [
+        0.19753844291819142,
+        1.8800335889974285e-05
+      ],
+      [
+        0.19922628707267606,
+        1.877132664621494e-05
+      ],
+      [
+        0.20091145355699908,
+        1.8747145645002025e-05
+      ],
+      [
+        0.20259438803741456,
+        1.8727826375226788e-05
+      ],
+      [
+        0.20427553927133624,
+        1.8678395239561385e-05
+      ],
+      [
+        0.20595212781213415,
+        1.8613216990980417e-05
+      ],
+      [
+        0.20762270013779527,
+        1.85532165766515e-05
+      ],
+      [
+        0.20928773418329763,
+        1.84983848060132e-05
+      ],
+      [
+        0.21094770703529336,
+        1.8448717155693365e-05
+      ],
+      [
+        0.2126030953629091,
+        1.840421387909341e-05
+      ],
+      [
+        0.21425437585866153,
+        1.8364880124094826e-05
+      ],
+      [
+        0.21590202569023745,
+        1.8315953439903912e-05
+      ],
+      [
+        0.2175451593915946,
+        1.8262946651604378e-05
+      ],
+      [
+        0.21918340035267317,
+        1.8217447551188254e-05
+      ],
+      [
+        0.22081744156333508,
+        1.8179306675094187e-05
+      ],
+      [
+        0.22244796221735297,
+        1.8148388200520943e-05
+      ],
+      [
+        0.22407562897150726,
+        1.8124569265244787e-05
+      ],
+      [
+        0.2257010971418998,
+        1.8107739345843823e-05
+      ],
+      [
+        0.2273250118428749,
+        1.8087704893620092e-05
+      ],
+      [
+        0.22894707728313268,
+        1.80484161490909e-05
+      ],
+      [
+        0.23056551621386176,
+        1.801432202106837e-05
+      ],
+      [
+        0.23218080811910993,
+        1.7985434286087633e-05
+      ],
+      [
+        0.23379343356994667,
+        1.7961770193264288e-05
+      ],
+      [
+        0.23540387472960433,
+        1.7943352611982636e-05
+      ],
+      [
+        0.2370126158722517,
+        1.7930210192647287e-05
+      ],
+      [
+        0.23862014391660535,
+        1.7910329541973218e-05
+      ],
+      [
+        0.24022583689674484,
+        1.7854446238584887e-05
+      ],
+      [
+        0.24182637162266518,
+        1.7804107752102408e-05
+      ],
+      [
+        0.24342225990332297,
+        1.7759300808699588e-05
+      ],
+      [
+        0.24501401232244718,
+        1.7720018254559126e-05
+      ],
+      [
+        0.24660213880344053,
+        1.768625914905483e-05
+      ],
+      [
+        0.2481871491828822,
+        1.7658028871744035e-05
+      ],
+      [
+        0.24976955379390617,
+        1.7628859410914617e-05
+      ],
+      [
+        0.251349265946087,
+        1.758957408127581e-05
+      ],
+      [
+        0.2529253519039472,
+        1.7556378850202748e-05
+      ],
+      [
+        0.2544983738081393,
+        1.7529162058294353e-05
+      ],
+      [
+        0.25606888349270257,
+        1.750782134060884e-05
+      ],
+      [
+        0.2576374233429796,
+        1.749226317333211e-05
+      ],
+      [
+        0.25920452711168795,
+        1.7482402454869428e-05
+      ],
+      [
+        0.2607707206963246,
+        1.7458032459987776e-05
+      ],
+      [
+        0.26233466483217616,
+        1.742881161722576e-05
+      ],
+      [
+        0.26389591176642496,
+        1.7405185962947576e-05
+      ],
+      [
+        0.26545497795752737,
+        1.738717007597974e-05
+      ],
+      [
+        0.2670123812096242,
+        1.737478549999247e-05
+      ],
+      [
+        0.268568641315424,
+        1.736806090468878e-05
+      ],
+      [
+        0.2701242807139643,
+        1.7367032266614942e-05
+      ],
+      [
+        0.271679825165063,
+        1.7330902032464475e-05
+      ],
+      [
+        0.2732320346498758,
+        1.7289685800726883e-05
+      ],
+      [
+        0.27478043971031907,
+        1.725435918976098e-05
+      ],
+      [
+        0.2763255839821365,
+        1.7224917319647834e-05
+      ],
+      [
+        0.2778680106506356,
+        1.7201362931625806e-05
+      ],
+      [
+        0.2794082631541511,
+        1.7183706501366614e-05
+      ],
+      [
+        0.28094688589796457,
+        1.717143615182549e-05
+      ],
+      [
+        0.2824843760390425,
+        1.7158409420578282e-05
+      ],
+      [
+        0.28402066376030366,
+        1.715039805075211e-05
+      ],
+      [
+        0.2855562119998288,
+        1.714733279596462e-05
+      ],
+      [
+        0.28709147730397816,
+        1.7149150463168744e-05
+      ],
+      [
+        0.28862691038613913,
+        1.715579363878912e-05
+      ],
+      [
+        0.29016295666019454,
+        1.7167210432652887e-05
+      ],
+      [
+        0.29170005675035504,
+        1.7144918365496467e-05
+      ],
+      [
+        0.29323509919283747,
+        1.712675045816647e-05
+      ],
+      [
+        0.29476846466422196,
+        1.711466216164846e-05
+      ],
+      [
+        0.2963007143370989,
+        1.710867828535128e-05
+      ],
+      [
+        0.2978324116740672,
+        1.7108832339006328e-05
+      ],
+      [
+        0.299364123230809,
+        1.7115166739361204e-05
+      ],
+      [
+        0.3008964194782433,
+        1.710737900332839e-05
+      ],
+      [
+        0.3024279968862423,
+        1.707530421300472e-05
+      ],
+      [
+        0.30395661366177174,
+        1.7048676092053233e-05
+      ],
+      [
+        0.3054827725543752,
+        1.70291591869619e-05
+      ],
+      [
+        0.30700712995794843,
+        1.7016015967884507e-05
+      ],
+      [
+        0.3085302741894085,
+        1.7009267412528864e-05
+      ],
+      [
+        0.31005279550199966,
+        1.7008705627718555e-05
+      ],
+      [
+        0.31157526495958776,
+        1.700960641710273e-05
+      ],
+      [
+        0.31309781756366795,
+        1.701478730000499e-05
+      ],
+      [
+        0.31462084838412885,
+        1.7024196043503786e-05
+      ],
+      [
+        0.3161447476695499,
+        1.7037784592896894e-05
+      ],
+      [
+        0.31766990123286776,
+        1.7055508871401175e-05
+      ],
+      [
+        0.31919669081855423,
+        1.7077328590227902e-05
+      ],
+      [
+        0.3207254944522635,
+        1.7080142282192337e-05
+      ],
+      [
+        0.32225455780108564,
+        1.7073824645595947e-05
+      ],
+      [
+        0.3237830380065778,
+        1.707417026600558e-05
+      ],
+      [
+        0.3253115501142273,
+        1.708122101532337e-05
+      ],
+      [
+        0.3268407130344668,
+        1.709502955994085e-05
+      ],
+      [
+        0.3283711505390493,
+        1.711565965068045e-05
+      ],
+      [
+        0.3299034922841857,
+        1.711854571876147e-05
+      ],
+      [
+        0.33143610042504235,
+        1.710181554328771e-05
+      ],
+      [
+        0.33296716430324824,
+        1.7092060715031877e-05
+      ],
+      [
+        0.3344973277714755,
+        1.70893059738333e-05
+      ],
+      [
+        0.3360272369659833,
+        1.7093587641571553e-05
+      ],
+      [
+        0.3375575413756866,
+        1.71049538656532e-05
+      ],
+      [
+        0.33908889493370026,
+        1.712346490578545e-05
+      ],
+      [
+        0.3406219571353529,
+        1.713953908206854e-05
+      ],
+      [
+        0.34215650304828615,
+        1.7154283503411853e-05
+      ],
+      [
+        0.34369240993075756,
+        1.7172696449274042e-05
+      ],
+      [
+        0.34523001640237133,
+        1.7194735326570967e-05
+      ],
+      [
+        0.3467696571512184,
+        1.7220360227918083e-05
+      ],
+      [
+        0.34831166318177703,
+        1.724953377310161e-05
+      ],
+      [
+        0.3490658503988659,
+        1.726506369326918e-05
+      ]
+    ],
+    "e015_pair_designed_backlash:reduced_center": [
+      [
+        0.0,
+        1.0489490345850594e-05
+      ],
+      [
+        0.0009207196021884525,
+        1.0514069528268134e-05
+      ],
+      [
+        0.0018437079620150726,
+        1.0502632804079909e-05
+      ],
+      [
+        0.0027656406660872875,
+        1.0493860588546886e-05
+      ],
+      [
+        0.003686763659297029,
+        1.0487752439934945e-05
+      ],
+      [
+        0.004607322845762389,
+        1.0484310700864591e-05
+      ],
+      [
+        0.005527564345834775,
+        1.0483540519185623e-05
+      ],
+      [
+        0.006447734755032891,
+        1.0485449875134899e-05
+      ],
+      [
+        0.007368081405483475,
+        1.0475249212490875e-05
+      ],
+      [
+        0.00828748649364387,
+        1.0458116818097552e-05
+      ],
+      [
+        0.009205310192725507,
+        1.044354531014165e-05
+      ],
+      [
+        0.010121788882871817,
+        1.0431509069715465e-05
+      ],
+      [
+        0.011037156579497763,
+        1.0421985188903448e-05
+      ],
+      [
+        0.01195164518352534,
+        1.0414953403204592e-05
+      ],
+      [
+        0.01286548472538139,
+        1.0410396030264013e-05
+      ],
+      [
+        0.013778903603340113,
+        1.0408297914672367e-05
+      ],
+      [
+        0.014692128816770315,
+        1.0408646378528309e-05
+      ],
+      [
+        0.015605386194819396,
+        1.041143117758965e-05
+      ],
+      [
+        0.016518900621049895,
+        1.0416644462724336e-05
+      ],
+      [
+        0.017432896254517816,
+        1.042428074658784e-05
+      ],
+      [
+        0.01834759674777514,
+        1.0412182515536055e-05
+      ],
+      [
+        0.01926118052552742,
+        1.039449276490187e-05
+      ],
+      [
+        0.020173131467972696,
+        1.0378157704752358e-05
+      ],
+      [
+        0.021083574618504696,
+        1.036318031495618e-05
+      ],
+      [
+        0.021992635295571033,
+        1.0349564187493316e-05
+      ],
+      [
+        0.02290043914917356,
+        1.0337313541877453e-05
+      ],
+      [
+        0.023807112218792253,
+        1.0326433241238827e-05
+      ],
+      [
+        0.024712780992793622,
+        1.0316928809033504e-05
+      ],
+      [
+        0.02561757246938143,
+        1.0308806446518612e-05
+      ],
+      [
+        0.026521614219160487,
+        1.0302073050942773e-05
+      ],
+      [
+        0.027425034449379455,
+        1.0296736234593531e-05
+      ],
+      [
+        0.02832796206993183,
+        1.0292804344693168e-05
+      ],
+      [
+        0.02923052676119338,
+        1.0290286484244833e-05
+      ],
+      [
+        0.030132859043783763,
+        1.0289192533819385e-05
+      ],
+      [
+        0.03103509035033917,
+        1.028953317445387e-05
+      ],
+      [
+        0.03193735309939857,
+        1.029131991159974e-05
+      ],
+      [
+        0.032839780771500494,
+        1.0294565100291031e-05
+      ],
+      [
+        0.033742507987602935,
+        1.0294971989326049e-05
+      ],
+      [
+        0.03464527276120385,
+        1.0290166742773338e-05
+      ],
+      [
+        0.035547593991173625,
+        1.0287658689995172e-05
+      ],
+      [
+        0.03644968371775974,
+        1.0287435381643462e-05
+      ],
+      [
+        0.037351752832084625,
+        1.0289486521017791e-05
+      ],
+      [
+        0.03825401127484377,
+        1.0293803928302988e-05
+      ],
+      [
+        0.03915666823170274,
+        1.0300381509149956e-05
+      ],
+      [
+        0.040059932325794086,
+        1.0309215227466184e-05
+      ],
+      [
+        0.040964011807702774,
+        1.0320303082224175e-05
+      ],
+      [
+        0.04186911474331084,
+        1.033364508827174e-05
+      ],
+      [
+        0.042775449199870856,
+        1.0349243260926338e-05
+      ],
+      [
+        0.04368322343065731,
+        1.03671016043504e-05
+      ],
+      [
+        0.044592646058545016,
+        1.0387226103594773e-05
+      ],
+      [
+        0.045503926258853127,
+        1.0409624720221581e-05
+      ],
+      [
+        0.04641727394178508,
+        1.0434307391501361e-05
+      ],
+      [
+        0.04733289993479445,
+        1.046128603309881e-05
+      ],
+      [
+        0.04825101616519869,
+        1.0490574545234601e-05
+      ],
+      [
+        0.049171835843361676,
+        1.0477701347407076e-05
+      ],
+      [
+        0.05009146727346162,
+        1.0466973716063953e-05
+      ],
+      [
+        0.051010108499935765,
+        1.0458471405865924e-05
+      ],
+      [
+        0.051927964928898084,
+        1.0452176296879819e-05
+      ],
+      [
+        0.05284524029391968,
+        1.0448072293383994e-05
+      ],
+      [
+        0.05376213684287164,
+        1.0446145278325424e-05
+      ],
+      [
+        0.05467885552056415,
+        1.044638307182023e-05
+      ],
+      [
+        0.05559559614755499,
+        1.0448775393526246e-05
+      ],
+      [
+        0.05651255759548492,
+        1.045331382880567e-05
+      ],
+      [
+        0.057429937959289704,
+        1.045999179842905e-05
+      ],
+      [
+        0.05834793472661569,
+        1.0468804531751604e-05
+      ],
+      [
+        0.05926674494475948,
+        1.0479749043225478e-05
+      ],
+      [
+        0.06018656538543959,
+        1.049282411214365e-05
+      ],
+      [
+        0.06110759270769833,
+        1.0508030265505908e-05
+      ],
+      [
+        0.06203002361922224,
+        1.0525369763928759e-05
+      ],
+      [
+        0.06295405503636185,
+        1.0544846590502433e-05
+      ],
+      [
+        0.06387988424312302,
+        1.053265149776686e-05
+      ],
+      [
+        0.06480458779365518,
+        1.0517970335117257e-05
+      ],
+      [
+        0.06572793621368167,
+        1.050504237538659e-05
+      ],
+      [
+        0.06665009133090066,
+        1.0493870689758781e-05
+      ],
+      [
+        0.06757121525649298,
+        1.0484459472253776e-05
+      ],
+      [
+        0.06849147048876443,
+        1.0476814060209808e-05
+      ],
+      [
+        0.0694110200186786,
+        1.0470940956356211e-05
+      ],
+      [
+        0.07033002743742728,
+        1.0466847852586546e-05
+      ],
+      [
+        0.07124865704619499,
+        1.0464543655490933e-05
+      ],
+      [
+        0.07216707396828045,
+        1.0464038513761074e-05
+      ],
+      [
+        0.07308544426374756,
+        1.0465343847569897e-05
+      ],
+      [
+        0.07400393504678822,
+        1.046847238000034e-05
+      ],
+      [
+        0.07492271460598617,
+        1.0473438170663393e-05
+      ],
+      [
+        0.07584195252768393,
+        1.0480256651619976e-05
+      ],
+      [
+        0.07676181982266549,
+        1.0488944665705757e-05
+      ],
+      [
+        0.07768248905637644,
+        1.0499520507423181e-05
+      ],
+      [
+        0.07860413448291874,
+        1.0512003966535998e-05
+      ],
+      [
+        0.07952693218306933,
+        1.0525445944649485e-05
+      ],
+      [
+        0.08045097063199663,
+        1.0537452444122399e-05
+      ],
+      [
+        0.08137611732923439,
+        1.0551518725806733e-05
+      ],
+      [
+        0.08230256240098557,
+        1.0567645607657164e-05
+      ],
+      [
+        0.08323049604895368,
+        1.0585835506306577e-05
+      ],
+      [
+        0.08416010869790715,
+        1.0606092426408933e-05
+      ],
+      [
+        0.08509159114226011,
+        1.0628421952581478e-05
+      ],
+      [
+        0.08602513469190944,
+        1.0652831243752952e-05
+      ],
+      [
+        0.08696093131754992,
+        1.0679329029991608e-05
+      ],
+      [
+        0.08789917379569691,
+        1.0707925611657783e-05
+      ],
+      [
+        0.0888400558536305,
+        1.0738632860934769e-05
+      ],
+      [
+        0.08978377231448119,
+        1.0771464225627197e-05
+      ],
+      [
+        0.09073051924266606,
+        1.0806434735266894e-05
+      ],
+      [
+        0.0916804940898886,
+        1.0843561009460752e-05
+      ],
+      [
+        0.092633895841909,
+        1.0882861268458169e-05
+      ],
+      [
+        0.09359092516628992,
+        1.0924355345995536e-05
+      ],
+      [
+        0.09455178456132789,
+        1.096806470429802e-05
+      ],
+      [
+        0.09551667850636934,
+        1.0981691716915055e-05
+      ],
+      [
+        0.09648283027961822,
+        1.0983062948296444e-05
+      ],
+      [
+        0.09744910862305228,
+        1.0986476430776447e-05
+      ],
+      [
+        0.0984157020446821,
+        1.0991922777752993e-05
+      ],
+      [
+        0.09938279818609702,
+        1.0999394152035899e-05
+      ],
+      [
+        0.10035058396548216,
+        1.1008884237675866e-05
+      ],
+      [
+        0.10131924571803504,
+        1.1020388214345119e-05
+      ],
+      [
+        0.10228896933401747,
+        1.1033902734179554e-05
+      ],
+      [
+        0.10325994039466994,
+        1.1049425900910361e-05
+      ],
+      [
+        0.10423234430619965,
+        1.106695725132172e-05
+      ],
+      [
+        0.10520636643205715,
+        1.1086497738798398e-05
+      ],
+      [
+        0.10618219222369421,
+        1.1108049719033807e-05
+      ],
+      [
+        0.10716000735000263,
+        1.1131616937715331e-05
+      ],
+      [
+        0.10813999782561623,
+        1.1157204520174784e-05
+      ],
+      [
+        0.10912235013825765,
+        1.118481896294638e-05
+      ],
+      [
+        0.1101072513753058,
+        1.1214468127133799e-05
+      ],
+      [
+        0.11109488934975119,
+        1.1246125646525194e-05
+      ],
+      [
+        0.11208544944087664,
+        1.1234497160469327e-05
+      ],
+      [
+        0.11307493617585414,
+        1.122530752569177e-05
+      ],
+      [
+        0.1140635746704899,
+        1.1218562973625034e-05
+      ],
+      [
+        0.11505159061577648,
+        1.1214271869330269e-05
+      ],
+      [
+        0.11603921047483531,
+        1.1212444749558759e-05
+      ],
+      [
+        0.11702666168337245,
+        1.1213094365029314e-05
+      ],
+      [
+        0.1180141728540367,
+        1.1216235727060041e-05
+      ],
+      [
+        0.11900197398508208,
+        1.1221886158856172e-05
+      ],
+      [
+        0.11999029667376428,
+        1.123006535160277e-05
+      ],
+      [
+        0.12097937433491474,
+        1.1240795425651212e-05
+      ],
+      [
+        0.12196944242516256,
+        1.1254100997052661e-05
+      ],
+      [
+        0.12296073867329758,
+        1.1270009249751161e-05
+      ],
+      [
+        0.1239535033172973,
+        1.128855001373341e-05
+      ],
+      [
+        0.12494797934856727,
+        1.1309755849471087e-05
+      ],
+      [
+        0.12594441276397583,
+        1.1333662139056329e-05
+      ],
+      [
+        0.12694305282630108,
+        1.135963360660424e-05
+      ],
+      [
+        0.1279440901597956,
+        1.1381740967886472e-05
+      ],
+      [
+        0.12894716809187134,
+        1.1405840646364184e-05
+      ],
+      [
+        0.1299524705214383,
+        1.1431936635596901e-05
+      ],
+      [
+        0.13096018171602808,
+        1.1460034212289305e-05
+      ],
+      [
+        0.13197048643023346,
+        1.149013992685505e-05
+      ],
+      [
+        0.13298357002327674,
+        1.1522261595561943e-05
+      ],
+      [
+        0.13399961857585332,
+        1.1556408294149062e-05
+      ],
+      [
+        0.13501881900638588,
+        1.159259035292229e-05
+      ],
+      [
+        0.13604135918682597,
+        1.1630819353264641e-05
+      ],
+      [
+        0.13706742805813352,
+        1.1671108125463009e-05
+      ],
+      [
+        0.13809721574555564,
+        1.1713470747907097e-05
+      ],
+      [
+        0.1391309136738316,
+        1.1757922547495639e-05
+      ],
+      [
+        0.1401687146824352,
+        1.1804480101331767e-05
+      ],
+      [
+        0.1412108131409737,
+        1.1853161239579885e-05
+      ],
+      [
+        0.1422574050648504,
+        1.1903985049475612e-05
+      ],
+      [
+        0.14330868823129747,
+        1.1941105059671357e-05
+      ],
+      [
+        0.1443633977243501,
+        1.1950385365575482e-05
+      ],
+      [
+        0.14541896382705505,
+        1.1961597953692967e-05
+      ],
+      [
+        0.14647556489685137,
+        1.1974734929624708e-05
+      ],
+      [
+        0.1475333785624933,
+        1.1989789589784396e-05
+      ],
+      [
+        0.14859258183396698,
+        1.2006756394591159e-05
+      ],
+      [
+        0.14965335120993295,
+        1.2025630943223799e-05
+      ],
+      [
+        0.15071586278283816,
+        1.2046409949928396e-05
+      ],
+      [
+        0.1517802923418413,
+        1.206909122167293e-05
+      ],
+      [
+        0.15284681547367526,
+        1.2093673637175896e-05
+      ],
+      [
+        0.15391560766157422,
+        1.2120157127187418e-05
+      ],
+      [
+        0.15498684438238025,
+        1.2148542655913631e-05
+      ],
+      [
+        0.15606070120193558,
+        1.217883220359083e-05
+      ],
+      [
+        0.1571373538688662,
+        1.221102875006663e-05
+      ],
+      [
+        0.15821697840685012,
+        1.2237155957838686e-05
+      ],
+      [
+        0.1592990145914539,
+        1.2236421325026098e-05
+      ],
+      [
+        0.16038098296648712,
+        1.223911508033531e-05
+      ],
+      [
+        0.16146319998599637,
+        1.2245258983618958e-05
+      ],
+      [
+        0.16254598411255033,
+        1.2254878862278514e-05
+      ],
+      [
+        0.16362965619269107,
+        1.2268004711446014e-05
+      ],
+      [
+        0.1647145398416322,
+        1.2284670805386342e-05
+      ],
+      [
+        0.1658009618382402,
+        1.2304915820751118e-05
+      ],
+      [
+        0.16688925253139242,
+        1.2328782972314951e-05
+      ],
+      [
+        0.16797974625886417,
+        1.2356320161945092e-05
+      ],
+      [
+        0.1690727817799662,
+        1.2387580141627414e-05
+      ],
+      [
+        0.17016870272323034,
+        1.2422620691401512e-05
+      ],
+      [
+        0.17126785805051892,
+        1.2461504813208887e-05
+      ],
+      [
+        0.17237060253902756,
+        1.2504300941699004e-05
+      ],
+      [
+        0.17347729728274594,
+        1.2529393051481956e-05
+      ],
+      [
+        0.1745863081293664,
+        1.2494238374948367e-05
+      ],
+      [
+        0.17569207405760234,
+        1.2462954703924547e-05
+      ],
+      [
+        0.17679495237686987,
+        1.2435479322667646e-05
+      ],
+      [
+        0.17789529460766915,
+        1.2411754852714534e-05
+      ],
+      [
+        0.17899344697423686,
+        1.2389885844925377e-05
+      ],
+      [
+        0.18008958074321177,
+        1.2365073537965115e-05
+      ],
+      [
+        0.18118342423621328,
+        1.2342038444575926e-05
+      ],
+      [
+        0.18227514149721957,
+        1.2320783327033804e-05
+      ],
+      [
+        0.18336489682517804,
+        1.2301311803677326e-05
+      ],
+      [
+        0.18445285485302326,
+        1.228362837078728e-05
+      ],
+      [
+        0.18553918062871474,
+        1.2267738425328689e-05
+      ],
+      [
+        0.1866240396983736,
+        1.2253648288680467e-05
+      ],
+      [
+        0.18770759819160968,
+        1.2241365231415822e-05
+      ],
+      [
+        0.18879002290913605,
+        1.2230897499176496e-05
+      ],
+      [
+        0.1898714814127718,
+        1.2222254339778274e-05
+      ],
+      [
+        0.19095214211794664,
+        1.2215446031568973e-05
+      ],
+      [
+        0.1920321743888233,
+        1.2180775827393642e-05
+      ],
+      [
+        0.19310900646006746,
+        1.2141899301558465e-05
+      ],
+      [
+        0.1941822500712304,
+        1.2105005739905445e-05
+      ],
+      [
+        0.1952520882579013,
+        1.207008646716599e-05
+      ],
+      [
+        0.19631870325490702,
+        1.2037133852260695e-05
+      ],
+      [
+        0.19738227659269503,
+        1.2006141317861484e-05
+      ],
+      [
+        0.1984429891945989,
+        1.1977103350857224e-05
+      ],
+      [
+        0.19950102147506985,
+        1.1950015513750016e-05
+      ],
+      [
+        0.2005565534389601,
+        1.1924874457158322e-05
+      ],
+      [
+        0.20160976478196047,
+        1.1901677933336648e-05
+      ],
+      [
+        0.20266083499228582,
+        1.1880424810915897e-05
+      ],
+      [
+        0.2037099434537211,
+        1.1847898704318514e-05
+      ],
+      [
+        0.20475604962437513,
+        1.1803104344891445e-05
+      ],
+      [
+        0.20579802109504725,
+        1.1761568092807554e-05
+      ],
+      [
+        0.20683615860218163,
+        1.1723224958237635e-05
+      ],
+      [
+        0.20787075688339918,
+        1.1688014172350927e-05
+      ],
+      [
+        0.2089021050671127,
+        1.1655879004890525e-05
+      ],
+      [
+        0.20993048704530357,
+        1.1626766594593169e-05
+      ],
+      [
+        0.21095618183064538,
+        1.1600627791537572e-05
+      ],
+      [
+        0.2119794638990759,
+        1.1577417010712275e-05
+      ],
+      [
+        0.21300060351885247,
+        1.155709209599488e-05
+      ],
+      [
+        0.21401986706705242,
+        1.153961419396467e-05
+      ],
+      [
+        0.21503751733442567,
+        1.1524947636887111e-05
+      ],
+      [
+        0.21605381381944644,
+        1.1501676370808293e-05
+      ],
+      [
+        0.2170679622727805,
+        1.1479382802198795e-05
+      ],
+      [
+        0.21808005293984625,
+        1.1458977936569323e-05
+      ],
+      [
+        0.21909026015554386,
+        1.144046069168023e-05
+      ],
+      [
+        0.22009875815487837,
+        1.1423831128956843e-05
+      ],
+      [
+        0.22110572117852462,
+        1.1409090468830773e-05
+      ],
+      [
+        0.22211132357980823,
+        1.139624110753948e-05
+      ],
+      [
+        0.2231157399332372,
+        1.1385286635406745e-05
+      ],
+      [
+        0.22411914514472087,
+        1.1376231856753468e-05
+      ],
+      [
+        0.2251217145636268,
+        1.1369082811443747e-05
+      ],
+      [
+        0.22612362409682635,
+        1.1363846798204148e-05
+      ],
+      [
+        0.22712505032489275,
+        1.1351656008223289e-05
+      ],
+      [
+        0.22812535129389175,
+        1.1317021406746425e-05
+      ],
+      [
+        0.22912245534953088,
+        1.1284428036414195e-05
+      ],
+      [
+        0.23011655090567484,
+        1.1253864338547286e-05
+      ],
+      [
+        0.23110782530927565,
+        1.1225320066527201e-05
+      ],
+      [
+        0.2320964649614811,
+        1.1198786286981844e-05
+      ],
+      [
+        0.2330826554388527,
+        1.1174255382558096e-05
+      ],
+      [
+        0.23406658161483962,
+        1.1151721056288928e-05
+      ],
+      [
+        0.23504842778165555,
+        1.1131178337631882e-05
+      ],
+      [
+        0.23602837777271304,
+        1.1112623590188553e-05
+      ],
+      [
+        0.23700661508577048,
+        1.109605452120957e-05
+      ],
+      [
+        0.23798332300695615,
+        1.108147019289208e-05
+      ],
+      [
+        0.23895868473583545,
+        1.1053922215842672e-05
+      ],
+      [
+        0.23993150367536215,
+        1.1022923768232066e-05
+      ],
+      [
+        0.24090146133319146,
+        1.0994367495507622e-05
+      ],
+      [
+        0.241868783131912,
+        1.0968212461863175e-05
+      ],
+      [
+        0.24283369071557248,
+        1.0944420262280626e-05
+      ],
+      [
+        0.2437964021832835,
+        1.0922954924682383e-05
+      ],
+      [
+        0.2447571323137879,
+        1.0903782818275014e-05
+      ],
+      [
+        0.2457160927815707,
+        1.0886872567769025e-05
+      ],
+      [
+        0.2466734923650512,
+        1.087219497311435e-05
+      ],
+      [
+        0.24762953714736635,
+        1.0859722934383707e-05
+      ],
+      [
+        0.24858443071022054,
+        1.0849431381557624e-05
+      ],
+      [
+        0.24953837432125428,
+        1.0829655333371191e-05
+      ],
+      [
+        0.2504904925233052,
+        1.0810517304678053e-05
+      ],
+      [
+        0.25144084420814494,
+        1.0793334716540742e-05
+      ],
+      [
+        0.252389609870821,
+        1.0778105070825768e-05
+      ],
+      [
+        0.25333696977579295,
+        1.0764827237765206e-05
+      ],
+      [
+        0.25428310408323845,
+        1.0753501467620031e-05
+      ],
+      [
+        0.25522819297643506,
+        1.0744129404340929e-05
+      ],
+      [
+        0.2561724167904037,
+        1.073671410127633e-05
+      ],
+      [
+        0.25711595614200167,
+        1.0731260039124292e-05
+      ],
+      [
+        0.2580589920616727,
+        1.0727773145976615e-05
+      ],
+      [
+        0.25900170612704737,
+        1.072626081978385e-05
+      ],
+      [
+        0.2599442805986169,
+        1.0719903203740074e-05
+      ],
+      [
+        0.2608862682365923,
+        1.0691020060510324e-05
+      ],
+      [
+        0.2618255898439933,
+        1.0664212070202233e-05
+      ],
+      [
+        0.2627624369658015,
+        1.0639467949551222e-05
+      ],
+      [
+        0.26369700010550756,
+        1.0616777939060875e-05
+      ],
+      [
+        0.26462946886576133,
+        1.0596133801099286e-05
+      ],
+      [
+        0.26556003208884593,
+        1.0577528820160126e-05
+      ],
+      [
+        0.2664888779971763,
+        1.0560957805429835e-05
+      ],
+      [
+        0.26741619433403424,
+        1.0546417095586099e-05
+      ],
+      [
+        0.26834216850474674,
+        1.0533904565945582e-05
+      ],
+      [
+        0.26926698771852403,
+        1.0523419637990473e-05
+      ],
+      [
+        0.2701908391311768,
+        1.0514963291329537e-05
+      ],
+      [
+        0.2711139099889376,
+        1.0503007162186952e-05
+      ],
+      [
+        0.27203587724777245,
+        1.0490768446166648e-05
+      ],
+      [
+        0.27295671482377326,
+        1.0480405929264867e-05
+      ],
+      [
+        0.2738765958976833,
+        1.0471899010326315e-05
+      ],
+      [
+        0.27479569174867624,
+        1.0465228564717006e-05
+      ],
+      [
+        0.2757141718906448,
+        1.0460376898501788e-05
+      ],
+      [
+        0.27663220420426016,
+        1.0457327705358768e-05
+      ],
+      [
+        0.27754995506505437,
+        1.0456066026120138e-05
+      ],
+      [
+        0.2784675894677679,
+        1.0456578210760146e-05
+      ],
+      [
+        0.27938527114718875,
+        1.045885188270364e-05
+      ],
+      [
+        0.2803031626956972,
+        1.0452472000960173e-05
+      ],
+      [
+        0.2812204653553977,
+        1.0436779420444335e-05
+      ],
+      [
+        0.2821363195266455,
+        1.0423147183456725e-05
+      ],
+      [
+        0.28305091538745536,
+        1.0411573205953852e-05
+      ],
+      [
+        0.2839644429234765,
+        1.0402057027739611e-05
+      ],
+      [
+        0.28487709207788015,
+        1.0394599824380187e-05
+      ],
+      [
+        0.2857890529023469,
+        1.0389204421850812e-05
+      ],
+      [
+        0.28670051570940647,
+        1.0385875313966784e-05
+      ],
+      [
+        0.28761167122638565,
+        1.038461868268669e-05
+      ],
+      [
+        0.28852271075123104,
+        1.0385442421392444e-05
+      ],
+      [
+        0.28943382631048026,
+        1.0388356161236503e-05
+      ],
+      [
+        0.29034521081966497,
+        1.0389717064596726e-05
+      ],
+      [
+        0.29125672094571686,
+        1.0366470738550064e-05
+      ],
+      [
+        0.2921660853421476,
+        1.0345392322553469e-05
+      ],
+      [
+        0.29307350411579564,
+        1.0326472476956267e-05
+      ],
+      [
+        0.2939791765114119,
+        1.0309703642414302e-05
+      ],
+      [
+        0.2948833010759896,
+        1.0295080039511525e-05
+      ],
+      [
+        0.29578607582305827,
+        1.0282597671338912e-05
+      ],
+      [
+        0.2966876983972168,
+        1.027225432910357e-05
+      ],
+      [
+        0.29758836623918367,
+        1.0264049600864543e-05
+      ],
+      [
+        0.29848827675165335,
+        1.0257984883352087e-05
+      ],
+      [
+        0.2993876274662442,
+        1.0254063397059738e-05
+      ],
+      [
+        0.3002866162118392,
+        1.0252217732639946e-05
+      ],
+      [
+        0.3011854345951667,
+        1.0248683746608454e-05
+      ],
+      [
+        0.3020839267773348,
+        1.0246705865097902e-05
+      ],
+      [
+        0.3029822363930648,
+        1.024627097378588e-05
+      ],
+      [
+        0.3038805058665733,
+        1.0247366950118056e-05
+      ],
+      [
+        0.3047788765031161,
+        1.0249982634852642e-05
+      ],
+      [
+        0.3056774885779061,
+        1.0254107805050811e-05
+      ],
+      [
+        0.30657648142253774,
+        1.0259733148528843e-05
+      ],
+      [
+        0.30747599350905325,
+        1.0266850239640755e-05
+      ],
+      [
+        0.30837616253177386,
+        1.0275451516336068e-05
+      ],
+      [
+        0.309277125487013,
+        1.0285530258383557e-05
+      ],
+      [
+        0.31017901875077974,
+        1.0295324025667267e-05
+      ],
+      [
+        0.31108181601875434,
+        1.0286036908054213e-05
+      ],
+      [
+        0.31198375604832845,
+        1.0278964582132535e-05
+      ],
+      [
+        0.312885043273705,
+        1.0274109230207309e-05
+      ],
+      [
+        0.31378588233052246,
+        1.0271474998607678e-05
+      ],
+      [
+        0.31468647823714235,
+        1.0271068018441013e-05
+      ],
+      [
+        0.3155870365778519,
+        1.0272896430142938e-05
+      ],
+      [
+        0.3164877636883336,
+        1.0276970411931312e-05
+      ],
+      [
+        0.3173888668437602,
+        1.0283302212314098e-05
+      ],
+      [
+        0.31829055444989146,
+        1.0291906186740707e-05
+      ],
+      [
+        0.3191930362375527,
+        1.0302798838651746e-05
+      ],
+      [
+        0.3200965234609035,
+        1.0306262972401924e-05
+      ],
+      [
+        0.32100033043776655,
+        1.029161299881074e-05
+      ],
+      [
+        0.32190278516299975,
+        1.0279296625171138e-05
+      ],
+      [
+        0.3228041030372875,
+        1.0269310678802098e-05
+      ],
+      [
+        0.323704499168463,
+        1.0261654136948705e-05
+      ],
+      [
+        0.32460418856995493,
+        1.0256328138203163e-05
+      ],
+      [
+        0.3255033863602887,
+        1.0253335998158416e-05
+      ],
+      [
+        0.3264023079640323,
+        1.0252683229345247e-05
+      ],
+      [
+        0.32730116931458253,
+        1.025437756560379e-05
+      ],
+      [
+        0.32820018705920084,
+        1.025842899095058e-05
+      ],
+      [
+        0.32909957876671364,
+        1.026484977313555e-05
+      ],
+      [
+        0.32999956313831014,
+        1.0266982045314854e-05
+      ],
+      [
+        0.3308997443272259,
+        1.0269960829658142e-05
+      ],
+      [
+        0.33180020046994674,
+        1.027426659583852e-05
+      ],
+      [
+        0.3327010540522465,
+        1.0279889834732312e-05
+      ],
+      [
+        0.3336024266821685,
+        1.0286821709263687e-05
+      ],
+      [
+        0.33450443915205846,
+        1.0295054033840442e-05
+      ],
+      [
+        0.33540721149869884,
+        1.0304579254606114e-05
+      ],
+      [
+        0.3363108630616207,
+        1.031539043048844e-05
+      ],
+      [
+        0.3372155125396662,
+        1.0327481214942991e-05
+      ],
+      [
+        0.3381212780458658,
+        1.0340845838419323e-05
+      ],
+      [
+        0.33902827716069717,
+        1.035547909143467e-05
+      ],
+      [
+        0.33993662698378185,
+        1.0362256492013162e-05
+      ],
+      [
+        0.3408456023882658,
+        1.0363637808512674e-05
+      ],
+      [
+        0.34175470529383195,
+        1.0367490498871316e-05
+      ],
+      [
+        0.34266416381825193,
+        1.0373827044327112e-05
+      ],
+      [
+        0.34357420723136584,
+        1.0382662446978857e-05
+      ],
+      [
+        0.34448506618776803,
+        1.039401427607641e-05
+      ],
+      [
+        0.3453969729637655,
+        1.0407902720097333e-05
+      ],
+      [
+        0.346310161699143,
+        1.0424350644873416e-05
+      ],
+      [
+        0.3472248686442939,
+        1.0443383658036413e-05
+      ],
+      [
+        0.34814133241329914,
+        1.046503018004086e-05
+      ],
+      [
+        0.3490597942435622,
+        1.0489321522127069e-05
+      ],
+      [
+        0.3490658503988659,
+        1.0489490346094067e-05
+      ]
+    ],
+    "e015_pair_zero_backlash:increased_center": [
+      [
+        0.0,
+        5.314898014034026e-06
+      ],
+      [
+        0.00044308386627392487,
+        5.322440115314933e-06
+      ],
+      [
+        0.0008868638989048262,
+        5.330625383717285e-06
+      ],
+      [
+        0.0013313994648111776,
+        5.3358669388825475e-06
+      ],
+      [
+        0.0017764188473925358,
+        5.334830599541592e-06
+      ],
+      [
+        0.0022213425716743414,
+        5.334407309054092e-06
+      ],
+      [
+        0.0026662272245375,
+        5.334595614825946e-06
+      ],
+      [
+        0.0031111292587826245,
+        5.331359348472642e-06
+      ],
+      [
+        0.0035557325725951434,
+        5.326374991540968e-06
+      ],
+      [
+        0.003999875810166605,
+        5.3216882868058446e-06
+      ],
+      [
+        0.004443586445994845,
+        5.31729945629486e-06
+      ],
+      [
+        0.00488689197507174,
+        5.313208786829754e-06
+      ],
+      [
+        0.005329819918863971,
+        5.309416630760665e-06
+      ],
+      [
+        0.005772397831361557,
+        5.305923406739493e-06
+      ],
+      [
+        0.006214653305197774,
+        5.302729600502978e-06
+      ],
+      [
+        0.006656613977841359,
+        5.299835765685395e-06
+      ],
+      [
+        0.007098307537863724,
+        5.2972425247019264e-06
+      ],
+      [
+        0.0075397617312877125,
+        5.294950569620125e-06
+      ],
+      [
+        0.007981004368016792,
+        5.292960663090572e-06
+      ],
+      [
+        0.008422063328350157,
+        5.291273639333104e-06
+      ],
+      [
+        0.008862966569588852,
+        5.289890405111792e-06
+      ],
+      [
+        0.009303742132731902,
+        5.288811940792421e-06
+      ],
+      [
+        0.00974441814927005,
+        5.2880393014402345e-06
+      ],
+      [
+        0.010185022848080814,
+        5.287573617925264e-06
+      ],
+      [
+        0.010625584562425572,
+        5.287416098102043e-06
+      ],
+      [
+        0.011066131737055547,
+        5.2875680280286175e-06
+      ],
+      [
+        0.011506692935430305,
+        5.288030773230349e-06
+      ],
+      [
+        0.01194729684705291,
+        5.288805780010817e-06
+      ],
+      [
+        0.012387972294926077,
+        5.289894576805317e-06
+      ],
+      [
+        0.012828748243133261,
+        5.291298775605511e-06
+      ],
+      [
+        0.013269653804551244,
+        5.293020073422623e-06
+      ],
+      [
+        0.013710718248697792,
+        5.2950602538094485e-06
+      ],
+      [
+        0.014151971009719778,
+        5.2974211884405525e-06
+      ],
+      [
+        0.01459344169452719,
+        5.300104838752991e-06
+      ],
+      [
+        0.01503516009107856,
+        5.303113257640699e-06
+      ],
+      [
+        0.015477156176822812,
+        5.306448591229636e-06
+      ],
+      [
+        0.015919460127304944,
+        5.310113080702158e-06
+      ],
+      [
+        0.016362102324940123,
+        5.314109064190937e-06
+      ],
+      [
+        0.01680511336796259,
+        5.3184389787557e-06
+      ],
+      [
+        0.017248524079557025,
+        5.323105362420173e-06
+      ],
+      [
+        0.017692365517177927,
+        5.32811085629068e-06
+      ],
+      [
+        0.018136668982064563,
+        5.3334582067499995e-06
+      ],
+      [
+        0.0185814660289584,
+        5.338769757751051e-06
+      ],
+      [
+        0.0190267533534251,
+        5.329463783366707e-06
+      ],
+      [
+        0.019471181698935674,
+        5.320774110081077e-06
+      ],
+      [
+        0.01991480795256638,
+        5.312695170152291e-06
+      ],
+      [
+        0.020357688487468446,
+        5.3052217268430535e-06
+      ],
+      [
+        0.02079987919342114,
+        5.298348867761984e-06
+      ],
+      [
+        0.0212414355067702,
+        5.292071998600939e-06
+      ],
+      [
+        0.021682412439788197,
+        5.286386837253521e-06
+      ],
+      [
+        0.02212286460949201,
+        5.281289408324412e-06
+      ],
+      [
+        0.022562846265953514,
+        5.2767760379591075e-06
+      ],
+      [
+        0.02300241132013299,
+        5.272843349070137e-06
+      ],
+      [
+        0.023441613371271933,
+        5.2694882568361866e-06
+      ],
+      [
+        0.0238805057338704,
+        5.266707964610791e-06
+      ],
+      [
+        0.02431914146428669,
+        5.26449996006438e-06
+      ],
+      [
+        0.02475757338698097,
+        5.262862011712708e-06
+      ],
+      [
+        0.0251958541204384,
+        5.261792165686711e-06
+      ],
+      [
+        0.025634036102794154,
+        5.261288742852411e-06
+      ],
+      [
+        0.02607217161719257,
+        5.261350336168145e-06
+      ],
+      [
+        0.026510312816902363,
+        5.261975808383462e-06
+      ],
+      [
+        0.02694851175021945,
+        5.263164289958057e-06
+      ],
+      [
+        0.027386820385177674,
+        5.264915177302809e-06
+      ],
+      [
+        0.02782529063409716,
+        5.267228131263007e-06
+      ],
+      [
+        0.028263974377992693,
+        5.270103075882368e-06
+      ],
+      [
+        0.02870292349086799,
+        5.273540197408657e-06
+      ],
+      [
+        0.02914218986391818,
+        5.277539943588511e-06
+      ],
+      [
+        0.029581825429667214,
+        5.282103023203872e-06
+      ],
+      [
+        0.030021882186062478,
+        5.287230405848671e-06
+      ],
+      [
+        0.03046241222054878,
+        5.292923321991217e-06
+      ],
+      [
+        0.030903467734148118,
+        5.299183263261535e-06
+      ],
+      [
+        0.031345101065565956,
+        5.306011983006869e-06
+      ],
+      [
+        0.03178736471534878,
+        5.31341149709152e-06
+      ],
+      [
+        0.03223031137011547,
+        5.321384084953684e-06
+      ],
+      [
+        0.032673993926886254,
+        5.3299322908940785e-06
+      ],
+      [
+        0.03311846551753057,
+        5.339058925655e-06
+      ],
+      [
+        0.03356377953336069,
+        5.3487670682080464e-06
+      ],
+      [
+        0.034009989649890396,
+        5.359060067843196e-06
+      ],
+      [
+        0.03445714985178643,
+        5.353228774999772e-06
+      ],
+      [
+        0.03490377180184202,
+        5.340605419871845e-06
+      ],
+      [
+        0.03534922856532362,
+        5.328576342591276e-06
+      ],
+      [
+        0.03579357499647258,
+        5.317134653690778e-06
+      ],
+      [
+        0.036236865313604656,
+        5.306273780903681e-06
+      ],
+      [
+        0.03667915312838889,
+        5.29598746139751e-06
+      ],
+      [
+        0.03712049147440963,
+        5.2862697344348026e-06
+      ],
+      [
+        0.03756093283505113,
+        5.277114934386201e-06
+      ],
+      [
+        0.038000529170737214,
+        5.268517684099687e-06
+      ],
+      [
+        0.03843933194555888,
+        5.260472888607397e-06
+      ],
+      [
+        0.03887739215332107,
+        5.2529757291758185e-06
+      ],
+      [
+        0.03931476034304017,
+        5.246021657666448e-06
+      ],
+      [
+        0.039751486643921065,
+        5.239606391204069e-06
+      ],
+      [
+        0.04018762078984198,
+        5.233725907145247e-06
+      ],
+      [
+        0.040623212143374936,
+        5.228376438323132e-06
+      ],
+      [
+        0.04105830971936727,
+        5.223554468585507e-06
+      ],
+      [
+        0.04149296220811127,
+        5.219256728595035e-06
+      ],
+      [
+        0.041927217998126244,
+        5.215480191890836e-06
+      ],
+      [
+        0.042361125198576925,
+        5.21222207120575e-06
+      ],
+      [
+        0.04279473166135206,
+        5.209479815010667e-06
+      ],
+      [
+        0.04322808500282398,
+        5.207251104339669e-06
+      ],
+      [
+        0.0436612326253151,
+        5.205533849817522e-06
+      ],
+      [
+        0.044094221738290085,
+        5.20432618889897e-06
+      ],
+      [
+        0.04452709937929316,
+        5.203626483389826e-06
+      ],
+      [
+        0.04495991243465662,
+        5.203433317111627e-06
+      ],
+      [
+        0.04539270765999378,
+        5.203745493841196e-06
+      ],
+      [
+        0.045825531700501736,
+        5.204562035412687e-06
+      ],
+      [
+        0.046258431111088925,
+        5.20588218006561e-06
+      ],
+      [
+        0.04669145237635023,
+        5.207705380938327e-06
+      ],
+      [
+        0.047124641930402986,
+        5.210031304824079e-06
+      ],
+      [
+        0.047558046176608214,
+        5.212859831063854e-06
+      ],
+      [
+        0.047991711507189616,
+        5.216191050662834e-06
+      ],
+      [
+        0.048425684322771036,
+        5.220025265601068e-06
+      ],
+      [
+        0.048860011051850304,
+        5.224362988295066e-06
+      ],
+      [
+        0.04929473817022335,
+        5.223605683905339e-06
+      ],
+      [
+        0.049729395386347866,
+        5.220742624881166e-06
+      ],
+      [
+        0.05016378833058098,
+        5.218244625992166e-06
+      ],
+      [
+        0.05059795069944504,
+        5.216112176105519e-06
+      ],
+      [
+        0.05103191623458681,
+        5.214345872806384e-06
+      ],
+      [
+        0.051465718732812575,
+        5.212946423424206e-06
+      ],
+      [
+        0.05189939205621796,
+        5.2119146461400865e-06
+      ],
+      [
+        0.05233297014242004,
+        5.2112514711935955e-06
+      ],
+      [
+        0.05276648701490073,
+        5.210957942118462e-06
+      ],
+      [
+        0.053199976793464304,
+        5.211035217083827e-06
+      ],
+      [
+        0.053633473704818746,
+        5.21148457031972e-06
+      ],
+      [
+        0.0540670120932886,
+        5.212307393611447e-06
+      ],
+      [
+        0.05450062643166579,
+        5.213505197870623e-06
+      ],
+      [
+        0.05493435133220549,
+        5.215079614809236e-06
+      ],
+      [
+        0.055368221557776466,
+        5.217032398697861e-06
+      ],
+      [
+        0.05580227203317373,
+        5.2193654282046075e-06
+      ],
+      [
+        0.056236537856600925,
+        5.2220807083453525e-06
+      ],
+      [
+        0.05667105431133276,
+        5.225180372516135e-06
+      ],
+      [
+        0.05710585687756499,
+        5.2286666846299124e-06
+      ],
+      [
+        0.05754098124446167,
+        5.232542041361146e-06
+      ],
+      [
+        0.05797646332240956,
+        5.236808974493401e-06
+      ],
+      [
+        0.05841233925548927,
+        5.241470153376908e-06
+      ],
+      [
+        0.05884864543417318,
+        5.246528387495862e-06
+      ],
+      [
+        0.0592854185082604,
+        5.251986629168822e-06
+      ],
+      [
+        0.059722695400060935,
+        5.257847976347807e-06
+      ],
+      [
+        0.06016051331783826,
+        5.264115675565685e-06
+      ],
+      [
+        0.06059890976952393,
+        5.2707931250028595e-06
+      ],
+      [
+        0.06103792257671523,
+        5.277883877684955e-06
+      ],
+      [
+        0.061477589888968065,
+        5.2853916448268905e-06
+      ],
+      [
+        0.061917950198398415,
+        5.293320299325892e-06
+      ],
+      [
+        0.062359042354606306,
+        5.301673879403086e-06
+      ],
+      [
+        0.06280090557993584,
+        5.310456592384943e-06
+      ],
+      [
+        0.06324357948508433,
+        5.319672818680627e-06
+      ],
+      [
+        0.06368710408507851,
+        5.329327115901603e-06
+      ],
+      [
+        0.06413151981563103,
+        5.339424223143547e-06
+      ],
+      [
+        0.06457686754989218,
+        5.3499690655051725e-06
+      ],
+      [
+        0.0650231886156187,
+        5.360966758733596e-06
+      ],
+      [
+        0.06547052481277145,
+        5.36715981356603e-06
+      ],
+      [
+        0.0659184326538548,
+        5.367894510774345e-06
+      ],
+      [
+        0.06636640831045268,
+        5.369148345092403e-06
+      ],
+      [
+        0.06681449970101341,
+        5.370920631385373e-06
+      ],
+      [
+        0.06726275468074461,
+        5.3732109038168234e-06
+      ],
+      [
+        0.0677112210618553,
+        5.376018914561163e-06
+      ],
+      [
+        0.06815994663367922,
+        5.3793446327190035e-06
+      ],
+      [
+        0.06860897918269795,
+        5.38318824346243e-06
+      ],
+      [
+        0.06905836651248524,
+        5.387550147309685e-06
+      ],
+      [
+        0.06950815646358424,
+        5.39243095964341e-06
+      ],
+      [
+        0.06995839693334044,
+        5.3978315103864964e-06
+      ],
+      [
+        0.07040913589570452,
+        5.40375284386693e-06
+      ],
+      [
+        0.07086042142102288,
+        5.410196218876764e-06
+      ],
+      [
+        0.07131230169583347,
+        5.417163108915628e-06
+      ],
+      [
+        0.07176482504268422,
+        5.424655202591839e-06
+      ],
+      [
+        0.07221803993998842,
+        5.4326744042337536e-06
+      ],
+      [
+        0.07267199504193651,
+        5.441222834682877e-06
+      ],
+      [
+        0.0731267391984812,
+        5.450302832241436e-06
+      ],
+      [
+        0.07358232147540988,
+        5.4599169538319075e-06
+      ],
+      [
+        0.07403879117452422,
+        5.470067976323687e-06
+      ],
+      [
+        0.07449619785394213,
+        5.480758898043209e-06
+      ],
+      [
+        0.07495459134853912,
+        5.491992940485629e-06
+      ],
+      [
+        0.0754140217905477,
+        5.503773550186924e-06
+      ],
+      [
+        0.07587453963032956,
+        5.51610440080046e-06
+      ],
+      [
+        0.0763361956573394,
+        5.52898939536235e-06
+      ],
+      [
+        0.07679904102129789,
+        5.5424326687476895e-06
+      ],
+      [
+        0.07726312725359134,
+        5.556438590305885e-06
+      ],
+      [
+        0.07772850628891462,
+        5.571011766714047e-06
+      ],
+      [
+        0.07819523048717748,
+        5.586157045022926e-06
+      ],
+      [
+        0.078663352655692,
+        5.601879515902187e-06
+      ],
+      [
+        0.07913292607165959,
+        5.618184517080706e-06
+      ],
+      [
+        0.07960400450497554,
+        5.635077637024841e-06
+      ],
+      [
+        0.08007664224137315,
+        5.652004127155359e-06
+      ],
+      [
+        0.08055084236105516,
+        5.647152252869828e-06
+      ],
+      [
+        0.0810245946331785,
+        5.6428439942498024e-06
+      ],
+      [
+        0.0814979492356609,
+        5.639076107665868e-06
+      ],
+      [
+        0.08197095604701997,
+        5.63584558650023e-06
+      ],
+      [
+        0.08244366466825043,
+        5.633149657451055e-06
+      ],
+      [
+        0.08291612444436001,
+        5.630985777101065e-06
+      ],
+      [
+        0.08338838448558883,
+        5.629351628680574e-06
+      ],
+      [
+        0.08386049368832976,
+        5.628245119072947e-06
+      ],
+      [
+        0.08433250075577262,
+        5.627664376013523e-06
+      ],
+      [
+        0.0848044542182896,
+        5.6276077454936234e-06
+      ],
+      [
+        0.08527640245358127,
+        5.628073789378607e-06
+      ],
+      [
+        0.08574839370660256,
+        5.629061283204214e-06
+      ],
+      [
+        0.08622047610928539,
+        5.630569214180145e-06
+      ],
+      [
+        0.08669269770007708,
+        5.632596779374724e-06
+      ],
+      [
+        0.0871651064433111,
+        5.635143384086776e-06
+      ],
+      [
+        0.08763775024842761,
+        5.638208640372588e-06
+      ],
+      [
+        0.08811067698905801,
+        5.641792365802325e-06
+      ],
+      [
+        0.08858393452199469,
+        5.645894582329867e-06
+      ],
+      [
+        0.08905757070605644,
+        5.650515515382362e-06
+      ],
+      [
+        0.08953163342086992,
+        5.655655593085542e-06
+      ],
+      [
+        0.09000617058557951,
+        5.661315445675536e-06
+      ],
+      [
+        0.09048123017750294,
+        5.6674959050648965e-06
+      ],
+      [
+        0.09095686025074678,
+        5.674198004588536e-06
+      ],
+      [
+        0.09143310895479864,
+        5.681422978864782e-06
+      ],
+      [
+        0.09191002455310633,
+        5.689172263880783e-06
+      ],
+      [
+        0.09238765544166508,
+        5.6974474971984705e-06
+      ],
+      [
+        0.0928660501676237,
+        5.706250518307075e-06
+      ],
+      [
+        0.09334525744792324,
+        5.715583369171189e-06
+      ],
+      [
+        0.09382532618798636,
+        5.72544829491279e-06
+      ],
+      [
+        0.0943063055004695,
+        5.735847744640703e-06
+      ],
+      [
+        0.09478824472409172,
+        5.7467843724622354e-06
+      ],
+      [
+        0.0952711934425569,
+        5.758261038637688e-06
+      ],
+      [
+        0.09575520150358247,
+        5.765214956825082e-06
+      ],
+      [
+        0.09623985143929399,
+        5.7630584498242896e-06
+      ],
+      [
+        0.0967243023207146,
+        5.761459971908202e-06
+      ],
+      [
+        0.09720860565617871,
+        5.760420562403728e-06
+      ],
+      [
+        0.0976928130499548,
+        5.759941494489078e-06
+      ],
+      [
+        0.09817697622383081,
+        5.760024277520818e-06
+      ],
+      [
+        0.09866114703891443,
+        5.760670659617599e-06
+      ],
+      [
+        0.0991453775176717,
+        5.7618826304237695e-06
+      ],
+      [
+        0.09962971986622089,
+        5.763662424133877e-06
+      ],
+      [
+        0.10011422649690542,
+        5.766012522749483e-06
+      ],
+      [
+        0.10059895005116745,
+        5.76893565954583e-06
+      ],
+      [
+        0.10108394342274149,
+        5.772434822819141e-06
+      ],
+      [
+        0.10156925978119381,
+        5.7765132598838836e-06
+      ],
+      [
+        0.10205495259583093,
+        5.781174481305748e-06
+      ],
+      [
+        0.1025410756599987,
+        5.786422265445416e-06
+      ],
+      [
+        0.10302768311580093,
+        5.792260663260532e-06
+      ],
+      [
+        0.10351482947926115,
+        5.798694003399707e-06
+      ],
+      [
+        0.10400256966595457,
+        5.805726897587935e-06
+      ],
+      [
+        0.10449095901713727,
+        5.8133642463576844e-06
+      ],
+      [
+        0.10498005332640419,
+        5.8216112450512695e-06
+      ],
+      [
+        0.10546990886690132,
+        5.830473390205192e-06
+      ],
+      [
+        0.10596058241912715,
+        5.839956486249373e-06
+      ],
+      [
+        0.10645213129935244,
+        5.850066652575023e-06
+      ],
+      [
+        0.10694461338869243,
+        5.86081033099886e-06
+      ],
+      [
+        0.10743808716286803,
+        5.872194293565214e-06
+      ],
+      [
+        0.10793261172268712,
+        5.884225650818884e-06
+      ],
+      [
+        0.10842824682528955,
+        5.8969118604511455e-06
+      ],
+      [
+        0.10892505291619016,
+        5.910260736406061e-06
+      ],
+      [
+        0.1094230911621623,
+        5.924280458436302e-06
+      ],
+      [
+        0.10992242348500347,
+        5.938979582153383e-06
+      ],
+      [
+        0.11042311259622865,
+        5.954367049578668e-06
+      ],
+      [
+        0.11092522203273741,
+        5.970452200176877e-06
+      ],
+      [
+        0.11142881619349956,
+        5.985443222260894e-06
+      ],
+      [
+        0.11193379408604189,
+        5.992670846107313e-06
+      ],
+      [
+        0.11243943911740605,
+        6.000457818925555e-06
+      ],
+      [
+        0.11294580291775737,
+        6.008805554740646e-06
+      ],
+      [
+        0.11345293724778138,
+        6.017715682985279e-06
+      ],
+      [
+        0.11396089401856682,
+        6.0271900486728414e-06
+      ],
+      [
+        0.11446972531150461,
+        6.037230712740384e-06
+      ],
+      [
+        0.11497948339821845,
+        6.047839952540032e-06
+      ],
+      [
+        0.11549022076054084,
+        6.0590202625219e-06
+      ],
+      [
+        0.11600199011055208,
+        6.070774355066269e-06
+      ],
+      [
+        0.11651484441069611,
+        6.083105161486236e-06
+      ],
+      [
+        0.11702883689398887,
+        6.096015833183003e-06
+      ],
+      [
+        0.11754402108433334,
+        6.109509742984006e-06
+      ],
+      [
+        0.11806045081695811,
+        6.123590486624996e-06
+      ],
+      [
+        0.11857818025899262,
+        6.138261884420418e-06
+      ],
+      [
+        0.11909726393019678,
+        6.153527983086872e-06
+      ],
+      [
+        0.11961775672385871,
+        6.169393057720606e-06
+      ],
+      [
+        0.12013971392787522,
+        6.185861613970432e-06
+      ],
+      [
+        0.12066319124603261,
+        6.202938390355117e-06
+      ],
+      [
+        0.1211882448195016,
+        6.2206283607739295e-06
+      ],
+      [
+        0.12171493124856386,
+        6.238936737160857e-06
+      ],
+      [
+        0.12224330761458356,
+        6.257868972333962e-06
+      ],
+      [
+        0.122773431502242,
+        6.27743076302335e-06
+      ],
+      [
+        0.1233053610220516,
+        6.297628053056806e-06
+      ],
+      [
+        0.12383915483316407,
+        6.318467036734831e-06
+      ],
+      [
+        0.12437487216649004,
+        6.339954162404867e-06
+      ],
+      [
+        0.12491257284814858,
+        6.362096136185931e-06
+      ],
+      [
+        0.1254523173232606,
+        6.38489992592068e-06
+      ],
+      [
+        0.125994166680107,
+        6.4083727652858225e-06
+      ],
+      [
+        0.12653818267466616,
+        6.432522158113335e-06
+      ],
+      [
+        0.12708442775555043,
+        6.457355882925693e-06
+      ],
+      [
+        0.12763296508936114,
+        6.480612615280264e-06
+      ],
+      [
+        0.12818364911333624,
+        6.480238649158912e-06
+      ],
+      [
+        0.12873429861873056,
+        6.480454442416464e-06
+      ],
+      [
+        0.1292849680427126,
+        6.481257874576716e-06
+      ],
+      [
+        0.1298357116267224,
+        6.482647055872894e-06
+      ],
+      [
+        0.1303865834377668,
+        6.484620324238575e-06
+      ],
+      [
+        0.1309376373894373,
+        6.487176242520741e-06
+      ],
+      [
+        0.1314889272626704,
+        6.490313595875194e-06
+      ],
+      [
+        0.13204050672626746,
+        6.49403138935255e-06
+      ],
+      [
+        0.13259242935719215,
+        6.498328845663376e-06
+      ],
+      [
+        0.1331447486606611,
+        6.503205403134611e-06
+      ],
+      [
+        0.13369751809004626,
+        6.508660713807412e-06
+      ],
+      [
+        0.13425079106660162,
+        6.514694641737151e-06
+      ],
+      [
+        0.1348046209990329,
+        6.5213072614387585e-06
+      ],
+      [
+        0.13535906130292383,
+        6.52849885650312e-06
+      ],
+      [
+        0.13591416542003476,
+        6.5362699183702465e-06
+      ],
+      [
+        0.1364699868374879,
+        6.544621145244343e-06
+      ],
+      [
+        0.13702657910685256,
+        6.5535534411838885e-06
+      ],
+      [
+        0.1375839958631463,
+        6.563067915315977e-06
+      ],
+      [
+        0.1381422908437635,
+        6.573165881209464e-06
+      ],
+      [
+        0.13870151790734633,
+        6.583848856398678e-06
+      ],
+      [
+        0.13926173105261144,
+        6.5951185620358456e-06
+      ],
+      [
+        0.13982298443714483,
+        6.606976922684567e-06
+      ],
+      [
+        0.14038533239617743,
+        6.619426066251541e-06
+      ],
+      [
+        0.14094882946135454,
+        6.632468324065956e-06
+      ],
+      [
+        0.14151353037951256,
+        6.646106231070557e-06
+      ],
+      [
+        0.14207949013147333,
+        6.660342526164398e-06
+      ],
+      [
+        0.14264676395087014,
+        6.6751801526636665e-06
+      ],
+      [
+        0.14321540734301616,
+        6.690622258903331e-06
+      ],
+      [
+        0.1437854761038286,
+        6.704537977009653e-06
+      ],
+      [
+        0.1443568293415286,
+        6.709366006838767e-06
+      ],
+      [
+        0.1449286282258478,
+        6.715122095285801e-06
+      ],
+      [
+        0.14550095842033842,
+        6.721812446258035e-06
+      ],
+      [
+        0.1460739061611984,
+        6.7294438455990725e-06
+      ],
+      [
+        0.14664755831098633,
+        6.738023672473028e-06
+      ],
+      [
+        0.14722200241338745,
+        6.7475599116775895e-06
+      ],
+      [
+        0.147797326749116,
+        6.758061166767215e-06
+      ],
+      [
+        0.14837362039302898,
+        6.769536674131246e-06
+      ],
+      [
+        0.1489509732725394,
+        6.781996318003324e-06
+      ],
+      [
+        0.14952947622741483,
+        6.795450646483203e-06
+      ],
+      [
+        0.150109221071055,
+        6.8099108885842735e-06
+      ],
+      [
+        0.1506903006533429,
+        6.825388972349027e-06
+      ],
+      [
+        0.15127280892516784,
+        6.841897544109074e-06
+      ],
+      [
+        0.1518568410047266,
+        6.859449988938293e-06
+      ],
+      [
+        0.1524424932457122,
+        6.87806045231024e-06
+      ],
+      [
+        0.15302986330750198,
+        6.897743863090816e-06
+      ],
+      [
+        0.1536190502274677,
+        6.918515957866144e-06
+      ],
+      [
+        0.1542101544955315,
+        6.940393306709301e-06
+      ],
+      [
+        0.15480327813110006,
+        6.963393340467974e-06
+      ],
+      [
+        0.15539852476251764,
+        6.987534379582523e-06
+      ],
+      [
+        0.15599599970917893,
+        7.012835664637733e-06
+      ],
+      [
+        0.15659581006646225,
+        7.039317388607277e-06
+      ],
+      [
+        0.15719806479363874,
+        7.067000730967978e-06
+      ],
+      [
+        0.15780287480493066,
+        7.095907893782627e-06
+      ],
+      [
+        0.15841035306390022,
+        7.126062139806497e-06
+      ],
+      [
+        0.1590206146813557,
+        7.150068890351012e-06
+      ],
+      [
+        0.15963309221867844,
+        7.163091660606754e-06
+      ],
+      [
+        0.1602467718102019,
+        7.176775379975212e-06
+      ],
+      [
+        0.16086171446419398,
+        7.1911222961977585e-06
+      ],
+      [
+        0.16147798139639827,
+        7.206134885009885e-06
+      ],
+      [
+        0.16209563405107866,
+        7.221815849940476e-06
+      ],
+      [
+        0.1627147341220457,
+        7.2381681222453005e-06
+      ],
+      [
+        0.16333534357367668,
+        7.255194860971801e-06
+      ],
+      [
+        0.16395752466194166,
+        7.272899453183896e-06
+      ],
+      [
+        0.16458133995545038,
+        7.2912855142830815e-06
+      ],
+      [
+        0.1652068523565287,
+        7.310356888526175e-06
+      ],
+      [
+        0.1658341251223429,
+        7.330117649606467e-06
+      ],
+      [
+        0.1664632218860776,
+        7.350572101409664e-06
+      ],
+      [
+        0.16709420667818334,
+        7.371724778879648e-06
+      ],
+      [
+        0.16772714394770433,
+        7.393580449012267e-06
+      ],
+      [
+        0.16836209858369772,
+        7.416144111979553e-06
+      ],
+      [
+        0.16899913593675667,
+        7.4394210023622955e-06
+      ],
+      [
+        0.16963832184064728,
+        7.463416590513194e-06
+      ],
+      [
+        0.17027972263407123,
+        7.488136584048549e-06
+      ],
+      [
+        0.17092340518256624,
+        7.513586929434612e-06
+      ],
+      [
+        0.17156943690055276,
+        7.5374914274320145e-06
+      ],
+      [
+        0.1722176751000842,
+        7.524434535038778e-06
+      ],
+      [
+        0.1728647080958041,
+        7.5120149177850945e-06
+      ],
+      [
+        0.17351059471077723,
+        7.500231549700582e-06
+      ],
+      [
+        0.1741553936733672,
+        7.48908359838016e-06
+      ],
+      [
+        0.17479916363510323,
+        7.478570426543037e-06
+      ],
+      [
+        0.17544196318869099,
+        7.468691593773069e-06
+      ],
+      [
+        0.17608385088618395,
+        7.459446858303768e-06
+      ],
+      [
+        0.17672488525731953,
+        7.4508361789703165e-06
+      ],
+      [
+        0.17736512482803551,
+        7.44285971727903e-06
+      ],
+      [
+        0.1780046281391774,
+        7.4355178395791895e-06
+      ],
+      [
+        0.17864345376540608,
+        7.428811119428926e-06
+      ],
+      [
+        0.1792816603343243,
+        7.40363614915553e-06
+      ],
+      [
+        0.17991754315198416,
+        7.377088749187379e-06
+      ],
+      [
+        0.18055097553759136,
+        7.351271148659848e-06
+      ],
+      [
+        0.18118202485457677,
+        7.3261766607839755e-06
+      ],
+      [
+        0.18181075784915357,
+        7.301798842490714e-06
+      ],
+      [
+        0.1824372406728138,
+        7.2781314921645075e-06
+      ],
+      [
+        0.18306153890461532,
+        7.255168647484642e-06
+      ],
+      [
+        0.18368371757326973,
+        7.232904583375462e-06
+      ],
+      [
+        0.18430384117904114,
+        7.211333810111681e-06
+      ],
+      [
+        0.1849219737154698,
+        7.1904510715178515e-06
+      ],
+      [
+        0.18553817869092984,
+        7.170251343284812e-06
+      ],
+      [
+        0.18615251915003134,
+        7.150729831454473e-06
+      ],
+      [
+        0.18676505769488277,
+        7.131881970976229e-06
+      ],
+      [
+        0.18737585650622,
+        7.113703424414341e-06
+      ],
+      [
+        0.18798497736441608,
+        7.096190080797306e-06
+      ],
+      [
+        0.18859248167038484,
+        7.079338054568231e-06
+      ],
+      [
+        0.1891984304663875,
+        7.063143684671146e-06
+      ],
+      [
+        0.18980288445675517,
+        7.047603533801252e-06
+      ],
+      [
+        0.19040590402854168,
+        7.032714387729529e-06
+      ],
+      [
+        0.19100754927211475,
+        7.014770026047148e-06
+      ],
+      [
+        0.19160753817875523,
+        6.99126806554182e-06
+      ],
+      [
+        0.1922053577596843,
+        6.968937121250724e-06
+      ],
+      [
+        0.1928011161044199,
+        6.947758301752166e-06
+      ],
+      [
+        0.19339491955872562,
+        6.927713659519031e-06
+      ],
+      [
+        0.19398687281173588,
+        6.908786159588627e-06
+      ],
+      [
+        0.1945770789801894,
+        6.890959650052596e-06
+      ],
+      [
+        0.1951656396899386,
+        6.874218834157648e-06
+      ],
+      [
+        0.195752655154884,
+        6.858549244015427e-06
+      ],
+      [
+        0.19633822425348155,
+        6.843937215822815e-06
+      ],
+      [
+        0.19692244460296318,
+        6.830369866482153e-06
+      ],
+      [
+        0.19750541263139892,
+        6.81783507162757e-06
+      ],
+      [
+        0.19808722364773096,
+        6.8063214449147115e-06
+      ],
+      [
+        0.198667971909896,
+        6.7958183185828645e-06
+      ],
+      [
+        0.19924775069115339,
+        6.786315725174784e-06
+      ],
+      [
+        0.19982665234472602,
+        6.777804380412647e-06
+      ],
+      [
+        0.2004047683668605,
+        6.770275667170104e-06
+      ],
+      [
+        0.20098218945840793,
+        6.763721620425677e-06
+      ],
+      [
+        0.2015590055850158,
+        6.75813491330812e-06
+      ],
+      [
+        0.20213530603603186,
+        6.753508844024481e-06
+      ],
+      [
+        0.20271117948220133,
+        6.7444837325368675e-06
+      ],
+      [
+        0.20328621987419246,
+        6.7281180971867105e-06
+      ],
+      [
+        0.2038597496520567,
+        6.712370782864931e-06
+      ],
+      [
+        0.20443182588931796,
+        6.697238167700778e-06
+      ],
+      [
+        0.20500250532518688,
+        6.682716841454426e-06
+      ],
+      [
+        0.2055718443840952,
+        6.668803604570078e-06
+      ],
+      [
+        0.20613989919514278,
+        6.655495467319943e-06
+      ],
+      [
+        0.20670672561146552,
+        6.6427896491165824e-06
+      ],
+      [
+        0.20727237922953995,
+        6.630683577953914e-06
+      ],
+      [
+        0.207836915408436,
+        6.619174889973958e-06
+      ],
+      [
+        0.20840038928902999,
+        6.608261429173794e-06
+      ],
+      [
+        0.2089628558131905,
+        6.597941247252171e-06
+      ],
+      [
+        0.20952436974295002,
+        6.5882126035824715e-06
+      ],
+      [
+        0.21008498567967426,
+        6.57907396535446e-06
+      ],
+      [
+        0.2106447580832443,
+        6.570524007829004e-06
+      ],
+      [
+        0.2112037412912624,
+        6.562561614748582e-06
+      ],
+      [
+        0.2117619895382959,
+        6.555185878901259e-06
+      ],
+      [
+        0.21231955697517269,
+        6.548396102823407e-06
+      ],
+      [
+        0.21287649768834202,
+        6.54219179965574e-06
+      ],
+      [
+        0.21343286571931405,
+        6.536572694165116e-06
+      ],
+      [
+        0.21398871508419381,
+        6.531538723899166e-06
+      ],
+      [
+        0.21454409979332173,
+        6.516440131872489e-06
+      ],
+      [
+        0.2150980908415301,
+        6.494167627512187e-06
+      ],
+      [
+        0.21565002604778621,
+        6.47255680408697e-06
+      ],
+      [
+        0.2161999664879082,
+        6.451601042664063e-06
+      ],
+      [
+        0.21674797262676004,
+        6.4312939786903316e-06
+      ],
+      [
+        0.21729410434173171,
+        6.411629498428739e-06
+      ],
+      [
+        0.21783842094589068,
+        6.392601735620825e-06
+      ],
+      [
+        0.21838098121082505,
+        6.3742050682564935e-06
+      ],
+      [
+        0.2189218433891888,
+        6.3564341155743815e-06
+      ],
+      [
+        0.21946106523696987,
+        6.339283735195206e-06
+      ],
+      [
+        0.21999870403549387,
+        6.322749020437896e-06
+      ],
+      [
+        0.22053481661318003,
+        6.30682529777972e-06
+      ],
+      [
+        0.2210694593670625,
+        6.291508124521571e-06
+      ],
+      [
+        0.22160268828409643,
+        6.276793286573693e-06
+      ],
+      [
+        0.2221345589622595,
+        6.26267679642812e-06
+      ],
+      [
+        0.22266512663146634,
+        6.249154891275522e-06
+      ],
+      [
+        0.22319444617430906,
+        6.236224031302273e-06
+      ],
+      [
+        0.22372257214664074,
+        6.223880898119072e-06
+      ],
+      [
+        0.22424955879801375,
+        6.212122393383171e-06
+      ],
+      [
+        0.2247754600919909,
+        6.200945637543644e-06
+      ],
+      [
+        0.22530032972634087,
+        6.190347968777e-06
+      ],
+      [
+        0.2258242211531353,
+        6.176950970684734e-06
+      ],
+      [
+        0.22634687598299089,
+        6.158843373602997e-06
+      ],
+      [
+        0.22686785940862841,
+        6.14152861179466e-06
+      ],
+      [
+        0.2273872446119402,
+        6.124995128451e-06
+      ],
+      [
+        0.2279051037080786,
+        6.109231869563528e-06
+      ],
+      [
+        0.2284215077918663,
+        6.094228268773105e-06
+      ],
+      [
+        0.2289365269828085,
+        6.079974232972875e-06
+      ],
+      [
+        0.229450230468776,
+        6.066460128624373e-06
+      ],
+      [
+        0.22996268654842505,
+        6.05367676873947e-06
+      ],
+      [
+        0.23047396267241593,
+        6.04161540052808e-06
+      ],
+      [
+        0.23098412548349107,
+        6.030267693615822e-06
+      ],
+      [
+        0.23149324085546574,
+        6.019625728931137e-06
+      ],
+      [
+        0.23200137393119305,
+        6.0096819880827065e-06
+      ],
+      [
+        0.2325085891595482,
+        6.000429343321819e-06
+      ],
+      [
+        0.23301495033148648,
+        5.991861048011922e-06
+      ],
+      [
+        0.23352052061522144,
+        5.983970727590423e-06
+      ],
+      [
+        0.23402536259056878,
+        5.976752371025161e-06
+      ],
+      [
+        0.23452953828250167,
+        5.9702003227051364e-06
+      ],
+      [
+        0.23503310919395765,
+        5.96430927480763e-06
+      ],
+      [
+        0.23553613633794077,
+        5.959074260052932e-06
+      ],
+      [
+        0.23603868026895514,
+        5.9544906448876895e-06
+      ],
+      [
+        0.23654080111380923,
+        5.950554123072501e-06
+      ],
+      [
+        0.23704255860182827,
+        5.94726070961865e-06
+      ],
+      [
+        0.2375440120945069,
+        5.944077642836067e-06
+      ],
+      [
+        0.2380451717772878,
+        5.932135688679998e-06
+      ],
+      [
+        0.2385452291695517,
+        5.920739613520572e-06
+      ],
+      [
+        0.23904423465813096,
+        5.909886505518398e-06
+      ],
+      [
+        0.23954223836108332,
+        5.899573654265537e-06
+      ],
+      [
+        0.240039290146285,
+        5.889798549664882e-06
+      ],
+      [
+        0.2405354396499201,
+        5.880558880933053e-06
+      ],
+      [
+        0.24103073629487815,
+        5.8718525357843414e-06
+      ],
+      [
+        0.24152522930907613,
+        5.863677599742868e-06
+      ],
+      [
+        0.24201896774371726,
+        5.8560323555770235e-06
+      ],
+      [
+        0.24251200049149726,
+        5.848915282929626e-06
+      ],
+      [
+        0.2430043763047768,
+        5.84232505805286e-06
+      ],
+      [
+        0.24349614381372933,
+        5.836260553711473e-06
+      ],
+      [
+        0.24398735154447987,
+        5.830720839234006e-06
+      ],
+      [
+        0.24447804793724875,
+        5.825705180711523e-06
+      ],
+      [
+        0.24496828136451354,
+        5.821213041341371e-06
+      ],
+      [
+        0.24545810014920275,
+        5.817244081933127e-06
+      ],
+      [
+        0.24594755258293627,
+        5.81379816157448e-06
+      ],
+      [
+        0.2464366869443272,
+        5.810875338440499e-06
+      ],
+      [
+        0.2469255515173584,
+        5.8084758707581126e-06
+      ],
+      [
+        0.2474141946098482,
+        5.8066002179662425e-06
+      ],
+      [
+        0.24790266457202292,
+        5.805249041984693e-06
+      ],
+      [
+        0.2483910098152068,
+        5.804423208707621e-06
+      ],
+      [
+        0.24887927883064953,
+        5.79396378266129e-06
+      ],
+      [
+        0.2493665823988972,
+        5.7779754631324345e-06
+      ],
+      [
+        0.24985241018078955,
+        5.762560287982611e-06
+      ],
+      [
+        0.25033681507986366,
+        5.747713345489813e-06
+      ],
+      [
+        0.2508198495462848,
+        5.733429953108002e-06
+      ],
+      [
+        0.2513015655980003,
+        5.719705654547424e-06
+      ],
+      [
+        0.25178201484162416,
+        5.706536217044142e-06
+      ],
+      [
+        0.252261248493069,
+        5.693917628794846e-06
+      ],
+      [
+        0.25273931739794203,
+        5.681846096588369e-06
+      ],
+      [
+        0.25321627205172154,
+        5.6703180435702896e-06
+      ],
+      [
+        0.25369216261972793,
+        5.659330107212875e-06
+      ],
+      [
+        0.2541670389569066,
+        5.648879137427116e-06
+      ],
+      [
+        0.2546409506274372,
+        5.638962194861706e-06
+      ],
+      [
+        0.25511394692418515,
+        5.62957654934545e-06
+      ],
+      [
+        0.2555860768880103,
+        5.620719678515866e-06
+      ],
+      [
+        0.25605738932694816,
+        5.612389266573891e-06
+      ],
+      [
+        0.25652793283527664,
+        5.604583203263049e-06
+      ],
+      [
+        0.2569977558124885,
+        5.59729958292754e-06
+      ],
+      [
+        0.25746690648217685,
+        5.590536703825889e-06
+      ],
+      [
+        0.2579354329108571,
+        5.584293067507901e-06
+      ],
+      [
+        0.25840338302673166,
+        5.578567378440793e-06
+      ],
+      [
+        0.2588708046384201,
+        5.573358543747153e-06
+      ],
+      [
+        0.259337745453665,
+        5.567737435893445e-06
+      ],
+      [
+        0.25980416741799145,
+        5.554829751381279e-06
+      ],
+      [
+        0.26026939795099535,
+        5.542470932944309e-06
+      ],
+      [
+        0.2607334877152284,
+        5.530654178244747e-06
+      ],
+      [
+        0.2611964867453591,
+        5.519372955432923e-06
+      ],
+      [
+        0.2616584444731399,
+        5.508620995972195e-06
+      ],
+      [
+        0.262119409751712,
+        5.498392287773317e-06
+      ],
+      [
+        0.26257943087927654,
+        5.488681068660669e-06
+      ],
+      [
+        0.26303855562216266,
+        5.479481820102335e-06
+      ],
+      [
+        0.2634968312373167,
+        5.470789261235001e-06
+      ],
+      [
+        0.26395430449424007,
+        5.462598343119581e-06
+      ],
+      [
+        0.2644110216963967,
+        5.454904243318948e-06
+      ],
+      [
+        0.2648670287021201,
+        5.447702360645302e-06
+      ],
+      [
+        0.2653223709450357,
+        5.4409883101917626e-06
+      ],
+      [
+        0.2657770934540243,
+        5.434757918592523e-06
+      ],
+      [
+        0.26623124087274813,
+        5.429007219472418e-06
+      ],
+      [
+        0.26668485747875714,
+        5.423732449141928e-06
+      ],
+      [
+        0.2671379872021975,
+        5.418930042459976e-06
+      ],
+      [
+        0.2675906736441384,
+        5.414596628930157e-06
+      ],
+      [
+        0.2680429600945388,
+        5.410729028959487e-06
+      ],
+      [
+        0.2684948895498683,
+        5.407324250316545e-06
+      ],
+      [
+        0.2689465047304014,
+        5.40437948474504e-06
+      ],
+      [
+        0.2693978480971993,
+        5.401892104779584e-06
+      ],
+      [
+        0.26984896186879764,
+        5.397922422759763e-06
+      ],
+      [
+        0.2702997092227403,
+        5.389963580578196e-06
+      ],
+      [
+        0.27074972194346064,
+        5.3825013968100965e-06
+      ],
+      [
+        0.27119904587453264,
+        5.375533976878058e-06
+      ],
+      [
+        0.2716477266846532,
+        5.369059618337221e-06
+      ],
+      [
+        0.2720958098853767,
+        5.363076810192417e-06
+      ],
+      [
+        0.2725433408487865,
+        5.357584232376131e-06
+      ],
+      [
+        0.27299036482511857,
+        5.35258075537577e-06
+      ],
+      [
+        0.27343692696035016,
+        5.348065440000144e-06
+      ],
+      [
+        0.2738830723137674,
+        5.344037537307453e-06
+      ],
+      [
+        0.27432884587552614,
+        5.340496488713696e-06
+      ],
+      [
+        0.27477429258422265,
+        5.337441926198976e-06
+      ],
+      [
+        0.27521945734448344,
+        5.334873672717381e-06
+      ],
+      [
+        0.27566438504459306,
+        5.332791742754124e-06
+      ],
+      [
+        0.276109120574173,
+        5.331196343008056e-06
+      ],
+      [
+        0.2765537088419239,
+        5.330087873303699e-06
+      ],
+      [
+        0.2769981947934519,
+        5.3294669275889026e-06
+      ],
+      [
+        0.27744262342918685,
+        5.329334295157174e-06
+      ],
+      [
+        0.2778870398224136,
+        5.329690961983609e-06
+      ],
+      [
+        0.27833148913742645,
+        5.330538112300134e-06
+      ],
+      [
+        0.27877601664782914,
+        5.331877130280067e-06
+      ],
+      [
+        0.2792206677549901,
+        5.33370960192496e-06
+      ],
+      [
+        0.2796654880066722,
+        5.336037317139266e-06
+      ],
+      [
+        0.28011052311585355,
+        5.338021985310343e-06
+      ],
+      [
+        0.28055574141790907,
+        5.326510341988418e-06
+      ],
+      [
+        0.2809998971488725,
+        5.315523273269478e-06
+      ],
+      [
+        0.2814430387290948,
+        5.305057211335152e-06
+      ],
+      [
+        0.28188521424960283,
+        5.2951088045561784e-06
+      ],
+      [
+        0.2823264714920545,
+        5.285674915344476e-06
+      ],
+      [
+        0.2827668579484957,
+        5.2767526181359555e-06
+      ],
+      [
+        0.28320642084093106,
+        5.268339197602289e-06
+      ],
+      [
+        0.2836452071407294,
+        5.260432147009826e-06
+      ],
+      [
+        0.28408326358787783,
+        5.25302916673805e-06
+      ],
+      [
+        0.28452063671009936,
+        5.246128163024004e-06
+      ],
+      [
+        0.2849573728418542,
+        5.239727246805161e-06
+      ],
+      [
+        0.2853935181432344,
+        5.2338247328130645e-06
+      ],
+      [
+        0.2858291186187749,
+        5.228419138764695e-06
+      ],
+      [
+        0.2862642201361902,
+        5.223509184768959e-06
+      ],
+      [
+        0.2866988684450553,
+        5.219093792905167e-06
+      ],
+      [
+        0.28713310919544915,
+        5.215172086926488e-06
+      ],
+      [
+        0.2875669879565694,
+        5.211743392199532e-06
+      ],
+      [
+        0.28800055023534227,
+        5.208807235763835e-06
+      ],
+      [
+        0.288433841495038,
+        5.206363346581551e-06
+      ],
+      [
+        0.2888669071739087,
+        5.2044116559660395e-06
+      ],
+      [
+        0.2892997927038667,
+        5.202952298178868e-06
+      ],
+      [
+        0.28973254352921696,
+        5.2019856112092865e-06
+      ],
+      [
+        0.2901652051254624,
+        5.2009592119431816e-06
+      ],
+      [
+        0.29059777198091724,
+        5.195818461996238e-06
+      ],
+      [
+        0.2910298643244252,
+        5.191073168897423e-06
+      ],
+      [
+        0.2914615186582477,
+        5.1867204244349855e-06
+      ],
+      [
+        0.29189277121620666,
+        5.182757462480664e-06
+      ],
+      [
+        0.2923236579767991,
+        5.17918165628839e-06
+      ],
+      [
+        0.29275421467606283,
+        5.175990515898097e-06
+      ],
+      [
+        0.29318447682020227,
+        5.173181685674515e-06
+      ],
+      [
+        0.2936144796979872,
+        5.1707529419561655e-06
+      ],
+      [
+        0.2940442583929346,
+        5.168702190794609e-06
+      ],
+      [
+        0.2944738477952814,
+        5.167027465799454e-06
+      ],
+      [
+        0.2949032826137589,
+        5.1657269261225445e-06
+      ],
+      [
+        0.29533259738718065,
+        5.1647988544830844e-06
+      ],
+      [
+        0.2957618264958482,
+        5.164241655318793e-06
+      ],
+      [
+        0.2961910041727863,
+        5.164053853032522e-06
+      ],
+      [
+        0.2966201645148162,
+        5.16423409032441e-06
+      ],
+      [
+        0.29704934149347484,
+        5.164781126593865e-06
+      ],
+      [
+        0.2974785689657867,
+        5.165693836438549e-06
+      ],
+      [
+        0.2979078806848972,
+        5.1669712082532065e-06
+      ],
+      [
+        0.29833731031057636,
+        5.168612342868728e-06
+      ],
+      [
+        0.2987668914195974,
+        5.170616452303034e-06
+      ],
+      [
+        0.2991966575159995,
+        5.172982858571527e-06
+      ],
+      [
+        0.29962664204124123,
+        5.1738842366813395e-06
+      ],
+      [
+        0.30005670976731674,
+        5.169103720683036e-06
+      ],
+      [
+        0.30048633623249116,
+        5.164822085205198e-06
+      ],
+      [
+        0.300915567485448,
+        5.161038437114544e-06
+      ],
+      [
+        0.30134444949243094,
+        5.157752091291104e-06
+      ],
+      [
+        0.30177302815644425,
+        5.154962570659365e-06
+      ],
+      [
+        0.30220134933645626,
+        5.1526696064244955e-06
+      ],
+      [
+        0.30262945886662446,
+        5.150873138473562e-06
+      ],
+      [
+        0.3030574025755577,
+        5.1495733159725044e-06
+      ],
+      [
+        0.30348522630563335,
+        5.148770498141992e-06
+      ],
+      [
+        0.3039129759323864,
+        5.148465255237074e-06
+      ],
+      [
+        0.30434069738398867,
+        5.148658369691217e-06
+      ],
+      [
+        0.30476843666083364,
+        5.1493508374810915e-06
+      ],
+      [
+        0.3051962398552475,
+        5.150543869665675e-06
+      ],
+      [
+        0.3056241531713422,
+        5.15223889414911e-06
+      ],
+      [
+        0.30605222294503087,
+        5.15443755761613e-06
+      ],
+      [
+        0.3064804956642222,
+        5.157141727703915e-06
+      ],
+      [
+        0.3069090179892155,
+        5.160353495364336e-06
+      ],
+      [
+        0.3073378367733133,
+        5.164075177446028e-06
+      ],
+      [
+        0.3077669990836725,
+        5.1683093195176826e-06
+      ],
+      [
+        0.30819655222241643,
+        5.173058698877579e-06
+      ],
+      [
+        0.3086265437480242,
+        5.178326327834895e-06
+      ],
+      [
+        0.3090570214970231,
+        5.184115457207255e-06
+      ],
+      [
+        0.309488033606004,
+        5.181599672984024e-06
+      ],
+      [
+        0.30991881349795786,
+        5.1740531732494855e-06
+      ],
+      [
+        0.3103488968175597,
+        5.167037218225136e-06
+      ],
+      [
+        0.31077833253622544,
+        5.16054959026279e-06
+      ],
+      [
+        0.311207169420673,
+        5.1545883047380305e-06
+      ],
+      [
+        0.3116354560544315,
+        5.149151608873392e-06
+      ],
+      [
+        0.31206324085924164,
+        5.144237980767286e-06
+      ],
+      [
+        0.3124905721163665,
+        5.139846128659709e-06
+      ],
+      [
+        0.31291749798783447,
+        5.135974990409312e-06
+      ],
+      [
+        0.313344066537634,
+        5.132623733135452e-06
+      ],
+      [
+        0.3137703257528754,
+        5.129791753128347e-06
+      ],
+      [
+        0.3141963235649439,
+        5.1274786759410564e-06
+      ],
+      [
+        0.314622107870662,
+        5.125684356693635e-06
+      ],
+      [
+        0.3150477265534791,
+        5.124408880600567e-06
+      ],
+      [
+        0.3154732275047103,
+        5.12365256370232e-06
+      ],
+      [
+        0.3158986586448424,
+        5.1234159538405825e-06
+      ],
+      [
+        0.3163240679449303,
+        5.1236998318154425e-06
+      ],
+      [
+        0.3167495034480998,
+        5.12450521279276e-06
+      ],
+      [
+        0.31717501329118075,
+        5.125833347932764e-06
+      ],
+      [
+        0.31760064572648994,
+        5.127685726246786e-06
+      ],
+      [
+        0.3180264491437861,
+        5.1300640766763125e-06
+      ],
+      [
+        0.31845247209241606,
+        5.132970370429754e-06
+      ],
+      [
+        0.31887876330367726,
+        5.1326942393703245e-06
+      ],
+      [
+        0.31930502902692837,
+        5.131116671028463e-06
+      ],
+      [
+        0.319731149134261,
+        5.1298688946345656e-06
+      ],
+      [
+        0.32015715406680156,
+        5.128949294967112e-06
+      ],
+      [
+        0.3205830741165851,
+        5.12835635239124e-06
+      ],
+      [
+        0.3210089394353782,
+        5.128088641360829e-06
+      ],
+      [
+        0.3214347800433639,
+        5.128144828982896e-06
+      ],
+      [
+        0.3218606258376936,
+        5.128523673639672e-06
+      ],
+      [
+        0.32228650660091257,
+        5.129224023679022e-06
+      ],
+      [
+        0.3227124520092639,
+        5.130244816164942e-06
+      ],
+      [
+        0.3231384916408774,
+        5.131585075670037e-06
+      ],
+      [
+        0.32356465498384696,
+        5.133243913134997e-06
+      ],
+      [
+        0.32399097144420275,
+        5.13522052477735e-06
+      ],
+      [
+        0.32441747035378254,
+        5.1375141910585535e-06
+      ],
+      [
+        0.3248441809780079,
+        5.140124275681452e-06
+      ],
+      [
+        0.32527113252356743,
+        5.143050224667038e-06
+      ],
+      [
+        0.3256983541460154,
+        5.146291565453348e-06
+      ],
+      [
+        0.32612587495728657,
+        5.149847906046369e-06
+      ],
+      [
+        0.32655372403313315,
+        5.1537189342311584e-06
+      ],
+      [
+        0.3269819304204887,
+        5.157904416791449e-06
+      ],
+      [
+        0.3274105231447598,
+        5.162404198821147e-06
+      ],
+      [
+        0.32783953121705484,
+        5.167218203037201e-06
+      ],
+      [
+        0.32826898364134843,
+        5.172346429135354e-06
+      ],
+      [
+        0.3286989094215872,
+        5.1737027007224346e-06
+      ],
+      [
+        0.32912896039116174,
+        5.173234569867974e-06
+      ],
+      [
+        0.329558968150371,
+        5.173311996184578e-06
+      ],
+      [
+        0.32998898305634145,
+        5.173935930238369e-06
+      ],
+      [
+        0.3304190555539407,
+        5.175107578681497e-06
+      ],
+      [
+        0.33084923619941514,
+        5.176828406151513e-06
+      ],
+      [
+        0.33127957568420324,
+        5.1791001374493654e-06
+      ],
+      [
+        0.33171012485894946,
+        5.18192475996242e-06
+      ],
+      [
+        0.3321409347577421,
+        5.1853045263497906e-06
+      ],
+      [
+        0.3325720566225991,
+        5.189241957537646e-06
+      ],
+      [
+        0.3330035419282299,
+        5.193739845968738e-06
+      ],
+      [
+        0.33343544240709777,
+        5.198801259150605e-06
+      ],
+      [
+        0.3338678100748093,
+        5.204429543522485e-06
+      ],
+      [
+        0.33430069725586087,
+        5.210628328567763e-06
+      ],
+      [
+        0.33473415660976474,
+        5.217401531318265e-06
+      ],
+      [
+        0.33516824115759114,
+        5.224753361129028e-06
+      ],
+      [
+        0.3356030043089507,
+        5.232688324776263e-06
+      ],
+      [
+        0.33603849988944756,
+        5.2412112319563295e-06
+      ],
+      [
+        0.3364747821686404,
+        5.250327201072369e-06
+      ],
+      [
+        0.33691190588853703,
+        5.260041665432407e-06
+      ],
+      [
+        0.33734992629266153,
+        5.270360379787219e-06
+      ],
+      [
+        0.33778889915572463,
+        5.2812894273042225e-06
+      ],
+      [
+        0.33822888081393804,
+        5.292835226909012e-06
+      ],
+      [
+        0.3386699281960061,
+        5.3050045410580805e-06
+      ],
+      [
+        0.3391120988548352,
+        5.309104275918586e-06
+      ],
+      [
+        0.3395546479357215,
+        5.302794651755947e-06
+      ],
+      [
+        0.339996614612858,
+        5.297095763150479e-06
+      ],
+      [
+        0.3404380552595991,
+        5.29200571351438e-06
+      ],
+      [
+        0.3408790260742363,
+        5.28752290983391e-06
+      ],
+      [
+        0.3413195831080198,
+        5.283646061826367e-06
+      ],
+      [
+        0.3417597822931012,
+        5.280374181371267e-06
+      ],
+      [
+        0.3421996794704249,
+        5.277706582279785e-06
+      ],
+      [
+        0.34263933041759703,
+        5.275642880359927e-06
+      ],
+      [
+        0.34307879087676135,
+        5.27418299381683e-06
+      ],
+      [
+        0.3435181165825117,
+        5.2733271439674496e-06
+      ],
+      [
+        0.34395736328987025,
+        5.273075856283416e-06
+      ],
+      [
+        0.3443965868023624,
+        5.273429961737146e-06
+      ],
+      [
+        0.34483584300021564,
+        5.274390598499747e-06
+      ],
+      [
+        0.34527518786871525,
+        5.2759592139792244e-06
+      ],
+      [
+        0.34571467752674806,
+        5.278137567151436e-06
+      ],
+      [
+        0.3461543682555615,
+        5.280927731294219e-06
+      ],
+      [
+        0.3465943165277749,
+        5.284332097026648e-06
+      ],
+      [
+        0.34703457903667134,
+        5.288353375722072e-06
+      ],
+      [
+        0.3474752127258046,
+        5.292994603284911e-06
+      ],
+      [
+        0.34791627481895476,
+        5.298259144320124e-06
+      ],
+      [
+        0.3483578228504684,
+        5.304150696627461e-06
+      ],
+      [
+        0.34879991469601396,
+        5.3106732961471215e-06
+      ],
+      [
+        0.3490658503988659,
+        5.314898014566368e-06
+      ]
+    ],
+    "e015_pair_zero_backlash:nominal": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "e015_pair_zero_backlash:reduced_center": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "orbit_validation": [
+      [
+        0.0,
+        0.0030003046096870496
+      ],
+      [
+        0.4497997949118049,
+        0.0009427734484598358
+      ],
+      [
+        0.5910036442743275,
+        0.0002612432436845662
+      ],
+      [
+        0.6299891350883572,
+        7.122184676095617e-05
+      ],
+      [
+        0.6404745313408731,
+        1.9756452539452202e-05
+      ],
+      [
+        0.6432409621205264,
+        6.177852041642587e-06
+      ],
+      [
+        0.6439708254163813,
+        2.5954271434186414e-06
+      ],
+      [
+        0.6441633837033695,
+        1.650283495441465e-06
+      ]
+    ]
+  },
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [
+      "e015_pair_designed_backlash:nominal:fcl_ccd_agrees_clear",
+      "e015_pair_designed_backlash:reduced_center:fcl_ccd_agrees_clear",
+      "e015_pair_designed_backlash:increased_center:fcl_ccd_agrees_clear",
+      "e015_pair_zero_backlash:increased_center:fcl_ccd_agrees_clear"
+    ],
+    "fcl_ccd_failed_checks": [
+      "e015_pair_designed_backlash:nominal:fcl_ccd_agrees_clear",
+      "e015_pair_designed_backlash:reduced_center:fcl_ccd_agrees_clear",
+      "e015_pair_designed_backlash:increased_center:fcl_ccd_agrees_clear",
+      "e015_pair_zero_backlash:increased_center:fcl_ccd_agrees_clear"
+    ],
+    "method_failed_checks": [],
+    "status": "checks_failed"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/cad/bin/python",
+    "profile": "cad",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 1800,
+    "wall_time_s": 28.82625777500016,
+    "worker": "fcl_sweep.py",
+    "worker_sha256": "87a37bdf039fd0743e606f45e81726d60edd5b4ae2e91131967ba803c017856f"
+  }
+}

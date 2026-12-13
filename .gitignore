@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 build/
 result.json
+# run results under evidence/ are the raw evidence that the manifests hash; keep them
+!evidence/**/result.json

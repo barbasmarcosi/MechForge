@@ -1,0 +1,746 @@
+{
+  "backend": {
+    "numpy": "2.3.5",
+    "pydy": "0.9.4",
+    "sympy": "1.14.0"
+  },
+  "cases": [
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 1e-12,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 1.5000000000000002e-08,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 1.6524787448388006e-12,
+          "passed": true,
+          "value": 3.469446951953614e-18
+        },
+        {
+          "check": "pydy_vs_native_dt10_angle_error_rad",
+          "limit": 1e-08,
+          "passed": true,
+          "value": 1.6128487434485805e-12
+        },
+        {
+          "check": "pydy_vs_native_dt10_rate_error_rad_s",
+          "limit": 1e-07,
+          "passed": true,
+          "value": 8.102407633714392e-13
+        }
+      ],
+      "constraints": 0,
+      "coordinates": [
+        "q1(t)"
+      ],
+      "family": "single_body",
+      "id": "forward_rotor",
+      "mode": "forward",
+      "native_samples": 101,
+      "reports": [
+        {
+          "angle_rad": 1.6097956301308614e-12,
+          "rate_rad_s": 8.062439604827887e-13,
+          "report": "native_rk4_step_error_vs_pydy"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 1e-12,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 3.17e-07,
+          "passed": true,
+          "value": 1.0658141036401503e-14
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 3.813528789461296e-11,
+          "passed": true,
+          "value": 1.1102230246251565e-16
+        },
+        {
+          "check": "pydy_vs_native_dt10_angle_error_rad",
+          "limit": 1e-08,
+          "passed": true,
+          "value": 7.504941113012364e-12
+        },
+        {
+          "check": "pydy_vs_native_dt10_rate_error_rad_s",
+          "limit": 1e-07,
+          "passed": true,
+          "value": 5.285283322109535e-11
+        }
+      ],
+      "constraints": 0,
+      "coordinates": [
+        "q1(t)"
+      ],
+      "family": "single_body",
+      "id": "forward_pendulum",
+      "mode": "forward",
+      "native_samples": 101,
+      "reports": [
+        {
+          "angle_rad": 4.5526582503896407e-11,
+          "rate_rad_s": 5.349436449364475e-10,
+          "report": "native_rk4_step_error_vs_pydy"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 2.230923779045213e-13
+        },
+        {
+          "check": "dependent_speed_error",
+          "limit": 1e-10,
+          "passed": true,
+          "value": 3.552713678800501e-15
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 3.523595825216735e-05,
+          "passed": true,
+          "value": 8.824940778140444e-12
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 1.9787329063416796e-12,
+          "passed": true,
+          "value": 1.3877787807814457e-17
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "fourbar",
+      "id": "forward_fourbar",
+      "mode": "forward",
+      "native_samples": 101,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 4.89011608983958e-13
+        },
+        {
+          "check": "dependent_speed_error",
+          "limit": 1e-10,
+          "passed": true,
+          "value": 8.881784197001252e-16
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 0.00010225788461538461,
+          "passed": true,
+          "value": 5.820766091346741e-11
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 2.3031330145197636e-13,
+          "passed": true,
+          "value": 8.673617379884035e-19
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "slider_crank",
+      "id": "forward_slider_crank",
+      "mode": "forward",
+      "native_samples": 101,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 5e-12,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 3.866171052631579e-05,
+          "passed": true,
+          "value": 2.7284841053187847e-12
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 4.14840656304417e-13,
+          "passed": true,
+          "value": 6.071532165918825e-18
+        },
+        {
+          "check": "pydy_vs_native_dt10_angle_error_rad",
+          "limit": 1e-08,
+          "passed": true,
+          "value": 4.8515580441943484e-11
+        },
+        {
+          "check": "pydy_vs_native_dt10_rate_error_rad_s",
+          "limit": 1e-07,
+          "passed": true,
+          "value": 5.405834002658594e-09
+        }
+      ],
+      "constraints": 0,
+      "coordinates": [
+        "q1(t)"
+      ],
+      "family": "geared_yoke",
+      "id": "forward_geared_yoke",
+      "mode": "forward",
+      "native_samples": 101,
+      "reports": [
+        {
+          "angle_rad": 5.027651402145228e-07,
+          "rate_rad_s": 6.324869089624485e-05,
+          "report": "native_rk4_step_error_vs_pydy"
+        }
+      ]
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 4.163336342344337e-17
+        },
+        {
+          "check": "driver_torque_error_nm",
+          "limit": 2.7609614554390315e-10,
+          "passed": true,
+          "value": 4.163336342344337e-17
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "fourbar",
+      "id": "prescribed_fourbar",
+      "mode": "prescribed_speed",
+      "native_samples": 361,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 1.9830317943281273e-12
+        },
+        {
+          "check": "driver_torque_error_nm",
+          "limit": 3.204379921299753e-09,
+          "passed": true,
+          "value": 7.598088824778415e-16
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "slider_crank",
+      "id": "prescribed_slider_crank",
+      "mode": "prescribed_speed",
+      "native_samples": 361,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 3e-12,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "driver_torque_error_nm",
+          "limit": 3.0006746813859236e-09,
+          "passed": true,
+          "value": 1.6653345369377348e-16
+        }
+      ],
+      "constraints": 0,
+      "coordinates": [
+        "q1(t)"
+      ],
+      "family": "scotch_yoke",
+      "id": "prescribed_scotch_yoke",
+      "mode": "prescribed_speed",
+      "native_samples": 361,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 5e-12,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "driver_torque_error_nm",
+          "limit": 6.032401696828103e-09,
+          "passed": true,
+          "value": 4.440892098500626e-16
+        }
+      ],
+      "constraints": 0,
+      "coordinates": [
+        "q1(t)"
+      ],
+      "family": "geared_yoke",
+      "id": "prescribed_geared_yoke",
+      "mode": "prescribed_speed",
+      "native_samples": 361,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 4.85722573273506e-17
+        },
+        {
+          "check": "dependent_speed_error",
+          "limit": 1e-10,
+          "passed": true,
+          "value": 2.220446049250313e-16
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 8.235750000000002e-05,
+          "passed": true,
+          "value": 5.239186862127099e-11
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 1.3866666666666666e-14,
+          "passed": true,
+          "value": 2.710505431213761e-20
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "slider_crank",
+      "id": "heldout_forward_slider_crank_braking",
+      "mode": "forward",
+      "native_samples": 101,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 9.401646128281982e-13
+        },
+        {
+          "check": "dependent_speed_error",
+          "limit": 1e-10,
+          "passed": true,
+          "value": 2.1316282072803006e-14
+        },
+        {
+          "check": "crank_alpha_error_rad_s2",
+          "limit": 0.00016805216703508544,
+          "passed": true,
+          "value": 4.361027095001191e-10
+        },
+        {
+          "check": "kinetic_energy_error_j",
+          "limit": 4.3046901857927954e-11,
+          "passed": true,
+          "value": 4.996003610813204e-16
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "fourbar",
+      "id": "heldout_forward_loaded_fourbar",
+      "mode": "forward",
+      "native_samples": 201,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 4e-12,
+          "passed": true,
+          "value": 4.163336342344337e-17
+        },
+        {
+          "check": "driver_torque_error_nm",
+          "limit": 4.2942384622478826e-10,
+          "passed": true,
+          "value": 5.204170427930421e-17
+        }
+      ],
+      "constraints": 2,
+      "coordinates": [
+        "q1(t)",
+        "q2(t)",
+        "q3(t)"
+      ],
+      "family": "fourbar",
+      "id": "heldout_prescribed_loaded_fourbar_120rpm",
+      "mode": "prescribed_speed",
+      "native_samples": 361,
+      "reports": []
+    },
+    {
+      "checks": [
+        {
+          "check": "constraint_residual_m",
+          "limit": 5e-12,
+          "passed": true,
+          "value": 0.0
+        },
+        {
+          "check": "driver_torque_error_nm",
+          "limit": 6.7293439982155935e-09,
+          "passed": true,
+          "value": 4.440892098500626e-16
+        }
+      ],
+      "constraints": 0,
+      "coordinates": [
+        "q1(t)"
+      ],
+      "family": "geared_yoke",
+      "id": "heldout_prescribed_geared_yoke_300rpm",
+      "mode": "prescribed_speed",
+      "native_samples": 361,
+      "reports": []
+    }
+  ],
+  "checks": [
+    {
+      "check": "forward_rotor:constraint_residual_m",
+      "limit": 1e-12,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "forward_rotor:crank_alpha_error_rad_s2",
+      "limit": 1.5000000000000002e-08,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "forward_rotor:kinetic_energy_error_j",
+      "limit": 1.6524787448388006e-12,
+      "passed": true,
+      "value": 3.469446951953614e-18
+    },
+    {
+      "check": "forward_rotor:pydy_vs_native_dt10_angle_error_rad",
+      "limit": 1e-08,
+      "passed": true,
+      "value": 1.6128487434485805e-12
+    },
+    {
+      "check": "forward_rotor:pydy_vs_native_dt10_rate_error_rad_s",
+      "limit": 1e-07,
+      "passed": true,
+      "value": 8.102407633714392e-13
+    },
+    {
+      "check": "forward_pendulum:constraint_residual_m",
+      "limit": 1e-12,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "forward_pendulum:crank_alpha_error_rad_s2",
+      "limit": 3.17e-07,
+      "passed": true,
+      "value": 1.0658141036401503e-14
+    },
+    {
+      "check": "forward_pendulum:kinetic_energy_error_j",
+      "limit": 3.813528789461296e-11,
+      "passed": true,
+      "value": 1.1102230246251565e-16
+    },
+    {
+      "check": "forward_pendulum:pydy_vs_native_dt10_angle_error_rad",
+      "limit": 1e-08,
+      "passed": true,
+      "value": 7.504941113012364e-12
+    },
+    {
+      "check": "forward_pendulum:pydy_vs_native_dt10_rate_error_rad_s",
+      "limit": 1e-07,
+      "passed": true,
+      "value": 5.285283322109535e-11
+    },
+    {
+      "check": "forward_fourbar:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 2.230923779045213e-13
+    },
+    {
+      "check": "forward_fourbar:dependent_speed_error",
+      "limit": 1e-10,
+      "passed": true,
+      "value": 3.552713678800501e-15
+    },
+    {
+      "check": "forward_fourbar:crank_alpha_error_rad_s2",
+      "limit": 3.523595825216735e-05,
+      "passed": true,
+      "value": 8.824940778140444e-12
+    },
+    {
+      "check": "forward_fourbar:kinetic_energy_error_j",
+      "limit": 1.9787329063416796e-12,
+      "passed": true,
+      "value": 1.3877787807814457e-17
+    },
+    {
+      "check": "forward_slider_crank:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 4.89011608983958e-13
+    },
+    {
+      "check": "forward_slider_crank:dependent_speed_error",
+      "limit": 1e-10,
+      "passed": true,
+      "value": 8.881784197001252e-16
+    },
+    {
+      "check": "forward_slider_crank:crank_alpha_error_rad_s2",
+      "limit": 0.00010225788461538461,
+      "passed": true,
+      "value": 5.820766091346741e-11
+    },
+    {
+      "check": "forward_slider_crank:kinetic_energy_error_j",
+      "limit": 2.3031330145197636e-13,
+      "passed": true,
+      "value": 8.673617379884035e-19
+    },
+    {
+      "check": "forward_geared_yoke:constraint_residual_m",
+      "limit": 5e-12,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "forward_geared_yoke:crank_alpha_error_rad_s2",
+      "limit": 3.866171052631579e-05,
+      "passed": true,
+      "value": 2.7284841053187847e-12
+    },
+    {
+      "check": "forward_geared_yoke:kinetic_energy_error_j",
+      "limit": 4.14840656304417e-13,
+      "passed": true,
+      "value": 6.071532165918825e-18
+    },
+    {
+      "check": "forward_geared_yoke:pydy_vs_native_dt10_angle_error_rad",
+      "limit": 1e-08,
+      "passed": true,
+      "value": 4.8515580441943484e-11
+    },
+    {
+      "check": "forward_geared_yoke:pydy_vs_native_dt10_rate_error_rad_s",
+      "limit": 1e-07,
+      "passed": true,
+      "value": 5.405834002658594e-09
+    },
+    {
+      "check": "prescribed_fourbar:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 4.163336342344337e-17
+    },
+    {
+      "check": "prescribed_fourbar:driver_torque_error_nm",
+      "limit": 2.7609614554390315e-10,
+      "passed": true,
+      "value": 4.163336342344337e-17
+    },
+    {
+      "check": "prescribed_slider_crank:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 1.9830317943281273e-12
+    },
+    {
+      "check": "prescribed_slider_crank:driver_torque_error_nm",
+      "limit": 3.204379921299753e-09,
+      "passed": true,
+      "value": 7.598088824778415e-16
+    },
+    {
+      "check": "prescribed_scotch_yoke:constraint_residual_m",
+      "limit": 3e-12,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "prescribed_scotch_yoke:driver_torque_error_nm",
+      "limit": 3.0006746813859236e-09,
+      "passed": true,
+      "value": 1.6653345369377348e-16
+    },
+    {
+      "check": "prescribed_geared_yoke:constraint_residual_m",
+      "limit": 5e-12,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "prescribed_geared_yoke:driver_torque_error_nm",
+      "limit": 6.032401696828103e-09,
+      "passed": true,
+      "value": 4.440892098500626e-16
+    },
+    {
+      "check": "heldout_forward_slider_crank_braking:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 4.85722573273506e-17
+    },
+    {
+      "check": "heldout_forward_slider_crank_braking:dependent_speed_error",
+      "limit": 1e-10,
+      "passed": true,
+      "value": 2.220446049250313e-16
+    },
+    {
+      "check": "heldout_forward_slider_crank_braking:crank_alpha_error_rad_s2",
+      "limit": 8.235750000000002e-05,
+      "passed": true,
+      "value": 5.239186862127099e-11
+    },
+    {
+      "check": "heldout_forward_slider_crank_braking:kinetic_energy_error_j",
+      "limit": 1.3866666666666666e-14,
+      "passed": true,
+      "value": 2.710505431213761e-20
+    },
+    {
+      "check": "heldout_forward_loaded_fourbar:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 9.401646128281982e-13
+    },
+    {
+      "check": "heldout_forward_loaded_fourbar:dependent_speed_error",
+      "limit": 1e-10,
+      "passed": true,
+      "value": 2.1316282072803006e-14
+    },
+    {
+      "check": "heldout_forward_loaded_fourbar:crank_alpha_error_rad_s2",
+      "limit": 0.00016805216703508544,
+      "passed": true,
+      "value": 4.361027095001191e-10
+    },
+    {
+      "check": "heldout_forward_loaded_fourbar:kinetic_energy_error_j",
+      "limit": 4.3046901857927954e-11,
+      "passed": true,
+      "value": 4.996003610813204e-16
+    },
+    {
+      "check": "heldout_prescribed_loaded_fourbar_120rpm:constraint_residual_m",
+      "limit": 4e-12,
+      "passed": true,
+      "value": 4.163336342344337e-17
+    },
+    {
+      "check": "heldout_prescribed_loaded_fourbar_120rpm:driver_torque_error_nm",
+      "limit": 4.2942384622478826e-10,
+      "passed": true,
+      "value": 5.204170427930421e-17
+    },
+    {
+      "check": "heldout_prescribed_geared_yoke_300rpm:constraint_residual_m",
+      "limit": 5e-12,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "heldout_prescribed_geared_yoke_300rpm:driver_torque_error_nm",
+      "limit": 6.7293439982155935e-09,
+      "passed": true,
+      "value": 4.440892098500626e-16
+    }
+  ],
+  "limitations": [
+    "Checks the native equations of motion and inverse dynamics against independently written reduced-coordinate models of the example families only (rotor, pendulum, slider-crank, four-bar, scotch yoke, geared yoke); a new mechanism family needs its own hand-written model.",
+    "Instantaneous checks use the native states; they verify the equations, not the integrator. The PyDy trajectory check covers the unconstrained families only."
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [],
+    "status": "checks_passed"
+  },
+  "tolerances": {
+    "alpha_rel_peak": 1e-08,
+    "constraint_scaled_per_joint": 1e-11,
+    "kinetic_rel_peak": 1e-10,
+    "speed_abs": 1e-10,
+    "torque_rel_peak": 1e-08,
+    "trajectory_angle_rad": 1e-08,
+    "trajectory_rate_rad_s": 1e-07
+  }
+}

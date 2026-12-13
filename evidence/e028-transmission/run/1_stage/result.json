@@ -1,0 +1,2603 @@
+{
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "candidates": [
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "undercut_screen",
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.009000000000000001,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 57.63116178931372,
+        "factored_tangential_force_n": 158.3403156730755,
+        "failures": [
+          "undercut_screen",
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.006,
+          0.003
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.0053750000000000004,
+          0.002375
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.006500000000000001,
+          0.0035
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "driver:nominal_stress",
+        "driver:deflection",
+        "driven:nominal_stress",
+        "driven:deflection"
+      ],
+      "gear": {
+        "center_distance_m": 0.013500000000000002,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 38.420774526209144,
+        "factored_tangential_force_n": 105.56021044871699,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.009000000000000001,
+          0.0045000000000000005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.008375,
+          0.0038750000000000004
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.009500000000000001,
+          0.005000000000000001
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress",
+            "deflection"
+          ],
+          "peak_bending_nm": 0.8425112221305311,
+          "peak_deflection_m": 2.5141842302337723e-05,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 187422084.08845267,
+          "required_ball_bearing_C_n": [
+            212.29952470698228,
+            212.29952470698228
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            56.16741480870208,
+            56.16741480870208
+          ],
+          "support_reactions_n": [
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ],
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress",
+            "deflection"
+          ],
+          "peak_bending_nm": 0.8425112221305311,
+          "peak_deflection_m": 2.5141842302337723e-05,
+          "peak_torsion_nm": 0.4750209470192265,
+          "peak_von_mises_pa": 149220710.3608654,
+          "required_ball_bearing_C_n": [
+            267.48064006100367,
+            267.48064006100367
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            56.16741480870208,
+            56.16741480870208
+          ],
+          "support_reactions_n": [
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ],
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "driver:nominal_stress",
+        "driver:deflection",
+        "driven:nominal_stress",
+        "driven:deflection"
+      ],
+      "gear": {
+        "center_distance_m": 0.015,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 34.57869707358824,
+        "factored_tangential_force_n": 95.00418940384532,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.01,
+          0.005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.009375,
+          0.004375
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0105,
+          0.0055
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress",
+            "deflection"
+          ],
+          "peak_bending_nm": 0.7582600999174782,
+          "peak_deflection_m": 2.2627658072103956e-05,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 178075327.18159038,
+          "required_ball_bearing_C_n": [
+            191.0695722362841,
+            191.0695722362841
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            50.55067332783188,
+            50.55067332783188
+          ],
+          "support_reactions_n": [
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ],
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress",
+            "deflection"
+          ],
+          "peak_bending_nm": 0.7582600999174782,
+          "peak_deflection_m": 2.2627658072103956e-05,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 137297505.24817526,
+          "required_ball_bearing_C_n": [
+            240.73257605490338,
+            240.73257605490338
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            50.55067332783188,
+            50.55067332783188
+          ],
+          "support_reactions_n": [
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ],
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.018000000000000002,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 28.81558089465686,
+        "factored_tangential_force_n": 79.17015783653775,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.012,
+          0.006
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.010750000000000001,
+          0.00475
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "driver:nominal_stress"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01675,
+          0.007750000000000001
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.019000000000000003,
+          0.010000000000000002
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress"
+          ],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 1.2570921151168861e-05,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 147112122.56123725,
+          "required_ball_bearing_C_n": [
+            106.14976235349114,
+            106.14976235349114
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 1.2570921151168861e-05,
+          "peak_torsion_nm": 0.4750209470192265,
+          "peak_von_mises_pa": 93711042.04422633,
+          "required_ball_bearing_C_n": [
+            133.74032003050183,
+            133.74032003050183
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "driver:nominal_stress"
+      ],
+      "gear": {
+        "center_distance_m": 0.03,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 17.28934853679412,
+        "factored_tangential_force_n": 47.50209470192266,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.02,
+          0.01
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01875,
+          0.00875
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.021,
+          0.011
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress"
+          ],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 1.1313829036051978e-05,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 144180174.5773855,
+          "required_ball_bearing_C_n": [
+            95.53478611814205,
+            95.53478611814205
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 1.1313829036051978e-05,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 89037663.59079519,
+          "required_ball_bearing_C_n": [
+            120.36628802745169,
+            120.36628802745169
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.511122230542502,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.016125,
+          0.007125000000000001
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.019500000000000003,
+          0.0105
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "driver:nominal_stress"
+      ],
+      "gear": {
+        "center_distance_m": 0.0405,
+        "contact_ratio": 1.6111060667858843,
+        "factored_radial_force_n": 12.806924842069717,
+        "factored_tangential_force_n": 35.186736816239005,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.027,
+          0.0135
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.025125,
+          0.011625
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.0285,
+          0.015
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress"
+          ],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 8.380614100779244e-06,
+          "peak_torsion_nm": 0.9500418940384531,
+          "peak_von_mises_pa": 138364529.72503662,
+          "required_ball_bearing_C_n": [
+            70.76650823566078,
+            70.76650823566078
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 8.380614100779244e-06,
+          "peak_torsion_nm": 0.47502094701922654,
+          "peak_von_mises_pa": 79275001.62455253,
+          "required_ball_bearing_C_n": [
+            89.16021335366791,
+            89.16021335366791
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "driver:nominal_stress"
+      ],
+      "gear": {
+        "center_distance_m": 0.045,
+        "contact_ratio": 1.6351859635714616,
+        "factored_radial_force_n": 11.526232357862746,
+        "factored_tangential_force_n": 31.668063134615107,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.03,
+          0.015
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.028124999999999997,
+          0.013125
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0315,
+          0.0165
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [
+            "nominal_stress"
+          ],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 7.542552690701319e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 136985997.79257506,
+          "required_ball_bearing_C_n": [
+            63.68985741209471,
+            63.68985741209471
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.004,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 7.542552690701319e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 76843648.97484784,
+          "required_ball_bearing_C_n": [
+            80.24419201830113,
+            80.24419201830113
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [
+        "undercut_screen",
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.009000000000000001,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 57.63116178931372,
+        "factored_tangential_force_n": 158.3403156730755,
+        "failures": [
+          "undercut_screen",
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.006,
+          0.003
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.0053750000000000004,
+          0.002375
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.006500000000000001,
+          0.0035
+        ]
+      }
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.013500000000000002,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 38.420774526209144,
+        "factored_tangential_force_n": 105.56021044871699,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.009000000000000001,
+          0.0045000000000000005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.008375,
+          0.0038750000000000004
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.009500000000000001,
+          0.005000000000000001
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.8425112221305311,
+          "peak_deflection_m": 1.0298098607037534e-05,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 95960107.05328774,
+          "required_ball_bearing_C_n": [
+            212.29952470698228,
+            212.29952470698228
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            56.16741480870208,
+            56.16741480870208
+          ],
+          "support_reactions_n": [
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ],
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.8425112221305311,
+          "peak_deflection_m": 1.0298098607037534e-05,
+          "peak_torsion_nm": 0.4750209470192265,
+          "peak_von_mises_pa": 76401003.70476307,
+          "required_ball_bearing_C_n": [
+            267.48064006100367,
+            267.48064006100367
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            56.16741480870208,
+            56.16741480870208
+          ],
+          "support_reactions_n": [
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ],
+            [
+              -52.78010522435849,
+              -19.210387263104572
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.015,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 34.57869707358824,
+        "factored_tangential_force_n": 95.00418940384532,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.01,
+          0.005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.009375,
+          0.004375
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0105,
+          0.0055
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.7582600999174782,
+          "peak_deflection_m": 9.268288746333782e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 91174567.51697424,
+          "required_ball_bearing_C_n": [
+            191.0695722362841,
+            191.0695722362841
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            50.55067332783188,
+            50.55067332783188
+          ],
+          "support_reactions_n": [
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ],
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.7582600999174782,
+          "peak_deflection_m": 9.268288746333782e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 70296322.68706572,
+          "required_ball_bearing_C_n": [
+            240.73257605490338,
+            240.73257605490338
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            50.55067332783188,
+            50.55067332783188
+          ],
+          "support_reactions_n": [
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ],
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.018000000000000002,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 28.81558089465686,
+        "factored_tangential_force_n": 79.17015783653775,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.012,
+          0.006
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.010750000000000001,
+          0.00475
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01675,
+          0.007750000000000001
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.019000000000000003,
+          0.010000000000000002
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 5.149049303518767e-06,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 75321406.75135346,
+          "required_ball_bearing_C_n": [
+            106.14976235349114,
+            106.14976235349114
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 5.149049303518767e-06,
+          "peak_torsion_nm": 0.4750209470192265,
+          "peak_von_mises_pa": 47980053.52664387,
+          "required_ball_bearing_C_n": [
+            133.74032003050183,
+            133.74032003050183
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.03,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 17.28934853679412,
+        "factored_tangential_force_n": 47.50209470192266,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.02,
+          0.01
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01875,
+          0.00875
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.021,
+          0.011
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 4.634144373166891e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 73820249.38362135,
+          "required_ball_bearing_C_n": [
+            95.53478611814205,
+            95.53478611814205
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 4.634144373166891e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 45587283.75848712,
+          "required_ball_bearing_C_n": [
+            120.36628802745169,
+            120.36628802745169
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.511122230542502,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.016125,
+          0.007125000000000001
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.019500000000000003,
+          0.0105
+        ]
+      }
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.0405,
+        "contact_ratio": 1.6111060667858843,
+        "factored_radial_force_n": 12.806924842069717,
+        "factored_tangential_force_n": 35.186736816239005,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.027,
+          0.0135
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.025125,
+          0.011625
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.0285,
+          0.015
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 3.432699535679179e-06,
+          "peak_torsion_nm": 0.9500418940384531,
+          "peak_von_mises_pa": 70842639.21921875,
+          "required_ball_bearing_C_n": [
+            70.76650823566078,
+            70.76650823566078
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 3.432699535679179e-06,
+          "peak_torsion_nm": 0.47502094701922654,
+          "peak_von_mises_pa": 40588800.8317709,
+          "required_ball_bearing_C_n": [
+            89.16021335366791,
+            89.16021335366791
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.005,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.045,
+        "contact_ratio": 1.6351859635714616,
+        "factored_radial_force_n": 11.526232357862746,
+        "factored_tangential_force_n": 31.668063134615107,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.03,
+          0.015
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.028124999999999997,
+          0.013125
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0315,
+          0.0165
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 3.089429582111261e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 70136830.8697984,
+          "required_ball_bearing_C_n": [
+            63.68985741209471,
+            63.68985741209471
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 3.089429582111261e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 39343948.27512208,
+          "required_ball_bearing_C_n": [
+            80.24419201830113,
+            80.24419201830113
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [
+        "undercut_screen",
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.009000000000000001,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 57.63116178931372,
+        "factored_tangential_force_n": 158.3403156730755,
+        "failures": [
+          "undercut_screen",
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.006,
+          0.003
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.0053750000000000004,
+          0.002375
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.006500000000000001,
+          0.0035
+        ]
+      }
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.013500000000000002,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 38.420774526209144,
+        "factored_tangential_force_n": 105.56021044871699,
+        "failures": [
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.009000000000000001,
+          0.0045000000000000005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.008375,
+          0.0038750000000000004
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.009500000000000001,
+          0.005000000000000001
+        ]
+      }
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.015,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 34.57869707358824,
+        "factored_tangential_force_n": 95.00418940384532,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.01,
+          0.005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.009375,
+          0.004375
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0105,
+          0.0055
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.7582600999174782,
+          "peak_deflection_m": 4.469660853748931e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 52763059.905656405,
+          "required_ball_bearing_C_n": [
+            191.0695722362841,
+            191.0695722362841
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            50.55067332783188,
+            50.55067332783188
+          ],
+          "support_reactions_n": [
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ],
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.7582600999174782,
+          "peak_deflection_m": 4.469660853748931e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 40680742.29575563,
+          "required_ball_bearing_C_n": [
+            240.73257605490338,
+            240.73257605490338
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            50.55067332783188,
+            50.55067332783188
+          ],
+          "support_reactions_n": [
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ],
+            [
+              -47.50209470192266,
+              -17.28934853679412
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.018000000000000002,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 28.81558089465686,
+        "factored_tangential_force_n": 79.17015783653775,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.012,
+          0.006
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.010750000000000001,
+          0.00475
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01675,
+          0.007750000000000001
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.019000000000000003,
+          0.010000000000000002
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 2.4831449187494053e-06,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 43588777.05518141,
+          "required_ball_bearing_C_n": [
+            106.14976235349114,
+            106.14976235349114
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 2.4831449187494053e-06,
+          "peak_torsion_nm": 0.4750209470192265,
+          "peak_von_mises_pa": 27766234.679770768,
+          "required_ball_bearing_C_n": [
+            133.74032003050183,
+            133.74032003050183
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.03,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 17.28934853679412,
+        "factored_tangential_force_n": 47.50209470192266,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.02,
+          0.01
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01875,
+          0.00875
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.021,
+          0.011
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 2.2348304268744656e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 42720051.72663274,
+          "required_ball_bearing_C_n": [
+            95.53478611814205,
+            95.53478611814205
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 2.2348304268744656e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 26381529.952828202,
+          "required_ball_bearing_C_n": [
+            120.36628802745169,
+            120.36628802745169
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.511122230542502,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.016125,
+          0.007125000000000001
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.019500000000000003,
+          0.0105
+        ]
+      }
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.0405,
+        "contact_ratio": 1.6111060667858843,
+        "factored_radial_force_n": 12.806924842069717,
+        "factored_tangential_force_n": 35.186736816239005,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.027,
+          0.0135
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.025125,
+          0.011625
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.0285,
+          0.015
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 1.6554299458329374e-06,
+          "peak_torsion_nm": 0.9500418940384531,
+          "peak_von_mises_pa": 40996897.69630715,
+          "required_ball_bearing_C_n": [
+            70.76650823566078,
+            70.76650823566078
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 1.6554299458329374e-06,
+          "peak_torsion_nm": 0.47502094701922654,
+          "peak_von_mises_pa": 23488889.37023779,
+          "required_ball_bearing_C_n": [
+            89.16021335366791,
+            89.16021335366791
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.006,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.045,
+        "contact_ratio": 1.6351859635714616,
+        "factored_radial_force_n": 11.526232357862746,
+        "factored_tangential_force_n": 31.668063134615107,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.03,
+          0.015
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.028124999999999997,
+          0.013125
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0315,
+          0.0165
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 1.4898869512496436e-06,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 40588443.7903926,
+          "required_ball_bearing_C_n": [
+            63.68985741209471,
+            63.68985741209471
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.006,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 1.4898869512496436e-06,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 22768488.585140098,
+          "required_ball_bearing_C_n": [
+            80.24419201830113,
+            80.24419201830113
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [
+        "undercut_screen",
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.009000000000000001,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 57.63116178931372,
+        "factored_tangential_force_n": 158.3403156730755,
+        "failures": [
+          "undercut_screen",
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.006,
+          0.003
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.0053750000000000004,
+          0.002375
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.006500000000000001,
+          0.0035
+        ]
+      }
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.013500000000000002,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 38.420774526209144,
+        "factored_tangential_force_n": 105.56021044871699,
+        "failures": [
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.009000000000000001,
+          0.0045000000000000005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.008375,
+          0.0038750000000000004
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.009500000000000001,
+          0.005000000000000001
+        ]
+      }
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.015,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 34.57869707358824,
+        "factored_tangential_force_n": 95.00418940384532,
+        "failures": [
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.01,
+          0.005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.009375,
+          0.004375
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0105,
+          0.0055
+        ]
+      }
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [
+        "undercut_screen",
+        "rim"
+      ],
+      "gear": {
+        "center_distance_m": 0.018000000000000002,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 28.81558089465686,
+        "factored_tangential_force_n": 79.17015783653775,
+        "failures": [
+          "undercut_screen",
+          "rim"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.012,
+          0.006
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.010750000000000001,
+          0.00475
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01675,
+          0.007750000000000001
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.019000000000000003,
+          0.010000000000000002
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 7.856825719480538e-07,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 18389015.320154656,
+          "required_ball_bearing_C_n": [
+            106.14976235349114,
+            106.14976235349114
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.42125561106526555,
+          "peak_deflection_m": 7.856825719480538e-07,
+          "peak_torsion_nm": 0.4750209470192265,
+          "peak_von_mises_pa": 11713880.255528292,
+          "required_ball_bearing_C_n": [
+            133.74032003050183,
+            133.74032003050183
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            28.08370740435104,
+            28.08370740435104
+          ],
+          "support_reactions_n": [
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ],
+            [
+              -26.390052612179247,
+              -9.605193631552286
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.03,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 17.28934853679412,
+        "factored_tangential_force_n": 47.50209470192266,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.02,
+          0.01
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01875,
+          0.00875
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.021,
+          0.011
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 7.071143147532486e-07,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 18022521.822173186,
+          "required_ball_bearing_C_n": [
+            95.53478611814205,
+            95.53478611814205
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.3791300499587391,
+          "peak_deflection_m": 7.071143147532486e-07,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 11129707.948849399,
+          "required_ball_bearing_C_n": [
+            120.36628802745169,
+            120.36628802745169
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            25.27533666391594,
+            25.27533666391594
+          ],
+          "support_reactions_n": [
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ],
+            [
+              -23.75104735096133,
+              -8.64467426839706
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [
+        "undercut_screen"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.511122230542502,
+        "factored_radial_force_n": 19.210387263104572,
+        "factored_tangential_force_n": 52.78010522435849,
+        "failures": [
+          "undercut_screen"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.016125,
+          0.007125000000000001
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.019500000000000003,
+          0.0105
+        ]
+      }
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.0405,
+        "contact_ratio": 1.6111060667858843,
+        "factored_radial_force_n": 12.806924842069717,
+        "factored_tangential_force_n": 35.186736816239005,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.027,
+          0.0135
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.025125,
+          0.011625
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.0285,
+          0.015
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 5.237883812987027e-07,
+          "peak_torsion_nm": 0.9500418940384531,
+          "peak_von_mises_pa": 17295566.215629578,
+          "required_ball_bearing_C_n": [
+            70.76650823566078,
+            70.76650823566078
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.28083707404351044,
+          "peak_deflection_m": 5.237883812987027e-07,
+          "peak_torsion_nm": 0.47502094701922654,
+          "peak_von_mises_pa": 9909375.203069067,
+          "required_ball_bearing_C_n": [
+            89.16021335366791,
+            89.16021335366791
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            18.722471602900697,
+            18.722471602900697
+          ],
+          "support_reactions_n": [
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ],
+            [
+              -17.593368408119503,
+              -6.403462421034859
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "bore_m": 0.008,
+      "failures": [],
+      "gear": {
+        "center_distance_m": 0.045,
+        "contact_ratio": 1.6351859635714616,
+        "factored_radial_force_n": 11.526232357862746,
+        "factored_tangential_force_n": 31.668063134615107,
+        "failures": [],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.03,
+          0.015
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.028124999999999997,
+          0.013125
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0315,
+          0.0165
+        ]
+      },
+      "shafts": [
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 4.7140954316883245e-07,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 17123249.724071883,
+          "required_ball_bearing_C_n": [
+            63.68985741209471,
+            63.68985741209471
+          ],
+          "side": "driver",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        },
+        {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.008,
+          "failures": [],
+          "peak_bending_nm": 0.2527533666391594,
+          "peak_deflection_m": 4.7140954316883245e-07,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 9605456.12185598,
+          "required_ball_bearing_C_n": [
+            80.24419201830113,
+            80.24419201830113
+          ],
+          "side": "driven",
+          "support_loads_n": [
+            16.850224442610628,
+            16.850224442610628
+          ],
+          "support_reactions_n": [
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ],
+            [
+              -15.834031567307553,
+              -5.763116178931373
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "One external spur pair, common nominal bore/shaft diameter, separate uniform centered-load simply supported shafts, factored mesh force and torque only. No fit/tolerances, actual teeth, hub/key, actual bearing selection, additional mechanism loads, fatigue, critical speed or coupled inertia/layout feedback.",
+    "Finite geometry grid and ideal sampled load envelope. This is a local component compatibility screen, not validation of the full drivetrain or certification."
+  ],
+  "schema_version": 1,
+  "spec": {
+    "diameters_m": [
+      0.004,
+      0.005,
+      0.006,
+      0.008
+    ],
+    "gear": {
+      "allowable_mesh_force_n": 200.0,
+      "bore_m": 0.004,
+      "driven_teeth": [
+        12,
+        18,
+        20
+      ],
+      "max_center_distance_m": 0.05,
+      "min_contact_ratio": 1.3,
+      "min_rim_m": 0.001,
+      "modules_m": [
+        0.0005,
+        0.001,
+        0.0015
+      ],
+      "service_factor": 1.5
+    },
+    "schema_version": 1,
+    "shaft": {
+      "driven": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      },
+      "driver": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      }
+    },
+    "stage": {
+      "cases": [
+        {
+          "peak_driven_rpm": 180.0,
+          "peak_driven_torque_nm": 0.31668063134615104
+        }
+      ],
+      "ratio": -2
+    }
+  },
+  "winner": {
+    "bore_m": 0.005,
+    "failures": [],
+    "gear": {
+      "center_distance_m": 0.013500000000000002,
+      "contact_ratio": 1.6111060667858883,
+      "factored_radial_force_n": 38.420774526209144,
+      "factored_tangential_force_n": 105.56021044871699,
+      "failures": [],
+      "minimum_teeth": 18,
+      "module_m": 0.0005,
+      "pitch_radius_m": [
+        0.009000000000000001,
+        0.0045000000000000005
+      ],
+      "pressure_angle_deg": 20.0,
+      "root_clearance_m": 0.000125,
+      "root_radius_m": [
+        0.008375,
+        0.0038750000000000004
+      ],
+      "teeth": [
+        36,
+        18
+      ],
+      "tip_radius_m": [
+        0.009500000000000001,
+        0.005000000000000001
+      ]
+    },
+    "shafts": [
+      {
+        "deflection_refinement_m": 0.0,
+        "diameter_m": 0.005,
+        "failures": [],
+        "peak_bending_nm": 0.8425112221305311,
+        "peak_deflection_m": 1.0298098607037534e-05,
+        "peak_torsion_nm": 0.950041894038453,
+        "peak_von_mises_pa": 95960107.05328774,
+        "required_ball_bearing_C_n": [
+          212.29952470698228,
+          212.29952470698228
+        ],
+        "side": "driver",
+        "support_loads_n": [
+          56.16741480870208,
+          56.16741480870208
+        ],
+        "support_reactions_n": [
+          [
+            -52.78010522435849,
+            -19.210387263104572
+          ],
+          [
+            -52.78010522435849,
+            -19.210387263104572
+          ]
+        ]
+      },
+      {
+        "deflection_refinement_m": 0.0,
+        "diameter_m": 0.005,
+        "failures": [],
+        "peak_bending_nm": 0.8425112221305311,
+        "peak_deflection_m": 1.0298098607037534e-05,
+        "peak_torsion_nm": 0.4750209470192265,
+        "peak_von_mises_pa": 76401003.70476307,
+        "required_ball_bearing_C_n": [
+          267.48064006100367,
+          267.48064006100367
+        ],
+        "side": "driven",
+        "support_loads_n": [
+          56.16741480870208,
+          56.16741480870208
+        ],
+        "support_reactions_n": [
+          [
+            -52.78010522435849,
+            -19.210387263104572
+          ],
+          [
+            -52.78010522435849,
+            -19.210387263104572
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1742 @@
+{
+  "backend": {
+    "cad": {
+      "cadquery": "2.8.0",
+      "python": "3.13.18"
+    },
+    "structural": {
+      "ccx": "2.24",
+      "gmsh": "4.15.2",
+      "python": "3.12.16"
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "analysis": "cantilever_tip_force",
+        "force_n": 100.0,
+        "height_m": 0.01,
+        "id": "bar_cantilever",
+        "length_m": 0.1,
+        "section": "rect",
+        "width_m": 0.01
+      },
+      "comparisons": {
+        "midspan_bending_stress_pa": {
+          "fem": 30004289.187697787,
+          "reference": 29999999.999999996,
+          "relative_change_last_refinement": 0.0001884149902287871,
+          "relative_error": 0.00014297292325968545
+        },
+        "tip_deflection_m": {
+          "fem": -0.000190538649176396,
+          "reference": -0.00019193333333333333,
+          "relative_change_last_refinement": 0.0005459602190657977,
+          "relative_error": 0.007266503075394134
+        }
+      },
+      "id": "bar_cantilever",
+      "levels": [
+        {
+          "applied_loads": [
+            {
+              "area_m2": 9.99999999999999e-05,
+              "centroid_yz_m": [
+                -6.824240053562486e-20,
+                -2.972680326362446e-20
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 1.6666666666666663e-09,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.41414785385131836,
+          "constraint_reaction_n": [
+            1.748433e-10,
+            100.0,
+            7.585466e-11
+          ],
+          "divisions": 3,
+          "files": [
+            "fem/bar_cantilever/div3/ccx_stdout.txt",
+            "fem/bar_cantilever/div3/job.12d",
+            "fem/bar_cantilever/div3/job.cvg",
+            "fem/bar_cantilever/div3/job.dat",
+            "fem/bar_cantilever/div3/job.frd",
+            "fem/bar_cantilever/div3/job.inp",
+            "fem/bar_cantilever/div3/job.sta",
+            "fem/bar_cantilever/div3/mesh.msh",
+            "fem/bar_cantilever/div3/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            3.469446951953614e-18,
+            0.0,
+            -10.000000000000004
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -100.00000000000001,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0033333333333333335,
+            "nodes": 3520,
+            "tets": 1823
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 476969.60386488173,
+            "midspan_bending_stress_pa": 29990797.86420103,
+            "midspan_surface_shear_pa": 642.300303012909,
+            "midspan_top_von_mises_pa": 29990797.884834845,
+            "shear_fit_rms_pa": 60708.85667657611,
+            "tip_deflection_m": -0.0001903183692379189,
+            "tip_twist_rad": -1.6773109061728653e-08
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 0.808646232999763,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 9.999999999999994e-05,
+              "centroid_yz_m": [
+                -4.652890945610784e-21,
+                2.181688865608612e-19
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 1.666666666666665e-09,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.869042158126831,
+          "constraint_reaction_n": [
+            2.817764e-10,
+            100.0,
+            -1.917493e-10
+          ],
+          "divisions": 4,
+          "files": [
+            "fem/bar_cantilever/div4/ccx_stdout.txt",
+            "fem/bar_cantilever/div4/job.12d",
+            "fem/bar_cantilever/div4/job.cvg",
+            "fem/bar_cantilever/div4/job.dat",
+            "fem/bar_cantilever/div4/job.frd",
+            "fem/bar_cantilever/div4/job.inp",
+            "fem/bar_cantilever/div4/job.sta",
+            "fem/bar_cantilever/div4/mesh.msh",
+            "fem/bar_cantilever/div4/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            4.7704895589362195e-18,
+            0.0,
+            -9.999999999999993
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -99.99999999999996,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0025,
+            "nodes": 6613,
+            "tets": 3584
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 366429.13682278397,
+            "midspan_bending_stress_pa": 29998636.737990923,
+            "midspan_surface_shear_pa": -2383.55353237573,
+            "midspan_top_von_mises_pa": 29998637.022070203,
+            "shear_fit_rms_pa": 53463.95802861928,
+            "tip_deflection_m": -0.00019043386121168332,
+            "tip_twist_rad": -2.4256443242494155e-08
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 1.2138549090000197,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 9.999999999999984e-05,
+              "centroid_yz_m": [
+                1.7293244681186761e-19,
+                1.0805046751473941e-19
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 1.6666666666666655e-09,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 3.951415538787842,
+          "constraint_reaction_n": [
+            -1.933493e-10,
+            100.0,
+            -6.318695e-10
+          ],
+          "divisions": 6,
+          "files": [
+            "fem/bar_cantilever/div6/ccx_stdout.txt",
+            "fem/bar_cantilever/div6/job.12d",
+            "fem/bar_cantilever/div6/job.cvg",
+            "fem/bar_cantilever/div6/job.dat",
+            "fem/bar_cantilever/div6/job.frd",
+            "fem/bar_cantilever/div6/job.inp",
+            "fem/bar_cantilever/div6/job.sta",
+            "fem/bar_cantilever/div6/mesh.msh",
+            "fem/bar_cantilever/div6/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            6.179952383167375e-18,
+            0.0,
+            -9.999999999999998
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -100.00000000000007,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0016666666666666668,
+            "nodes": 18579,
+            "tets": 11225
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 238359.67482418253,
+            "midspan_bending_stress_pa": 30004289.187697787,
+            "midspan_surface_shear_pa": 2152.7146888671864,
+            "midspan_top_von_mises_pa": 30004289.419373687,
+            "shear_fit_rms_pa": 50987.35356558653,
+            "tip_deflection_m": -0.000190538649176396,
+            "tip_twist_rad": -1.159912977453837e-08
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 4.680966723999973,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        }
+      ],
+      "native_beam_fem_max_deflection_m": 0.00019047619047695045,
+      "reference": {
+        "midspan_bending_stress_pa": 29999999.999999996,
+        "tip_deflection_euler_bernoulli_m": -0.00019047619047619048,
+        "tip_deflection_m": -0.00019193333333333333
+      }
+    },
+    {
+      "case": {
+        "analysis": "simply_supported_uniform",
+        "force_n": 1000.0,
+        "height_m": 0.01,
+        "id": "bar_simply_supported",
+        "length_m": 0.1,
+        "section": "rect",
+        "width_m": 0.01
+      },
+      "comparisons": {
+        "midspan_bending_stress_pa": {
+          "fem": -75046677.10779464,
+          "reference": -74999999.99999999,
+          "relative_change_last_refinement": 4.184127577006818e-05,
+          "relative_error": 0.0006223614372620982
+        },
+        "midspan_deflection_m": {
+          "fem": -7.598805616438356e-05,
+          "reference": -7.622619047619047e-05,
+          "relative_change_last_refinement": 0.00021543617182860015,
+          "relative_error": 0.0031240484447572
+        }
+      },
+      "id": "bar_simply_supported",
+      "levels": [
+        {
+          "applied_loads": [
+            {
+              "area_m2": 0.0009999999999999994,
+              "centroid_yz_m": [
+                0.005000000000000012,
+                2.2521155399492597e-18
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 8.333333333333272e-09,
+              "region": {
+                "plane": "y",
+                "value_m": 0.005
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.37372851371765137,
+          "constraint_reaction_n": [
+            5.280315e-10,
+            991.2193,
+            2.561575e-10
+          ],
+          "divisions": 3,
+          "files": [
+            "fem/bar_simply_supported/div3/ccx_stdout.txt",
+            "fem/bar_simply_supported/div3/job.12d",
+            "fem/bar_simply_supported/div3/job.cvg",
+            "fem/bar_simply_supported/div3/job.dat",
+            "fem/bar_simply_supported/div3/job.frd",
+            "fem/bar_simply_supported/div3/job.inp",
+            "fem/bar_simply_supported/div3/job.sta",
+            "fem/bar_simply_supported/div3/mesh.msh",
+            "fem/bar_simply_supported/div3/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            1.6494103748739768e-15,
+            0.0,
+            -49.99999999999995
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            -8.780718139982056,
+            0.0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -999.9999999999997,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0033333333333333335,
+            "nodes": 3520,
+            "tets": 1823
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 120716.87423423883,
+            "midspan_bending_stress_pa": -75043930.34829906,
+            "midspan_deflection_m": -7.594624736842106e-05
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 0.6582919200000106,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 0.0010000000000000026,
+              "centroid_yz_m": [
+                0.004999999999999988,
+                2.284362659141749e-18
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 8.333333333333342e-09,
+              "region": {
+                "plane": "y",
+                "value_m": 0.005
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.8424112796783447,
+          "constraint_reaction_n": [
+            5.472254e-11,
+            993.4392,
+            1.647527e-10
+          ],
+          "divisions": 4,
+          "files": [
+            "fem/bar_simply_supported/div4/ccx_stdout.txt",
+            "fem/bar_simply_supported/div4/job.12d",
+            "fem/bar_simply_supported/div4/job.cvg",
+            "fem/bar_simply_supported/div4/job.dat",
+            "fem/bar_simply_supported/div4/job.frd",
+            "fem/bar_simply_supported/div4/job.inp",
+            "fem/bar_simply_supported/div4/job.sta",
+            "fem/bar_simply_supported/div4/mesh.msh",
+            "fem/bar_simply_supported/div4/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            5.09854541940781e-16,
+            0.0,
+            -49.99999999999975
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            -6.560831027270479,
+            0.0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -999.9999999999965,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0025,
+            "nodes": 6613,
+            "tets": 3584
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 115073.5654014531,
+            "midspan_bending_stress_pa": -75043539.01211189,
+            "midspan_deflection_m": -7.597163428571429e-05
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 1.246352492999904,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 0.001,
+              "centroid_yz_m": [
+                0.005000000000000005,
+                1.7057498206609122e-18
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 8.333333333333317e-09,
+              "region": {
+                "plane": "y",
+                "value_m": 0.005
+              }
+            }
+          ],
+          "ccx_wall_time_s": 3.9547104835510254,
+          "constraint_reaction_n": [
+            4.86001e-10,
+            995.424,
+            4.537177e-10
+          ],
+          "divisions": 6,
+          "files": [
+            "fem/bar_simply_supported/div6/ccx_stdout.txt",
+            "fem/bar_simply_supported/div6/job.12d",
+            "fem/bar_simply_supported/div6/job.cvg",
+            "fem/bar_simply_supported/div6/job.dat",
+            "fem/bar_simply_supported/div6/job.frd",
+            "fem/bar_simply_supported/div6/job.inp",
+            "fem/bar_simply_supported/div6/job.sta",
+            "fem/bar_simply_supported/div6/mesh.msh",
+            "fem/bar_simply_supported/div6/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            4.488596994089988e-16,
+            0.0,
+            -49.99999999999994
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            -4.576008328919817,
+            0.0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -999.9999999999992,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0016666666666666668,
+            "nodes": 18579,
+            "tets": 11225
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 108061.76587238075,
+            "midspan_bending_stress_pa": -75046677.10779464,
+            "midspan_deflection_m": -7.598805616438356e-05
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 4.833793397000136,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        }
+      ],
+      "native_beam_fem_max_deflection_m": 7.440476190487913e-05,
+      "reference": {
+        "midspan_bending_stress_pa": -74999999.99999999,
+        "midspan_deflection_euler_bernoulli_m": -7.44047619047619e-05,
+        "midspan_deflection_m": -7.622619047619047e-05
+      }
+    },
+    {
+      "case": {
+        "analysis": "cantilever_tip_force",
+        "diameter_m": 0.01,
+        "force_n": 100.0,
+        "id": "shaft_bending",
+        "length_m": 0.1,
+        "section": "circle"
+      },
+      "comparisons": {
+        "midspan_bending_stress_pa": {
+          "fem": 50973796.70021534,
+          "reference": 50929581.789406516,
+          "relative_change_last_refinement": 0.001693677432534019,
+          "relative_error": 0.0008681577436008088
+        },
+        "tip_deflection_m": {
+          "fem": -0.00032298151368177384,
+          "reference": -0.0003251409173920524,
+          "relative_change_last_refinement": 0.0005288997670211179,
+          "relative_error": 0.006641439433704814
+        }
+      },
+      "id": "shaft_bending",
+      "levels": [
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.851461261279605e-05,
+              "centroid_yz_m": [
+                1.7383362985478925e-19,
+                -5.66276218466359e-20
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 9.81118118958448e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.17497920989990234,
+          "constraint_reaction_n": [
+            -2.17713e-10,
+            100.0,
+            -7.060654e-10
+          ],
+          "divisions": 3,
+          "files": [
+            "fem/shaft_bending/div3/ccx_stdout.txt",
+            "fem/shaft_bending/div3/job.12d",
+            "fem/shaft_bending/div3/job.cvg",
+            "fem/shaft_bending/div3/job.dat",
+            "fem/shaft_bending/div3/job.frd",
+            "fem/shaft_bending/div3/job.inp",
+            "fem/shaft_bending/div3/job.sta",
+            "fem/shaft_bending/div3/mesh.msh",
+            "fem/shaft_bending/div3/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            6.938893903907228e-18,
+            0.0,
+            -9.999999999999998
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -99.99999999999997,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0033333333333333335,
+            "nodes": 2163,
+            "tets": 1008
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 835732.5809810258,
+            "midspan_bending_stress_pa": 51337954.1796044,
+            "midspan_surface_shear_pa": -38694.54837822336,
+            "midspan_top_von_mises_pa": 51337997.92698761,
+            "shear_fit_rms_pa": 413211.9967995422,
+            "tip_deflection_m": -0.0003226496157408569,
+            "tip_twist_rad": 9.10826599131888e-09
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 0.3857729260002998,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.853094937223742e-05,
+              "centroid_yz_m": [
+                -1.0928174081480803e-19,
+                -3.477595155748334e-19
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 9.81526124581396e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.7021358013153076,
+          "constraint_reaction_n": [
+            -6.022454e-10,
+            100.0,
+            7.262568e-10
+          ],
+          "divisions": 4,
+          "files": [
+            "fem/shaft_bending/div4/ccx_stdout.txt",
+            "fem/shaft_bending/div4/job.12d",
+            "fem/shaft_bending/div4/job.cvg",
+            "fem/shaft_bending/div4/job.dat",
+            "fem/shaft_bending/div4/job.frd",
+            "fem/shaft_bending/div4/job.inp",
+            "fem/shaft_bending/div4/job.sta",
+            "fem/shaft_bending/div4/mesh.msh",
+            "fem/shaft_bending/div4/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            -9.9272261418204e-18,
+            0.0,
+            -10.000000000000018
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -100.0000000000001,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.004999989723134917
+              ]
+            ],
+            "mesh_size_m": 0.0025,
+            "nodes": 5131,
+            "tets": 2791
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 525775.7946204843,
+            "midspan_bending_stress_pa": 51060054.98354045,
+            "midspan_surface_shear_pa": 2192.6040746696644,
+            "midspan_top_von_mises_pa": 51060055.12477158,
+            "shear_fit_rms_pa": 414386.51231205225,
+            "tip_deflection_m": -0.00032280954672631615,
+            "tip_twist_rad": 1.2578034035792078e-07
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 1.016860053000073,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.853786586576068e-05,
+              "centroid_yz_m": [
+                2.4355833271537923e-20,
+                4.212900890211965e-20
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 9.8169895123145e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 2.7409982681274414,
+          "constraint_reaction_n": [
+            -6.694982e-10,
+            100.0,
+            -1.593139e-10
+          ],
+          "divisions": 6,
+          "files": [
+            "fem/shaft_bending/div6/ccx_stdout.txt",
+            "fem/shaft_bending/div6/job.12d",
+            "fem/shaft_bending/div6/job.cvg",
+            "fem/shaft_bending/div6/job.dat",
+            "fem/shaft_bending/div6/job.frd",
+            "fem/shaft_bending/div6/job.inp",
+            "fem/shaft_bending/div6/job.sta",
+            "fem/shaft_bending/div6/mesh.msh",
+            "fem/shaft_bending/div6/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            1.6046192152785466e-17,
+            0.0,
+            -9.999999999999988
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -99.99999999999991,
+            0.0
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0016666666666666668,
+            "nodes": 14407,
+            "tets": 8653
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 340897.21429709817,
+            "midspan_bending_stress_pa": 50973796.70021534,
+            "midspan_surface_shear_pa": -17251.80250586715,
+            "midspan_top_von_mises_pa": 50973805.458381794,
+            "shear_fit_rms_pa": 388735.44739101495,
+            "tip_deflection_m": -0.00032298151368177384,
+            "tip_twist_rad": 7.237147660437468e-08
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 3.4168680129996574,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        }
+      ],
+      "reference": {
+        "midspan_bending_stress_pa": 50929581.789406516,
+        "tip_deflection_euler_bernoulli_m": -0.0003233624240597239,
+        "tip_deflection_m": -0.0003251409173920524
+      }
+    },
+    {
+      "case": {
+        "analysis": "cantilever_torque",
+        "diameter_m": 0.01,
+        "id": "shaft_torsion",
+        "length_m": 0.1,
+        "section": "circle",
+        "torque_nm": 10.0
+      },
+      "comparisons": {
+        "midspan_surface_shear_pa": {
+          "fem": 50978603.5050296,
+          "reference": 50929581.789406516,
+          "relative_change_last_refinement": 0.0012549700074428085,
+          "relative_error": 0.0009625391354239899
+        },
+        "tip_twist_rad": {
+          "fem": 0.0126112947287732,
+          "reference": 0.012611134538329231,
+          "relative_change_last_refinement": 2.9784165060992e-05,
+          "relative_error": 1.2702302356842074e-05
+        }
+      },
+      "id": "shaft_torsion",
+      "levels": [
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.851461261279605e-05,
+              "centroid_yz_m": [
+                1.7383362985478925e-19,
+                -5.66276218466359e-20
+              ],
+              "kind": "torque_x",
+              "polar_moment_m4": 9.81118118958448e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.19002914428710938,
+          "constraint_reaction_n": [
+            8.329684e-11,
+            -2.930314e-10,
+            2.329221e-10
+          ],
+          "divisions": 3,
+          "files": [
+            "fem/shaft_torsion/div3/ccx_stdout.txt",
+            "fem/shaft_torsion/div3/job.12d",
+            "fem/shaft_torsion/div3/job.cvg",
+            "fem/shaft_torsion/div3/job.dat",
+            "fem/shaft_torsion/div3/job.frd",
+            "fem/shaft_torsion/div3/job.inp",
+            "fem/shaft_torsion/div3/job.sta",
+            "fem/shaft_torsion/div3/mesh.msh",
+            "fem/shaft_torsion/div3/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            10.0,
+            -1.9262369477246466e-14,
+            8.215650382226158e-15
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            1.163513729807164e-13,
+            1.5631940186722204e-13
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0033333333333333335,
+            "nodes": 2163,
+            "tets": 1008
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 204763.2265620313,
+            "midspan_bending_stress_pa": 18609.446260429406,
+            "midspan_surface_shear_pa": 51285175.4192678,
+            "midspan_top_von_mises_pa": 88828531.45058012,
+            "shear_fit_rms_pa": 404656.7636098495,
+            "tip_deflection_m": -7.377146968176488e-09,
+            "tip_twist_rad": 0.01261311501212871
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 0.42451676600012433,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.853094937223742e-05,
+              "centroid_yz_m": [
+                -1.0928174081480803e-19,
+                -3.477595155748334e-19
+              ],
+              "kind": "torque_x",
+              "polar_moment_m4": 9.81526124581396e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.6978456974029541,
+          "constraint_reaction_n": [
+            3.803591e-11,
+            5.03248e-11,
+            7.906396e-10
+          ],
+          "divisions": 4,
+          "files": [
+            "fem/shaft_torsion/div4/ccx_stdout.txt",
+            "fem/shaft_torsion/div4/job.12d",
+            "fem/shaft_torsion/div4/job.cvg",
+            "fem/shaft_torsion/div4/job.dat",
+            "fem/shaft_torsion/div4/job.frd",
+            "fem/shaft_torsion/div4/job.inp",
+            "fem/shaft_torsion/div4/job.sta",
+            "fem/shaft_torsion/div4/mesh.msh",
+            "fem/shaft_torsion/div4/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            10.0,
+            7.16093850883226e-15,
+            -3.622102617839573e-14
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -4.54081217071689e-14,
+            1.7363888105137448e-13
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.004999989723134917
+              ]
+            ],
+            "mesh_size_m": 0.0025,
+            "nodes": 5131,
+            "tets": 2791
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 81291.59252695675,
+            "midspan_bending_stress_pa": 13397.275489892407,
+            "midspan_surface_shear_pa": 51042518.60266691,
+            "midspan_top_von_mises_pa": 88408236.581202,
+            "shear_fit_rms_pa": 201865.84376064703,
+            "tip_deflection_m": -1.374858828675154e-09,
+            "tip_twist_rad": 0.012611670340885896
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 1.0236451089999719,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.853786586576068e-05,
+              "centroid_yz_m": [
+                2.4355833271537923e-20,
+                4.212900890211965e-20
+              ],
+              "kind": "torque_x",
+              "polar_moment_m4": 9.8169895123145e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 2.686479330062866,
+          "constraint_reaction_n": [
+            -5.390932e-11,
+            -2.870344e-10,
+            1.858673e-10
+          ],
+          "divisions": 6,
+          "files": [
+            "fem/shaft_torsion/div6/ccx_stdout.txt",
+            "fem/shaft_torsion/div6/job.12d",
+            "fem/shaft_torsion/div6/job.cvg",
+            "fem/shaft_torsion/div6/job.dat",
+            "fem/shaft_torsion/div6/job.frd",
+            "fem/shaft_torsion/div6/job.inp",
+            "fem/shaft_torsion/div6/job.sta",
+            "fem/shaft_torsion/div6/mesh.msh",
+            "fem/shaft_torsion/div6/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            10.000000000000002,
+            8.881784197001252e-16,
+            -1.9317880628477724e-14
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -2.3447910280083306e-13,
+            -1.474376176702208e-13
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0016666666666666668,
+            "nodes": 14407,
+            "tets": 8653
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 33518.849904385694,
+            "midspan_bending_stress_pa": 841.0438768553663,
+            "midspan_surface_shear_pa": 50978603.5050296,
+            "midspan_top_von_mises_pa": 88297531.37362562,
+            "shear_fit_rms_pa": 72705.94831483284,
+            "tip_deflection_m": -4.967051239906928e-11,
+            "tip_twist_rad": 0.0126112947287732
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 3.3759567049996804,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        }
+      ],
+      "reference": {
+        "midspan_surface_shear_pa": 50929581.789406516,
+        "tip_twist_rad": 0.012611134538329231
+      }
+    },
+    {
+      "case": {
+        "analysis": "cantilever_force_and_torque",
+        "diameter_m": 0.01,
+        "force_n": 100.0,
+        "id": "shaft_combined",
+        "length_m": 0.1,
+        "section": "circle",
+        "torque_nm": 10.0
+      },
+      "comparisons": {
+        "midspan_bending_stress_pa": {
+          "fem": 50974644.4046154,
+          "reference": 50929581.789406516,
+          "relative_change_last_refinement": 0.001939909167596284,
+          "relative_error": 0.0008848023805736356
+        },
+        "midspan_surface_shear_pa": {
+          "fem": 50961355.87862112,
+          "reference": 50929581.789406516,
+          "relative_change_last_refinement": 0.0016368177047050647,
+          "relative_error": 0.0006238827828193499
+        },
+        "midspan_top_von_mises_pa": {
+          "fem": 101929356.6698986,
+          "reference": 101859163.57881303,
+          "relative_change_last_refinement": 0.0017126139436288584,
+          "relative_error": 0.000689119060272437
+        },
+        "tip_deflection_m": {
+          "fem": -0.0003229815789186176,
+          "reference": -0.0003251409173920524,
+          "relative_change_last_refinement": 0.0005247608488376597,
+          "relative_error": 0.00664123879195144
+        },
+        "tip_twist_rad": {
+          "fem": 0.012611369163646705,
+          "reference": 0.012611134538329231,
+          "relative_change_last_refinement": 3.419196986044621e-05,
+          "relative_error": 1.8604616163601027e-05
+        }
+      },
+      "id": "shaft_combined",
+      "levels": [
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.851461261279605e-05,
+              "centroid_yz_m": [
+                1.7383362985478925e-19,
+                -5.66276218466359e-20
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 9.81118118958448e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            },
+            {
+              "area_m2": 7.851461261279605e-05,
+              "centroid_yz_m": [
+                1.7383362985478925e-19,
+                -5.66276218466359e-20
+              ],
+              "kind": "torque_x",
+              "polar_moment_m4": 9.81118118958448e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.18797087669372559,
+          "constraint_reaction_n": [
+            -1.346097e-10,
+            100.0,
+            -4.734808e-10
+          ],
+          "divisions": 3,
+          "files": [
+            "fem/shaft_combined/div3/ccx_stdout.txt",
+            "fem/shaft_combined/div3/job.12d",
+            "fem/shaft_combined/div3/job.cvg",
+            "fem/shaft_combined/div3/job.dat",
+            "fem/shaft_combined/div3/job.frd",
+            "fem/shaft_combined/div3/job.inp",
+            "fem/shaft_combined/div3/job.sta",
+            "fem/shaft_combined/div3/mesh.msh",
+            "fem/shaft_combined/div3/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            9.999999999999998,
+            -1.9262369477246466e-14,
+            -9.999999999999966
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -100.00000000000016,
+            1.5631940186722204e-13
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0033333333333333335,
+            "nodes": 2163,
+            "tets": 1008
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 865417.6347433716,
+            "midspan_bending_stress_pa": 51356568.303187825,
+            "midspan_surface_shear_pa": 51246471.404398054,
+            "midspan_top_von_mises_pa": 102548035.5837466,
+            "shear_fit_rms_pa": 583660.7086302523,
+            "tip_deflection_m": -0.00032265708603545937,
+            "tip_twist_rad": 0.012613137572657543
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 0.4004290590000892,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.853094937223742e-05,
+              "centroid_yz_m": [
+                -1.0928174081480803e-19,
+                -3.477595155748334e-19
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 9.81526124581396e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            },
+            {
+              "area_m2": 7.853094937223742e-05,
+              "centroid_yz_m": [
+                -1.0928174081480803e-19,
+                -3.477595155748334e-19
+              ],
+              "kind": "torque_x",
+              "polar_moment_m4": 9.81526124581396e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 0.6377613544464111,
+          "constraint_reaction_n": [
+            -5.620668e-10,
+            100.0,
+            1.519305e-09
+          ],
+          "divisions": 4,
+          "files": [
+            "fem/shaft_combined/div4/ccx_stdout.txt",
+            "fem/shaft_combined/div4/job.12d",
+            "fem/shaft_combined/div4/job.cvg",
+            "fem/shaft_combined/div4/job.dat",
+            "fem/shaft_combined/div4/job.frd",
+            "fem/shaft_combined/div4/job.inp",
+            "fem/shaft_combined/div4/job.sta",
+            "fem/shaft_combined/div4/mesh.msh",
+            "fem/shaft_combined/div4/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            10.0,
+            7.16093850883226e-15,
+            -10.000000000000009
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -100.0000000000006,
+            1.7363888105137448e-13
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.004999989723134917
+              ]
+            ],
+            "mesh_size_m": 0.0025,
+            "nodes": 5131,
+            "tets": 2791
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 535497.4546154285,
+            "midspan_bending_stress_pa": 51073443.16723052,
+            "midspan_surface_shear_pa": 51044718.31978724,
+            "midspan_top_von_mises_pa": 102103802.09373005,
+            "shear_fit_rms_pa": 456103.93224710523,
+            "tip_deflection_m": -0.0003228109576948151,
+            "tip_twist_rad": 0.012611800363178745
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 0.9671860829998877,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        },
+        {
+          "applied_loads": [
+            {
+              "area_m2": 7.853786586576068e-05,
+              "centroid_yz_m": [
+                2.4355833271537923e-20,
+                4.212900890211965e-20
+              ],
+              "kind": "uniform_force",
+              "polar_moment_m4": 9.8169895123145e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            },
+            {
+              "area_m2": 7.853786586576068e-05,
+              "centroid_yz_m": [
+                2.4355833271537923e-20,
+                4.212900890211965e-20
+              ],
+              "kind": "torque_x",
+              "polar_moment_m4": 9.8169895123145e-10,
+              "region": {
+                "plane": "x",
+                "value_m": 0.1
+              }
+            }
+          ],
+          "ccx_wall_time_s": 2.763093948364258,
+          "constraint_reaction_n": [
+            -7.232117e-10,
+            100.0,
+            2.64091e-11
+          ],
+          "divisions": 6,
+          "files": [
+            "fem/shaft_combined/div6/ccx_stdout.txt",
+            "fem/shaft_combined/div6/job.12d",
+            "fem/shaft_combined/div6/job.cvg",
+            "fem/shaft_combined/div6/job.dat",
+            "fem/shaft_combined/div6/job.frd",
+            "fem/shaft_combined/div6/job.inp",
+            "fem/shaft_combined/div6/job.sta",
+            "fem/shaft_combined/div6/mesh.msh",
+            "fem/shaft_combined/div6/spooles.out"
+          ],
+          "load_moment_origin_nm": [
+            9.999999999999991,
+            8.881784197001252e-16,
+            -9.999999999999996
+          ],
+          "load_on_constrained_dofs_n": [
+            0,
+            0,
+            0
+          ],
+          "load_resultant_n": [
+            0.0,
+            -99.99999999999997,
+            -1.474376176702208e-13
+          ],
+          "mesh": {
+            "bbox_m": [
+              [
+                0.0,
+                -0.005,
+                -0.005
+              ],
+              [
+                0.1,
+                0.005,
+                0.005
+              ]
+            ],
+            "mesh_size_m": 0.0016666666666666668,
+            "nodes": 14407,
+            "tets": 8653
+          },
+          "quantities": {
+            "bending_fit_rms_pa": 341989.099827557,
+            "midspan_bending_stress_pa": 50974644.4046154,
+            "midspan_surface_shear_pa": 50961355.87862112,
+            "midspan_top_von_mises_pa": 101929356.6698986,
+            "shear_fit_rms_pa": 400484.43257280317,
+            "tip_deflection_m": -0.0003229815789186176,
+            "tip_twist_rad": 0.012611369163646705
+          },
+          "status": "solved",
+          "worker_run": {
+            "exit_code": 0,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "executed",
+            "stderr": "",
+            "timeout_s": 1800,
+            "wall_time_s": 3.382602422000218,
+            "worker": "fem_solid.py",
+            "worker_sha256": "5a8efcc926f9f3cc30bd3f1e278450cdc884ea75c910dd792368037619fba404"
+          }
+        }
+      ],
+      "reference": {
+        "midspan_bending_stress_pa": 50929581.789406516,
+        "midspan_surface_shear_pa": 50929581.789406516,
+        "midspan_top_von_mises_pa": 101859163.57881303,
+        "tip_deflection_euler_bernoulli_m": -0.0003233624240597239,
+        "tip_deflection_m": -0.0003251409173920524,
+        "tip_twist_rad": 0.012611134538329231
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "bar_cantilever:equilibrium_rel",
+      "limit": 1e-06,
+      "passed": true,
+      "value": 6.318694999999995e-12
+    },
+    {
+      "check": "bar_cantilever:tip_deflection_m:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.007266503075394134
+    },
+    {
+      "check": "bar_cantilever:tip_deflection_m:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0005459602190657977
+    },
+    {
+      "check": "bar_cantilever:midspan_bending_stress_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.00014297292325968545
+    },
+    {
+      "check": "bar_cantilever:midspan_bending_stress_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0001884149902287871
+    },
+    {
+      "check": "bar_simply_supported:equilibrium_rel",
+      "limit": 1e-06,
+      "passed": true,
+      "value": 8.328920557687532e-09
+    },
+    {
+      "check": "bar_simply_supported:midspan_deflection_m:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0031240484447572
+    },
+    {
+      "check": "bar_simply_supported:midspan_deflection_m:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.00021543617182860015
+    },
+    {
+      "check": "bar_simply_supported:midspan_bending_stress_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0006223614372620982
+    },
+    {
+      "check": "bar_simply_supported:midspan_bending_stress_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 4.184127577006818e-05
+    },
+    {
+      "check": "shaft_bending:equilibrium_rel",
+      "limit": 1e-06,
+      "passed": true,
+      "value": 6.694982000000005e-12
+    },
+    {
+      "check": "shaft_bending:tip_deflection_m:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.006641439433704814
+    },
+    {
+      "check": "shaft_bending:tip_deflection_m:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0005288997670211179
+    },
+    {
+      "check": "shaft_bending:midspan_bending_stress_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0008681577436008088
+    },
+    {
+      "check": "shaft_bending:midspan_bending_stress_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.001693677432534019
+    },
+    {
+      "check": "shaft_torsion:tip_twist_rad:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 1.2702302356842074e-05
+    },
+    {
+      "check": "shaft_torsion:tip_twist_rad:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 2.9784165060992e-05
+    },
+    {
+      "check": "shaft_torsion:midspan_surface_shear_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0009625391354239899
+    },
+    {
+      "check": "shaft_torsion:midspan_surface_shear_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0012549700074428085
+    },
+    {
+      "check": "shaft_combined:equilibrium_rel",
+      "limit": 1e-06,
+      "passed": true,
+      "value": 7.232117000000001e-12
+    },
+    {
+      "check": "shaft_combined:tip_deflection_m:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.00664123879195144
+    },
+    {
+      "check": "shaft_combined:tip_deflection_m:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0005247608488376597
+    },
+    {
+      "check": "shaft_combined:midspan_bending_stress_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0008848023805736356
+    },
+    {
+      "check": "shaft_combined:midspan_bending_stress_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.001939909167596284
+    },
+    {
+      "check": "shaft_combined:tip_twist_rad:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 1.8604616163601027e-05
+    },
+    {
+      "check": "shaft_combined:tip_twist_rad:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 3.419196986044621e-05
+    },
+    {
+      "check": "shaft_combined:midspan_surface_shear_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.0006238827828193499
+    },
+    {
+      "check": "shaft_combined:midspan_surface_shear_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0016368177047050647
+    },
+    {
+      "check": "shaft_combined:midspan_top_von_mises_pa:error_rel",
+      "limit": 0.02,
+      "passed": true,
+      "value": 0.000689119060272437
+    },
+    {
+      "check": "shaft_combined:midspan_top_von_mises_pa:convergence_rel",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0017126139436288584
+    }
+  ],
+  "limitations": [
+    "Linear elastic, small strain, isotropic material with assumed constants; quadratic tetrahedra; clamped faces restrain Poisson contraction, so the 3D clamp is slightly stiffer than the beam models.",
+    "Closed forms are Euler-Bernoulli/Timoshenko beam and Saint-Venant circular torsion; stresses are compared at mid-span away from load and support regions only. No contact, fatigue, stress concentration at real fillets or keyways, plasticity or buckling."
+  ],
+  "material": {
+    "poisson": 0.3,
+    "young_pa": 210000000000.0
+  },
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [],
+    "status": "checks_passed"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "artifacts_sha256": {
+    "cad/fixed60.step": "7db67671889427ff2b935cef608036cdd5ee8e30aec3d214f19ea84ebde805ea",
+    "cad/orbit.step": "9ca67f03103abe424405f09d0e2fbd57856bba88f8678afb8dc1e32b76b698fd",
+    "inputs/2_gears/driven_z18.step": "dd62703fe5ae2ed28e9eadd249ae5c8ab9e0340a4039d2427ad94275888ae666",
+    "inputs/2_gears/driver_z36.step": "53fd4352aa794dcf905f5a69b9808957920623009e2dd2fec37810eec0cd46ca",
+    "inputs/2_gears/request.json": "b8f3941aeab40cebc18ce3e6ef9b8ca4b75ec82f6161a63cf9e90bbd431d003b",
+    "inputs/2_gears/result.json": "387304d75ebf38f2ec80921fe8432809c4aa93e2279caa1f667de5fcd71ab73b",
+    "request.json": "e045ebcb5c38cf97a058d5c7560d855ddef12dfa72a17d33550b979f33ddbbb6",
+    "result.json": "934a53c7acc71fce9901f1af0d42c23fe744b1c3c486406ad01404b892731ca7"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "numpy": "2.3.5",
+    "python": "3.13.18",
+    "python-fcl": "0.7.0.11"
+  },
+  "limitations": [
+    "Rigid bodies on fixed parallel axes with an exact angle ratio; no shaft deflection, bearing play, tooth deflection or manufacturing error.",
+    "Certified for the tessellated solids plus the deflection OpenCASCADE reports for its own triangulation; that deflection is an estimate from the mesher, not a proven bound.",
+    "Gear solids are the E018 CQ Gears STEP files; the gap formula is the E018 one."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "8ab2fb51531f66a4dc3487ca8599b53f748bc9ff7309b3fe99c9c8da3a7c3d81",
+    "collision.py": "fd9ba689b50ffa35d90e862fdbd7749cdf2e9dcfecd2f99a5ffb47446c6b7be3",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "workers/fcl_sweep.py": "87a37bdf039fd0743e606f45e81726d60edd5b4ae2e91131967ba803c017856f"
+  },
+  "status": "checks_passed",
+  "task": "collision_sweep"
+}

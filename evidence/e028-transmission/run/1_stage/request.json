@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "diameters_m": [
+      0.004,
+      0.005,
+      0.006,
+      0.008
+    ],
+    "gear": {
+      "allowable_mesh_force_n": 200.0,
+      "bore_m": 0.004,
+      "driven_teeth": [
+        12,
+        18,
+        20
+      ],
+      "max_center_distance_m": 0.05,
+      "min_contact_ratio": 1.3,
+      "min_rim_m": 0.001,
+      "modules_m": [
+        0.0005,
+        0.001,
+        0.0015
+      ],
+      "service_factor": 1.5
+    },
+    "schema_version": 1,
+    "shaft": {
+      "driven": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      },
+      "driver": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      }
+    },
+    "stage": {
+      "cases": [
+        {
+          "peak_driven_rpm": 180.0,
+          "peak_driven_torque_nm": 0.31668063134615104
+        }
+      ],
+      "ratio": -2
+    }
+  },
+  "task": "stage_screen"
+}

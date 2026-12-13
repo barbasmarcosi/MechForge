@@ -250,10 +250,17 @@ def _rotor(req, res, gate):
     m_disks = Q_(0., 'kg')
     ross = res.get('ross') or {}
     for i, d in enumerate(s.get('disks', [])):
-        md = (rho * math.pi / 4 * (Q_(d['outer_diameter_m'], 'm') ** 2 - Q_(d['inner_diameter_m'], 'm') ** 2) * Q_(d['width_m'], 'm')).to('kg')
+        if 'mass_kg' in d:  # lumped disk: ROSS must carry the requested mass and inertias unchanged
+            md = Q_(d['mass_kg'], 'kg')
+            if ross.get('disk_mass_kg'):
+                gate.close('disk%d:mass_vs_request' % i, Q_(ross['disk_mass_kg'][i], 'kg'), md, rel=1e-9)
+                gate.close('disk%d:Id_vs_request' % i, Q_(ross['disk_Id_kg_m2'][i], 'kg*m**2'), Q_(d['Id_kg_m2'], 'kg*m**2'), rel=1e-9)
+                gate.close('disk%d:Ip_vs_request' % i, Q_(ross['disk_Ip_kg_m2'][i], 'kg*m**2'), Q_(d['Ip_kg_m2'], 'kg*m**2'), rel=1e-9)
+        else:
+            md = (rho * math.pi / 4 * (Q_(d['outer_diameter_m'], 'm') ** 2 - Q_(d['inner_diameter_m'], 'm') ** 2) * Q_(d['width_m'], 'm')).to('kg')
+            if ross.get('disk_mass_kg'):
+                gate.close('disk%d:mass_vs_geometry' % i, Q_(ross['disk_mass_kg'][i], 'kg'), md, rel=1e-6)
         m_disks = m_disks + md
-        if ross.get('disk_mass_kg'):
-            gate.close('disk%d:mass_vs_geometry' % i, Q_(ross['disk_mass_kg'][i], 'kg'), md, rel=1e-6)
     if 'rotor_mass_kg' in ross:
         gate.close('rotor_mass_vs_geometry', Q_(ross['rotor_mass_kg'], 'kg'), (m_shaft + m_disks).to('kg'), rel=1e-6)
 

@@ -1,0 +1,180 @@
+{
+  "backend": {
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "ross": "3.0.0",
+    "scipy": "1.18.1"
+  },
+  "checks": [
+    {
+      "check": "rest_frequency_vs_native_fe:mode1",
+      "limit": 0.01,
+      "passed": true,
+      "value": 0.005362971229072124
+    },
+    {
+      "check": "rest_frequency_vs_native_fe:mode2",
+      "limit": 0.02,
+      "passed": false,
+      "value": 0.02609698409769663
+    },
+    {
+      "check": "critical_speed_matches_rest_frequency:mode1",
+      "limit": 0.005,
+      "passed": false,
+      "value": 0.010529315260576268
+    }
+  ],
+  "limitations": [
+    "Uniform solid shaft, rigid disks, isotropic linear bearings without cross-coupling; no foundation, fluid film, seals, unbalance response or stability margins evaluated.",
+    "Material constants, bearing stiffness and disk geometry are assumed inputs; frequencies are design estimates, not measured rotor data."
+  ],
+  "references": {
+    "closed_form_pinned_eb_rad_s": null,
+    "native_eb_fe_rad_s": [
+      55033.75636134998,
+      249081.75231877065,
+      527669.6109927058
+    ]
+  },
+  "ross": {
+    "backend": {
+      "numpy": "2.5.5",
+      "python": "3.12.16",
+      "ross": "3.0.0",
+      "scipy": "1.18.1"
+    },
+    "campbell": {
+      "speeds_rad_s": [
+        0.0,
+        500.0,
+        1000.0,
+        1500.0,
+        2000.0
+      ],
+      "wd_rad_s": [
+        [
+          54738.611909356296,
+          54738.61190959099,
+          242581.46978948129,
+          242581.4697895141
+        ],
+        [
+          54733.26348387074,
+          54743.960936896954,
+          242474.95444965246,
+          242687.994523291
+        ],
+        [
+          54727.91554602955,
+          54749.310452378486,
+          242368.4525493134,
+          242794.53255851456
+        ],
+        [
+          54722.56853154305,
+          54754.660891397594,
+          242261.95716924567,
+          242901.0767942623
+        ],
+        [
+          54717.22122564912,
+          54760.01103831151,
+          242155.4745585908,
+          243007.6333552196
+        ]
+      ],
+      "whirl_values": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.5
+        ],
+        [
+          1.0,
+          0.0,
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ]
+    },
+    "critical_speeds": {
+      "whirl_direction": null,
+      "wn_rad_s": [
+        54162.25180763635,
+        55333.71134965955,
+        201313.66456435385
+      ]
+    },
+    "disk_Id_kg_m2": [
+      1.084019828803082e-08
+    ],
+    "disk_Ip_kg_m2": [
+      1.8127100052260305e-08
+    ],
+    "disk_mass_kg": [
+      0.0013324861964255016
+    ],
+    "modal_speed0": {
+      "wd_rad_s": [
+        54738.611909356296,
+        54738.61190959099,
+        242581.46978948129
+      ],
+      "whirl": [
+        "Backward",
+        "Backward",
+        "Backward"
+      ],
+      "wn_rad_s": [
+        54738.611909356296,
+        54738.61190959099,
+        242581.46978948129
+      ]
+    },
+    "rotor_mass_kg": 0.005956517883427981,
+    "wall_time_s": 11.46432876586914
+  },
+  "ross_rest_frequencies_rad_s": [
+    54738.611909356296,
+    242581.46978948129
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [
+      "rest_frequency_vs_native_fe:mode2",
+      "critical_speed_matches_rest_frequency:mode1"
+    ],
+    "status": "checks_failed"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+    "profile": "structural",
+    "status": "executed",
+    "stderr": "/home/claude/mamba/envs/mf-structural/lib/python3.12/site-packages/ccp/__init__.py:135: UserWarning: /tmp/mf-worker-6_gdupyy/librefprop.so.\nREFPROP not configured. Automatically switching to EOS='HEOS' (CoolProp backend).\n  _warnings.warn(\n",
+    "timeout_s": 900,
+    "wall_time_s": 11.523648712000067,
+    "worker": "ross_rotor.py",
+    "worker_sha256": "688ce8ba85795f2b86ae18741277f9f8a2043ced547d95b61b819b725ec75e78"
+  }
+}

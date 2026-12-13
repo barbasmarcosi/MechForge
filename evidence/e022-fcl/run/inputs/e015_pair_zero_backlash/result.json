@@ -1,0 +1,577 @@
+{
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "cq_gears": "0.62",
+    "python": "3.13.18"
+  },
+  "checks": [
+    {
+      "check": "driver:valid_solid",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "driver:teeth_on_pitch_circle",
+      "limit": 18,
+      "passed": true,
+      "value": 18
+    },
+    {
+      "check": "driver:pitch_thickness_error_mm",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0011942810260006098
+    },
+    {
+      "check": "driver:involute_thickness_error_mm",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.002616029260347208
+    },
+    {
+      "check": "driver:material_outside_tip_rad",
+      "limit": 0.0,
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check": "driver:tip_radius_mm",
+      "limit": 5.0,
+      "passed": true,
+      "value": 5.0000000598545125
+    },
+    {
+      "check": "driver:step_reimport_volume_rel",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 1.8560026262497218e-14
+    },
+    {
+      "check": "driven:valid_solid",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "driven:teeth_on_pitch_circle",
+      "limit": 36,
+      "passed": true,
+      "value": 36
+    },
+    {
+      "check": "driven:pitch_thickness_error_mm",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0017508418423743954
+    },
+    {
+      "check": "driven:involute_thickness_error_mm",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0023843366739836336
+    },
+    {
+      "check": "driven:material_outside_tip_rad",
+      "limit": 0.0,
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check": "driven:tip_radius_mm",
+      "limit": 9.5,
+      "passed": true,
+      "value": 9.500000091295544
+    },
+    {
+      "check": "driven:step_reimport_volume_rel",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 2.2980827849382907e-14
+    },
+    {
+      "check": "mesh:reduced_center:interference_detected",
+      "limit": ">0",
+      "passed": true,
+      "value": 0.014297522954069448
+    },
+    {
+      "check": "mesh:increased_center:common_volume_mm3",
+      "limit": 0.0,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "mesh:increased_center:flank_gap_error_mm",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.0019153128552730414
+    }
+  ],
+  "derived": {
+    "measured_circumferential_backlash_mm": -0.0029451228683670116,
+    "nominal_contact_ratio": 1.611106066785886,
+    "ratio": -2.0
+  },
+  "gears": [
+    {
+      "geometry": {
+        "base_radius_mm": 4.228616793536588,
+        "bbox_xy_halfwidth_mm": 5.0000000598545125,
+        "dedendum_radius_mm": 3.875,
+        "involute_thickness": [
+          {
+            "arcs": 18,
+            "expected_mm": 0.8655548510231823,
+            "radius_mm": 4.2536167935365885,
+            "thickness_mm_max": 0.8629388217628409,
+            "thickness_mm_min": 0.8629388217628352
+          },
+          {
+            "arcs": 18,
+            "expected_mm": 0.8334180314437754,
+            "radius_mm": 4.397893434829271,
+            "thickness_mm_max": 0.8321294827530479,
+            "thickness_mm_min": 0.832129482753044
+          },
+          {
+            "arcs": 18,
+            "expected_mm": 0.760711570467325,
+            "radius_mm": 4.542170076121953,
+            "thickness_mm_max": 0.7624220320070014,
+            "thickness_mm_min": 0.7624220320069953
+          },
+          {
+            "arcs": 18,
+            "expected_mm": 0.6571093702114595,
+            "radius_mm": 4.686446717414635,
+            "thickness_mm_max": 0.658108997517059,
+            "thickness_mm_min": 0.6581089975170549
+          },
+          {
+            "arcs": 18,
+            "expected_mm": 0.5263047169681057,
+            "radius_mm": 4.830723358707317,
+            "thickness_mm_max": 0.5248159848290687,
+            "thickness_mm_min": 0.5248159848290664
+          },
+          {
+            "arcs": 18,
+            "expected_mm": 0.3703192747118063,
+            "radius_mm": 4.975,
+            "thickness_mm_max": 0.36942751308466315,
+            "thickness_mm_min": 0.36942751308466093
+          }
+        ],
+        "material_outside_tip_rad": 0,
+        "pitch_tooth_thickness_mm": {
+          "expected": 0.7853981633974483,
+          "max": 0.7865924444234489,
+          "min": 0.7865924444234409
+        },
+        "root_circle_material_fraction": 0.585264957999408,
+        "root_radius_mm": 4.228616793536588,
+        "teeth_counted_at_pitch_circle": 18,
+        "tip_radius_mm": 5.0
+      },
+      "mass": {
+        "centroid_m": [
+          6.584507356565882e-20,
+          -2.317154799105389e-19,
+          0.002000000000000001
+        ],
+        "mass_kg": 0.0013434535076699602,
+        "polar_inertia_kg_m2": 1.8352854033971082e-08,
+        "volume_m3": 1.7114057422547263e-07
+      },
+      "name": "driver",
+      "pitch_annulus_proxy": {
+        "mass_kg": 0.0013810441305180737,
+        "polar_inertia_kg_m2": 1.8298834729364478e-08
+      },
+      "proxy_comparison": {
+        "inertia_ratio": 1.002952062544175,
+        "mass_ratio": 0.9727810125560491
+      },
+      "step": {
+        "file": "driver_z18.step",
+        "path": "cad/driver_z18.step",
+        "reimported_volume_m3": 1.7114057422546945e-07
+      },
+      "teeth": 18,
+      "valid_solid": true
+    },
+    {
+      "geometry": {
+        "base_radius_mm": 8.457233587073176,
+        "bbox_xy_halfwidth_mm": 9.500000091295544,
+        "dedendum_radius_mm": 8.375,
+        "involute_thickness": [
+          {
+            "arcs": 36,
+            "expected_mm": 0.9904922813534575,
+            "radius_mm": 8.482233587073177,
+            "thickness_mm_max": 0.9881079446794776,
+            "thickness_mm_min": 0.9881079446794739
+          },
+          {
+            "arcs": 36,
+            "expected_mm": 0.9467806485930946,
+            "radius_mm": 8.680786869658542,
+            "thickness_mm_max": 0.9453324541731437,
+            "thickness_mm_min": 0.9453324541731322
+          },
+          {
+            "arcs": 36,
+            "expected_mm": 0.8569141479093417,
+            "radius_mm": 8.879340152243905,
+            "thickness_mm_max": 0.8587320009726593,
+            "thickness_mm_min": 0.8587320009726436
+          },
+          {
+            "arcs": 36,
+            "expected_mm": 0.7331889851720618,
+            "radius_mm": 9.07789343482927,
+            "thickness_mm_max": 0.7341851176399267,
+            "thickness_mm_min": 0.7341851176399147
+          },
+          {
+            "arcs": 36,
+            "expected_mm": 0.5802725772560983,
+            "radius_mm": 9.276446717414634,
+            "thickness_mm_max": 0.5786300759563463,
+            "thickness_mm_min": 0.5786300759563215
+          },
+          {
+            "arcs": 36,
+            "expected_mm": 0.40076386034671024,
+            "radius_mm": 9.475,
+            "thickness_mm_max": 0.40004483106735655,
+            "thickness_mm_min": 0.4000448310673439
+          }
+        ],
+        "material_outside_tip_rad": 0,
+        "pitch_tooth_thickness_mm": {
+          "expected": 0.7853981633974483,
+          "max": 0.7871490052398227,
+          "min": 0.7871490052398147
+        },
+        "root_circle_material_fraction": 0.671650067629565,
+        "root_radius_mm": 8.457233587073176,
+        "teeth_counted_at_pitch_circle": 36,
+        "tip_radius_mm": 9.5
+      },
+      "mass": {
+        "centroid_m": [
+          -1.4183913297831928e-19,
+          -5.496943491809688e-19,
+          0.0019999999999999996
+        ],
+        "mass_kg": 0.007305764577238733,
+        "polar_inertia_kg_m2": 3.1948155348105767e-07,
+        "volume_m3": 9.306706467820042e-07
+      },
+      "name": "driven",
+      "pitch_annulus_proxy": {
+        "mass_kg": 0.0073737891968732846,
+        "polar_inertia_kg_m2": 3.216815537135971e-07
+      },
+      "proxy_comparison": {
+        "inertia_ratio": 0.9931609375572148,
+        "mass_ratio": 0.9907748081999148
+      },
+      "step": {
+        "file": "driven_z36.step",
+        "path": "cad/driven_z36.step",
+        "reimported_volume_m3": 9.306706467820256e-07
+      },
+      "teeth": 36,
+      "valid_solid": true
+    }
+  ],
+  "limitations": [
+    "cq_gears 0.62 spur geometry: root fillet is a circular arc; flanks start at max(base, dedendum) circle; no undercut model; profile is a spline fit of sampled involute points.",
+    "Geometry checks are planar sections at mid-width plus volume and distance queries; sampling of the meshing cycle is not a proof of non-interference between samples.",
+    "Mass properties use a uniform assumed density; no material, strength, wear, accuracy grade or manufacturing validation. Not suitable for fabrication without independent review."
+  ],
+  "mesh": {
+    "driven_phase_rad": 3.0543261909900767,
+    "nominal_center_distance_m": 0.0135,
+    "sweeps": [
+      {
+        "case": "nominal",
+        "center_distance_m": 0.0135,
+        "common_volume_max_mm3": 0.0009824367953677699,
+        "expected_flank_gap_mm": -0.0013837551133561545,
+        "min_distance_range_mm": [
+          0.0,
+          0.0004762394583366771
+        ],
+        "note": "expected gap within the geometric tolerance of zero; reported, not gated",
+        "rows": [
+          {
+            "common_volume_mm3": 0.0009824367953677699,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.0,
+            "theta2_rad": 3.0543261909900767
+          },
+          {
+            "common_volume_mm3": 0.0008884258596188503,
+            "min_distance_mm": 5.551115123125783e-17,
+            "theta1_rad": 0.02908882086657216,
+            "theta2_rad": 3.039781780556791
+          },
+          {
+            "common_volume_mm3": 0.0006462494137380883,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.05817764173314432,
+            "theta2_rad": 3.0252373701235045
+          },
+          {
+            "common_volume_mm3": 0.00039152225106474825,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.08726646259971647,
+            "theta2_rad": 3.0106929596902186
+          },
+          {
+            "common_volume_mm3": 0.00020339095559429132,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.11635528346628864,
+            "theta2_rad": 2.9961485492569326
+          },
+          {
+            "common_volume_mm3": 3.240404684150237e-05,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.14544410433286079,
+            "theta2_rad": 2.9816041388236463
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.0004762394583366771,
+            "theta1_rad": 0.17453292519943295,
+            "theta2_rad": 2.9670597283903604
+          },
+          {
+            "common_volume_mm3": 3.2404047681335866e-05,
+            "min_distance_mm": 2.7755575615628914e-17,
+            "theta1_rad": 0.2036217460660051,
+            "theta2_rad": 2.952515317957074
+          },
+          {
+            "common_volume_mm3": 0.0002033909683490685,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.23271056693257727,
+            "theta2_rad": 2.937970907523788
+          },
+          {
+            "common_volume_mm3": 0.000391522253412064,
+            "min_distance_mm": 1.3877787807814457e-17,
+            "theta1_rad": 0.2617993877991494,
+            "theta2_rad": 2.923426497090502
+          },
+          {
+            "common_volume_mm3": 0.000646249403784972,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.29088820866572157,
+            "theta2_rad": 2.908882086657216
+          },
+          {
+            "common_volume_mm3": 0.0008884258248266702,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.31997702953229373,
+            "theta2_rad": 2.89433767622393
+          }
+        ]
+      },
+      {
+        "case": "reduced_center",
+        "center_distance_m": 0.01348,
+        "common_volume_max_mm3": 0.014297522954069448,
+        "expected_flank_gap_mm": -0.00822415797986925,
+        "min_distance_range_mm": [
+          0.0,
+          0.0
+        ],
+        "rows": [
+          {
+            "common_volume_mm3": 0.014297522954069448,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.0,
+            "theta2_rad": 3.0543261909900767
+          },
+          {
+            "common_volume_mm3": 0.014145987295135965,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.02908882086657216,
+            "theta2_rad": 3.039781780556791
+          },
+          {
+            "common_volume_mm3": 0.01255409819312996,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.05817764173314432,
+            "theta2_rad": 3.0252373701235045
+          },
+          {
+            "common_volume_mm3": 0.011751082626818492,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.08726646259971647,
+            "theta2_rad": 3.0106929596902186
+          },
+          {
+            "common_volume_mm3": 0.01103801051008859,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.11635528346628864,
+            "theta2_rad": 2.9961485492569326
+          },
+          {
+            "common_volume_mm3": 0.011381283189938958,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.14544410433286079,
+            "theta2_rad": 2.9816041388236463
+          },
+          {
+            "common_volume_mm3": 0.011972873974267812,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.17453292519943295,
+            "theta2_rad": 2.9670597283903604
+          },
+          {
+            "common_volume_mm3": 0.011381284088559714,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.2036217460660051,
+            "theta2_rad": 2.952515317957074
+          },
+          {
+            "common_volume_mm3": 0.011038010762602208,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.23271056693257727,
+            "theta2_rad": 2.937970907523788
+          },
+          {
+            "common_volume_mm3": 0.011751081742449114,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.2617993877991494,
+            "theta2_rad": 2.923426497090502
+          },
+          {
+            "common_volume_mm3": 0.012554097336771554,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.29088820866572157,
+            "theta2_rad": 2.908882086657216
+          },
+          {
+            "common_volume_mm3": 0.014145986539465116,
+            "min_distance_mm": 0.0,
+            "theta1_rad": 0.31997702953229373,
+            "theta2_rad": 2.89433767622393
+          }
+        ]
+      },
+      {
+        "case": "increased_center",
+        "center_distance_m": 0.013519999999999999,
+        "common_volume_max_mm3": 0.0,
+        "expected_flank_gap_mm": 0.005456647753156941,
+        "min_distance_range_mm": [
+          0.0050855336758888,
+          0.007371960608429982
+        ],
+        "rows": [
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005267685873729834,
+            "theta1_rad": 0.0,
+            "theta2_rad": 3.0543261909900767
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.0050855336758888,
+            "theta1_rad": 0.02908882086657216,
+            "theta2_rad": 3.039781780556791
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005147910047771041,
+            "theta1_rad": 0.05817764173314432,
+            "theta2_rad": 3.0252373701235045
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005445294668431167,
+            "theta1_rad": 0.08726646259971647,
+            "theta2_rad": 3.0106929596902186
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005948365914540039,
+            "theta1_rad": 0.11635528346628864,
+            "theta2_rad": 2.9961485492569326
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.006611099848738264,
+            "theta1_rad": 0.14544410433286079,
+            "theta2_rad": 2.9816041388236463
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.007371960608429982,
+            "theta1_rad": 0.17453292519943295,
+            "theta2_rad": 2.9670597283903604
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.0066110998487438856,
+            "theta1_rad": 0.2036217460660051,
+            "theta2_rad": 2.952515317957074
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005948365914540885,
+            "theta1_rad": 0.23271056693257727,
+            "theta2_rad": 2.937970907523788
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005445294668432709,
+            "theta1_rad": 0.2617993877991494,
+            "theta2_rad": 2.923426497090502
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005147910047772602,
+            "theta1_rad": 0.29088820866572157,
+            "theta2_rad": 2.908882086657216
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "min_distance_mm": 0.005085533675890301,
+            "theta1_rad": 0.31997702953229373,
+            "theta2_rad": 2.89433767622393
+          }
+        ]
+      }
+    ]
+  },
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [],
+    "status": "checks_passed"
+  },
+  "units": {
+    "internal": "mm",
+    "outputs": "SI unless the key ends in _mm or _mm3"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/cad/bin/python",
+    "profile": "cad",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 1800,
+    "wall_time_s": 49.17547761900005,
+    "worker": "cq_gear_pair.py",
+    "worker_sha256": "62f3cce7ac166e262015835e5e74a44250407b5750327273b2388b9f528fe127"
+  }
+}
