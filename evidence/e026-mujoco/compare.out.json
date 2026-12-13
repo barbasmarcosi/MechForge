@@ -1,0 +1,94 @@
+{
+ "tolerances": {
+  "angle_rad": 1e-05,
+  "omega_rad_s": 0.001,
+  "position_m": 1e-06,
+  "constraint_violation_m": 1e-09
+ },
+ "cases": [
+  {
+   "case": "forward_pendulum",
+   "variant": "default_solref_sub10",
+   "mujoco": "4.1.0",
+   "substep_s": 0.0002,
+   "equalities": 1,
+   "max_angle_error_rad": 0.0006329103624720944,
+   "max_omega_error_rad_s": 0.011521922232607729,
+   "max_position_error_m": 0.00015224940513094282,
+   "max_constraint_violation_m": 0.00021010746452618245,
+   "final": {
+    "theta_mujoco": -0.41705211939473663,
+    "theta_native": -0.4176850297572087
+   },
+   "passed": {
+    "angle": false,
+    "omega": false,
+    "position": false,
+    "constraint": false
+   }
+  },
+  {
+   "case": "forward_pendulum",
+   "variant": "stiff_solref_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 2e-05,
+   "equalities": 1,
+   "max_angle_error_rad": 7.545577912493329e-08,
+   "max_omega_error_rad_s": 2.935754662702905e-07,
+   "max_position_error_m": 1.797203626890953e-08,
+   "max_constraint_violation_m": 2.4868928548416047e-08,
+   "final": {
+    "theta_mujoco": -0.4176849543014296,
+    "theta_native": -0.4176850297572087
+   },
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": false
+   }
+  },
+  {
+   "case": "forward_fourbar",
+   "variant": "default_solref_sub10",
+   "mujoco": "4.1.0",
+   "substep_s": 0.0001,
+   "equalities": 4,
+   "max_angle_error_rad": 0.03904840414967947,
+   "max_omega_error_rad_s": 1.707031900215295,
+   "max_position_error_m": 0.0023255956866334443,
+   "max_constraint_violation_m": 0.0008421652721002128,
+   "final": {
+    "theta_mujoco": 1.658880474854611,
+    "theta_native": 1.6979288790042906
+   },
+   "passed": {
+    "angle": false,
+    "omega": false,
+    "position": false,
+    "constraint": false
+   }
+  },
+  {
+   "case": "forward_fourbar",
+   "variant": "stiff_solref_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 1e-05,
+   "equalities": 4,
+   "max_angle_error_rad": 5.322106683232613e-05,
+   "max_omega_error_rad_s": 0.019080946453899905,
+   "max_position_error_m": 6.958486664931929e-07,
+   "max_constraint_violation_m": 4.2950959379395304e-07,
+   "final": {
+    "theta_mujoco": 1.6979198513158473,
+    "theta_native": 1.6979288790042906
+   },
+   "passed": {
+    "angle": false,
+    "omega": false,
+    "position": true,
+    "constraint": false
+   }
+  }
+ ]
+}
