@@ -82,24 +82,52 @@ def cases():
     }
 
 
-def run_all(folder):
+# E030: substep self-convergence policy. Fixed before the E030 held-out cases below were run:
+# double the HHT substeps (from 100, cap 400) until the Chrono-only Richardson estimate of every
+# state/work metric, and Chrono's own energy balance, is at most half of its tolerance.
+# Tolerances are the E017 rule above, unchanged.
+POLICY = {'kind': 'self_convergence', 'safety': 0.5, 'max_substeps': 400}
+
+
+def with_policy(spec):
+    return {**spec, 'substep_policy': dict(POLICY)}
+
+
+def convergence_cases():
+    """E030. The former E017 held-out loaded four-bar is development here: its substep study was seen
+    before the policy was written. The heldout2_* cases were declared in code before any run."""
+    braking = forward_request(geared_yoke(), steps=200, torque=-.1, damping=.02, omega=5.)
+    heavy = loaded_fourbar()
+    heavy['loads'] = [{'body': 'rocker', 'wrench_com': [0, 0, -0.1]}]
+    return {
+        'dev_forward_loaded_fourbar': ('development', with_policy(forward_request(loaded_fourbar(), steps=200, torque=.5, damping=.005, omega=2.))),
+        'dev_forward_fourbar': ('development', with_policy(forward_request(fourbar()))),
+        'heldout2_forward_loaded_fourbar_fast': ('held_out', with_policy(forward_request(loaded_fourbar(), steps=200, torque=.8, damping=.01, omega=3.))),
+        'heldout2_forward_heavy_rocker_fourbar': ('held_out', with_policy(forward_request(heavy, steps=300, torque=.3, damping=.005, omega=1.5))),
+        'heldout2_forward_geared_yoke_braking': ('held_out', with_policy(braking)),
+        'heldout2_forward_slider_crank_fast': ('held_out', with_policy(forward_request(reciprocation('slider_crank'), steps=200, torque=.3, damping=.005, omega=6.))),
+    }
+
+
+def run_all(folder, which='e017'):
     """Execute every case through the auditable run contract; return a compact summary."""
     from pathlib import Path
     from .run import execute
     summary = {}
-    for name, (split, spec) in cases().items():
+    for name, (split, spec) in (cases() if which == 'e017' else convergence_cases()).items():
         manifest = execute({'schema_version': 1, 'task': 'chrono_dynamics', 'spec': spec}, Path(folder) / name)
         result = json.loads((Path(folder) / name / 'result.json').read_text())
         s = result['summary']
         summary[name] = {'split': split, 'status': manifest['status'], 'max_errors': s['max_errors'],
                          'tolerances': s['tolerances'], 'failed_metrics': s['failed_metrics'],
                          'excluded_from_gate': s.get('excluded_from_gate'), 'chrono_model': s.get('chrono_model'),
+                         'substep_policy': s.get('substep_policy'),
                          'backend': manifest['backend'], 'result_sha256': manifest['artifacts_sha256']['result.json']}
     return summary
 
 
 if __name__ == '__main__':
     if sys.argv[1] == 'run':
-        print(json.dumps(run_all(sys.argv[2]), indent=1, sort_keys=True))
+        print(json.dumps(run_all(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else 'e017'), indent=1, sort_keys=True))
     else:
-        print(json.dumps({'schema_version': 1, 'task': 'chrono_dynamics', 'spec': cases()[sys.argv[1]][1]}, indent=1))
+        print(json.dumps({'schema_version': 1, 'task': 'chrono_dynamics', 'spec': {**cases(), **convergence_cases()}[sys.argv[1]][1]}, indent=1))

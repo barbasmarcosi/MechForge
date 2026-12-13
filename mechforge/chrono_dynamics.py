@@ -44,6 +44,58 @@ def _check_chrono(c):
             raise ValueError(k + ' must be positive')
 
 
+POLICY_METRICS = ('position_m', 'angle_rad', 'velocity_m_s', 'omega_rad_s', 'work_j')
+
+
+def _check_policy(p, chrono):
+    if set(p) != {'kind', 'safety', 'max_substeps'} or p['kind'] != 'self_convergence':
+        raise ValueError('substep_policy requires kind=self_convergence, safety, max_substeps')
+    if not _positive(p['safety']) or p['safety'] > 1:
+        raise ValueError('substep_policy safety must be in (0, 1]')
+    if type(p['max_substeps']) is not int or not 2 * chrono['substeps'] <= p['max_substeps'] <= 500:
+        raise ValueError('max_substeps must be an int in [2*substeps, 500]')
+
+
+def _self_estimate(m, coarse, fine):
+    """Richardson error estimate of the finer run from two Chrono runs only: |fine-coarse|/3 (second order)."""
+    import numpy as np
+    est = dict.fromkeys(POLICY_METRICS, 0.)
+    for a, b in zip(coarse, fine):
+        qx, qa = _split(m, np.array(b['q']) - np.array(a['q']))
+        vx, va = _split(m, np.array(b['v']) - np.array(a['v']))
+        vals = {'position_m': np.max(abs(qx)), 'angle_rad': np.max(abs(qa)), 'velocity_m_s': np.max(abs(vx)),
+                'omega_rad_s': np.max(abs(va)), 'work_j': abs(b['motor_net_work_j'] - a['motor_net_work_j'])}
+        for k, v in vals.items():
+            est[k] = max(est[k], float(v) / 3)
+    E0 = fine[0]['kinetic_j'] + fine[0]['potential_j']
+    est['energy_residual_j'] = max(abs(r['kinetic_j'] + r['potential_j'] - E0 - r['motor_net_work_j']) for r in fine)
+    return est
+
+
+def _self_convergence(payload, policy, limits, timeout):
+    """Double the substeps until the Chrono-only error estimate is below safety*tolerance or the cap is reached.
+
+    Declared before any comparison: the native reference never enters the choice. The run that is
+    compared is the finer of the last pair. energy_residual_j is Chrono's own balance of the finer run."""
+    from .planar import Mechanism
+    m = Mechanism(payload['mechanism'])
+    s = payload['substeps']
+    coarse = run_worker('dynamics', BACKENDS['chrono']['worker'], payload, timeout)
+    history = []
+    while True:
+        if coarse['status'] != 'executed':
+            return coarse, {'policy': policy, 'history': history, 'converged': False, 'chosen_substeps': s}
+        fine = run_worker('dynamics', BACKENDS['chrono']['worker'], {**payload, 'substeps': 2 * s}, timeout)
+        if fine['status'] != 'executed':
+            return fine, {'policy': policy, 'history': history, 'converged': False, 'chosen_substeps': 2 * s}
+        est = _self_estimate(m, coarse['output']['rows'], fine['output']['rows'])
+        over = [k for k, v in est.items() if v > policy['safety'] * limits[k]]
+        history.append({'coarse_substeps': s, 'fine_substeps': 2 * s, 'estimate': est, 'over_safety': over})
+        if not over or 4 * s > policy['max_substeps']:
+            return fine, {'policy': policy, 'history': history, 'converged': not over, 'chosen_substeps': 2 * s}
+        s, coarse = 2 * s, fine
+
+
 def _initial_velocity(mech, omega):
     import numpy as np
     from .planar import Mechanism
@@ -67,6 +119,9 @@ def search(spec):
     mode = spec.get('mode')
     if mode == 'forward':
         expected = {'mode', 'forward', 'reference_refinement', 'chrono', 'tolerances', 'timeout_s'}
+        if 'substep_policy' in spec:
+            expected.add('substep_policy')
+            _check_policy(spec['substep_policy'], spec['chrono'])
         metrics = FORWARD_METRICS
     elif mode == 'prescribed_speed':
         expected = {'mode', 'mechanism', 'rpm', 'samples', 'chrono', 'tolerances', 'timeout_s'}
@@ -109,7 +164,11 @@ def search(spec):
                    'steps': samples, 'motor_torque_nm': 0.0, 'motor_damping_nms': 0.0, 'omega_rad_s': omega,
                    'initial_v': v0, 'initial_a': ref_rows[0]['a'], 'step_control': False, **spec['chrono']}
 
-    run = run_worker('dynamics', BACKENDS['chrono']['worker'], payload, spec['timeout_s'])
+    policy_record = None
+    if mode == 'forward' and 'substep_policy' in spec:
+        run, policy_record = _self_convergence(payload, spec['substep_policy'], limits, spec['timeout_s'])
+    else:
+        run = run_worker('dynamics', BACKENDS['chrono']['worker'], payload, spec['timeout_s'])
     base = {'schema_version': 1, 'mode': mode, 'backend_descriptor': BACKENDS['chrono'], 'worker_run': {k: v for k, v in run.items() if k != 'output'},
             'reference': reference, 'winner': None}
     limitations = [
@@ -117,8 +176,12 @@ def search(spec):
         'Initial generalized velocities and accelerations (consistent initial conditions) come from the native solver; Chrono 10 has no initial acceleration solve with velocity-dependent terms. Row 0 accelerations are therefore excluded from the gate; Chrono solves its own constraints, mass matrix and integration thereafter.',
         'Angular ratios use Chrono shafts with a small declared inertia (shaft_inertia_kg_m2) that the native model does not have.',
         'HHT accelerations are less accurate than positions/velocities; acceleration tolerances must reflect that. Sampled comparison only, no continuous error bound.']
+    if policy_record is not None:
+        limitations.append('Substeps were chosen by the declared self-convergence policy, which compares Chrono runs with each other only '
+                           '(Richardson estimate |x(2s)-x(s)|/3 for a second-order method); the native reference is not used to choose them.')
     if run['status'] != 'executed':
-        summary = {'status': 'backend_' + run['status'], 'failed_metrics': None, 'max_errors': None, 'tolerances': limits}
+        summary = {'status': 'backend_' + run['status'], 'failed_metrics': None, 'max_errors': None, 'tolerances': limits,
+                   'substep_policy': policy_record}
         return {**base, 'backend': {}, 'summary': summary, 'chrono_rows': None, 'limitations': limitations}
 
     out = run['output']
@@ -171,6 +234,7 @@ def search(spec):
                'chrono_wall_time_s': out['wall_time_s'], 'excluded_from_gate': initial}
     if mode == 'forward':
         summary['reference_refinement'] = spec['reference_refinement']
+        summary['substep_policy'] = policy_record
     return {**base, 'backend': out['backend'], 'summary': summary, 'winner': None if failed else summary,
             'chrono_rows': rows, 'reference_rows_compared': ref_rows if mode == 'forward' else None,
             'limitations': limitations}
