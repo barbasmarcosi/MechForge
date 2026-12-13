@@ -1,0 +1,29 @@
+{
+  "artifacts_sha256": {
+    "request.json": "d6d0d1bf0184dd45c160b745de8c0f6844b03a103b8829c9fffdb3344f108963",
+    "result.json": "b24210f93e2cb0626efd243a49b38a9ed89cad790393b37a6e0fead623f632eb"
+  },
+  "backend": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "limitations": [
+    "Finite declared grid, enumerated exhaustively: the winner is the best in that grid, not a global optimum.",
+    "Outputs on the same stage ratio share one stage; separate stages for equal ratios are not enumerated. Crank phases fixed at 0.",
+    "Analytic mass proxies, ideal joints and gear ratios, constant speed, constant slider loads, sampled peaks only, no contact, strength certification or clearance check.",
+    "Only the grid stage, radius and guide orientation of the discrete winner are retained.",
+    "Continuous refinement explores one length interval. Sampled loads can miss peaks.",
+    "Nominal rod-eye pressure uses projected area. No pin-hole mass correction or fatigue model."
+  ],
+  "platform": "Windows",
+  "python": "3.13.14",
+  "schema_version": 1,
+  "source_sha256": {
+    "ir.py": "908c85259645841b92f75444891be3a4e2a2b793385e43b317ee711366d11d5a",
+    "ir_refine.py": "ac6dbccff20ac964ed14bd9849cbd8c183f5c64a6e0f89cc2e9ae93aba7aac7d",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "288493531cd292c0403bc86ae93200aef0dbdeed55ca7b81a356a374e1157c5d"
+  },
+  "status": "candidate_found",
+  "task": "ir_refine"
+}
