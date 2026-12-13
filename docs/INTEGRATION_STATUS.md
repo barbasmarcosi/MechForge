@@ -87,4 +87,4 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 
 ## Tests
 
-Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 117 tests, all passed, 209.9 s (`python -m unittest discover -s tests`).
+Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 119 tests, all passed, 304.4 s (`python -m unittest discover -s tests`).
