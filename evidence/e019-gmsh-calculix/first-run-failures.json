@@ -1,0 +1,49 @@
+{
+ "status": "checks_failed",
+ "failed_checks": [
+  "bar_cantilever:equilibrium_rel",
+  "bar_simply_supported:equilibrium_rel",
+  "shaft_bending:equilibrium_rel",
+  "shaft_combined:equilibrium_rel",
+  "shaft_combined:tip_twist_rad:error_rel",
+  "shaft_combined:tip_twist_rad:convergence_rel"
+ ],
+ "checks": [
+  {
+   "check": "bar_cantilever:equilibrium_rel",
+   "limit": 1e-06,
+   "passed": false,
+   "value": 2.286999998863946e-06
+  },
+  {
+   "check": "bar_simply_supported:equilibrium_rel",
+   "limit": 1e-06,
+   "passed": false,
+   "value": 0.004576051931998908
+  },
+  {
+   "check": "shaft_bending:equilibrium_rel",
+   "limit": 1e-06,
+   "passed": false,
+   "value": 2.9790000021989752e-06
+  },
+  {
+   "check": "shaft_combined:equilibrium_rel",
+   "limit": 1e-06,
+   "passed": false,
+   "value": 2.400000000157832e-06
+  },
+  {
+   "check": "shaft_combined:tip_twist_rad:error_rel",
+   "limit": 0.02,
+   "passed": false,
+   "value": 0.19755439583930898
+  },
+  {
+   "check": "shaft_combined:tip_twist_rad:convergence_rel",
+   "limit": 0.005,
+   "passed": false,
+   "value": 0.17923152374230758
+  }
+ ]
+}

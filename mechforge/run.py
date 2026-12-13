@@ -17,15 +17,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-ARTIFACT_TASKS=('gear_cad','components')
-SUMMARY_TASKS=('external_dynamics','chrono_dynamics','gear_cad','components')
+ARTIFACT_TASKS=('gear_cad','components','fem_solid')
+SUMMARY_TASKS=('external_dynamics','chrono_dynamics','gear_cad','components','fem_solid')
 
 
 def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -77,6 +77,9 @@ def execute(request, output):
         elif task=='components':
             from .components import search
             sources+=['components.py','backends.py','workers/cq_components.py']
+        elif task=='fem_solid':
+            from .fem_solid import search
+            sources+=['fem_solid.py','beam_fem.py','backends.py','workers/cad_prismatic.py','workers/fem_solid.py']
         else:
             from .assembly import search
             sources+=['assembly.py','beam_fem.py','compiler.py','drivetrain.py','graph_search.py','stage.py','shaft.py','actuation.py','forward.py','planar.py']

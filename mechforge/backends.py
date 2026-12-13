@@ -67,6 +67,7 @@ def run_worker(profile, worker, payload, timeout_s):
         return record
     env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}
     env['OMP_NUM_THREADS'] = env.get('OMP_NUM_THREADS', '1')
+    env['PATH'] = str(py.parent) + os.pathsep + env.get('PATH', '')  # native executables of the profile (e.g. ccx)
     started = time.perf_counter()
     try:
         # -I: isolated mode; the worker is a standalone file and imports nothing from MechForge.

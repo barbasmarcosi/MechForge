@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "cases": [
+      {
+        "analysis": "cantilever_tip_force",
+        "force_n": 100.0,
+        "height_m": 0.01,
+        "id": "bar_cantilever",
+        "length_m": 0.1,
+        "section": "rect",
+        "width_m": 0.01
+      },
+      {
+        "analysis": "simply_supported_uniform",
+        "force_n": 1000.0,
+        "height_m": 0.01,
+        "id": "bar_simply_supported",
+        "length_m": 0.1,
+        "section": "rect",
+        "width_m": 0.01
+      },
+      {
+        "analysis": "cantilever_tip_force",
+        "diameter_m": 0.01,
+        "force_n": 100.0,
+        "id": "shaft_bending",
+        "length_m": 0.1,
+        "section": "circle"
+      },
+      {
+        "analysis": "cantilever_torque",
+        "diameter_m": 0.01,
+        "id": "shaft_torsion",
+        "length_m": 0.1,
+        "section": "circle",
+        "torque_nm": 10.0
+      },
+      {
+        "analysis": "cantilever_force_and_torque",
+        "diameter_m": 0.01,
+        "force_n": 100.0,
+        "id": "shaft_combined",
+        "length_m": 0.1,
+        "section": "circle",
+        "torque_nm": 10.0
+      }
+    ],
+    "material": {
+      "poisson": 0.3,
+      "young_pa": 210000000000.0
+    },
+    "mesh_divisions": [
+      3,
+      4,
+      6
+    ],
+    "timeout_s": 1800,
+    "tolerances": {
+      "convergence_rel": 0.005,
+      "displacement_rel": 0.02,
+      "equilibrium_rel": 1e-06,
+      "stress_rel": 0.02
+    }
+  },
+  "task": "fem_solid"
+}
