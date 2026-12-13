@@ -95,7 +95,9 @@ def with_policy(spec):
 
 def convergence_cases():
     """E030. The former E017 held-out loaded four-bar is development here: its substep study was seen
-    before the policy was written. The heldout2_* cases were declared in code before any run."""
+    before the policy was written. The heldout2_* cases were declared in code before any run.
+    heavy_rocker was declared with steps=300, which the native reference rejects (300 x refinement 10
+    exceeds its 2000-step cap); it was changed to 200 before it ever ran."""
     braking = forward_request(geared_yoke(), steps=200, torque=-.1, damping=.02, omega=5.)
     heavy = loaded_fourbar()
     heavy['loads'] = [{'body': 'rocker', 'wrench_com': [0, 0, -0.1]}]
@@ -103,7 +105,7 @@ def convergence_cases():
         'dev_forward_loaded_fourbar': ('development', with_policy(forward_request(loaded_fourbar(), steps=200, torque=.5, damping=.005, omega=2.))),
         'dev_forward_fourbar': ('development', with_policy(forward_request(fourbar()))),
         'heldout2_forward_loaded_fourbar_fast': ('held_out', with_policy(forward_request(loaded_fourbar(), steps=200, torque=.8, damping=.01, omega=3.))),
-        'heldout2_forward_heavy_rocker_fourbar': ('held_out', with_policy(forward_request(heavy, steps=300, torque=.3, damping=.005, omega=1.5))),
+        'heldout2_forward_heavy_rocker_fourbar': ('held_out', with_policy(forward_request(heavy, steps=200, torque=.3, damping=.005, omega=1.5))),
         'heldout2_forward_geared_yoke_braking': ('held_out', with_policy(braking)),
         'heldout2_forward_slider_crank_fast': ('held_out', with_policy(forward_request(reciprocation('slider_crank'), steps=200, torque=.3, damping=.005, omega=6.))),
     }
