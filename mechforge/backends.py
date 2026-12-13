@@ -9,12 +9,14 @@ worker source hash are retained by the caller.
 Profile interpreters are located, in order, from:
   MECHFORGE_PYTHON_<PROFILE>  (explicit interpreter path)
   MECHFORGE_ENV_ROOT/envs/mf-<profile>/bin/python  (micromamba/conda root)
+  MECHFORGE_ENV_ROOT/envs/mf-<profile>/python.exe  (Windows)
 See docs/EXECUTION_PROFILES.md for the reproducible environment definitions.
 """
 import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -56,8 +58,20 @@ def interpreter(profile):
         return Path(explicit)
     root = os.environ.get('MECHFORGE_ENV_ROOT')
     if root:
-        return Path(root) / 'envs' / ('mf-' + profile) / 'bin' / 'python'
+        prefix = Path(root) / 'envs' / ('mf-' + profile)
+        return prefix / 'python.exe' if sys.platform == 'win32' else prefix / 'bin' / 'python'
     return None
+
+
+def _profile_path(py, inherited):
+    """Find native executables and DLLs without activating a conda environment."""
+    folders = [py.parent]
+    if sys.platform == 'win32':
+        for folder in (py.parent / 'Library' / 'bin',
+                       py.parent / 'Library' / 'mingw-w64' / 'bin'):
+            if folder.is_dir():
+                folders.append(folder)
+    return os.pathsep.join([*(str(folder) for folder in folders), inherited])
 
 
 def sha256(path):
@@ -89,7 +103,7 @@ def run_worker(profile, worker, payload, timeout_s):
         return record
     env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}
     env['OMP_NUM_THREADS'] = env.get('OMP_NUM_THREADS', '1')
-    env['PATH'] = str(py.parent) + os.pathsep + env.get('PATH', '')  # native executables of the profile (e.g. ccx)
+    env['PATH'] = _profile_path(py, env.get('PATH', ''))
     started = time.perf_counter()
     try:
         # -I: isolated mode; the worker is a standalone file and imports nothing from MechForge.
@@ -132,6 +146,7 @@ def run_worker_loop(profile, worker, job, answer, timeout_s):
         return record
     env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}
     env['OMP_NUM_THREADS'] = env.get('OMP_NUM_THREADS', '1')
+    env['PATH'] = _profile_path(py, env.get('PATH', ''))
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix='mf-worker-') as cwd, tempfile.TemporaryFile(mode='w+') as err:
         proc = subprocess.Popen([str(py), '-I', str(source)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err,
@@ -196,7 +211,7 @@ def probe():
         else:
             exes = desc.get('executables', [])
             env = dict(os.environ)
-            env['PATH'] = str(py.parent) + os.pathsep + env.get('PATH', '')
+            env['PATH'] = _profile_path(py, env.get('PATH', ''))
             try:
                 with tempfile.TemporaryDirectory(prefix='mf-probe-') as cwd:
                     proc = subprocess.run([str(py), '-I', '-c', PROBE, json.dumps([desc['module']]), json.dumps(exes)],

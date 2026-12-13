@@ -100,10 +100,14 @@ Resolved versions that matter for the evidence:
 first version tried after 1.10.0; ROSS imports with it. It only enters through ccp's surrogate
 module, which no MechForge worker calls.
 
-Interpreter selection and PATH. `MECHFORGE_ENV_ROOT` does not work here: the lookup expects
-`envs/mf-<p>/bin/python` and Windows envs have `envs\mf-<p>\python.exe`. Set the interpreters
-explicitly. Workers get the parent's PATH plus the interpreter folder only, which is not a conda
-activation, so two Library folders must be on PATH:
+Interpreter selection and PATH. On Windows, `MECHFORGE_ENV_ROOT` resolves profiles to
+`envs\mf-<p>\python.exe`; Linux retains `envs/mf-<p>/bin/python`. Explicit
+`MECHFORGE_PYTHON_<PROFILE>` values take precedence. Probes and both worker entry points
+(`run_worker`, and the interactive `run_worker_loop` used for the pymoo job) prepend the
+interpreter folder, then `Library\bin` and `Library\mingw-w64\bin` beneath that folder
+on Windows, including each Library folder only if it exists. The inherited PATH follows
+these entries; the parent environment is unchanged. No activation script or manual PATH
+edits are needed for these profiles. The Library folders resolve these native dependencies:
 
 - `mf-structural\Library\mingw-w64\bin`: `ccx.exe` needs the gfortran runtime there. Without it ccx
   exits with 0xC0000135 (DLL not found) and `fem_solid` reports `ccx_failed` on every mesh.
@@ -112,11 +116,20 @@ activation, so two Library folders must be on PATH:
   results were unaffected in the run where it happened, but the dialog waits for a person.
 
 ```powershell
-$envs = "$env:USERPROFILE\mamba\envs"
-$env:MECHFORGE_PYTHON_DYNAMICS   = "$envs\mf-dynamics\python.exe"
-$env:MECHFORGE_PYTHON_STRUCTURAL = "$envs\mf-structural\python.exe"
-$env:PATH = "$envs\mf-structural\Library\bin;$envs\mf-structural\Library\mingw-w64\bin;$envs\mf-dynamics\Library\bin;$env:PATH"
+$env:MECHFORGE_ENV_ROOT = "$env:USERPROFILE\mamba"
+$env:MECHFORGE_PYTHON_CAD = (Resolve-Path build/cad/Scripts/python.exe).Path
+$env:MECHFORGE_PYTHON_OPTIMIZATION = (Resolve-Path build/optimization/Scripts/python.exe).Path
+python -m mechforge.backends
+build/cad/Scripts/python.exe -m unittest discover -s tests
 ```
+
+Those three variables are the whole setup: dynamics and structural resolve through
+`MECHFORGE_ENV_ROOT`, cad and optimization through their venv interpreters. Use a fresh
+shell when replacing the previous `%USERPROFILE%\mamba\mechforge-env.ps1` workaround, so
+its explicit dynamics/structural overrides and PATH edits are not inherited. The
+workaround is no longer needed and can be deleted. The focused
+`tests.test_backends_environment` tests use temporary directories and mocked process
+execution; they do not require any installed backend profiles.
 
 CoolProp output on Windows. ROSS imports ccp, which loads CoolProp; CoolProp prints a REFPROP
 notice from its own C runtime. The fd 1 redirect in `backends.PROBE` and `workers/ross_rotor.py`
@@ -126,12 +139,14 @@ one leading JSON object. Text after it is kept in the record as `stdout_trailing
 it, or a non-object, is still an error (`tests/test_backends_stdout.py`). REFPROP itself is not
 installed (NIST licence) and is not used: ccp switches to CoolProp's HEOS.
 
-Result with cad, optimization, dynamics and structural set: `python -m mechforge.backends`
-reports all seven backends available. `build/cad/Scripts/python.exe -m unittest discover -s tests`
-ran 144 tests in 218.1 s: OK, no skips, no failures. Before these two profiles it was 140 tests
-with 5 skips (Chrono, solid FEM, ROSS). The count includes the uncommitted
-`tests/test_axial_stage.py` present in the working tree at the time. The Chrono tests include the
-E030 substep policy case, and `test_rotor_modal.WithRoss` runs ROSS against its references.
+Result with only `MECHFORGE_ENV_ROOT` plus the cad and optimization interpreter variables set:
+`python -m mechforge.backends` reports all seven backends available, with `ccx` resolved
+inside `mf-structural\Library\bin` and no SDL3 dialog.
+`build/cad/Scripts/python.exe -m unittest discover -s tests` ran 148 tests in 247.1 s: OK, no
+skips, no failures. Before these two profiles it was 140 tests with 5 skips (Chrono, solid
+FEM, ROSS). The count includes the uncommitted `tests/test_axial_stage.py` present in the
+working tree at the time. The Chrono tests include the E030 substep policy case, and
+`test_rotor_modal.WithRoss` runs ROSS against its references.
 
 ### Windows Application Control
 

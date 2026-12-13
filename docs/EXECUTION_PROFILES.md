@@ -10,8 +10,11 @@ runs in its own interpreter, a "profile", as a JSON stdin/stdout worker started 
 worker's SHA-256, the profile interpreter and the tool versions the worker reported.
 
 Interpreter lookup for profile `<p>`: `MECHFORGE_PYTHON_<P>` if set, else
-`$MECHFORGE_ENV_ROOT/envs/mf-<p>/bin/python`. A missing profile gives the typed status `unavailable`; the
-CLI tasks that do not need it keep working. `python -m mechforge.backends` prints what is available.
+`$MECHFORGE_ENV_ROOT/envs/mf-<p>/bin/python`, or `envs\mf-<p>\python.exe` on Windows. Workers get
+the interpreter folder on PATH, plus the existing conda `Library\bin` and
+`Library\mingw-w64\bin` folders on Windows; no activation is needed. A missing profile gives the
+typed status `unavailable`; the CLI tasks that do not need it keep working.
+`python -m mechforge.backends` prints what is available.
 
 Versions below are the ones the committed evidence was produced with (Linux x86-64, 2026-12-13).
 
