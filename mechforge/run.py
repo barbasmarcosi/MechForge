@@ -18,14 +18,14 @@ def digest(data):
 
 
 ARTIFACT_TASKS=('gear_cad','components','fem_solid')
-SUMMARY_TASKS=('external_dynamics','chrono_dynamics','gear_cad','components','fem_solid')
+SUMMARY_TASKS=('external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal')
 
 
 def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -80,6 +80,9 @@ def execute(request, output):
         elif task=='fem_solid':
             from .fem_solid import search
             sources+=['fem_solid.py','beam_fem.py','backends.py','workers/cad_prismatic.py','workers/fem_solid.py']
+        elif task=='rotor_modal':
+            from .rotor_modal import search
+            sources+=['rotor_modal.py','backends.py','workers/ross_rotor.py']
         else:
             from .assembly import search
             sources+=['assembly.py','beam_fem.py','compiler.py','drivetrain.py','graph_search.py','stage.py','shaft.py','actuation.py','forward.py','planar.py']

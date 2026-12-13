@@ -1,0 +1,27 @@
+{
+  "artifacts_sha256": {
+    "request.json": "ac2cc5b442e20b0689da885f875729ef711ecd370c5a37f94247964f4a1c6b19",
+    "result.json": "a0112d5646e0dba3e945dc7042171cb57e83b20622d6863f6adb06edcf3e295d"
+  },
+  "backend": {
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "ross": "3.0.0",
+    "scipy": "1.18.1"
+  },
+  "limitations": [
+    "Uniform solid shaft, rigid disks, isotropic linear bearings without cross-coupling; no foundation, fluid film, seals, unbalance response or stability margins evaluated.",
+    "Material constants, bearing stiffness and disk geometry are assumed inputs; frequencies are design estimates, not measured rotor data."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "bb46f1b0c320a99e6268adc620a027759297ce3a7cca0eb1f887f9cce8dfc6fc",
+    "rotor_modal.py": "0edb2a2aa42acfc98490fb29199e47b089759a190a487ba39fce8de19b604aa5",
+    "run.py": "311114aec7115e40b0a351ad278c26605fc5f91c9f82954ae94eaef0f6200fa2",
+    "workers/ross_rotor.py": "688ce8ba85795f2b86ae18741277f9f8a2043ced547d95b61b819b725ec75e78"
+  },
+  "status": "checks_passed",
+  "task": "rotor_modal"
+}

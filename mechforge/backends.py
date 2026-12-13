@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -37,7 +38,7 @@ BACKENDS = {
                       'capabilities': ['step_import', 'tetra_mesh_order2', 'linear_static_solid', 'reactions'],
                       'units': 'SI (m, N, Pa)', 'frames': 'CAD global frame; STEP read in mm and scaled to m'},
     'ross': {'profile': 'structural', 'module': 'ross', 'worker': 'ross_rotor.py',
-             'capabilities': ['rotor_modal', 'campbell', 'critical_speeds'],
+             'capabilities': ['rotor_modal', 'campbell', 'critical_speeds'], 'notes': 'ross-rotordynamics 3.0.0 pulls ccp-performance (CoolProp, ctREFPROP, google-generativeai) though none is used here',
              'units': 'SI (m, kg, N/m, rad/s)', 'frames': 'shaft axis along local z (ROSS convention)'},
 }
 
@@ -71,8 +72,11 @@ def run_worker(profile, worker, payload, timeout_s):
     started = time.perf_counter()
     try:
         # -I: isolated mode; the worker is a standalone file and imports nothing from MechForge.
-        proc = subprocess.run([str(py), '-I', str(source)], input=json.dumps(payload, allow_nan=False),
-                              capture_output=True, text=True, timeout=timeout_s, env=env)
+        # Fresh empty working directory: some native dependencies probe the CWD for shared
+        # libraries (CoolProp looks for librefprop.so there), so never run them from the repo.
+        with tempfile.TemporaryDirectory(prefix='mf-worker-') as cwd:
+            proc = subprocess.run([str(py), '-I', str(source)], input=json.dumps(payload, allow_nan=False),
+                                  capture_output=True, text=True, timeout=timeout_s, env=env, cwd=cwd)
     except subprocess.TimeoutExpired as exc:
         record.update(status='timeout', wall_time_s=time.perf_counter() - started,
                       stderr=(exc.stderr or '')[-4000:] if isinstance(exc.stderr, str) else '')
