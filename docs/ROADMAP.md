@@ -13,7 +13,7 @@
 - E007 uses CAD-derived plate mass and inertia and an external signed rocker torque in inverse dynamics. Next: pin/spacer mass, general joint graph, external Project Chrono comparison (not available in current runtime), forward dynamics and sampled peak convergence.
 
 ## E004 — Agent loop
-- Versioned local execution CLI implemented for six tasks (including compiled_chain and forward_graph); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
+- Versioned local execution CLI implemented for seven tasks (including physical_screen); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
 - Next: actual Codex/MCP adapter, bounded iterative revisions, stderr retention and independent evaluation of agent decisions. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
 
 ## E005 — Structural and manufacturing checks
@@ -45,6 +45,11 @@
 ## E011 — Torque-driven forward dynamics
 - Reduced-coordinate one-DOF dynamics with prescribed motor torque and damping, RK4 trajectories and work/energy diagnostic. Five tests passed including analytical references and refinement. Integrated forward_graph run task.
 - Next: adaptive integration/event detection, motor curves and control, time-dependent loads, multiple DOFs, physical validation and integration as a design acceptance gate.
+
+## E012 — Preliminary transmission and actuator gate
+- Opt-in integrated gate: geometric spur gear pair search and ideal stage force extraction, motor motoring/braking/RMS envelope, explicit rotor inertia, saturated speed controller and short startup checks with temporal refinement.
+- Synthetic example selected 36/18 teeth, 0.5 mm module; smaller motor rejected and larger model passed specified 120 ms startup screen. Four new tests and five forward regression tests passed.
+- Next: actual gear/shaft/bearing geometry and ratings, mass and layout feedback, catalog provenance, multi-phase longer startup and periodic speed verification, motor electrical/thermal model, structural/external validation.
 
 ## Non-goals
 - Universal mechanical engineering automation claims without evidence.

@@ -33,3 +33,6 @@ Four 12-candidate requests evaluated with two cases each; three selected slider-
 
 ## E011 — Forward dynamics (local execution)
 Torque-driven graph with CAD proxy properties from E010, 15 N signed output force, 0.04 N*m*s/rad damping, 0.1 s from rest. Refined step 0.25 ms: 0.8 N*m yields 0.135218 rad and 2.477419e-06 rad/s; 1.6 N*m yields 2.090555 rad and 16.881099 rad/s. Max energy residual 1.310448e-06 and 6.316972e-06 J respectively; coarse 0.5 ms checked. Five forward tests passed in 3.070 s; no physical motor or external solver validation. See docs/FORWARD.md. No CI or paid services.
+
+## E012 — Preliminary physical screening (local execution)
+See docs/PHYSICAL_SCREEN.md for exact synthetic requirements, results and limitations. Selected 36/18 spur gear geometry, center distance 13.5 mm; small motor rejected; larger model passed 120 ms startup criteria with 73.52679650823194 rpm and max energy residual 2.601314870653848e-05 J at 0.5 ms. Four new tests and five previous forward tests passed. Early unstable runs are numerical rejects, not physical observations. No full historical regression, CI or paid services.

@@ -57,3 +57,6 @@ See [compiler contract and experiments](docs/COMPILER.md). Generates graph candi
 
 ## E011 — Torque-driven forward dynamics
 See [forward dynamics and experiment](docs/FORWARD.md). Simulate a supplied planar graph with a constant applied motor torque and damping, rather than assuming constant RPM. New `forward_graph` run task retains complete trajectory and energy-balance evidence.
+
+## E012 — Preliminary transmission and actuator gate
+See [physical screening contract](docs/PHYSICAL_SCREEN.md). `physical_screen` combines the compiler with ideal spur gear geometry, explicit mesh-force screening, motor envelope, and a short torque-driven startup/refinement gate. Not a manufacturing or component certification.

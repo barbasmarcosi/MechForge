@@ -4,7 +4,7 @@ import numpy as np
 from .planar import Mechanism
 
 
-def simulate(spec):
+def simulate(spec, *, drive=None):
     m=Mechanism(spec['mechanism']); dt=spec['dt_s']; steps=spec['steps']
     torque=spec['motor_torque_nm']; damping=spec['motor_damping_nms']; omega=spec['initial_omega_rad_s']
     if not all(type(v) in (int,float) and math.isfinite(v) for v in (dt,torque,damping,omega)) or not 0<dt<=.02 or damping<0 or type(steps) is not int or not 1<=steps<=2000:
@@ -20,13 +20,13 @@ def simulate(spec):
         _,J,_=m.equations(q,angle); tangent,_=m.solve_linear(J,rhs)
         _,_,bias=m.equations(q,angle,tangent); curvature,_=m.solve_linear(J,-bias)
         H=float((m.mass*tangent)@tangent)
-        applied=torque-damping*rate
+        applied=(torque if drive is None else drive(rate))-damping*rate
         accel=(float(tangent@force)+applied-rate**2*float((m.mass*tangent)@curvature))/H
         v=tangent*rate; a=tangent*accel+curvature*rate**2
         energy=float(.5*(m.mass*v)@v-force@q)
         power=applied*rate
         if not all(math.isfinite(x) for x in (accel,H,energy,power)) or H<=0: raise ValueError('Non-finite dynamics')
-        return np.array([rate,accel,power]),q,{'theta_rad':float(angle),'omega_rad_s':float(rate),'alpha_rad_s2':float(accel),'q':q.tolist(),'v':v.tolist(),'a':a.tolist(),'effective_inertia_kg_m2':H,'energy_j':energy,'motor_net_work_j':float(work),'scaled_position_error':err,'scaled_jacobian_condition':cond}
+        return np.array([rate,accel,power]),q,{'theta_rad':float(angle),'omega_rad_s':float(rate),'alpha_rad_s2':float(accel),'q':q.tolist(),'v':v.tolist(),'a':a.tolist(),'effective_inertia_kg_m2':H,'energy_j':energy,'motor_net_work_j':float(work),'applied_torque_nm':float(applied),'scaled_position_error':err,'scaled_jacobian_condition':cond}
     z=np.array([theta,omega,0.]); rows=[]
     for i in range(steps+1):
         k1,q,row=state(z,q); rows.append({'time_s':i*dt,**row})

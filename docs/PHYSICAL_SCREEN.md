@@ -1,0 +1,16 @@
+# E012 — Preliminary transmission and actuator gate
+
+Opt-in physical_screen task, not manufacture-ready design. Compile the bounded chain, recheck each coarse pass at twice resolution, screen ideal external spur gear geometry/load, compare motor envelopes at prescribed speeds, then simulate startup for the nominated case and initial phase. The entire original candidate log and gate rejection reasons are retained. Candidate count times motor count limited to 12. No automatic relaxation of constraints.
+
+```sh
+python -c "import json; from mechforge.physical_examples import example; print(json.dumps(dict(schema_version=1,task='physical_screen',spec=example())))" > request.json
+python -m mechforge.run execute request.json --out build/physical-001
+python -m mechforge.run verify build/physical-001
+```
+
+Gear screening: unshifted 20 degree external gears, full-depth tooth geometry, conservative minimum tooth count ceil(2/sin²(alpha)), transverse contact ratio, bore/rim and center distance checks. Ideal angular constraint multiplier is driven-shaft torque. Factored tangential force is torque/driven pitch radius times explicit service factor. Radial force = tangential force times tan(alpha). Geometry reference: https://khkgears.net/new/gear_knowledge/gear-nomenclature/length-of-path-of-contact.html and https://khkgears.net/new/gear_knowledge/gear-nomenclature/root-clearance.html . The supplied allowable force is an assumed screening value, not tooth strength or catalog rating. No tooth profiles, shaft/ bearing design, losses, backlash, gear mass or center-distance feedback into graph.
+
+Motor screening: positive-speed linear motoring envelope, independent braking capacity, RMS torque threshold, saturated proportional speed controller and explicit equivalent rotor inertia. No real motor data, thermal/electrical model or motor mass. Startup gate checks minimum net rotations, speed deviation during final 20% of samples, energy residual, and coarse/refined final speed/rotation differences. It covers only specified start phase and case; no continuous bounds or complete startup-to-periodic-steady-state proof.
+
+## Local evidence
+Synthetic example: 40 mm stroke, 60/90 rpm, 10/15 N load, 0.2 m/s minimum peak output speed. One ideal -2 stage selected. Selected pair 36/18 teeth, module 0.5 mm, center distance 13.5 mm, contact ratio 1.6111060667858883, factored tangential/radial forces 105.560210448717/38.420774526209 N. Driven torque peak 0.31668063134615104 N*m. Small motor rejected for motoring/braking/RMS limits; large motor available motoring 1.4 N*m at 90 rpm versus required 0.6323356227201065 N*m, braking 0.6333612626923021, RMS 0.4304817580529512. Refined short startup at 0.5 ms over 0.12 s: 0.14879272479462619 revolutions, 73.52679650823194 rpm, final-window maximum relative speed error 0.21689886688951862; max energy residual 2.601314870653848e-05 J. Coarse 1 ms final rpm 73.52755903839243 and residual 0.0005597182352619079 J. Early trials without motor inertia had unstable numerical trajectories and failed energy/startup checks; not evidence of real motor failure. Equivalent rotor inertia is explicitly illustrative, not a measured value. Final four new tests passed in 23.946 s, five previous forward tests in 2.301 s. Full historic suite unavailable (DNS clone failure). No CI or paid services.

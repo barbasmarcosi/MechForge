@@ -29,3 +29,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E011 extension
 `forward_graph` accepts the spec defined in docs/FORWARD.md and returns trajectory_solved with complete time history, energy balance and source hashes. No candidate acceptance or real motor validation implied.
+
+## E012 extension
+`physical_screen` uses mechforge.physical_examples.example; returns candidate_found/no_candidate, original compiler candidates, gear geometry/load screens, motor envelopes and refined startup trajectory. Does not emit STEP or certify physical components. See docs/PHYSICAL_SCREEN.md.
