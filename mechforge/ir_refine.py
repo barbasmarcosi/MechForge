@@ -1,11 +1,46 @@
 """Constrained continuous refinement of a discrete centered slider-crank winner."""
 import time
+import math
 from copy import deepcopy
 
 import scipy
-from scipy.optimize import minimize
+import numpy as np
+from scipy.optimize import minimize, minimize_scalar
 
-from .ir import search as enumerate_grid
+from .ir import _reference_force, compile_design, search as enumerate_grid
+
+
+def pressure_check(grid, row, samples, *, polish):
+    """Probe the independent rod solution over a periodic motor revolution."""
+    graph, (output,) = compile_design(row['design'], grid['material'])
+    bodies = {body['id']: body for body in graph['bodies']}
+    gravity = np.array(graph['gravity_m_s2'])
+    req = grid['requirement']
+    pin = req['outputs'][0]
+    area = pin['pin_diameter_m'] * grid['material']['link_thickness_m']
+
+    def pressure(theta):
+        force = _reference_force(output, bodies, gravity, req['motor_rpm'], pin['load_n'], theta)
+        return math.hypot(*force) / area
+
+    step = math.tau / samples
+    values = [pressure(i*step) for i in range(samples)]
+    peak = max(values)
+    angle = values.index(peak)*step
+    evaluations = samples
+    if polish:
+        for i, value in enumerate(values):
+            if values[i-1] < value >= values[(i+1) % samples]:
+                solution = minimize_scalar(lambda a: -pressure(a), method='bounded',
+                                           bounds=((i-1)*step, (i+1)*step),
+                                           options={'xatol': 1e-10, 'maxiter': 64})
+                if not solution.success:
+                    raise ArithmeticError('Pressure maximization did not converge')
+                evaluations += solution.nfev
+                if -solution.fun > peak:
+                    peak, angle = float(-solution.fun), float(solution.x % math.tau)
+    return dict(peak_pa=peak, angle_rad=angle, samples=samples, evaluations=evaluations,
+                polished=polish, passed=peak <= pin['bearing_pressure_pa_max'])
 
 
 def search(spec):
@@ -48,6 +83,8 @@ def search(spec):
     output = requirement['outputs'][0]
     output['axis_options_rad'] = [choice['axis_rad']]
     ratio = choice['ratio']
+    if ratio == -1:
+        raise ValueError('Cannot isolate a reversing 1:1 stage from the direct option')
     fixed['options'].update(radius_m=[choice['radius_m']], stage_ratios=[] if ratio == 1 else [ratio])
     torque = requirement['peak_torque_nm_max']
     if torque <= 0:
@@ -73,6 +110,9 @@ def search(spec):
             else:
                 metrics = row['metrics']
                 pressure = metrics['outputs'][output['id']]['bearing_pressure_pa']
+                check = pressure_check(fixed, row, row['samples'], polish=True)
+                trials[-1]['pressure_check'] = check
+                pressure = max(pressure, check['peak_pa'])
                 cache[z] = (metrics['moving_mass_kg']/mass,
                             [1 - metrics['peak_torque_nm']/torque, 1 - pressure/output['bearing_pressure_pa_max']])
         return cache[z]
@@ -87,7 +127,7 @@ def search(spec):
         return finish('verification_failed')
     result['optimizer'] = dict(success=bool(optimum.success), message=str(optimum.message),
                                evaluations=int(optimum.nfev), normalized_position=optimum.x.tolist())
-    valid = [t for t in trials if t['summary']['status'] == 'candidate_found']
+    valid = [t for t in trials if t['summary']['status'] == 'candidate_found' and t['pressure_check']['passed']]
     if not valid:
         return finish('no_improvement')
     best = min(valid, key=lambda t: t['candidate']['metrics']['moving_mass_kg'])
@@ -96,6 +136,9 @@ def search(spec):
     refined = result['refined'] = enumerate_grid(fixed)
     if refined['summary']['status'] != 'candidate_found':
         return finish('verification_failed' if refined['summary']['verification_failures'] else 'refinement_rejected')
+    check = result['pressure_check'] = pressure_check(fixed, refined['winner'], 3840, polish=True)
+    if not check['passed']:
+        return finish('refinement_rejected')
     saving = mass - refined['winner']['metrics']['moving_mass_kg']
     summary['mass_saving_kg'] = saving
     if saving <= 0:

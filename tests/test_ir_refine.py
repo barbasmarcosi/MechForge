@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from mechforge.ir_refine import search
+from mechforge.ir_refine import pressure_check, search
 
 
 class RefinementTests(unittest.TestCase):
@@ -21,6 +21,8 @@ class RefinementTests(unittest.TestCase):
 
     def test_bounded_refinement(self):
         result = search(self.spec)
+        self.assertLessEqual(result['optimizer']['evaluations'], 4)
+        self.assertTrue(result['pressure_check']['passed'])
         self.assertLessEqual(len(result['trials']), 4)
         self.assertEqual(result['summary']['status'], 'candidate_found')
         winner = result['winner']
@@ -33,3 +35,10 @@ class RefinementTests(unittest.TestCase):
         self.spec['max_evaluations'] = True
         with self.assertRaises(ValueError):
             search(self.spec)
+
+    def test_e047_between_sample_violation(self):
+        folder = Path(__file__).parents[1]/'evidence/e047-refine/nominal'
+        row = json.loads((folder/'result.json').read_bytes())['winner']
+        grid = self.spec['grid']
+        self.assertTrue(pressure_check(grid, row, 240, polish=False)['passed'])
+        self.assertFalse(pressure_check(grid, row, 240, polish=True)['passed'])
