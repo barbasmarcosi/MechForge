@@ -9,7 +9,8 @@
 - Next: native CAD joints, pins, spacers, collision sweeps and independent geometry validation. Evaluate FreeCAD if useful.
 
 ## E003 — Multibody verification
-- Evaluate Project Chrono with independently specified joints and actuators; compare against E001 across full rotation. Introduce collisions, masses, loads and torque.
+- Initial prescribed-speed inverse dynamics implemented with NumPy: analytical loop derivatives, three planar rigid bodies, four ideal revolute joints, Newton–Euler balance, gravity and output damping. Power and finite-difference checks run locally; 360/720 sample refinement test passed.
+- Next: CAD-derived mass properties, pin/spacer geometry, collisions, general joint graph, external Project Chrono comparison (not available in current runtime) and forward dynamics.
 
 ## E004 — Agent loop
 - Add a local CLI/tool interface for an agent such as Codex. Agent proposes specs and changes; deterministic tools accept or reject. Preserve raw execution output and bounded iterations. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.

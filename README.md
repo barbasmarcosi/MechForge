@@ -20,3 +20,10 @@ Cross-check the sampled synthesis with a closed-form geometric solution:
 ```sh
 python -m mechforge.verify examples/fourbar.json
 ```
+
+## E003 — Prescribed-speed inverse dynamics (optional NumPy)
+```sh
+python -m pip install -r requirements-dynamics.txt
+python -m mechforge.dynamics examples/dynamics.json --output dynamics-result.json
+```
+The result contains every sampled position, input torque, joint reaction magnitudes, power balance and summary. This is an idealized rigid-body model, not a motor selection or structural safety certificate.
