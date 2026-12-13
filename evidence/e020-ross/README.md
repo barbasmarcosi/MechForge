@@ -1,6 +1,6 @@
 # E020 ROSS evidence
 
-Backend: ross-rotordynamics 3.0.0 (PyPI, MIT), Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, `structural`
+Backend: ross-rotordynamics 3.0.0 (PyPI, Apache-2.0; an earlier version of this file said MIT, which was wrong), Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, `structural`
 profile, worker `mechforge/workers/ross_rotor.py`, task `rotor_modal`.
 Command: `python -m mechforge.rotor_examples run OUT`. Tolerances fixed in `mechforge/rotor_examples.py`
 before the first run; both requests passed on that first run.

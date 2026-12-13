@@ -1,0 +1,16 @@
+# MechForge "structural" profile (Gmsh, CalculiX, ROSS). Create with:
+#   micromamba create -n mf-structural -f environment-structural.yml
+# ross-rotordynamics pulls ccp-performance, CoolProp, ctREFPROP and google-generativeai; none is used
+# and no API key is configured (see evidence/e020-ross/README.md).
+name: mf-structural
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - calculix=2.24
+  - numpy=2.5.5
+  - scipy=1.18.1
+  - pip
+  - pip:
+      - gmsh==4.15.2
+      - ross-rotordynamics==3.0.0

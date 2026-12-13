@@ -44,3 +44,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E017 extension
 `external_dynamics` accepts `examples/external-dynamics.json` (complete request). Requires optional `requirements-external.txt`; returns `comparison_passed` or `comparison_failed` for a completed numerical comparison, not physical candidate acceptance. Both trajectories, ten explicit tolerance gates, backend versions and module availability are retained. See `docs/EXTERNAL_DYNAMICS.md`. Missing dependency or solver exception uses the existing CLI stderr/error path; no success artifact is published.
+
+## Tasks backed by external tools
+`chrono_dynamics`, `gear_cad`, `components`, `fem_solid`, `rotor_modal`, `collision_sweep`, `symbolic_crosscheck` and `complementary_checks` call a tool in another interpreter ([execution profiles](EXECUTION_PROFILES.md)). If the profile is missing the run still completes with a status such as `backend_unavailable`, which is not a failed design check and not a pass. The run status comes from the result's `summary`: `checks_passed` or `checks_failed` with `failed_checks` naming every failed comparison, except `chrono_dynamics`, which reports `comparison_passed` or `comparison_failed` with `failed_metrics`. The manifest also records the worker's SHA-256 and the tool versions it reported.

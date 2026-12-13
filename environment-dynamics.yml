@@ -1,0 +1,12 @@
+# MechForge "dynamics" profile (PyChrono). Create with:
+#   micromamba create -n mf-dynamics -f environment-dynamics.yml
+# Point MechForge at it with MECHFORGE_ENV_ROOT=<mamba root> or MECHFORGE_PYTHON_DYNAMICS=<env>/bin/python.
+name: mf-dynamics
+channels:
+  - projectchrono
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - pychrono=10.0.0=py312h98ab86c_1198
+  - numpy=2.5.5
+  - scipy=1.18.1

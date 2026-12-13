@@ -74,6 +74,7 @@ E001–E016 above are historical experiments and their original follow-up notes,
 MechForge owns requirements, typed mechanical semantics, candidate generation, acceptance gates and evidence. Delegate established numerical, geometry and physics algorithms to interchangeable tools. Keep internal analytical solvers as cheap reference checks. Optional dependencies are not mandatory for the current deterministic core. The tools named below are candidates, not integrations already verified.
 
 ### E017 — External backend seam and first executable cross-check (partial)
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): PyChrono 10.0.0 installed in the `dynamics` profile and run as a process worker (task `chrono_dynamics`); 12 of 13 cross-checks against the native solvers pass, the held-out loaded four-bar fails work and energy (evidence/e017-chrono). Backend seam, profiles and capability probe in `mechforge/backends.py`; Pint unit audit in `mechforge/units.py` (evidence/e021-pint). BaratiLab, text-to-cad and related skills audited and pinned (evidence/e027-skills). E017 exit met for PyChrono; the held-out failure stays open.
 - Executed first slice: optional SciPy 1.17.0 full-coordinate acceleration formulation + DOP853, contrasted with existing reduced-coordinate RK4. Rotor, pendulum and existing geared yoke passed declared comparison thresholds; seven focused tests passed. Existing CLI retains both trajectories, exact source hashes and distinct pass/fail comparison status. See [external dynamics evidence](EXTERNAL_DYNAMICS.md).
 - Remaining: independently modeled PyChrono cross-check (module/conda unavailable and DNS blocked), generic backend IR/capability seam, reviewed skills, benchmark protocol and unit conversion. CQ Gears/CQ Warehouse absent; E018 not implemented. Continue independent work rather than block on these packages.
 - Extend the existing versioned execution contract rather than introduce a competing harness. Define typed backend capability discovery, explicit SI boundary (evaluate Pint for input conversion), geometry units and coordinate frames, solver inputs/outputs, statuses, tolerances and provenance.
@@ -84,6 +85,7 @@ MechForge owns requirements, typed mechanical semantics, candidate generation, a
 - Exit: at least one external numerical comparison actually run with reproducible evidence for the overlapping model, or explicitly mark the external comparison blocked and keep E017 open. Backend absence must not break existing CLI tasks. No new CI.
 
 ### E018 — Real component geometry and coupled physical assembly
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): CQ Gears verified against involute relations (task `gear_cad`, evidence/e018-cq-gears); cq_warehouse dimensions verified but its bearing STEP fails re-import (task `components`, evidence/e018-cq-warehouse). E028 chains them into one stage assembly with BOM (evidence/e028-transmission). Coupled mass and load feedback into the planar graph is not done yet, so E018 stays open.
 - Evaluate CQ Gears and CQ Warehouse against pinned CadQuery 2.8.0; build actual involute gears, shafts, bearings, retainers and supports with documented nominal dimensions. Prefer existing CAD backend over migration to build123d/FreeCAD. Treat generated bearing shapes separately from verified catalog ratings.
 - Replace E015 annulus/shaft proxies with CAD mass properties, actual center distance, placements and joint anchors. Recompute dynamic loads, shaft sizing and motor envelopes; iterate incompatibilities instead of silently relaxing requirements.
 - Introduce a minimal component record (part ID, parameter range, source/revision, material/density, fit assumptions, ratings, local ports and geometry). Evaluate PartCAD only after this vertical slice demonstrates a need for its catalog/assembly features.
@@ -91,28 +93,33 @@ MechForge owns requirements, typed mechanical semantics, candidate generation, a
 - Exit: one existing stage exported as a physical assembly with coupled geometry and mass/load feedback, including explicit rejection of incompatible alternatives. No manufacture-ready claim.
 
 ### E019 — External dynamics and collision envelope
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): python-fcl distance sweep with a certified lower bound (task `collision_sweep`, evidence/e022-fcl); FCL continuous collision rejected after false contacts. SymPy/PyDy reference equations (task `symbolic_crosscheck`, evidence/e023-sympy-pydy). MuJoCo probe fails the constraint gates (evidence/e026-mujoco). Multi-phase startup and assembly-derived dynamics not done.
 - Expand the E017 Chrono adapter to physical assembly-derived masses, joints and time-dependent operating cases. Evaluate python-fcl for broad-phase/narrow-phase collision and distance checks; use exact CAD checks on critical configurations where practical.
 - Cover startup from multiple phases, steady periodic operation, load reversals, complete shaft/linkage load paths, and explicit assumptions about losses, backlash and contact. Use adaptive time sampling or conservative bounds; sampled clearance alone is not a continuous proof.
 - Add spatial/multi-DOF IR constructs when driven by an actual example. MuJoCo is an optional robotics/contact backend only when a distinct need is identified.
 - Exit: comparable internal/external results on shared assumptions, explicit discrepancies, and one dynamic assembly with collision/clearance evidence and meaningful rejected cases.
 
 ### E020 — External structural verification and drivetrain ratings
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): Gmsh + CalculiX solid FEM within 0.73 % of closed form on 5 cases with refinement (task `fem_solid`, evidence/e019-gmsh-calculix). ROSS modal and critical speeds within 0.53 % on slender rotors (task `rotor_modal`, evidence/e020-ross); on the E028 L/d 6 shaft the Euler-Bernoulli gates fail. Assembly-derived structural load case, fatigue and catalogue ratings not done.
 - Evaluate Gmsh STEP meshing plus CalculiX for solid/shell structural analysis. Begin with a published beam/shaft benchmark and E016, then evaluate a real E018 part under E019 load cases. Preserve geometry-to-mesh entity mapping, load application, boundary conditions, element type, mesh refinement, reaction balance and raw solver outputs.
 - Add material/source provenance, fatigue and bearing/gear rating checks only within explicitly supported assumptions; do not infer strength from CAD geometry. Evaluate ROSS on a shaft/rotor critical-speed example after supports and inertia are defined. scikit-fem may provide a lightweight independent benchmark if useful.
 - Exit: mesh-converged comparison on a well-posed reference with declared tolerances, then an assembly-derived load case; clearly separate nominal screens, solver verification and physical validation.
 
 ### E021 — General mechanical IR and robust multiobjective search
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): pymoo, SALib and NetworkX checked against exact small-space references (task `complementary_checks`, evidence/e024-optimization). Not yet used inside a design search loop.
 - Generalize reusable typed ports, branching graphs and functional outputs without hard-coding a particular machine. Evaluate NetworkX for graph operations, SciPy for constrained continuous search and pymoo for mixed/discrete multiobjective candidates. Keep enumeration as a small-space reference.
 - Add declared objectives, hard constraints, budgets, random seeds, Pareto evidence and failure reasons. Use SALib for sensitivity screening and explicit tolerance/uncertainty models where data exists; never invent probability distributions.
 - Exit: independently verify every returned candidate; compare against exhaustive small-space results and an unseen requirement variant. Report coverage and cost, not global optimality unless proven.
 
 ### E022 — Inverse mechanism synthesis and architecture discovery
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): LInK REJECTED (CC BY-NC-SA, CUDA, downloaded checkpoints). LinkD kinematics match native; trained model not public, so BLOCKED (evidence/e027-skills).
 - Evaluate MIT LInK and Barati Lab LinkD/linkage-synthesis as optional proposal generators for requested trajectories. Verify project identity, license, weights/dataset availability, runtime and supported mechanism domain before running. No mandatory GPU or paid API.
 - Keep proposal generation separate from deterministic evaluation: topology validity, mobility, path error, branch continuity, load cases, collision, manufacturability limits and independent verification.
 - Compare with existing grammar/search baselines on predeclared held-out curves and infeasible cases. Reject visually plausible mechanisms that fail constraints.
 - Exit: demonstrated incremental coverage or quality on held-out requirements; otherwise keep experimental or reject integration.
 
 ### E023 — Multiphysics and control
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): python-control PI loop checked against analytic poles (evidence/e024-optimization). FMPy installed, but no FMU executed: building reference FMUs was refused by this environment. OpenModelica feasibility checked only.
 - Evaluate OpenModelica/OMPython and FMPy/FMI for electromechanical co-simulation; Python Control for controller/stability analysis. Model motor electrical/thermal limits and operating duty with sourced inputs. Define coupling, time step, units, stability and energy balance.
 - Add hydraulics, pneumatics, fluids or electronics only on evidence-driven demand; OpenFOAM/KiCad are domain-specific candidates, not core requirements.
 - Exit: one coupled system with independent reference and explicit limits; not merely successful file export.
@@ -123,6 +130,7 @@ MechForge owns requirements, typed mechanical semantics, candidate generation, a
 - Exit: a reproducible requirements-to-candidate loop with an independently checked result and a recorded failure/stop case. If subscription execution is unavailable, document the blocker rather than fabricate evidence.
 
 ### E025 — Engineering deliverables and visualization
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): E028 writes a BOM and report from run evidence. build123d run only as a second STEP reader (evidence/e025-build123d). FreeCAD, PartCAD and Blender feasibility checked, not installed ([execution profiles](EXECUTION_PROFILES.md)).
 - Add sourced BOM, drawings, fits/tolerances, assembly instructions and DXF where suitable. Evaluate FreeCAD for editable review and drawings, PartCAD for versioned component exchange, build123d only for a demonstrated CAD capability gap.
 - Blender/Blender Skills can be used earlier for development inspection, but the product integration belongs here: headless rendering, exploded views and animation driven by verified STEP-derived geometry and solver trajectories, not invented physics. Validate transforms, scale and frame correspondence.
 - Exit: reproducible machine package with traceable dimensions and clearly identified assumptions/unverified items. No automatic fabrication or safety certification.

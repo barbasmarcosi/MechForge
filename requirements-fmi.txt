@@ -1,0 +1,2 @@
+# "fmi" feasibility venv (Python 3.13). FMPy is installed and imports; no FMU has been executed.
+FMPy==0.3.32

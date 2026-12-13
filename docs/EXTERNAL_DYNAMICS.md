@@ -45,3 +45,6 @@ Seven focused tests passed in the final run (4.200 s): rotor closed form, pendul
 ## Remaining E017 and E018 work
 
 E017 is partially complete. Still open: external independently modeled PyChrono comparison, typed multi-backend capability/IR abstraction beyond this adapter, isolated failure evidence, optional unit conversion, scoped skill audit, and frozen external benchmark protocol. No new dependencies forced on the core. E018 component-library compatibility remains blocked by missing packages; do not claim a gear/bearing integration on the basis of CadQuery alone.
+
+## PyChrono (2026-12-13)
+PyChrono 10.0.0 now runs in the `dynamics` profile through `mechforge/workers/chrono_planar.py` (task `chrono_dynamics`). 12 of 13 cases pass against the native solvers; the held-out loaded four-bar fails work and energy. Details, including the failed first run, in evidence/e017-chrono/README.md. A MuJoCo probe on the same cases fails its constraint gates (evidence/e026-mujoco).

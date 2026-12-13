@@ -72,3 +72,12 @@ See [assembly and FEM](docs/ASSEMBLY_AND_FEM.md). Two new tasks, `assembly_scree
 
 ## E017 — External numerical dynamics cross-check (partial)
 See [external dynamics](docs/EXTERNAL_DYNAMICS.md). Optional SciPy DOP853 full-coordinate integration compares trajectories against the native reduced-coordinate RK4 solver. `external_dynamics` retains both trajectories and explicit comparison tolerances. Three local cases passed; PyChrono is still unavailable. Numerical agreement is not physical validation.
+
+## External tools (2026-12-13)
+Each external tool runs in its own interpreter as a process worker; see [execution profiles](docs/EXECUTION_PROFILES.md) for exact versions and installs, and [integration status](docs/INTEGRATION_STATUS.md) for what each tool was checked against and what failed. New run tasks: `chrono_dynamics` (PyChrono), `gear_cad` (CQ Gears), `components` (cq_warehouse), `fem_solid` (Gmsh + CalculiX), `rotor_modal` (ROSS), `collision_sweep` (python-fcl), `symbolic_crosscheck` (SymPy/PyDy), `complementary_checks` (pymoo, SALib, OpenMDAO, NetworkX, python-control). `python -m mechforge.units RUN_DIR...` audits units with Pint. Evidence for each is under `evidence/`.
+
+## E028 — Requirements to STEP, BOM and report
+```sh
+python -m mechforge.transmission evidence/my-run   # output folder must be inside the repository
+```
+Chains stage_screen, gear_cad, components, rotor_modal and collision_sweep runs plus the Pint audit for one spur reduction stage, then writes `bom.json` and `report.md` from those runs only. Failed checks are listed in the report. Preliminary screen; not fit for manufacture.
