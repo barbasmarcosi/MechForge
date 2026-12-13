@@ -94,7 +94,8 @@ def run_worker(profile, worker, payload, timeout_s):
 
 
 PROBE = r'''
-import importlib, importlib.metadata, json, shutil, sys
+import importlib, importlib.metadata, json, os, shutil, sys
+sys.stdout.flush(); _saved = os.dup(1); os.dup2(2, 1)  # native import noise to stderr
 mods = json.loads(sys.argv[1]); exes = json.loads(sys.argv[2]); out = {'python': sys.version.split()[0]}
 for m in mods:
     try:
@@ -105,7 +106,8 @@ for m in mods:
     except Exception: ver = None
     out[m] = {'importable': found, 'version': ver, 'error': err}
 for e in exes: out[e] = {'path': shutil.which(e)}
-print(json.dumps(out))
+sys.stdout.flush(); os.dup2(_saved, 1)
+print(json.dumps(out)); sys.stdout.flush(); os._exit(0)
 '''
 
 
@@ -122,8 +124,9 @@ def probe():
             env = dict(os.environ)
             env['PATH'] = str(py.parent) + os.pathsep + env.get('PATH', '')
             try:
-                proc = subprocess.run([str(py), '-I', '-c', PROBE, json.dumps([desc['module']]), json.dumps(exes)],
-                                      capture_output=True, text=True, timeout=120, env=env)
+                with tempfile.TemporaryDirectory(prefix='mf-probe-') as cwd:
+                    proc = subprocess.run([str(py), '-I', '-c', PROBE, json.dumps([desc['module']]), json.dumps(exes)],
+                                          capture_output=True, text=True, timeout=120, env=env, cwd=cwd)
                 info = json.loads(proc.stdout)
                 ok = info[desc['module']]['importable'] and all(info[e]['path'] for e in exes)
                 entry.update(status='available' if ok else 'unavailable', detail=info)
