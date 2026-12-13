@@ -1,0 +1,322 @@
+"""E021: typed-port component IR with branching, compiled to the planar graph (SI units).
+
+A design is a list of components and a list of connections between their ports. Port types:
+- rotary: a shaft angle. One rotary output may feed several inputs (branching: several gear stages or
+  cranks on one shaft). Rotary connections must form a tree rooted at the single motor.
+- pin: a moving joint centre (crank pin, rod end). Exactly one consumer.
+- linear: a functional output (a slider). Never an input; each one is named and measured.
+
+Components (params in SI):
+  motor        out rotary 'shaft'                       position_m [x, y]
+  gear_stage   in rotary 'in', out rotary 'out'        ratio (non-zero integer, out/in speed), position_m
+  crank        in rotary 'shaft', out pin 'pin'        radius_m, phase_rad
+  rod          in pin 'a', out pin 'b'                 length_m
+  slider       in pin 'pin', out linear 'out'          axis_rad (line through the crank pivot upstream)
+
+Mass proxies are analytic (not CAD): links as bars of width x thickness, slider as a box, shaft
+rotors as discs, all at one declared density. The compiled graph is solved by planar.Mechanism.
+"""
+import math
+import numpy as np
+from .planar import Mechanism
+
+PORTS = {
+    'motor': ({}, {'shaft': 'rotary'}),
+    'gear_stage': ({'in': 'rotary'}, {'out': 'rotary'}),
+    'crank': ({'shaft': 'rotary'}, {'pin': 'pin'}),
+    'rod': ({'a': 'pin'}, {'b': 'pin'}),
+    'slider': ({'pin': 'pin'}, {'out': 'linear'}),
+}
+PARAMS = {'motor': {'position_m'}, 'gear_stage': {'ratio', 'position_m'}, 'crank': {'radius_m', 'phase_rad'},
+          'rod': {'length_m'}, 'slider': {'axis_rad'}}
+
+
+def _num(x, positive=False):
+    if type(x) not in (int, float) or not math.isfinite(x) or (positive and x <= 0):
+        raise ValueError('Expected a finite%s number' % (' positive' if positive else ''))
+    return float(x)
+
+
+def check(design):
+    """Type-check a design; return (components by id, source of each input, consumers of each output)."""
+    comps = design['components']; ids = [c['id'] for c in comps]
+    if not 2 <= len(comps) <= 24 or len(set(ids)) != len(ids) or any(not isinstance(i, str) or not i for i in ids):
+        raise ValueError('Invalid component ids or count')
+    byid = {c['id']: c for c in comps}
+    for c in comps:
+        if c['kind'] not in PORTS: raise ValueError('Unknown component kind ' + str(c['kind']))
+        if set(c['params']) != PARAMS[c['kind']]: raise ValueError(c['id'] + ': params must be ' + ', '.join(sorted(PARAMS[c['kind']])))
+    if [c['kind'] for c in comps].count('motor') != 1: raise ValueError('Exactly one motor required')
+    source = {}; consumers = {}
+    for e in design['connections']:
+        (fa, fp), (ta, tp) = e['from'], e['to']
+        if fa not in byid or ta not in byid: raise ValueError('Unknown component in connection')
+        out_t = PORTS[byid[fa]['kind']][1].get(fp); in_t = PORTS[byid[ta]['kind']][0].get(tp)
+        if out_t is None: raise ValueError('%s.%s is not an output port' % (fa, fp))
+        if in_t is None: raise ValueError('%s.%s is not an input port' % (ta, tp))
+        if out_t != in_t: raise ValueError('Port type mismatch: %s.%s (%s) -> %s.%s (%s)' % (fa, fp, out_t, ta, tp, in_t))
+        if (ta, tp) in source: raise ValueError('Input %s.%s has two sources' % (ta, tp))
+        source[(ta, tp)] = (fa, fp); consumers.setdefault((fa, fp), []).append((ta, tp))
+    for c in comps:
+        for p in PORTS[c['kind']][0]:
+            if (c['id'], p) not in source: raise ValueError('Input %s.%s is not connected' % (c['id'], p))
+        for p, t in PORTS[c['kind']][1].items():
+            n = len(consumers.get((c['id'], p), []))
+            if t == 'pin' and n != 1: raise ValueError('Pin %s.%s needs exactly one consumer' % (c['id'], p))
+            if t == 'rotary' and n == 0: raise ValueError('Rotary output %s.%s drives nothing' % (c['id'], p))
+    # The rotary graph must be a tree from the motor (each input has one source, so only cycles can break it).
+    motor = next(c['id'] for c in comps if c['kind'] == 'motor')
+    seen = set(); stack = [motor]
+    while stack:
+        cid = stack.pop()
+        if cid in seen: raise ValueError('Cycle in the drive graph')
+        seen.add(cid)
+        for p in PORTS[byid[cid]['kind']][1]:
+            stack.extend(t for t, _ in consumers.get((cid, p), []))
+    if seen != set(ids): raise ValueError('Components not driven by the motor: ' + ', '.join(sorted(set(ids) - seen)))
+    return byid, source, consumers, motor
+
+
+def compile_design(design, material):
+    """Return the planar graph, the functional outputs and per-output metadata used by the verifier."""
+    byid, source, consumers, motor = check(design)
+    rho = _num(material['density_kg_m3'], True); w = _num(material['link_width_m'], True); t = _num(material['link_thickness_m'], True)
+    rr = _num(material['rotor_radius_m'], True); rt = _num(material['rotor_thickness_m'], True)
+    sw, sh, st = (_num(material[k], True) for k in ('slider_width_m', 'slider_height_m', 'slider_thickness_m'))
+    disc = rho * math.pi * rr * rr * rt; disc_i = .5 * disc * rr * rr
+    bodies = []; joints = []; shafts = {}; outputs = []
+
+    def shaft_of(cid):  # (body, pivot xy, speed ratio to motor, phase offset) of the rotary source feeding cid
+        return shafts[source[(cid, 'shaft' if byid[cid]['kind'] == 'crank' else 'in')][0]]
+
+    order = [motor]; i = 0
+    while i < len(order):
+        cid = order[i]; i += 1
+        for p in PORTS[byid[cid]['kind']][1]:
+            order.extend(c for c, _ in consumers.get((cid, p), []) if c not in order)
+    pins = {}
+    for cid in order:
+        c = byid[cid]; k = c['kind']; P = c['params']
+        if k == 'motor':
+            xy = [_num(v) for v in P['position_m']]
+            bodies.append(dict(id=cid, pose=[*xy, 0.], mass_kg=disc, inertia_kg_m2=disc_i))
+            joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[0., 0.]))
+            shafts[cid] = (cid, xy, 1, 0.)
+        elif k == 'gear_stage':
+            ratio = P['ratio']
+            if type(ratio) is not int or ratio == 0 or abs(ratio) > 4: raise ValueError(cid + ': ratio must be a non-zero integer, |ratio| <= 4')
+            up, uxy, uk, _ = shaft_of(cid); xy = [_num(v) for v in P['position_m']]
+            if math.dist(xy, uxy) <= 0: raise ValueError(cid + ': stage shaft must not coincide with its input shaft')
+            bodies.append(dict(id=cid, pose=[*xy, 0.], mass_kg=disc, inertia_kg_m2=disc_i))
+            joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[0., 0.]))
+            joints.append(dict(kind='angle_ratio', a=up, b=cid, ratio=ratio, offset_rad=0.))
+            shafts[cid] = (cid, xy, uk * ratio, 0.)
+        elif k == 'crank':
+            r = _num(P['radius_m'], True); ph = _num(P['phase_rad']); up, xy, uk, _ = shaft_of(cid)
+            m = rho * w * t * r; I = m * (r * r + w * w) / 12
+            com = [xy[0] + r / 2 * math.cos(ph), xy[1] + r / 2 * math.sin(ph)]
+            bodies.append(dict(id=cid, pose=[*com, ph], mass_kg=m, inertia_kg_m2=I))
+            joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[-r / 2, 0.]))
+            joints.append(dict(kind='angle_ratio', a=up, b=cid, ratio=1, offset_rad=ph))
+            pins[(cid, 'pin')] = dict(body=cid, anchor=[r / 2, 0.], world=[xy[0] + r * math.cos(ph), xy[1] + r * math.sin(ph)],
+                                      pivot=xy, radius=r, phase=ph, cycles=uk, chain=[cid])
+        elif k == 'rod':
+            L = _num(P['length_m'], True); src = pins[source[(cid, 'a')]]
+            pins[(cid, 'b')] = dict(src, rod=cid, length=L, chain=src['chain'] + [cid])
+        else:  # slider: closes the chain crank -> rod -> slider on a line through the crank pivot
+            src = pins[source[(cid, 'pin')]]
+            if 'rod' not in src: raise ValueError(cid + ': slider needs a crank and a rod upstream')
+            ax = _num(P['axis_rad']); u = np.array([math.cos(ax), math.sin(ax)]); n = np.array([-u[1], u[0]])
+            piv = np.array(src['pivot']); pin = np.array(src['world']); L = src['length']; r = src['radius']
+            if L <= r: raise ValueError(cid + ': rod must exceed crank radius')
+            s = float((pin - piv) @ u); h = float((pin - piv) @ n)
+            x = s + math.sqrt(L * L - h * h); end = piv + x * u; mid = (pin + end) / 2; phi = math.atan2(*(end - pin)[::-1])
+            mr = rho * w * t * L; Ir = mr * (L * L + w * w) / 12; rod = src['rod']
+            bodies.append(dict(id=rod, pose=[*mid.tolist(), phi], mass_kg=mr, inertia_kg_m2=Ir))
+            joints.append(dict(kind='revolute', a=src['body'], b=rod, anchor_a_m=src['anchor'], anchor_b_m=[-L / 2, 0.]))
+            ms = rho * sw * sh * st; Is = ms * (sw * sw + sh * sh) / 12
+            bodies.append(dict(id=cid, pose=[*end.tolist(), ax], mass_kg=ms, inertia_kg_m2=Is))
+            joints.append(dict(kind='revolute', a=rod, b=cid, anchor_a_m=[L / 2, 0.], anchor_b_m=[0., 0.]))
+            joints.append(dict(kind='prismatic', a='ground', b=cid, anchor_a_m=piv.tolist(), anchor_b_m=[0., 0.],
+                               axis_a=u.tolist(), relative_angle_rad=ax))
+            outputs.append(dict(id=cid, body=cid, axis_world=u.tolist(), crank=src['chain'][0], rod=rod, radius_m=r, rod_m=L,
+                                phase_rad=src['phase'], pivot_m=src['pivot'], cycles_per_motor_rev=src['cycles']))
+    scale = max(.1, max(abs(v) for b in bodies for v in b['pose'][:2]))
+    graph = dict(schema_version=1, bodies=bodies, joints=joints, driver_body=motor, length_scale_m=scale, gravity_m_s2=[0., -9.81], loads=[])
+    return graph, outputs
+
+
+def measure(graph, outputs, case, samples):
+    """Solve one motor revolution; per-output stroke, peak speed and cycle count, plus driver torque."""
+    m = Mechanism({**graph, 'loads': case['loads']}); res = m.simulate(case['rpm'], samples); rows = res['rows']
+    report = {'peak_torque_nm': res['summary']['peak_abs_driver_torque_nm'], 'moving_mass_kg': float(sum(m.mass[::3])),
+              'summary': res['summary'], 'outputs': {}}
+    for o in outputs:
+        i = m.index[o['body']]; u = np.array(o['axis_world'])
+        x = np.array([np.dot(r['q'][i:i + 2], u) for r in rows]); v = np.array([np.dot(r['v'][i:i + 2], u) for r in rows])
+        # cycles = number of maxima of x over the closed revolution (sign changes of v from + to -)
+        crossings = int(sum(1 for a, b in zip(v, np.roll(v, -1)) if a > 0 >= b))
+        report['outputs'][o['id']] = {'stroke_m': float(x.max() - x.min()), 'peak_speed_m_s': float(np.abs(v).max()),
+                                      'cycles_per_motor_rev': crossings, 'strokes_per_min': crossings * case['rpm']}
+    report['torque_rows'] = [r['driver_torque_nm'] for r in rows]
+    return report
+
+
+# ---------------------------------------------------------------------------------------------
+# Independent check: closed-form slider-crank kinematics and an energy-method driver torque.
+# It never uses the constraint Jacobian or the multipliers of planar.Mechanism.
+
+def _poses(design_graph, outputs, theta):
+    """World pose (x, y, angle) of every body at motor angle theta, from geometry alone."""
+    poses = {}
+    shaft_ratio = {design_graph['driver_body']: 1}
+    for j in design_graph['joints']:  # angle_ratio joints listed after their upstream shaft
+        if j['kind'] == 'angle_ratio' and j['b'] not in shaft_ratio:
+            shaft_ratio[j['b']] = shaft_ratio[j['a']] * j['ratio']
+    pivots = {j['b']: j['anchor_a_m'] for j in design_graph['joints'] if j['kind'] == 'revolute' and j['a'] == 'ground'}
+    for b in design_graph['bodies']:
+        if b['id'] in shaft_ratio and not any(o['crank'] == b['id'] for o in outputs):
+            poses[b['id']] = (pivots[b['id']][0], pivots[b['id']][1], shaft_ratio[b['id']] * theta)
+    for o in outputs:
+        k = o['cycles_per_motor_rev']; psi = k * theta + o['phase_rad']; r = o['radius_m']; L = o['rod_m']
+        px, py = o['pivot_m']; u = np.array(o['axis_world']); n = np.array([-u[1], u[0]]); piv = np.array([px, py])
+        pin = piv + r * np.array([math.cos(psi), math.sin(psi)])
+        s = float((pin - piv) @ u); h = float((pin - piv) @ n); end = piv + (s + math.sqrt(L * L - h * h)) * u
+        poses[o['crank']] = (px + r / 2 * math.cos(psi), py + r / 2 * math.sin(psi), psi)
+        mid = (pin + end) / 2; poses[o['rod']] = (mid[0], mid[1], math.atan2(end[1] - pin[1], end[0] - pin[0]))
+        poses[o['body']] = (end[0], end[1], math.atan2(u[1], u[0]))
+    return poses
+
+
+def _d(f, theta, h=1e-4):
+    """Fourth-order central difference of a vector function of theta."""
+    return (-f(theta + 2 * h) + 8 * f(theta + h) - 8 * f(theta - h) + f(theta - 2 * h)) / (12 * h)
+
+
+def verify(graph, outputs, case, rows):
+    """Compare each solved row with closed-form kinematics and an energy-method torque."""
+    mass = {b['id']: (b['mass_kg'], b['inertia_kg_m2']) for b in graph['bodies']}; ids = [b['id'] for b in graph['bodies']]
+    loads = {l['body']: np.array(l['wrench_com'], dtype=float) for l in case['loads']}; g = np.array(graph['gravity_m_s2'])
+    omega = case['rpm'] * 2 * math.pi / 60
+
+    def vec(theta):
+        p = _poses(graph, outputs, theta); out = []
+        for b in ids:
+            x, y, a = p[b]; out += [x, y, a]
+        return np.array(out)
+
+    def wrap(v):
+        v = v.copy(); v[2::3] = np.unwrap(v[2::3]) if v.ndim > 1 else v[2::3]; return v
+
+    def dq(theta):  # d(pose)/d(theta), angles differentiated continuously
+        base = vec(theta)
+        def f(t):
+            v = vec(t); d = v - base; d[2::3] = (d[2::3] + math.pi) % (2 * math.pi) - math.pi; return base + d
+        return _d(f, theta)
+
+    def kin(theta):  # K(theta) with KE = 1/2 omega^2 K
+        v = dq(theta); return sum(mass[b][0] * (v[3 * i] ** 2 + v[3 * i + 1] ** 2) + mass[b][1] * v[3 * i + 2] ** 2 for i, b in enumerate(ids))
+
+    def pot(theta):
+        p = vec(theta); return -sum(mass[b][0] * (g @ p[3 * i:3 * i + 2]) for i, b in enumerate(ids))
+
+    pos_err = 0.; tq_err = 0.; peak = 0.; idx = {b: 3 * i for i, b in enumerate(ids)}
+    for r in rows:
+        th = r['theta_rad']; q = np.array(r['q']); ref = vec(th)
+        d = q - ref; d[2::3] = (d[2::3] + math.pi) % (2 * math.pi) - math.pi
+        pos_err = max(pos_err, float(np.max(np.abs(d))))
+        v = dq(th); power = sum(loads[b] @ v[idx[b]:idx[b] + 3] for b in loads)
+        tau = .5 * omega ** 2 * float(_d(lambda t: np.array([kin(t)]), th)[0]) + float(_d(lambda t: np.array([pot(t)]), th)[0]) - float(power)
+        tq_err = max(tq_err, abs(tau - r['driver_torque_nm'])); peak = max(peak, abs(r['driver_torque_nm']))
+    out = {}
+    for o in outputs:  # dense closed-form stroke and true peak speed (not limited to the solver samples)
+        k = abs(o['cycles_per_motor_rev']); psi = np.linspace(0, 2 * math.pi, 200001); r = o['radius_m']; L = o['rod_m']
+        a = psi + o['phase_rad'] - math.atan2(o['axis_world'][1], o['axis_world'][0])
+        x = r * np.cos(a) + np.sqrt(L * L - (r * np.sin(a)) ** 2)
+        dx = -r * np.sin(a) - r * r * np.sin(a) * np.cos(a) / np.sqrt(L * L - (r * np.sin(a)) ** 2)
+        out[o['id']] = {'stroke_m': float(x.max() - x.min()), 'peak_speed_m_s': float(np.abs(dx).max() * k * omega), 'cycles_per_motor_rev': k}
+    return {'max_pose_error': pos_err, 'max_torque_error_nm': tq_err, 'peak_torque_nm': peak, 'outputs': out}
+
+
+# ---------------------------------------------------------------------------------------------
+# Bounded exhaustive search over IR designs for a multi-output requirement.
+
+def _design(req, choice, opt):
+    """Build one design: outputs sharing a stage ratio share one gear stage (branching)."""
+    comps = [{'id': 'motor', 'kind': 'motor', 'params': {'position_m': [0., 0.]}}]; conns = []; stages = {}
+    for o, (ratio, r, L, ax) in zip(req['outputs'], choice):
+        src = ['motor', 'shaft']
+        if ratio != 1:
+            if ratio not in stages:
+                sid = 'stage_%d' % len(stages); stages[ratio] = sid
+                comps.append({'id': sid, 'kind': 'gear_stage', 'params': {'ratio': ratio, 'position_m': [0., -opt['stage_spacing_m'] * len(stages)]}})
+                conns.append({'from': ['motor', 'shaft'], 'to': [sid, 'in']})
+            src = [stages[ratio], 'out']
+        n = o['id']
+        comps += [{'id': 'crank_' + n, 'kind': 'crank', 'params': {'radius_m': r, 'phase_rad': 0.}},
+                  {'id': 'rod_' + n, 'kind': 'rod', 'params': {'length_m': L}},
+                  {'id': n, 'kind': 'slider', 'params': {'axis_rad': ax}}]
+        conns += [{'from': src, 'to': ['crank_' + n, 'shaft']}, {'from': ['crank_' + n, 'pin'], 'to': ['rod_' + n, 'a']},
+                  {'from': ['rod_' + n, 'b'], 'to': [n, 'pin']}]
+    return {'components': comps, 'connections': conns}
+
+
+def search(spec):
+    import itertools, time
+    if type(spec['schema_version']) is not int or spec['schema_version'] != 1: raise ValueError('Unsupported IR search schema')
+    req = spec['requirement']; opt = spec['options']; tol = spec['verify_tolerances']; rpm = _num(req['motor_rpm'], True)
+    n = spec['samples_per_output_cycle']
+    if type(n) is not int or not 72 <= n <= 360: raise ValueError('samples_per_output_cycle in 72..360')
+    if not 1 <= len(req['outputs']) <= 3 or len({o['id'] for o in req['outputs']}) != len(req['outputs']): raise ValueError('1 to 3 named outputs')
+    for k in ('radius_m', 'rod_m'): [_num(x, True) for x in opt[k]]
+    if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in opt['stage_ratios']): raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
+    per_output = []
+    for o in req['outputs']:
+        spm = _num(o['strokes_per_min'], True)
+        ratios = [k for k in [1] + list(opt['stage_ratios']) if abs(abs(k) * rpm - spm) <= 1e-9 * spm]
+        per_output.append([(k, r, L, ax) for k in ratios for r in opt['radius_m'] for L in opt['rod_m'] for ax in o['axis_options_rad']])
+    total = math.prod(len(x) for x in per_output)
+    if total > spec['max_candidates']: raise ValueError('Candidate budget exceeded: %d > %d' % (total, spec['max_candidates']))
+    case = {'id': 'requirement', 'rpm': rpm, 'loads': []}
+    rows = []; t0 = time.time(); solves = 0
+    for choice in itertools.product(*per_output):
+        design = _design(req, choice, opt); row = {'choice': [dict(zip(('ratio', 'radius_m', 'rod_m', 'axis_rad'), c)) for c in choice]}
+        try:
+            graph, outputs = compile_design(design, spec['material'])
+            loads = [{'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(c[3]), o['load_n'] * math.sin(c[3]), 0.]} for o, c in zip(req['outputs'], choice)]
+            cyc = max(abs(c[0]) for c in choice); c = {**case, 'loads': loads}
+            if n * cyc > 3600: raise ValueError('Sample budget exceeded')
+            rep = measure(graph, outputs, c, n * cyc); solves += 1
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            rows.append({**row, 'failures': ['compile_or_solve'], 'error': str(exc)}); continue
+        failures = []
+        for o in req['outputs']:
+            m = rep['outputs'][o['id']]
+            if m['strokes_per_min'] != o['strokes_per_min']: failures.append(o['id'] + ':frequency')
+            if not o['stroke_m']['min'] <= m['stroke_m'] <= o['stroke_m']['max']: failures.append(o['id'] + ':stroke')
+        if rep['peak_torque_nm'] > req['peak_torque_nm_max']: failures.append('peak_torque')
+        rows.append({**row, 'design': design, 'graph': graph, 'outputs': outputs, 'case': c, 'samples': n * cyc,
+                     'metrics': {k: rep[k] for k in ('peak_torque_nm', 'moving_mass_kg', 'outputs')}, 'failures': failures})
+    feasible = sorted((r for r in rows if not r['failures']), key=lambda r: (r['metrics']['moving_mass_kg'], r['metrics']['peak_torque_nm']))
+    search_s = time.time() - t0; t1 = time.time(); bad = []
+    for r in feasible:  # every returned candidate is checked by the independent closed-form/energy method
+        sim = Mechanism({**r['graph'], 'loads': r['case']['loads']}).simulate(rpm, r['samples'])
+        v = verify(r['graph'], r['outputs'], r['case'], sim['rows']); fails = []
+        if v['max_pose_error'] > tol['pose']: fails.append('pose')
+        if v['max_torque_error_nm'] > tol['torque_nm']: fails.append('torque')
+        for o in req['outputs']:
+            co = v['outputs'][o['id']]
+            if not o['stroke_m']['min'] <= co['stroke_m'] <= o['stroke_m']['max']: fails.append(o['id'] + ':closed_form_stroke')
+            if co['cycles_per_motor_rev'] * rpm != o['strokes_per_min']: fails.append(o['id'] + ':closed_form_frequency')
+        r['verification'] = {**v, 'failures': fails}
+        if fails: bad.append(r)
+    for r in rows: r.pop('graph', None)
+    winner = next((r for r in feasible if not r['verification']['failures']), None)
+    status = 'verification_failed' if bad else ('candidate_found' if winner else 'no_candidate')
+    return {'schema_version': 1, 'backend': {'numpy': np.__version__}, 'candidates': rows, 'winner': winner,
+            'summary': {'status': status, 'space_size': total, 'evaluated': len(rows), 'solved': solves, 'feasible': len(feasible),
+                        'verified': len(feasible) - len(bad), 'verification_failures': len(bad), 'search_wall_s': search_s,
+                        'verify_wall_s': time.time() - t1, 'coverage': 'exhaustive over the declared finite space'},
+            'limitations': ['Finite declared grid, enumerated exhaustively: the winner is the best in that grid, not a global optimum.',
+                            'Outputs on the same stage ratio share one stage; separate stages for equal ratios are not enumerated. Crank phases fixed at 0.',
+                            'Analytic mass proxies, ideal joints and gear ratios, constant speed, constant slider loads, no contact, strength or clearance check.']}
