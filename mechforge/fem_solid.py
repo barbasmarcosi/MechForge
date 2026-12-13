@@ -10,6 +10,9 @@ reduces those to beam quantities and compares them with independent closed forms
   nodes around x = L/2 (beam theory: sigma_xx linear in the section);
 - torsion: twist T*L/(G*J) from a rigid-rotation fit of the loaded end face, surface shear T*R/J
   from a linear fit of tau_xz at mid-span; combined: von Mises sqrt(sigma^2 + 3 tau^2) at the top fibre.
+- simply supported point load (E037): the load is spread over an internal cross-section at x = a
+  (the solid is cut there); deflection and bending stress are compared at a section between the
+  support and the load, and the deflection under the load is reported (local load introduction);
 Equilibrium (constraint reactions vs applied load) and mesh convergence (finest two meshes) are
 gated as well. Tolerances are inputs, fixed before the runs in mechforge/fem_examples.py.
 The native Euler-Bernoulli beam FEM (beam_fem.py) is run for the beam cases and reported, not gated.
@@ -21,7 +24,8 @@ import numpy as np
 from .backends import run_worker
 from .beam_fem import solve as beam_solve
 
-ANALYSES = {'cantilever_tip_force', 'simply_supported_uniform', 'cantilever_torque', 'cantilever_force_and_torque'}
+ANALYSES = {'cantilever_tip_force', 'simply_supported_uniform', 'cantilever_torque', 'cantilever_force_and_torque',
+            'simply_supported_point_load'}
 
 
 def _section(case, nu):
@@ -44,6 +48,17 @@ def references(case, mat):
         ref['midspan_deflection_m'] = -(5 * P * L ** 3 / (384 * E * s['I']) + P * L / (8 * s['kappa'] * G * s['A']))
         ref['midspan_deflection_euler_bernoulli_m'] = -5 * P * L ** 3 / (384 * E * s['I'])
         ref['midspan_bending_stress_pa'] = -P * L / 8 * s['c'] / s['I']
+    if case['analysis'] == 'simply_supported_point_load':
+        # load P (-y) spread over the internal cross-section at x = a; references at x_m = measure_x_m <= a,
+        # where shear force and moment are those of the beam (P b / L, P b x / L) away from the load section
+        a = case['load_x_m']; b = L - a; x = case['measure_x_m']
+        eb = P * b * x * (L * L - b * b - x * x) / (6 * L * E * s['I'])
+        ref['measure_deflection_m'] = -(eb + P * b * x / (L * s['kappa'] * G * s['A']))
+        ref['measure_deflection_euler_bernoulli_m'] = -eb
+        ref['measure_bending_stress_pa'] = -P * b * x / L * s['c'] / s['I']
+        ref['load_point_deflection_m'] = -(P * a * a * b * b / (3 * E * s['I'] * L) + P * a * b / (L * s['kappa'] * G * s['A']))
+        ref['load_point_deflection_euler_bernoulli_m'] = -P * a * a * b * b / (3 * E * s['I'] * L)
+        ref['support_reaction_n'] = [P * b / L, P * a / L]
     if case['analysis'] in ('cantilever_torque', 'cantilever_force_and_torque'):
         ref['tip_twist_rad'] = T * L / (G * s['J'])
         ref['midspan_surface_shear_pa'] = T * s['c'] / s['J']
@@ -70,6 +85,15 @@ def reduce(case, out):
             rows += [[1., 0., -z], [0., 1., y]]; rhs += [n['u'][1], n['u'][2]]
         (a, b, theta), *_ = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)
         q['tip_deflection_m'] = float(a); q['tip_twist_rad'] = float(theta)
+    if case['analysis'] == 'simply_supported_point_load':
+        xm = case['measure_x_m']; m = band['measure']
+        X = np.array([[1., *n['x']] for n in m])
+        coef, *_ = np.linalg.lstsq(X, np.array([n['u'][1] for n in m]), rcond=None)
+        q['measure_deflection_m'] = float(coef @ np.array([1., xm, 0., 0.]))
+        q['measure_bending_stress_pa'], q['bending_fit_rms_pa'] = _fit(m, 0, (xm, c, 0.))
+        ld = band['load']
+        q['load_point_deflection_m'] = sum(n['u'][1] for n in ld) / len(ld)
+        return q
     mid = band['mid']
     if case['analysis'] == 'simply_supported_uniform':
         q['midspan_deflection_m'] = sum(n['u'][1] for n in mid) / len(mid)
@@ -86,7 +110,17 @@ def _worker_case(case, mat, h, step_file, work_dir):
     half = (case['height_m'] if case['section'] == 'rect' else case['diameter_m']) / 2
     req = {'step_file': step_file, 'step_scale_to_m': 1e-3, 'mesh_size_m': h, 'work_dir': work_dir, 'material': mat,
            'bands': [{'id': 'mid', 'x_m': L / 2, 'half_width_m': 0.6 * h}], 'report_regions': [], 'tractions': []}
-    if case['analysis'] == 'simply_supported_uniform':
+    if case['analysis'] == 'simply_supported_point_load':
+        a = case['load_x_m']
+        req['split_x_m'] = [a]
+        req['bands'] = [{'id': 'measure', 'x_m': case['measure_x_m'], 'half_width_m': 0.6 * h},
+                        {'id': 'load', 'x_m': a, 'half_width_m': 1e-9 + 1e-6 * L}]
+        req['constraints'] = [{'region': {'plane': 'x', 'value_m': 0.}, 'dofs': [2, 3]},
+                              {'region': {'plane': 'x', 'value_m': L}, 'dofs': [2, 3]},
+                              {'region': {'point_m': [0., 0., 0.]}, 'dofs': [1]}]
+        req['report_regions'] = [{'id': 'support_a', 'region': {'plane': 'x', 'value_m': 0.}}]
+        req['tractions'].append({'region': {'plane': 'x', 'value_m': a}, 'kind': 'uniform_force', 'force_n': [0., -P, 0.]})
+    elif case['analysis'] == 'simply_supported_uniform':
         req['constraints'] = [{'region': {'plane': 'x', 'value_m': 0.}, 'dofs': [2, 3]},
                               {'region': {'plane': 'x', 'value_m': L}, 'dofs': [2, 3]},
                               {'region': {'point_m': [0., 0., 0.]}, 'dofs': [1]}]
@@ -112,6 +146,12 @@ def search(spec, artifacts=None):
     for case in spec['cases']:
         if case['analysis'] not in ANALYSES or case['section'] not in ('rect', 'circle'):
             raise ValueError('unsupported case')
+        if case['analysis'] == 'simply_supported_point_load':
+            L = case['length_m']; a = case.get('load_x_m'); x = case.get('measure_x_m')
+            if not (isinstance(a, float) and isinstance(x, float) and 0 < x < a < L):
+                raise ValueError('point load case: 0 < measure_x_m < load_x_m < length_m')
+        if not set(case.get('report_only', [])) <= {'load_point_deflection_m'}:
+            raise ValueError('report_only may only list load_point_deflection_m')
     mat = spec['material']; tol = spec['tolerances']
     limitations = ['Linear elastic, small strain, isotropic material with assumed constants; quadratic tetrahedra; '
                    'clamped faces restrain Poisson contraction, so the 3D clamp is slightly stiffer than the beam models.',
@@ -165,11 +205,14 @@ def search(spec, artifacts=None):
             v = fine['quantities'][key]; rel = abs(v - r) / abs(r)
             conv = abs(v - prev['quantities'][key]) / abs(r)
             comparisons[key] = {'fem': v, 'reference': r, 'relative_error': rel, 'relative_change_last_refinement': conv}
+            if key in case.get('report_only', []):
+                comparisons[key]['gated'] = False
+                continue
             kind = 'stress' if key.endswith('_pa') else 'displacement'
             gate(case['id'] + ':' + key + ':error_rel', rel, tol[kind + '_rel'], rel <= tol[kind + '_rel'])
             gate(case['id'] + ':' + key + ':convergence_rel', conv, tol['convergence_rel'], conv <= tol['convergence_rel'])
         entry['comparisons'] = comparisons
-        if case['section'] == 'rect':
+        if case['section'] == 'rect' and case['analysis'] != 'simply_supported_point_load':
             native = beam_solve({'length_m': case['length_m'], 'young_pa': mat['young_pa'], 'second_moment_m4': _section(case, mat['poisson'])['I'],
                                  'elements': 20, 'support': 'cantilever' if case['analysis'] == 'cantilever_tip_force' else 'simple',
                                  'point_loads': [{'x_m': case['length_m'], 'force_n': -case['force_n']}] if case['analysis'] == 'cantilever_tip_force' else [],

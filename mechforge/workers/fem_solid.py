@@ -12,6 +12,8 @@ Request (JSON on stdin):
       with coordinates, displacement and nodal stress (CalculiX extrapolated, averaged).
 Loads are consistent nodal forces on the quadratic surface triangles (6-point Gauss rule on the
 isoparametric map), so the applied resultant force and moment are reported back for checking.
+Optional split_x_m: [a, ...] cuts the solid at planes x = a before meshing (conformal), so that a
+region {"plane": "x", "value_m": a} selects the internal cut face, e.g. to load a shaft section.
 Everything inside is SI after the STEP scaling. Input, mesh, .inp, .dat, .frd and .sta files stay
 in work_dir as raw evidence.
 """
@@ -85,6 +87,22 @@ def main():
     vols = gmsh.model.getEntities(3)
     if len(vols) != 1:
         raise RuntimeError('expected exactly one volume, got %d' % len(vols))
+    splits = spec.get('split_x_m', [])
+    if splits:
+        # cut the solid with planes x = a so that each cut becomes an internal face that a load can act on;
+        # fragment keeps the mesh conformal across the cut, and leftover pieces of the cutting disks are removed
+        bb = gmsh.model.getBoundingBox(*vols[0]); r = 2 * max(bb[4] - bb[1], bb[5] - bb[2]) + 1e-3
+        disks = [(2, gmsh.model.occ.addDisk(a, 0., 0., r, r, zAxis=[1., 0., 0.], xAxis=[0., 1., 0.])) for a in splits]
+        gmsh.model.occ.fragment(vols, disks)
+        gmsh.model.occ.synchronize()
+        vols = gmsh.model.getEntities(3)
+        bounding = {abs(t) for _, t in gmsh.model.getBoundary(vols, oriented=False, combined=False)}
+        loose = [(2, t) for _, t in gmsh.model.getEntities(2) if t not in bounding]
+        gmsh.model.occ.remove(loose, recursive=True)
+        gmsh.model.occ.synchronize()
+        vols = gmsh.model.getEntities(3)
+        if len(vols) != len(splits) + 1:
+            raise RuntimeError('split produced %d volumes, expected %d' % (len(vols), len(splits) + 1))
     h = spec['mesh_size_m']
     gmsh.option.setNumber('Mesh.MeshSizeMin', h)
     gmsh.option.setNumber('Mesh.MeshSizeMax', h)
@@ -95,17 +113,22 @@ def main():
     gmsh.write(os.path.join(wd, 'mesh.msh'))
     tags, xyz, _ = gmsh.model.mesh.getNodes()
     coords = {int(t): (xyz[3 * i], xyz[3 * i + 1], xyz[3 * i + 2]) for i, t in enumerate(tags)}
-    etypes, etags, enodes = gmsh.model.mesh.getElements(3, vols[0][1])
     tets = []
-    for et, el, nd in zip(etypes, etags, enodes):
-        if et != 11:
-            raise RuntimeError('unexpected volume element type %d' % et)
-        for i, e in enumerate(el):
-            tets.append((int(e), [int(nd[10 * i + j]) for j in GMSH_TET10_TO_ABAQUS]))
+    for _, vtag in vols:
+        etypes, etags, enodes = gmsh.model.mesh.getElements(3, vtag)
+        for et, el, nd in zip(etypes, etags, enodes):
+            if et != 11:
+                raise RuntimeError('unexpected volume element type %d' % et)
+            for i, e in enumerate(el):
+                tets.append((int(e), [int(nd[10 * i + j]) for j in GMSH_TET10_TO_ABAQUS]))
     bmin = min(c[0] for c in coords.values()), min(c[1] for c in coords.values()), min(c[2] for c in coords.values())
     bmax = max(c[0] for c in coords.values()), max(c[1] for c in coords.values()), max(c[2] for c in coords.values())
     surfaces = []
+    seen = set()
     for dim, tag in gmsh.model.getBoundary(vols, oriented=False, combined=False):
+        if abs(tag) in seen:  # an internal cut face bounds two volumes; count it once
+            continue
+        seen.add(abs(tag))
         bb = gmsh.model.getBoundingBox(2, abs(tag))
         surf_types, _, s_nodes = gmsh.model.mesh.getElements(2, abs(tag))
         tris = []
