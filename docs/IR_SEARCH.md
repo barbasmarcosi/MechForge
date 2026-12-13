@@ -52,6 +52,23 @@ Neither torque nor pressure has a certified continuous upper bound.
 
 ## Reproduction
 
+Spec v3 of `ir_search` requires a `kind` on every output. Choose `slider`
+or `yoke`. The latter adds `slot_length_m`, uses the slider box dimensions
+and removes a centered rectangular through slot whose width equals pin
+diameter. Its length must accommodate 2r plus the diameter with positive
+outer ligaments. The rod grid applies only to sliders. A yoke-only request
+can omit it. The pin-on-line constraint is frictionless. Pressure uses
+slider thickness. Check both dead centres analytically under the constant
+load and constant speed assumptions. See [mixed request](../examples/ir-mixed.json).
+V3 fixes the topology per output. The continuous refiner supports v2 only.
+
+Use `python -m mechforge.ir_chrono SOURCE REQUEST.json` to recompile a verified
+winner into an E017 request. It requires intact unsigned artifacts and matching
+output metadata. Replay with the same compiler revision because a later mass
+model could differ. See [E051](../evidence/e051-ir-chrono/) and
+[E052](../evidence/e052-mixed/). The additional `compare_pin_forces` check
+requires the archived Chrono input to match the recompiled graph and tolerances.
+
 ```sh
 python -m mechforge.run execute examples/ir-pin.json --out build/coarse
 python -m mechforge.run execute evidence/e046-pin/240/request.json --out build/fine

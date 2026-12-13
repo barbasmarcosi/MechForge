@@ -1,0 +1,11 @@
+test_policy_refines_formerly_failing_loaded_fourbar (tests.test_chrono.PolicyWithChrono.test_policy_refines_formerly_failing_loaded_fourbar) ... ok
+test_policy_fields_are_validated (tests.test_chrono.SubstepPolicy.test_policy_fields_are_validated) ... ok
+test_richardson_estimate_uses_chrono_rows_only (tests.test_chrono.SubstepPolicy.test_richardson_estimate_uses_chrono_rows_only) ... ok
+test_missing_interpreter_reports_backend_unavailable (tests.test_chrono.Unavailable.test_missing_interpreter_reports_backend_unavailable) ... ok
+test_prescribed_fourbar_torque_and_reactions (tests.test_chrono.WithChrono.test_prescribed_fourbar_torque_and_reactions) ... ok
+test_rotor_matches_closed_form (tests.test_chrono.WithChrono.test_rotor_matches_closed_form) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 98.625s
+
+OK

@@ -1,0 +1,8 @@
+test_native_fe_matches_closed_form (tests.test_rotor_modal.Native.test_native_fe_matches_closed_form) ... ok
+test_native_timoshenko_matches_exact_pinned_beam (tests.test_rotor_modal.Native.test_native_timoshenko_matches_exact_pinned_beam) ... ok
+test_plain_shaft (tests.test_rotor_modal.WithRoss.test_plain_shaft) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 18.870s
+
+OK

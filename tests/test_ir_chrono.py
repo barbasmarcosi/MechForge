@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 from mechforge.chrono_dynamics import _reaction_error
-from mechforge.ir_chrono import comparison
+from mechforge.ir_chrono import comparison, compare_pin_forces
 from mechforge.run import verify
 
 
@@ -11,6 +11,14 @@ ROOT = Path(__file__).parents[1]/'evidence'
 
 
 class TransferTests(unittest.TestCase):
+    def test_mixed_output_reactions(self):
+        folder = ROOT/'e052-mixed'
+        results = compare_pin_forces(folder/'exact', folder/'chrono')
+        self.assertEqual(set(results), {'a', 'b'})
+        for result in results.values():
+            self.assertEqual(result['samples'], 240)
+            self.assertTrue(result['passed'])
+
     def test_archived_transfers(self):
         for source, name in [('e046-pin/240', 'grid'), ('e048-pressure/redesign', 'redesign')]:
             folder = ROOT/'e051-ir-chrono'/name

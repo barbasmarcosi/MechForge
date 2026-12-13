@@ -1,5 +1,9 @@
 # External tool integration status (2026-12-13)
 
+For subsequent E046–E052 results see [IR synthesis](IR_SEARCH.md),
+[the validation matrix](VALIDATION_MATRIX.md) and [development state](DEVELOPMENT_STATE.md).
+The original tool table below describes the bcd2f58 baseline.
+
 Statuses: PROPOSED, FEASIBILITY_CHECKED, INSTALLED, IMPLEMENTED, EXECUTED, EXTERNALLY_VERIFIED, BLOCKED,
 REJECTED. EXTERNALLY_VERIFIED means the tool's output was compared with an independent reference
 (closed form, another solver or the native MechForge solver) under tolerances fixed before the run, and

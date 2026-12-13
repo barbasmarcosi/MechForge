@@ -1,5 +1,9 @@
 # Execution profiles
 
+For the Windows and WSL2 replay see [Windows profiles](WINDOWS_PROFILES.md)
+and [development state](DEVELOPMENT_STATE.md). The Linux structural worker
+needed additional GLU and Xft libraries on the minimal Ubuntu installation.
+
 The core (`mechforge/` without optional tools) needs Python 3, NumPy and SciPy only. Every external tool
 runs in its own interpreter, a "profile", as a JSON stdin/stdout worker started with `python -I`
 (`mechforge/backends.py`). Workers import nothing from MechForge; the manifest of each run records the

@@ -1,5 +1,9 @@
 # Agent execution contract v1
 
+See [IR synthesis](IR_SEARCH.md) for the `ir_search` and `ir_refine` envelopes,
+including exact stroke prefiltering, nominal pressure gates, budget accounting
+and transfer to an independently executed dynamics backend.
+
 An external agent may translate a human functional requirement into a JSON request, but must not invent unspecified loads, materials, constraints or evidence. Ask or clearly label assumptions. The agent may invoke only documented solver tasks; it must not label candidate_found as physical validation.
 
 Request envelope: {"schema_version":1,"task":"linear_reciprocation","spec":{...}}. Fill spec from examples/reciprocation.json or examples/reciprocation-asymmetric.json. For fourbar_integrated use examples/pipeline.json. Both are bounded deterministic searches; task selection is not automatic for arbitrary natural language.

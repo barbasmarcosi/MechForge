@@ -1,0 +1,9 @@
+test_closed_forms (tests.test_fem_solid.References.test_closed_forms) ... ok
+test_point_load_closed_forms (tests.test_fem_solid.References.test_point_load_closed_forms) ... ok
+test_point_load_positions_validated (tests.test_fem_solid.References.test_point_load_positions_validated) ... ok
+test_torsion_coarse (tests.test_fem_solid.WithCalculix.test_torsion_coarse) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.365s
+
+OK

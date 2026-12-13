@@ -1,0 +1,10 @@
+test_prescribed_fourbar_torque_and_reactions (tests.test_chrono.WithChrono.test_prescribed_fourbar_torque_and_reactions) ... ok
+test_rotor_matches_closed_form (tests.test_chrono.WithChrono.test_rotor_matches_closed_form) ... ok
+test_archived_transfers (tests.test_ir_chrono.TransferTests.test_archived_transfers) ... ok
+test_incomplete_reactions_cannot_pass (tests.test_ir_chrono.TransferTests.test_incomplete_reactions_cannot_pass) ... ok
+test_reject_unverified_source (tests.test_ir_chrono.TransferTests.test_reject_unverified_source) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 10.487s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "a": {
+    "joint_index": 8,
+    "limit_n": 0.001,
+    "max_error_n": 1.1857094506240173e-07,
+    "passed": true,
+    "samples": 240
+  },
+  "b": {
+    "joint_index": 10,
+    "limit_n": 0.001,
+    "max_error_n": 1.0762338131797833e-08,
+    "passed": true,
+    "samples": 240
+  }
+}

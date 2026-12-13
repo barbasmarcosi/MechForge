@@ -43,6 +43,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V49](../evidence/e049-corners/) | run.py / ir | core + SciPy | only the 80 mm rod passed all eight corners | assumed finite perturbations |
 | [V50](../evidence/e050-prefilter/) | ir / ir | core | two dynamic solves and 52 exact rejections, same V45 decision | no skipped loads |
 | [V51](../evidence/e051-ir-chrono/) | ir_chrono, chrono_dynamics / ir_chrono, chrono | PyChrono 10.0.0 | V46 and V48 archived nominal winners passed nine comparisons each | shared analytical masses and joints |
+| [V52](../evidence/e052-mixed/) | ir, ir_chrono / ir, ir_chrono | core, PyChrono | one verified mixed design of four, two slot geometry rejections, 240 reaction comparisons per branch | point-on-line constraint, no contact dynamics |
 
 ## Reading the evidence
 

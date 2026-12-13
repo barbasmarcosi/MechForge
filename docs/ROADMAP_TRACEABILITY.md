@@ -35,7 +35,7 @@ Status applies to the scope in the evidence column. NOT_STARTED and REFERENCE_RE
 |---|---|---|---|
 | R17a | INTEGRATED | backends, run / run, chrono. Versioned worker contract and optional probes V17 | Preserve typed capabilities, inputs, outputs, distinct unsupported, timeout, unavailable and failed statuses, stderr and resource budgets P02 |
 | R17b | EXECUTED | V21 unit boundary, H08 local anchors and world wrenches | Exercise SI conversions, geometry units, axis and frame round trips on backend inputs and output, reject ambiguity L01 |
-| R17c | NOT_STARTED | Common backend record, adjacent H08 and V45 | Share body and component identities, dimensions, mass, COM, inertia, frames, joints, loads, operating cases and artifact references between two real consumers |
+| R17c | INTEGRATED | H08, V45, V51, V52 planar IR to native and Chrono | Extend planar identities, mass, COM, inertia, frames, joints and loads with explicit geometry artifact lineage and cross-backend dimensions |
 | R17d | EXTERNALLY_VERIFIED | V17S, V17, V23, V30, V44, E008/E015 family dynamics | Compare equivalent poses, speed, reactions, torque and energy under predeclared tolerances, retain L02 and L07 |
 | R17e | REFERENCE_REVIEWED | V27 pinned skill, license and code audit | Keep advisory only, no bulk prompts, unsafe installers, keys or billing. Evaluate gains under R24c |
 | R17X | EXTERNALLY_VERIFIED | V30 passes, historical backend absence superseded | Keep existing CLI usable without workers and preserve failure provenance |
@@ -56,10 +56,10 @@ Status applies to the scope in the evidence column. NOT_STARTED and REFERENCE_RE
 | R20c | BLOCKED | H13 nominal capacity only, L06 missing sources | Source grades, fatigue and duty data, bearing and gear ratings, tolerances, load factors and supported limits. Report insufficient inputs explicitly |
 | R20d | EXTERNALLY_VERIFIED | V20, V28, V29 modes and whirl | Recheck actual supports and rotor inertia, assess scikit-fem only for an unmet reference need |
 | R20X | EXTERNALLY_VERIFIED | V19 then V37 satisfy reference and derived load comparison | Keep nominal, FE and physical conclusions separate, retain R20a–d obligations |
-| R21a | INTEGRATED | V45 typed rotary branches, pin and linear ports | Add yoke, four-bar, rocker and rotary outputs, multiple stages and mixed topologies under common checks |
+| R21a | INTEGRATED | V45, V52 rotary branches, mixed yoke and slider | Add four-bar, rocker and rotary outputs, multiple-stage enumeration and automatic topology choice |
 | R21b | EXECUTED | H09, V45, V46, V50 stroke, frequency, mass, torque and nominal pressure | Reuse position, timing, trajectory, speed, acceleration, load, power, envelope, clearance and stiffness limits. Extend the coupled nominal screen to sourced ratings and additional assemblies |
 | R21c | EXTERNALLY_VERIFIED | V24 mobility, sensitivity and sizing, V39 discrete Pareto loop | Compare mixed and discrete search against enumeration with declared objectives, hard limits, budgets, seeds, costs, front quality and all failures L08 |
-| R21d | INTERNALLY_VERIFIED | V47?V48 SciPy COBYLA versus a discrete grid and a denser pressure check | Compare feasible sets and quality with small exact references, retain solver failures and independently recheck solutions |
+| R21d | INTERNALLY_VERIFIED | V47, V48 SciPy COBYLA versus a discrete grid and a denser pressure check | Compare feasible sets and quality with small exact references, retain solver failures and independently recheck solutions |
 | R21e | EXECUTED | V24, V49 assumed sensitivity ranges | Propagate sourced uncertainty and manufacturing tolerances, keep hypothetical ranges labeled |
 | R21X | INTERNALLY_VERIFIED | V45 exhaustive variant, all feasible checked | Maintain every-candidate verification and report coverage and cost for extensions, no global claim outside the grid |
 | R22a | REJECTED_WITH_EVIDENCE | V27 LInK license, checkpoint and CUDA burden | Require verified identity, data rights, runtime and supported mechanisms before any new evaluation |
