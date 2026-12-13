@@ -1,0 +1,29 @@
+{
+  "artifacts_sha256": {
+    "request.json": "c9aba34f4e4820a81ca3bb28f189dddaa62d731d55d02d6835837327c1e7ff47",
+    "result.json": "6d74d7f39b3d797f69d2ff4c144f15b3959406dc847862a4fcdb413db27d8788"
+  },
+  "backend": {
+    "numpy": "2.3.5",
+    "pymoo": "0.6.2",
+    "python": "3.13.18"
+  },
+  "limitations": [
+    "Stage screen objectives only (centre distance, nominal shaft stress); no tooth strength, fatigue or catalogue data. NSGA-II is a heuristic: without the reference enumeration nothing says its front is complete."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "96d5109c199db27f3d099a3d192403422c0cc7c33d6722a64725d1e7c4220307",
+    "complementary.py": "c044ae1767d1d359e2f6f86bb0f4c37c5cf68674b5c5a1d56c2aa3981a651dbb",
+    "drivetrain.py": "75c2e7b202d173e75c9327d9a9b952067ff756e7482d6be62b32ae3a85cc1d1a",
+    "moo.py": "d1418bdd50bcc9a1e58f14e2f571c82df07a5712aca7c549173c09470bf8d6d6",
+    "run.py": "2214754b11dd689af7f85c04c7435d0cb591854ddda945f25f83c28b3fb8f6a4",
+    "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338",
+    "stage.py": "d4800b8c35c8717d6668fa5aa9a6b86e7fb85c1e4c3544b103d5f9f61e489341",
+    "workers/pymoo_loop.py": "d0068b7acefb7b7c59e35db9e8e207f083297de781e97738a60f4b426f3cf44c"
+  },
+  "status": "checks_failed",
+  "task": "stage_moo"
+}

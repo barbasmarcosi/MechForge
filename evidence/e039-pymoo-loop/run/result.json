@@ -1,0 +1,6348 @@
+{
+  "backend": {
+    "numpy": "2.3.5",
+    "pymoo": "0.6.2",
+    "python": "3.13.18"
+  },
+  "checks": [
+    {
+      "check": "seed11:hypervolume_ratio",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9911928120864092
+    },
+    {
+      "check": "seed12:hypervolume_ratio",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9949765160513478
+    },
+    {
+      "check": "seed13:hypervolume_ratio",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9964135791334019
+    },
+    {
+      "check": "seed14:hypervolume_ratio",
+      "limit": 0.99,
+      "passed": false,
+      "value": 0.987559679702072
+    },
+    {
+      "check": "seed15:hypervolume_ratio",
+      "limit": 0.99,
+      "passed": true,
+      "value": 0.9914427688109793
+    }
+  ],
+  "grid_size": 13680,
+  "limitations": [
+    "Stage screen objectives only (centre distance, nominal shaft stress); no tooth strength, fatigue or catalogue data. NSGA-II is a heuristic: without the reference enumeration nothing says its front is complete."
+  ],
+  "native_evaluations_during_search": 3911,
+  "reference": {
+    "feasible_points": 4983,
+    "normalisation": {
+      "lower": [
+        0.0126,
+        4976928.649019753
+      ],
+      "reference_point": [
+        1.1,
+        1.1
+      ],
+      "upper": [
+        0.06,
+        99989228.55444692
+      ]
+    },
+    "true_front": [
+      {
+        "bore_m": 0.0055,
+        "driven_teeth": 28,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          19,
+          5
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0126,
+          74776503.97268371
+        ]
+      },
+      {
+        "bore_m": 0.0055,
+        "driven_teeth": 29,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          20,
+          5
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.013049999999999999,
+          73379292.56829049
+        ]
+      },
+      {
+        "bore_m": 0.0055,
+        "driven_teeth": 22,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          13,
+          5
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0132,
+          72939554.14834952
+        ]
+      },
+      {
+        "bore_m": 0.006,
+        "driven_teeth": 30,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          21,
+          6
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.013499999999999998,
+          55532469.35954154
+        ]
+      },
+      {
+        "bore_m": 0.006,
+        "driven_teeth": 23,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          14,
+          6
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0138,
+          54917854.81745013
+        ]
+      },
+      {
+        "bore_m": 0.0065,
+        "driven_teeth": 31,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          22,
+          7
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.013949999999999999,
+          42962375.133082345
+        ]
+      },
+      {
+        "bore_m": 0.0065,
+        "driven_teeth": 32,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          23,
+          7
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0144,
+          42302501.14593889
+        ]
+      },
+      {
+        "bore_m": 0.007,
+        "driven_teeth": 33,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          24,
+          8
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.014849999999999999,
+          33381445.135691963
+        ]
+      },
+      {
+        "bore_m": 0.007,
+        "driven_teeth": 25,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          16,
+          8
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.015,
+          33226883.20589441
+        ]
+      },
+      {
+        "bore_m": 0.007,
+        "driven_teeth": 34,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          25,
+          8
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.015299999999999998,
+          32929265.210312746
+        ]
+      },
+      {
+        "bore_m": 0.007,
+        "driven_teeth": 26,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          17,
+          8
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.015600000000000003,
+          32646166.812090687
+        ]
+      },
+      {
+        "bore_m": 0.0075,
+        "driven_teeth": 35,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          26,
+          9
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.01575,
+          26431649.333786298
+        ]
+      },
+      {
+        "bore_m": 0.008,
+        "driven_teeth": 36,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          27,
+          10
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0162,
+          21517842.837212574
+        ]
+      },
+      {
+        "bore_m": 0.008,
+        "driven_teeth": 37,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          28,
+          10
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.016649999999999998,
+          21274734.330700316
+        ]
+      },
+      {
+        "bore_m": 0.008,
+        "driven_teeth": 28,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          19,
+          10
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0168,
+          21197427.977797806
+        ]
+      },
+      {
+        "bore_m": 0.0085,
+        "driven_teeth": 38,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          29,
+          11
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.017099999999999997,
+          17547918.22723776
+        ]
+      },
+      {
+        "bore_m": 0.0085,
+        "driven_teeth": 29,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          20,
+          11
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.017400000000000002,
+          17428965.582958892
+        ]
+      },
+      {
+        "bore_m": 0.0085,
+        "driven_teeth": 39,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          30,
+          11
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.017549999999999996,
+          17371473.696718074
+        ]
+      },
+      {
+        "bore_m": 0.009,
+        "driven_teeth": 40,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          31,
+          12
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.018,
+          14495104.870260967
+        ]
+      },
+      {
+        "bore_m": 0.009,
+        "driven_teeth": 30,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          21,
+          12
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.018000000000000002,
+          14495104.870260965
+        ]
+      },
+      {
+        "bore_m": 0.0095,
+        "driven_teeth": 41,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          32,
+          13
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.018449999999999998,
+          12214087.421123093
+        ]
+      },
+      {
+        "bore_m": 0.0095,
+        "driven_teeth": 42,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          33,
+          13
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.018899999999999997,
+          12110329.361938337
+        ]
+      },
+      {
+        "bore_m": 0.0095,
+        "driven_teeth": 32,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          23,
+          13
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.019200000000000002,
+          12044716.375484891
+        ]
+      },
+      {
+        "bore_m": 0.01,
+        "driven_teeth": 43,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          34,
+          14
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.01935,
+          10299577.399572954
+        ]
+      },
+      {
+        "bore_m": 0.01,
+        "driven_teeth": 44,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          35,
+          14
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.019799999999999998,
+          10221075.544001397
+        ]
+      },
+      {
+        "bore_m": 0.0105,
+        "driven_teeth": 45,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          36,
+          15
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.020249999999999997,
+          8765533.059447339
+        ]
+      },
+      {
+        "bore_m": 0.0105,
+        "driven_teeth": 34,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          25,
+          15
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0204,
+          8745095.78303652
+        ]
+      },
+      {
+        "bore_m": 0.011,
+        "driven_teeth": 46,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          37,
+          16
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.020699999999999996,
+          7571450.033517796
+        ]
+      },
+      {
+        "bore_m": 0.011,
+        "driven_teeth": 35,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          26,
+          16
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.021,
+          7538254.084012626
+        ]
+      },
+      {
+        "bore_m": 0.011,
+        "driven_teeth": 47,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          38,
+          16
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.021149999999999995,
+          7522130.690138716
+        ]
+      },
+      {
+        "bore_m": 0.0115,
+        "driven_teeth": 48,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          39,
+          17
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0216,
+          6542272.074405716
+        ]
+      },
+      {
+        "bore_m": 0.0115,
+        "driven_teeth": 49,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          40,
+          17
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.02205,
+          6503757.437311501
+        ]
+      },
+      {
+        "bore_m": 0.0115,
+        "driven_teeth": 37,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          28,
+          17
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0222,
+          6491388.501628706
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 50,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          41,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0225,
+          5692122.1462850245
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 38,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          29,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0228,
+          5671695.732647497
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 51,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          42,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.022949999999999998,
+          5661755.036895591
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 31,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          22,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.02325,
+          5642397.701285876
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 52,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          43,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.023399999999999997,
+          5632973.032250253
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 39,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          30,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0234,
+          5632973.032250252
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 53,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          44,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.023849999999999996,
+          5605669.196699551
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 40,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          31,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.024,
+          5596879.19856626
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 23,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          14,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.024149999999999998,
+          5588239.036709238
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 54,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          45,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0243,
+          5579745.3725548405
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 41,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          32,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.024600000000000004,
+          5563184.637455909
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 55,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          46,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.024749999999999994,
+          5555111.334964001
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 56,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          47,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0252,
+          5531684.03993316
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 34,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          25,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.025500000000000002,
+          5516698.21203667
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 57,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          48,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.025649999999999996,
+          5509386.953940745
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 43,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          34,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0258,
+          5502193.38357208
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 58,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          49,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.026099999999999998,
+          5488149.455182661
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 25,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          16,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.026249999999999996,
+          5481294.330336153
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 44,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          35,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0264,
+          5474547.355693063
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 59,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          50,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.026549999999999997,
+          5467906.297838442
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 60,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          51,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.026999999999999996,
+          5448597.131897678
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 45,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          36,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.027000000000000003,
+          5448597.131897676
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 26,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          17,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.0273,
+          5436215.469275033
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 61,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          52,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.027449999999999995,
+          5430166.072066801
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 46,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          37,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0276,
+          5424208.4550879365
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 37,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          28,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.027749999999999997,
+          5418340.794256858
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 62,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          53,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.027899999999999998,
+          5412561.310115269
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 47,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          38,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.028200000000000003,
+          5401259.96946846
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 63,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          54,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.028349999999999993,
+          5395734.765739835
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 27,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          18,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.02835,
+          5395734.765739834
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 38,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          29,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.028499999999999998,
+          5390291.041877506
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 64,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          55,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0288,
+          5379641.771644308
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 65,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          56,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.029249999999999998,
+          5364240.789065499
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 49,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          40,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0294,
+          5359254.147147581
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 66,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          57,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.029699999999999997,
+          5349493.150436665
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 50,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          41,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.03,
+          5340006.465829092
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 67,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          58,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03015,
+          5335362.826278689
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 29,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          20,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.030449999999999998,
+          5326268.874718477
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 68,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          59,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.030599999999999995,
+          5321816.213755188
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 41,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          32,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.03075,
+          5317424.907342728
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 69,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          60,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03105,
+          5308821.944628677
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 52,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          43,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.031200000000000006,
+          5304608.1427260935
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 70,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          61,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0315,
+          5296350.710617012
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 53,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          44,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0318,
+          5288313.521417555
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 71,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          62,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03195,
+          5284375.104378089
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 43,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          34,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.03225,
+          5276653.980118474
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 72,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          63,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.0324,
+          5272869.47455091
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 31,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          22,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.03255,
+          5269134.506484788
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 73,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          64,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03285,
+          5261809.793456384
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 55,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          46,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.033,
+          5258218.39850544
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 74,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          65,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.033299999999999996,
+          5251173.536215075
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 56,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          47,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0336,
+          5244307.443471143
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 75,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          66,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03375,
+          5240939.570174382
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 76,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          67,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.034199999999999994,
+          5231088.053656719
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 46,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          37,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.0345,
+          5224723.5945717655
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 77,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          68,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03465,
+          5221600.343145339
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 58,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          49,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.034800000000000005,
+          5218515.5582627375
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 78,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          69,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03509999999999999,
+          5212458.908117245
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 47,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          38,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.035250000000000004,
+          5209485.833701567
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 59,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          50,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0354,
+          5206548.806941119
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 79,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          70,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.03555,
+          5203647.252814741
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 19,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          10,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.035625000000000004,
+          5202209.601399127
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 34,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          25,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.035699999999999996,
+          5200780.607626084
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 80,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          0,
+          71,
+          18
+        ],
+        "module_m": 0.0003,
+        "objectives": [
+          0.036,
+          5195149.844319944
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 60,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          51,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.036000000000000004,
+          5195149.844319943
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 61,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          52,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0366,
+          5184283.618902403
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 49,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          40,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.036750000000000005,
+          5181646.45024498
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 41,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          32,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.036899999999999995,
+          5179040.058337332
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 62,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          53,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.037200000000000004,
+          5173917.722271119
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 50,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          41,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.037500000000000006,
+          5168912.934246262
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 42,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          33,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.03779999999999999,
+          5164022.155061219
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 63,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          54,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0378,
+          5164022.155061218
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 51,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          42,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.038250000000000006,
+          5156892.332293607
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 64,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          55,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.038400000000000004,
+          5154569.116621625
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 43,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          34,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.0387,
+          5150000.412210993
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 37,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          28,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.038849999999999996,
+          5147754.1615991425
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 65,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          56,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.03900000000000001,
+          5145532.815675862
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 21,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          12,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.039375,
+          5140086.037262671
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 66,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          57,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.039599999999999996,
+          5136889.299630951
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 53,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          44,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.03975,
+          5134787.148760257
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 38,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          29,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.0399,
+          5132707.815291813
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 67,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          58,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0402,
+          5128616.300474091
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 45,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          36,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.040499999999999994,
+          5124612.212038394
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 68,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          59,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0408,
+          5120693.09544846
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 39,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          30,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.04095,
+          5118764.657877303
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 55,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          46,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.04125,
+          5114968.581666993
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 46,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          37,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.04139999999999999,
+          5113100.38091755
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 70,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          61,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.042,
+          5105820.158016781
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 47,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          38,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.04229999999999999,
+          5102291.937313757
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 71,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          62,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0426,
+          5098835.6288557835
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 57,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          48,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.04275,
+          5097133.836836832
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 41,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          32,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.04305,
+          5093781.802590738
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 23,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          14,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.043125000000000004,
+          5092954.366175734
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 72,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          63,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0432,
+          5092131.1021783
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 58,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          49,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.043500000000000004,
+          5088879.217561359
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 73,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          64,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0438,
+          5085691.907511884
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 49,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          40,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.0441,
+          5082567.484887679
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 59,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          50,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.044250000000000005,
+          5081028.34406136
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 74,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          65,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0444,
+          5079504.316949257
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 60,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          51,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.045,
+          5073555.473799075
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 43,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          34,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.045149999999999996,
+          5072104.138272572
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 76,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          67,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.0456,
+          5067833.327428242
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 61,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          52,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.04575,
+          5066436.871898949
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 51,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          42,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.045899999999999996,
+          5065053.705353241
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 77,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          68,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.046200000000000005,
+          5062326.573691858
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 62,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          53,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.0465,
+          5059650.627121254
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 52,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          43,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.046799999999999994,
+          5057024.600412193
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 25,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          16,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.046875,
+          5056375.749142883
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 63,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          54,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.04725,
+          5053176.487126976
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 79,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          70,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.047400000000000005,
+          5051917.437425528
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 53,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          44,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.04769999999999999,
+          5049433.958313149
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 80,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          1,
+          71,
+          18
+        ],
+        "module_m": 0.0004,
+        "objectives": [
+          0.048,
+          5046995.710766493
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 46,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          37,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.048299999999999996,
+          5044601.609295793
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 54,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          45,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.0486,
+          5042250.60060448
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 65,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          56,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.04875,
+          5041090.935418912
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 41,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          5,
+          32,
+          18
+        ],
+        "module_m": 0.0008,
+        "objectives": [
+          0.04920000000000001,
+          5037673.802586448
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 47,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          38,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.04935,
+          5036554.974861967
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 55,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          46,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.04949999999999999,
+          5035446.0576617075
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 67,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          58,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.05025,
+          5030046.125767558
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 56,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          47,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.0504,
+          5028994.292408003
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 27,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          18,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.050625,
+          5027433.632955415
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 68,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          59,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.051000000000000004,
+          5024877.242712662
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 57,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          48,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.05129999999999999,
+          5022871.456221289
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 49,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          40,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.051449999999999996,
+          5021881.399660425
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 43,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          5,
+          34,
+          18
+        ],
+        "module_m": 0.0008,
+        "objectives": [
+          0.0516,
+          5020899.772074278
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 69,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          60,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.051750000000000004,
+          5019926.478542652
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 58,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          49,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.052199999999999996,
+          5017055.672828923
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 50,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          41,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.05249999999999999,
+          5015181.79108228
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 44,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          5,
+          35,
+          18
+        ],
+        "module_m": 0.0008,
+        "objectives": [
+          0.0528,
+          5013339.0770115405
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 59,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          50,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.053099999999999994,
+          5011526.846595234
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 71,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          62,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.053250000000000006,
+          5010631.95409657
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 51,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          42,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.05355,
+          5008864.207091056
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 60,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          51,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.05399999999999999,
+          5006266.492116691
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 72,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          63,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.054000000000000006,
+          5006266.49211669
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 29,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          20,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.05437499999999999,
+          5004149.818775452
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 52,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          43,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.0546,
+          5002900.275915536
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 73,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          64,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.05474999999999999,
+          5002075.621235742
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 61,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          52,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.05489999999999999,
+          5001257.582470213
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 46,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          5,
+          37,
+          18
+        ],
+        "module_m": 0.0008,
+        "objectives": [
+          0.0552,
+          4999641.072589243
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 74,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          65,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.055499999999999994,
+          4998050.195259794
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 53,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          44,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.055650000000000005,
+          4997264.200548177
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 62,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          53,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.055799999999999995,
+          4996484.413825248
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 75,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          66,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.056249999999999994,
+          4994181.656669603
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 47,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          5,
+          38,
+          18
+        ],
+        "module_m": 0.0008,
+        "objectives": [
+          0.056400000000000006,
+          4993426.061143297
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 63,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          54,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.056699999999999987,
+          4991932.484440553
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 76,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          67,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.056999999999999995,
+          4990461.991909734
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 64,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          55,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.0576,
+          4987588.3863310665
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 77,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          68,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.057749999999999996,
+          4986883.690575593
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 31,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          7,
+          22,
+          18
+        ],
+        "module_m": 0.00125,
+        "objectives": [
+          0.058124999999999996,
+          4985145.332526903
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 78,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          69,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.058499999999999996,
+          4983439.7081160685
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 56,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          47,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.0588,
+          4982098.229369739
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 79,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          70,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.05925,
+          4980123.431711062
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 66,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          3,
+          57,
+          18
+        ],
+        "module_m": 0.0006,
+        "objectives": [
+          0.059399999999999994,
+          4979474.947753192
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 57,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          4,
+          48,
+          18
+        ],
+        "module_m": 0.0007,
+        "objectives": [
+          0.05985,
+          4977558.17154125
+        ]
+      },
+      {
+        "bore_m": 0.012,
+        "driven_teeth": 80,
+        "failures": [],
+        "feasible": true,
+        "index": [
+          2,
+          71,
+          18
+        ],
+        "module_m": 0.0005,
+        "objectives": [
+          0.06,
+          4976928.649019753
+        ]
+      }
+    ],
+    "true_front_size": 188
+  },
+  "runs": [
+    {
+      "all_front_feasible": true,
+      "asked": 1600,
+      "distinct_points_evaluated": 1238,
+      "front": [
+        {
+          "bore_m": 0.006,
+          "driven_teeth": 30,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            21,
+            6
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013499999999999998,
+            55532469.35954154
+          ]
+        },
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 31,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            22,
+            7
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013949999999999999,
+            42962375.133082345
+          ]
+        },
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 32,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            23,
+            7
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0144,
+            42302501.14593889
+          ]
+        },
+        {
+          "bore_m": 0.0075,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            26,
+            9
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01575,
+            26431649.333786298
+          ]
+        },
+        {
+          "bore_m": 0.0085,
+          "driven_teeth": 38,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            29,
+            11
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.017099999999999997,
+            17547918.22723776
+          ]
+        },
+        {
+          "bore_m": 0.0085,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            30,
+            11
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.017549999999999996,
+            17371473.696718074
+          ]
+        },
+        {
+          "bore_m": 0.009,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            31,
+            12
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018,
+            14495104.870260967
+          ]
+        },
+        {
+          "bore_m": 0.0095,
+          "driven_teeth": 41,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            32,
+            13
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018449999999999998,
+            12214087.421123093
+          ]
+        },
+        {
+          "bore_m": 0.0095,
+          "driven_teeth": 42,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            33,
+            13
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018899999999999997,
+            12110329.361938337
+          ]
+        },
+        {
+          "bore_m": 0.01,
+          "driven_teeth": 43,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            34,
+            14
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01935,
+            10299577.399572954
+          ]
+        },
+        {
+          "bore_m": 0.01,
+          "driven_teeth": 44,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            35,
+            14
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.019799999999999998,
+            10221075.544001397
+          ]
+        },
+        {
+          "bore_m": 0.0115,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            39,
+            17
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0216,
+            6542272.074405716
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            41,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0225,
+            5692122.1462850245
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 56,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            47,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0252,
+            5531684.03993316
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 66,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            57,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.029699999999999997,
+            5349493.150436665
+          ]
+        },
+        {
+          "bore_m": 0.006,
+          "driven_teeth": 23,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            14,
+            6
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0138,
+            54917854.81745013
+          ]
+        },
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 25,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            16,
+            7
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.015,
+            41499575.56530463
+          ]
+        },
+        {
+          "bore_m": 0.009,
+          "driven_teeth": 30,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            21,
+            12
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.018000000000000002,
+            14495104.870260965
+          ]
+        },
+        {
+          "bore_m": 0.0105,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            25,
+            15
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0204,
+            8745095.78303652
+          ]
+        },
+        {
+          "bore_m": 0.0105,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            26,
+            15
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.021,
+            8667242.143026283
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            30,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0234,
+            5632973.032250252
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 43,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            34,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0258,
+            5502193.38357208
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 47,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            38,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.028200000000000003,
+            5401259.96946846
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 55,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            46,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.04125,
+            5114968.581666993
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            26,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.0315,
+            5296350.710617012
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            30,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.03509999999999999,
+            5212458.908117245
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            39,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.0432,
+            5092131.1021783
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 53,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            44,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04769999999999999,
+            5049433.958313149
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 55,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            46,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04949999999999999,
+            5035446.0576617075
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 57,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            48,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.05129999999999999,
+            5022871.456221289
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 59,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            50,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.053099999999999994,
+            5011526.846595234
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 61,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            52,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.05489999999999999,
+            5001257.582470213
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 64,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            55,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.0576,
+            4987588.3863310665
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 27,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            18,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0324,
+            5272869.47455091
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            25,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0408,
+            5120693.09544846
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 38,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            29,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0456,
+            5067833.327428242
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 26,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            6,
+            17,
+            18
+          ],
+          "module_m": 0.001,
+          "objectives": [
+            0.03900000000000001,
+            5145532.815675862
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            6,
+            31,
+            18
+          ],
+          "module_m": 0.001,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 20,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            7,
+            11,
+            18
+          ],
+          "module_m": 0.00125,
+          "objectives": [
+            0.037500000000000006,
+            5168912.934246262
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 32,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            7,
+            23,
+            18
+          ],
+          "module_m": 0.00125,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        }
+      ],
+      "generations": 40,
+      "hypervolume_ratio": 0.9911928120864092,
+      "seed": 11,
+      "true_front_points_found": 28
+    },
+    {
+      "all_front_feasible": true,
+      "asked": 1600,
+      "distinct_points_evaluated": 1248,
+      "front": [
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 28,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            19,
+            5
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0126,
+            74776503.97268371
+          ]
+        },
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 29,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            20,
+            5
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013049999999999999,
+            73379292.56829049
+          ]
+        },
+        {
+          "bore_m": 0.007,
+          "driven_teeth": 33,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            24,
+            8
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.014849999999999999,
+            33381445.135691963
+          ]
+        },
+        {
+          "bore_m": 0.007,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            25,
+            8
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.015299999999999998,
+            32929265.210312746
+          ]
+        },
+        {
+          "bore_m": 0.0075,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            26,
+            9
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01575,
+            26431649.333786298
+          ]
+        },
+        {
+          "bore_m": 0.008,
+          "driven_teeth": 37,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            28,
+            10
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.016649999999999998,
+            21274734.330700316
+          ]
+        },
+        {
+          "bore_m": 0.008,
+          "driven_teeth": 38,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            29,
+            10
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.017099999999999997,
+            21048076.721293736
+          ]
+        },
+        {
+          "bore_m": 0.0085,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            30,
+            11
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.017549999999999996,
+            17371473.696718074
+          ]
+        },
+        {
+          "bore_m": 0.009,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            31,
+            12
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018,
+            14495104.870260967
+          ]
+        },
+        {
+          "bore_m": 0.0095,
+          "driven_teeth": 43,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            34,
+            13
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01935,
+            12012920.133632256
+          ]
+        },
+        {
+          "bore_m": 0.0105,
+          "driven_teeth": 45,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            36,
+            15
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.020249999999999997,
+            8765533.059447339
+          ]
+        },
+        {
+          "bore_m": 0.0115,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            41,
+            17
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0225,
+            6467321.159714325
+          ]
+        },
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 22,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            13,
+            5
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0132,
+            72939554.14834952
+          ]
+        },
+        {
+          "bore_m": 0.006,
+          "driven_teeth": 23,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            14,
+            6
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0138,
+            54917854.81745013
+          ]
+        },
+        {
+          "bore_m": 0.011,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            26,
+            16
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.021,
+            7538254.084012626
+          ]
+        },
+        {
+          "bore_m": 0.011,
+          "driven_teeth": 36,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            27,
+            16
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0216,
+            7475565.770970542
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            30,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0234,
+            5632973.032250252
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 47,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            38,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.028200000000000003,
+            5401259.96946846
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 49,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            40,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0294,
+            5359254.147147581
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 41,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            32,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.03075,
+            5317424.907342728
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            41,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.037500000000000006,
+            5168912.934246262
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 45,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            36,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.040499999999999994,
+            5124612.212038394
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 46,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            37,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04139999999999999,
+            5113100.38091755
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            39,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.0432,
+            5092131.1021783
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 31,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            22,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.03255,
+            5269134.506484788
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 37,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            28,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.038849999999999996,
+            5147754.1615991425
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            39,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.0504,
+            5028994.292408003
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            41,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.05249999999999999,
+            5015181.79108228
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 21,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            12,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.025200000000000004,
+            5531684.03993316
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 22,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            13,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0264,
+            5474547.355693063
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 38,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            29,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0456,
+            5067833.327428242
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            30,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0468,
+            5057024.600412193
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            31,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.048,
+            5046995.710766493
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 41,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            32,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.04920000000000001,
+            5037673.802586448
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 46,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            37,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0552,
+            4999641.072589243
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 49,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            40,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0588,
+            4982098.229369739
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            41,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 23,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            6,
+            14,
+            18
+          ],
+          "module_m": 0.001,
+          "objectives": [
+            0.0345,
+            5224723.5945717655
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 38,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            6,
+            29,
+            18
+          ],
+          "module_m": 0.001,
+          "objectives": [
+            0.056999999999999995,
+            4990461.991909734
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            6,
+            31,
+            18
+          ],
+          "module_m": 0.001,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        }
+      ],
+      "generations": 40,
+      "hypervolume_ratio": 0.9949765160513478,
+      "seed": 12,
+      "true_front_points_found": 24
+    },
+    {
+      "all_front_feasible": true,
+      "asked": 1600,
+      "distinct_points_evaluated": 1231,
+      "front": [
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 28,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            19,
+            5
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0126,
+            74776503.97268371
+          ]
+        },
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 29,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            20,
+            5
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013049999999999999,
+            73379292.56829049
+          ]
+        },
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 30,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            21,
+            5
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013499999999999998,
+            72096248.72523502
+          ]
+        },
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 31,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            22,
+            7
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013949999999999999,
+            42962375.133082345
+          ]
+        },
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 32,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            23,
+            7
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0144,
+            42302501.14593889
+          ]
+        },
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            25,
+            7
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.015299999999999998,
+            41127857.86850168
+          ]
+        },
+        {
+          "bore_m": 0.0075,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            26,
+            9
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01575,
+            26431649.333786298
+          ]
+        },
+        {
+          "bore_m": 0.008,
+          "driven_teeth": 36,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            27,
+            10
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0162,
+            21517842.837212574
+          ]
+        },
+        {
+          "bore_m": 0.0085,
+          "driven_teeth": 38,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            29,
+            11
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.017099999999999997,
+            17547918.22723776
+          ]
+        },
+        {
+          "bore_m": 0.0095,
+          "driven_teeth": 41,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            32,
+            13
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018449999999999998,
+            12214087.421123093
+          ]
+        },
+        {
+          "bore_m": 0.011,
+          "driven_teeth": 46,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            37,
+            16
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.020699999999999996,
+            7571450.033517796
+          ]
+        },
+        {
+          "bore_m": 0.0115,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            39,
+            17
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0216,
+            6542272.074405716
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            41,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0225,
+            5692122.1462850245
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 53,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            44,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.023849999999999996,
+            5605669.196699551
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 56,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            47,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0252,
+            5531684.03993316
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 59,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            50,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.026549999999999997,
+            5467906.297838442
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 62,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            53,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.027899999999999998,
+            5412561.310115269
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 69,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            60,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.03105,
+            5308821.944628677
+          ]
+        },
+        {
+          "bore_m": 0.008,
+          "driven_teeth": 28,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            19,
+            10
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0168,
+            21197427.977797806
+          ]
+        },
+        {
+          "bore_m": 0.01,
+          "driven_teeth": 33,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            24,
+            14
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.019799999999999998,
+            10221075.544001397
+          ]
+        },
+        {
+          "bore_m": 0.0105,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            25,
+            15
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0204,
+            8745095.78303652
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 57,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            48,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0342,
+            5231088.053656719
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 62,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            53,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.037200000000000004,
+            5173917.722271119
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 65,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            56,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.03900000000000001,
+            5145532.815675862
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 67,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            58,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0402,
+            5128616.300474091
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 71,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            62,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0426,
+            5098835.6288557835
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 72,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            63,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0432,
+            5092131.1021783
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 79,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            70,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.047400000000000005,
+            5051917.437425528
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 55,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            46,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.04125,
+            5114968.581666993
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 65,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            56,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.04875,
+            5041090.935418912
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 68,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            59,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.051000000000000004,
+            5024877.242712662
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 72,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            63,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.054000000000000006,
+            5006266.49211669
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 74,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            65,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.055499999999999994,
+            4998050.195259794
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 80,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            71,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 55,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            46,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04949999999999999,
+            5035446.0576617075
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            25,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.035699999999999996,
+            5200780.607626084
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            41,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.05249999999999999,
+            5015181.79108228
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 55,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            46,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.057749999999999996,
+            4986883.690575593
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 42,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            33,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.05040000000000001,
+            5028994.292408003
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            41,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        }
+      ],
+      "generations": 40,
+      "hypervolume_ratio": 0.9964135791334019,
+      "seed": 13,
+      "true_front_points_found": 33
+    },
+    {
+      "all_front_feasible": true,
+      "asked": 1600,
+      "distinct_points_evaluated": 1128,
+      "front": [
+        {
+          "bore_m": 0.0065,
+          "driven_teeth": 32,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            23,
+            7
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0144,
+            42302501.14593889
+          ]
+        },
+        {
+          "bore_m": 0.007,
+          "driven_teeth": 33,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            24,
+            8
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.014849999999999999,
+            33381445.135691963
+          ]
+        },
+        {
+          "bore_m": 0.007,
+          "driven_teeth": 36,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            27,
+            8
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0162,
+            32119928.66662635
+          ]
+        },
+        {
+          "bore_m": 0.0095,
+          "driven_teeth": 41,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            32,
+            13
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018449999999999998,
+            12214087.421123093
+          ]
+        },
+        {
+          "bore_m": 0.01,
+          "driven_teeth": 43,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            34,
+            14
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01935,
+            10299577.399572954
+          ]
+        },
+        {
+          "bore_m": 0.0105,
+          "driven_teeth": 45,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            36,
+            15
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.020249999999999997,
+            8765533.059447339
+          ]
+        },
+        {
+          "bore_m": 0.011,
+          "driven_teeth": 46,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            37,
+            16
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.020699999999999996,
+            7571450.033517796
+          ]
+        },
+        {
+          "bore_m": 0.011,
+          "driven_teeth": 47,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            38,
+            16
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.021149999999999995,
+            7522130.690138716
+          ]
+        },
+        {
+          "bore_m": 0.0115,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            39,
+            17
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0216,
+            6542272.074405716
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            41,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0225,
+            5692122.1462850245
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 57,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            48,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.025649999999999996,
+            5509386.953940745
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 60,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            51,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.026999999999999996,
+            5448597.131897678
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 68,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            59,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.030599999999999995,
+            5321816.213755188
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 71,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            62,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.03195,
+            5284375.104378089
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 79,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            70,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.03555,
+            5203647.252814741
+          ]
+        },
+        {
+          "bore_m": 0.0055,
+          "driven_teeth": 22,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            13,
+            5
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0132,
+            72939554.14834952
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            30,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0234,
+            5632973.032250252
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            39,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.028800000000000003,
+            5379641.771644308
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 54,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            45,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0324,
+            5272869.47455091
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 65,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            56,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.03900000000000001,
+            5145532.815675862
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 77,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            68,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.046200000000000005,
+            5062326.573691858
+          ]
+        },
+        {
+          "bore_m": 0.0075,
+          "driven_teeth": 22,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            13,
+            9
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.0165,
+            25915685.86250585
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 49,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            40,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.036750000000000005,
+            5181646.45024498
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            41,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.037500000000000006,
+            5168912.934246262
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 62,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            53,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.0465,
+            5059650.627121254
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 64,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            55,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.048,
+            5046995.710766493
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 73,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            64,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.05474999999999999,
+            5002075.621235742
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 75,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            66,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.056249999999999994,
+            4994181.656669603
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 80,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            71,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 47,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            38,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04229999999999999,
+            5102291.937313757
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            39,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.0432,
+            5092131.1021783
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            41,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.045,
+            5073555.473799075
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 32,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            23,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.0336,
+            5244307.443471143
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 39,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            30,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.04095,
+            5118764.657877303
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            39,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.0504,
+            5028994.292408003
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            41,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.05249999999999999,
+            5015181.79108228
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 56,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            47,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.0588,
+            4982098.229369739
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 43,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            34,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.0516,
+            5020899.772074278
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 48,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            39,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.057600000000000005,
+            4987588.3863310665
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            5,
+            41,
+            18
+          ],
+          "module_m": 0.0008,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        }
+      ],
+      "generations": 40,
+      "hypervolume_ratio": 0.987559679702072,
+      "seed": 14,
+      "true_front_points_found": 29
+    },
+    {
+      "all_front_feasible": true,
+      "asked": 1600,
+      "distinct_points_evaluated": 1269,
+      "front": [
+        {
+          "bore_m": 0.006,
+          "driven_teeth": 30,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            21,
+            6
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.013499999999999998,
+            55532469.35954154
+          ]
+        },
+        {
+          "bore_m": 0.007,
+          "driven_teeth": 33,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            24,
+            8
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.014849999999999999,
+            33381445.135691963
+          ]
+        },
+        {
+          "bore_m": 0.007,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            25,
+            8
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.015299999999999998,
+            32929265.210312746
+          ]
+        },
+        {
+          "bore_m": 0.0075,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            26,
+            9
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.01575,
+            26431649.333786298
+          ]
+        },
+        {
+          "bore_m": 0.008,
+          "driven_teeth": 37,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            28,
+            10
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.016649999999999998,
+            21274734.330700316
+          ]
+        },
+        {
+          "bore_m": 0.009,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            31,
+            12
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.018,
+            14495104.870260967
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            41,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.0225,
+            5692122.1462850245
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 58,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            49,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.026099999999999998,
+            5488149.455182661
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 65,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            56,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.029249999999999998,
+            5364240.789065499
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 68,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            59,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.030599999999999995,
+            5321816.213755188
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 77,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            0,
+            68,
+            18
+          ],
+          "module_m": 0.0003,
+          "objectives": [
+            0.03465,
+            5221600.343145339
+          ]
+        },
+        {
+          "bore_m": 0.005,
+          "driven_teeth": 21,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            12,
+            4
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.012600000000000002,
+            99527526.78764199
+          ]
+        },
+        {
+          "bore_m": 0.005,
+          "driven_teeth": 22,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            13,
+            4
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0132,
+            97082546.57145317
+          ]
+        },
+        {
+          "bore_m": 0.006,
+          "driven_teeth": 23,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            14,
+            6
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0138,
+            54917854.81745013
+          ]
+        },
+        {
+          "bore_m": 0.006,
+          "driven_teeth": 24,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            15,
+            6
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.014400000000000001,
+            53783909.15371975
+          ]
+        },
+        {
+          "bore_m": 0.009,
+          "driven_teeth": 31,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            22,
+            12
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.018600000000000002,
+            14323411.351696616
+          ]
+        },
+        {
+          "bore_m": 0.0095,
+          "driven_teeth": 32,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            23,
+            13
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.019200000000000002,
+            12044716.375484891
+          ]
+        },
+        {
+          "bore_m": 0.01,
+          "driven_teeth": 33,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            24,
+            14
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.019799999999999998,
+            10221075.544001397
+          ]
+        },
+        {
+          "bore_m": 0.0105,
+          "driven_teeth": 35,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            26,
+            15
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.021,
+            8667242.143026283
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 65,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            56,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.03900000000000001,
+            5145532.815675862
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 78,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            69,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.0468,
+            5057024.600412193
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 80,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            1,
+            71,
+            18
+          ],
+          "module_m": 0.0004,
+          "objectives": [
+            0.048,
+            5046995.710766493
+          ]
+        },
+        {
+          "bore_m": 0.011,
+          "driven_teeth": 29,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            20,
+            16
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.021750000000000002,
+            7460621.400863115
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 34,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            25,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.025500000000000002,
+            5516698.21203667
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 37,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            28,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.027749999999999997,
+            5418340.794256858
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 60,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            51,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.045,
+            5073555.473799075
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 61,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            52,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.04575,
+            5066436.871898949
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 75,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            66,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.056249999999999994,
+            4994181.656669603
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 77,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            68,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.057749999999999996,
+            4986883.690575593
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 79,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            70,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.05925,
+            4980123.431711062
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 80,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            2,
+            71,
+            18
+          ],
+          "module_m": 0.0005,
+          "objectives": [
+            0.06,
+            4976928.649019753
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 40,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            31,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.036,
+            5195149.844319944
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 42,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            33,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.03779999999999999,
+            5164022.155061219
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 45,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            36,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.040499999999999994,
+            5124612.212038394
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 46,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            37,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04139999999999999,
+            5113100.38091755
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 47,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            3,
+            38,
+            18
+          ],
+          "module_m": 0.0006,
+          "objectives": [
+            0.04229999999999999,
+            5102291.937313757
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 50,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            41,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.05249999999999999,
+            5015181.79108228
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 51,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            4,
+            42,
+            18
+          ],
+          "module_m": 0.0007,
+          "objectives": [
+            0.05355,
+            5008864.207091056
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 22,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            6,
+            13,
+            18
+          ],
+          "module_m": 0.001,
+          "objectives": [
+            0.033,
+            5258218.398505441
+          ]
+        },
+        {
+          "bore_m": 0.012,
+          "driven_teeth": 27,
+          "failures": [],
+          "feasible": true,
+          "index": [
+            7,
+            18,
+            18
+          ],
+          "module_m": 0.00125,
+          "objectives": [
+            0.050625,
+            5027433.632955415
+          ]
+        }
+      ],
+      "generations": 40,
+      "hypervolume_ratio": 0.9914427688109793,
+      "seed": 15,
+      "true_front_points_found": 30
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [
+      "seed14:hypervolume_ratio"
+    ],
+    "status": "checks_failed"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/optimization/bin/python",
+    "profile": "optimization",
+    "requests": 200,
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 1800,
+    "wall_time_s": 6.453701809999984,
+    "worker": "pymoo_loop.py",
+    "worker_sha256": "d0068b7acefb7b7c59e35db9e8e207f083297de781e97738a60f4b426f3cf44c"
+  }
+}
