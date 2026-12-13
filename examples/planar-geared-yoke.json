@@ -1,0 +1,125 @@
+{
+  "mechanism": {
+    "schema_version": 1,
+    "bodies": [
+      {
+        "id": "crank",
+        "pose": [
+          0.11,
+          0,
+          0
+        ],
+        "mass_kg": 0.04,
+        "inertia_kg_m2": 0.00002
+      },
+      {
+        "id": "driven",
+        "pose": [
+          0.01,
+          0,
+          0
+        ],
+        "mass_kg": 0.05,
+        "inertia_kg_m2": 0.0000016666666666666669
+      },
+      {
+        "id": "slider",
+        "pose": [
+          0.02,
+          0,
+          0
+        ],
+        "mass_kg": 0.1,
+        "inertia_kg_m2": 0.00001
+      }
+    ],
+    "joints": [
+      {
+        "kind": "revolute",
+        "a": "ground",
+        "b": "driven",
+        "anchor_a_m": [
+          0,
+          0
+        ],
+        "anchor_b_m": [
+          -0.01,
+          0
+        ]
+      },
+      {
+        "kind": "point_on_line",
+        "a": "slider",
+        "b": "driven",
+        "anchor_a_m": [
+          0,
+          0
+        ],
+        "anchor_b_m": [
+          0.01,
+          0
+        ],
+        "axis_a": [
+          0,
+          1
+        ]
+      },
+      {
+        "kind": "prismatic",
+        "a": "ground",
+        "b": "slider",
+        "anchor_a_m": [
+          0,
+          0
+        ],
+        "anchor_b_m": [
+          0,
+          0
+        ],
+        "axis_a": [
+          1,
+          0
+        ],
+        "relative_angle_rad": 0
+      },
+      {
+        "kind": "revolute",
+        "a": "ground",
+        "b": "crank",
+        "anchor_a_m": [
+          0.1,
+          0
+        ],
+        "anchor_b_m": [
+          -0.01,
+          0
+        ]
+      },
+      {
+        "kind": "angle_ratio",
+        "a": "crank",
+        "b": "driven",
+        "ratio": -2,
+        "offset_rad": 0
+      }
+    ],
+    "driver_body": "crank",
+    "length_scale_m": 0.1,
+    "gravity_m_s2": [
+      0,
+      -9.81
+    ],
+    "loads": [
+      {
+        "body": "slider",
+        "wrench_com": [
+          15,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "rpm": 60,
+  "samples": 360
+}

@@ -45,3 +45,6 @@ Compares ideal Scotch yoke and centered slider-crank mechanisms for the same lin
 
 ## E004 — Versioned local agent interface
 See [agent execution contract](docs/AGENT_INTERFACE.md). Run both supported tasks through `python -m mechforge.run execute request.json --out build/run-001`; verify generated artifacts with `python -m mechforge.run verify build/run-001`. Provider-independent deterministic interface; no LLM invocation yet.
+
+## E008 — Composable planar mechanism graph
+See [planar graph contract](docs/PLANAR_GRAPH.md). Generic position, velocity, acceleration and inverse dynamics solver for supplied one-DOF rigid-body graphs. Four mechanism examples including an ideal angular transmission coupled to a Scotch yoke. Local example evidence in examples/planar-summary.json.

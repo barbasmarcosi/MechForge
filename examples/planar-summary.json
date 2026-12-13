@@ -1,0 +1,45 @@
+{
+  "numpy": "2.3.5",
+  "cases": {
+    "fourbar": {
+      "samples": 360,
+      "closure_scaled": 3.469446951953614e-17,
+      "max_scaled_position_error": 2.7755575615628914e-16,
+      "max_scaled_velocity_error_per_s": 8.326672684688674e-16,
+      "max_scaled_acceleration_error_per_s2": 6.661338147750939e-15,
+      "max_scaled_jacobian_condition": 12.476421303717803,
+      "max_power_error_w": 1.8041124150158794e-16,
+      "peak_abs_driver_torque_nm": 0.027609614554390313
+    },
+    "slider_crank": {
+      "samples": 360,
+      "closure_scaled": 8.271161533457416e-14,
+      "max_scaled_position_error": 9.915263055049195e-12,
+      "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+      "max_scaled_acceleration_error_per_s2": 2.220446049250313e-15,
+      "max_scaled_jacobian_condition": 6.903626385095502,
+      "max_power_error_w": 8.881784197001252e-16,
+      "peak_abs_driver_torque_nm": 0.3204379921299753
+    },
+    "scotch_yoke": {
+      "samples": 360,
+      "closure_scaled": 2.4492917199368656e-17,
+      "max_scaled_position_error": 3.469446951953614e-17,
+      "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+      "max_scaled_acceleration_error_per_s2": 2.7755575615628914e-16,
+      "max_scaled_jacobian_condition": 2.7041323183094845,
+      "max_power_error_w": 6.661338147750939e-16,
+      "peak_abs_driver_torque_nm": 0.30006746813859236
+    },
+    "geared_yoke": {
+      "samples": 360,
+      "closure_scaled": 4.898576822428831e-17,
+      "max_scaled_position_error": 1.3877787807814457e-16,
+      "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+      "max_scaled_acceleration_error_per_s2": 1.1102230246251565e-15,
+      "max_scaled_jacobian_condition": 6.051654531525315,
+      "max_power_error_w": 1.3322676295501878e-15,
+      "peak_abs_driver_torque_nm": 0.6032401696828102
+    }
+  }
+}
