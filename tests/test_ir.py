@@ -1,8 +1,10 @@
 import copy
 import math
+import json
+from pathlib import Path
 import unittest
 
-from mechforge.ir import check, compile_design, measure, verify
+from mechforge.ir import check, compile_design, measure, verify, search
 from mechforge.ir_examples import MATERIAL
 from mechforge.planar import Mechanism
 
@@ -23,6 +25,48 @@ def branch():
 
 
 class IRTest(unittest.TestCase):
+    def pin_spec(self):
+        return json.loads((Path(__file__).parents[1] / 'examples/ir-pin.json').read_bytes())['spec']
+
+    def test_pin_contract(self):
+        spec = self.pin_spec()
+        spec['schema_version'] = 1
+        with self.assertRaisesRegex(ValueError, 'schema 2'):
+            search(spec)
+        spec['schema_version'] = 2
+        spec['requirement']['outputs'][0]['max_speed_m_s'] = 0.
+        with self.assertRaisesRegex(ValueError, 'Expected exactly'):
+            search(spec)
+        del spec['requirement']['outputs'][0]['max_speed_m_s']
+        spec['requirement']['outputs'][0]['pin_diameter_m'] = spec['material']['link_width_m']
+        with self.assertRaisesRegex(ValueError, 'ligament'):
+            search(spec)
+
+    def test_unsampled_dead_centres(self):
+        spec = self.pin_spec()
+        spec['options'].update(radius_m=[.015], rod_m=[.08])
+        output = spec['requirement']['outputs'][0]
+        output['axis_options_rad'] = [.1234567]
+        output['stroke_m']['max'] = .0299999999999
+        row = search(spec)['candidates'][0]
+        self.assertEqual(row['failures'], ['a:stroke'])
+        self.assertLess(row['metrics']['outputs']['a']['sampled_stroke_m'], .03)
+
+    def test_rotated_loaded_branch(self):
+        spec = self.pin_spec()
+        spec['options'].update(radius_m=[.015], rod_m=[.08])
+        spec['requirement'].update(peak_torque_nm_max=2.)
+        spec['requirement']['outputs'][0].update(strokes_per_min=120., axis_options_rad=[.4],
+                                                 load_n=-8., bearing_pressure_pa_max=2e6)
+        result = search(spec)
+        self.assertEqual(result['summary']['verified'], 1)
+        row = result['winner']
+        self.assertLess(row['verification']['outputs']['a']['max_pin_force_error_n'], 1e-7)
+        spec['requirement']['outputs'][0]['bearing_pressure_pa_max'] = 1.
+        result = search(spec)
+        self.assertIsNone(result['winner'])
+        self.assertEqual(result['candidates'][0]['failures'], ['a:bearing_pressure'])
+
     def test_branching_design_solves_and_verifies(self):
         g, outs = compile_design(branch(), MATERIAL)
         case = {'id': 'x', 'rpm': 40, 'loads': [{'body': 's1', 'wrench_com': [8, 0, 0]}, {'body': 's2', 'wrench_com': [-6, 0, .01]}]}

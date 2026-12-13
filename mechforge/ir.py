@@ -122,6 +122,8 @@ def compile_design(design, material):
                                       pivot=xy, radius=r, phase=ph, cycles=uk, chain=[cid])
         elif k == 'rod':
             L = _num(P['length_m'], True); src = pins[source[(cid, 'a')]]
+            if 'rod' in src:
+                raise ValueError('Serial rods require another constraint')
             pins[(cid, 'b')] = dict(src, rod=cid, length=L, chain=src['chain'] + [cid])
         else:  # slider: closes the chain crank -> rod -> slider on a line through the crank pivot
             src = pins[source[(cid, 'pin')]]
@@ -146,7 +148,42 @@ def compile_design(design, material):
     return graph, outputs
 
 
-def measure(graph, outputs, case, samples):
+def _pin_forces(graph, output, rows):
+    """World force on the slider. The revolute residual is p_slider - p_rod."""
+    offset = 0
+    for joint in graph['joints']:
+        if (joint['kind'], joint['a'], joint['b']) == ('revolute', output['rod'], output['body']):
+            forces = np.array([row['constraint_multipliers'][offset:offset+2] for row in rows])
+            if not np.isfinite(forces).all():
+                raise ValueError('Nonfinite pin reaction')
+            return forces
+        offset += 2 if joint['kind'] in ('prismatic', 'revolute') else 1
+    raise ValueError('Missing slider pin')
+
+
+def _reference_force(o, bodies, gravity, rpm, load, theta):
+    """Free bodies in the guide frame. Constant speed, positive closure root."""
+    u = np.array(o['axis_world'])
+    normal = np.array([-u[1], u[0]])
+    angle = o['cycles_per_motor_rev'] * theta + o['phase_rad'] - math.atan2(u[1], u[0])
+    speed2 = (o['cycles_per_motor_rev'] * rpm * math.pi / 30)**2
+    s = o['radius_m'] * math.cos(angle)
+    h = o['radius_m'] * math.sin(angle)
+    b = math.sqrt(o['rod_m']**2 - h*h)
+    # Rod vector (b,-h), angular speed squared and angular acceleration.
+    spin2 = speed2 * (s/b)**2
+    alpha = h * (speed2 - spin2) / b
+    acc = -speed2*s - b*spin2 + h*alpha
+    fx = bodies[o['body']]['mass_kg'] * (acc - gravity @ u) - load
+    rod = bodies[o['rod']]
+    rx = rod['mass_kg'] * ((acc - speed2*s)/2 - gravity @ u)
+    ry = rod['mass_kg'] * (-speed2*h/2 - gravity @ normal)
+    # Moment about rod COM. End forces on rod are R+F and -F.
+    fy = -(rod['inertia_kg_m2']*alpha + h*fx + (b*ry + h*rx)/2) / b
+    return fx*u + fy*normal
+
+
+def measure(graph, outputs, case, samples, *, screen_pins=False):
     """Solve one motor revolution; per-output stroke, peak speed and cycle count, plus driver torque."""
     m = Mechanism({**graph, 'loads': case['loads']}); res = m.simulate(case['rpm'], samples); rows = res['rows']
     report = {'peak_torque_nm': res['summary']['peak_abs_driver_torque_nm'], 'moving_mass_kg': float(sum(m.mass[::3])),
@@ -158,6 +195,9 @@ def measure(graph, outputs, case, samples):
         crossings = int(sum(1 for a, b in zip(v, np.roll(v, -1)) if a > 0 >= b))
         report['outputs'][o['id']] = {'stroke_m': float(x.max() - x.min()), 'peak_speed_m_s': float(np.abs(v).max()),
                                       'cycles_per_motor_rev': crossings, 'strokes_per_min': crossings * case['rpm']}
+        if screen_pins:
+            forces = _pin_forces(graph, o, rows)
+            report['outputs'][o['id']]['peak_pin_force_n'] = float(np.linalg.norm(forces, axis=1).max())
     report['torque_rows'] = [r['driver_torque_nm'] for r in rows]
     return report
 
@@ -227,14 +267,13 @@ def verify(graph, outputs, case, rows):
         pos_err = max(pos_err, float(np.max(np.abs(d))))
         v = dq(th); power = sum(loads[b] @ v[idx[b]:idx[b] + 3] for b in loads)
         tau = .5 * omega ** 2 * float(_d(lambda t: np.array([kin(t)]), th)[0]) + float(_d(lambda t: np.array([pot(t)]), th)[0]) - float(power)
-        tq_err = max(tq_err, abs(tau - r['driver_torque_nm'])); peak = max(peak, abs(r['driver_torque_nm']))
+        tq_err = max(tq_err, abs(tau - r['driver_torque_nm'])); peak = max(peak, abs(tau))
     out = {}
-    for o in outputs:  # dense closed-form stroke and true peak speed (not limited to the solver samples)
+    for o in outputs:  # exact stroke and densely sampled peak speed (not limited to the solver samples)
         k = abs(o['cycles_per_motor_rev']); psi = np.linspace(0, 2 * math.pi, 200001); r = o['radius_m']; L = o['rod_m']
         a = psi + o['phase_rad'] - math.atan2(o['axis_world'][1], o['axis_world'][0])
-        x = r * np.cos(a) + np.sqrt(L * L - (r * np.sin(a)) ** 2)
         dx = -r * np.sin(a) - r * r * np.sin(a) * np.cos(a) / np.sqrt(L * L - (r * np.sin(a)) ** 2)
-        out[o['id']] = {'stroke_m': float(x.max() - x.min()), 'peak_speed_m_s': float(np.abs(dx).max() * k * omega), 'cycles_per_motor_rev': k}
+        out[o['id']] = {'stroke_m': 2*r, 'peak_speed_m_s': float(np.abs(dx).max() * k * omega), 'cycles_per_motor_rev': k}
     return {'max_pose_error': pos_err, 'max_torque_error_nm': tq_err, 'peak_torque_nm': peak, 'outputs': out}
 
 
@@ -261,19 +300,76 @@ def _design(req, choice, opt):
     return {'components': comps, 'connections': conns}
 
 
+def _validate_v2(spec):
+    """Fail closed on unrecognised requirements and malformed grids."""
+    def fields(obj, names):
+        if not isinstance(obj, dict) or set(obj) != set(names.split()):
+            raise ValueError('Expected exactly: ' + names)
+
+    fields(spec, 'schema_version requirement material options samples_per_output_cycle max_candidates verify_tolerances')
+    fields(spec['verify_tolerances'], 'pose torque_nm pin_force_n')
+    fields(spec['material'], 'density_kg_m3 link_width_m link_thickness_m rotor_radius_m rotor_thickness_m '
+                             'slider_width_m slider_height_m slider_thickness_m')
+    for value in spec['material'].values():
+        _num(value, True)
+    req, opt = spec['requirement'], spec['options']
+    fields(req, 'motor_rpm peak_torque_nm_max outputs')
+    fields(opt, 'stage_ratios stage_spacing_m radius_m rod_m')
+    _num(opt['stage_spacing_m'], True)
+    if type(spec['max_candidates']) is not int or spec['max_candidates'] < 1:
+        raise ValueError('Expected positive candidate budget')
+    if not isinstance(req['outputs'], list) or not isinstance(opt['stage_ratios'], list):
+        raise ValueError('Expected lists of outputs and ratios')
+    for key in ('radius_m', 'rod_m'):
+        if not isinstance(opt[key], list) or not opt[key]:
+            raise ValueError('Empty or invalid grid')
+    for o in req['outputs']:
+        fields(o, 'id strokes_per_min stroke_m load_n axis_options_rad pin_diameter_m bearing_pressure_pa_max')
+        fields(o['stroke_m'], 'min max')
+        if not isinstance(o['id'], str) or not o['id']:
+            raise ValueError('Expected named outputs')
+        if not isinstance(o['axis_options_rad'], list) or not o['axis_options_rad']:
+            raise ValueError('Missing guide orientation')
+        for angle in o['axis_options_rad']:
+            _num(angle)
+
+
 def search(spec):
     import itertools, time
-    if type(spec['schema_version']) is not int or spec['schema_version'] != 1: raise ValueError('Unsupported IR search schema')
+    if type(spec['schema_version']) is not int or spec['schema_version'] not in (1, 2): raise ValueError('Unsupported IR search schema')
+    pins = spec['schema_version'] == 2
+    if pins:
+        _validate_v2(spec)
     req = spec['requirement']; opt = spec['options']; tol = spec['verify_tolerances']; rpm = _num(req['motor_rpm'], True)
     n = spec['samples_per_output_cycle']
     if type(n) is not int or not 72 <= n <= 360: raise ValueError('samples_per_output_cycle in 72..360')
     if not 1 <= len(req['outputs']) <= 3 or len({o['id'] for o in req['outputs']}) != len(req['outputs']): raise ValueError('1 to 3 named outputs')
     for k in ('radius_m', 'rod_m'): [_num(x, True) for x in opt[k]]
     if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in opt['stage_ratios']): raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
+    _num(req['peak_torque_nm_max'])
+    for key in ('pose', 'torque_nm'):
+        _num(tol[key], True)
+    areas = {}
+    if pins:
+        _num(tol['pin_force_n'], True)
     per_output = []
     for o in req['outputs']:
+        _num(o['load_n'])
+        if _num(o['stroke_m']['min']) > _num(o['stroke_m']['max']):
+            raise ValueError('Invalid stroke interval')
+        if pins:
+            diameter = _num(o['pin_diameter_m'], True)
+            if diameter >= _num(spec['material']['link_width_m'], True):
+                raise ValueError('Pin leaves no rod ligament')
+            areas[o['id']] = diameter * _num(spec['material']['link_thickness_m'], True)
+            _num(o['bearing_pressure_pa_max'], True)
+        elif {'pin_diameter_m', 'bearing_pressure_pa_max'} & o.keys():
+            raise ValueError('Pin requirements need IR schema 2')
         spm = _num(o['strokes_per_min'], True)
         ratios = [k for k in [1] + list(opt['stage_ratios']) if abs(abs(k) * rpm - spm) <= 1e-9 * spm]
+        size = len(ratios) * len(opt['radius_m']) * len(opt['rod_m']) * len(o['axis_options_rad'])
+        if size > spec['max_candidates']:
+            raise ValueError('Candidate budget exceeded')
         per_output.append([(k, r, L, ax) for k in ratios for r in opt['radius_m'] for L in opt['rod_m'] for ax in o['axis_options_rad']])
     total = math.prod(len(x) for x in per_output)
     if total > spec['max_candidates']: raise ValueError('Candidate budget exceeded: %d > %d' % (total, spec['max_candidates']))
@@ -286,12 +382,19 @@ def search(spec):
             loads = [{'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(c[3]), o['load_n'] * math.sin(c[3]), 0.]} for o, c in zip(req['outputs'], choice)]
             cyc = max(abs(c[0]) for c in choice); c = {**case, 'loads': loads}
             if n * cyc > 3600: raise ValueError('Sample budget exceeded')
-            rep = measure(graph, outputs, c, n * cyc); solves += 1
+            rep = measure(graph, outputs, c, n * cyc, screen_pins=pins); solves += 1
         except (ValueError, np.linalg.LinAlgError) as exc:
             rows.append({**row, 'failures': ['compile_or_solve'], 'error': str(exc)}); continue
         failures = []
         for o in req['outputs']:
             m = rep['outputs'][o['id']]
+            if pins:
+                # Centered slider, L > r. Dead centres need not land on samples.
+                m['sampled_stroke_m'] = m['stroke_m']
+                m['stroke_m'] = 2 * next(out['radius_m'] for out in outputs if out['id'] == o['id'])
+                m['bearing_pressure_pa'] = m['peak_pin_force_n'] / areas[o['id']]
+                if m['bearing_pressure_pa'] > o['bearing_pressure_pa_max']:
+                    failures.append(o['id'] + ':bearing_pressure')
             if m['strokes_per_min'] != o['strokes_per_min']: failures.append(o['id'] + ':frequency')
             if not o['stroke_m']['min'] <= m['stroke_m'] <= o['stroke_m']['max']: failures.append(o['id'] + ':stroke')
         if rep['peak_torque_nm'] > req['peak_torque_nm_max']: failures.append('peak_torque')
@@ -304,8 +407,24 @@ def search(spec):
         v = verify(r['graph'], r['outputs'], r['case'], sim['rows']); fails = []
         if v['max_pose_error'] > tol['pose']: fails.append('pose')
         if v['max_torque_error_nm'] > tol['torque_nm']: fails.append('torque')
+        if pins:
+            bodies = {b['id']: b for b in r['graph']['bodies']}
+            outputs = {o['id']: o for o in r['outputs']}
+            gravity = np.array(r['graph']['gravity_m_s2'])
+            if v['peak_torque_nm'] > req['peak_torque_nm_max']:
+                fails.append('peak_torque')
         for o in req['outputs']:
             co = v['outputs'][o['id']]
+            if pins:
+                name = o['id']
+                ref = np.array([_reference_force(outputs[name], bodies, gravity, rpm, o['load_n'], row['theta_rad'])
+                                for row in sim['rows']])
+                actual = _pin_forces(r['graph'], outputs[name], sim['rows'])
+                error = float(np.linalg.norm(ref - actual, axis=1).max())
+                pressure = float(np.linalg.norm(ref, axis=1).max()) / areas[name]
+                co.update(max_pin_force_error_n=error, bearing_pressure_pa=pressure)
+                if not error <= tol['pin_force_n']: fails.append(name + ':pin_force')
+                if not pressure <= o['bearing_pressure_pa_max']: fails.append(name + ':reference_pressure')
             if not o['stroke_m']['min'] <= co['stroke_m'] <= o['stroke_m']['max']: fails.append(o['id'] + ':closed_form_stroke')
             if co['cycles_per_motor_rev'] * rpm != o['strokes_per_min']: fails.append(o['id'] + ':closed_form_frequency')
         r['verification'] = {**v, 'failures': fails}
@@ -313,10 +432,10 @@ def search(spec):
     for r in rows: r.pop('graph', None)
     winner = next((r for r in feasible if not r['verification']['failures']), None)
     status = 'verification_failed' if bad else ('candidate_found' if winner else 'no_candidate')
-    return {'schema_version': 1, 'backend': {'numpy': np.__version__}, 'candidates': rows, 'winner': winner,
+    return {'schema_version': spec['schema_version'], 'backend': {'numpy': np.__version__}, 'candidates': rows, 'winner': winner,
             'summary': {'status': status, 'space_size': total, 'evaluated': len(rows), 'solved': solves, 'feasible': len(feasible),
                         'verified': len(feasible) - len(bad), 'verification_failures': len(bad), 'search_wall_s': search_s,
                         'verify_wall_s': time.time() - t1, 'coverage': 'exhaustive over the declared finite space'},
             'limitations': ['Finite declared grid, enumerated exhaustively: the winner is the best in that grid, not a global optimum.',
                             'Outputs on the same stage ratio share one stage; separate stages for equal ratios are not enumerated. Crank phases fixed at 0.',
-                            'Analytic mass proxies, ideal joints and gear ratios, constant speed, constant slider loads, no contact, strength or clearance check.']}
+                            'Analytic mass proxies, ideal joints and gear ratios, constant speed, constant slider loads, sampled peaks only, no contact, strength certification or clearance check.']}
