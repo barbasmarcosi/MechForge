@@ -19,12 +19,22 @@ def main():
     from pathlib import Path
     from .run import execute
     out = Path(sys.argv[2]); summary = {}
-    for name, req in cases().items():
+    todo = dict(cases()); todo['e015_hardware'] = components_request()
+    for name, req in todo.items():
         manifest = execute(req, out / name)
         import json as _j
         res = _j.loads((out / name / 'result.json').read_text())
         summary[name] = {'status': manifest['status'], 'failed_checks': res['summary']['failed_checks']}
     print(json.dumps(summary, indent=1, sort_keys=True))
+
+
+def components_request():
+    """Hardware for the E015 5 mm shafts: one 625 deep-groove bearing, an M5x16 ISO 4762 screw, an M5 ISO 4032 nut."""
+    return {'schema_version': 1, 'task': 'components', 'spec': {
+        'items': [{'id': 'bearing_625', 'kind': 'bearing', 'class': 'SingleRowDeepGrooveBallBearing', 'size': 'M5-16-5', 'type': 'SKT'},
+                  {'id': 'screw_m5x16', 'kind': 'screw', 'class': 'SocketHeadCapScrew', 'size': 'M5-0.8', 'type': 'iso4762', 'length_mm': 16},
+                  {'id': 'nut_m5', 'kind': 'nut', 'class': 'HexNut', 'size': 'M5-0.8', 'type': 'iso4032'}],
+        'density_kg_m3': 7850., 'shaft_diameter_m': 5e-3, 'timeout_s': 600}}
 
 
 if __name__ == '__main__':

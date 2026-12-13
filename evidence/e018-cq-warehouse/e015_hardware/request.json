@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "density_kg_m3": 7850.0,
+    "items": [
+      {
+        "class": "SingleRowDeepGrooveBallBearing",
+        "id": "bearing_625",
+        "kind": "bearing",
+        "size": "M5-16-5",
+        "type": "SKT"
+      },
+      {
+        "class": "SocketHeadCapScrew",
+        "id": "screw_m5x16",
+        "kind": "screw",
+        "length_mm": 16,
+        "size": "M5-0.8",
+        "type": "iso4762"
+      },
+      {
+        "class": "HexNut",
+        "id": "nut_m5",
+        "kind": "nut",
+        "size": "M5-0.8",
+        "type": "iso4032"
+      }
+    ],
+    "shaft_diameter_m": 0.005,
+    "timeout_s": 600
+  },
+  "task": "components"
+}
