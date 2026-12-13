@@ -1,0 +1,184 @@
+{
+ "tolerances": {
+  "angle_rad": 1e-05,
+  "omega_rad_s": 0.001,
+  "position_m": 1e-06,
+  "constraint_violation_m": 1e-09
+ },
+ "cases": [
+  {
+   "case": "forward_pendulum",
+   "variant": "tree_default_sub10",
+   "mujoco": "4.1.0",
+   "substep_s": 0.0002,
+   "equalities": 0,
+   "closures": [],
+   "max_angle_error_rad": 1.1102230246251565e-16,
+   "max_omega_error_rad_s": 1.7763568394002505e-15,
+   "max_position_error_m": 4.608396997340947e-12,
+   "max_constraint_violation_m": 0.0,
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": true
+   }
+  },
+  {
+   "case": "forward_pendulum",
+   "variant": "tree_stiff_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 2e-05,
+   "equalities": 0,
+   "closures": [],
+   "max_angle_error_rad": 3.83026943495679e-15,
+   "max_omega_error_rad_s": 4.440892098500626e-14,
+   "max_position_error_m": 6.734890423132356e-14,
+   "max_constraint_violation_m": 0.0,
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": true
+   }
+  },
+  {
+   "case": "forward_pendulum",
+   "variant": "tree_stiffer_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 2e-05,
+   "equalities": 0,
+   "closures": [],
+   "max_angle_error_rad": 3.83026943495679e-15,
+   "max_omega_error_rad_s": 4.440892098500626e-14,
+   "max_position_error_m": 6.734890423132356e-14,
+   "max_constraint_violation_m": 0.0,
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": true
+   }
+  },
+  {
+   "case": "forward_fourbar",
+   "variant": "tree_default_sub10",
+   "mujoco": "4.1.0",
+   "substep_s": 0.0001,
+   "equalities": 1,
+   "closures": [
+    2
+   ],
+   "max_angle_error_rad": 0.0040375227896320975,
+   "max_omega_error_rad_s": 0.08294599332868202,
+   "max_position_error_m": 0.0002298635959501541,
+   "max_constraint_violation_m": 0.00026773407841425984,
+   "passed": {
+    "angle": false,
+    "omega": false,
+    "position": false,
+    "constraint": false
+   }
+  },
+  {
+   "case": "forward_fourbar",
+   "variant": "tree_stiff_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 1e-05,
+   "equalities": 1,
+   "closures": [
+    2
+   ],
+   "max_angle_error_rad": 9.133529478622983e-07,
+   "max_omega_error_rad_s": 0.00043428897405917155,
+   "max_position_error_m": 6.165857836804012e-08,
+   "max_constraint_violation_m": 5.8502847614938513e-08,
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": false
+   }
+  },
+  {
+   "case": "forward_fourbar",
+   "variant": "tree_stiffer_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 1e-05,
+   "equalities": 1,
+   "closures": [
+    2
+   ],
+   "max_angle_error_rad": 1.383835268597977e-10,
+   "max_omega_error_rad_s": 7.446281486522821e-06,
+   "max_position_error_m": 1.1152204160147505e-11,
+   "max_constraint_violation_m": 1.5528495156402755e-11,
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": true
+   }
+  },
+  {
+   "case": "heldout_forward_loaded_fourbar",
+   "variant": "tree_default_sub10",
+   "mujoco": "4.1.0",
+   "substep_s": 0.0001,
+   "equalities": 1,
+   "closures": [
+    2
+   ],
+   "max_angle_error_rad": 0.2283742217934659,
+   "max_omega_error_rad_s": 18.561906512460666,
+   "max_position_error_m": 0.003581973129897345,
+   "max_constraint_violation_m": 0.0012236522258237542,
+   "passed": {
+    "angle": false,
+    "omega": false,
+    "position": false,
+    "constraint": false
+   }
+  },
+  {
+   "case": "heldout_forward_loaded_fourbar",
+   "variant": "tree_stiff_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 1e-05,
+   "equalities": 1,
+   "closures": [
+    2
+   ],
+   "max_angle_error_rad": 0.00019226975940966895,
+   "max_omega_error_rad_s": 0.033783602235075705,
+   "max_position_error_m": 3.798951141321255e-06,
+   "max_constraint_violation_m": 2.0029590789283347e-06,
+   "passed": {
+    "angle": false,
+    "omega": false,
+    "position": false,
+    "constraint": false
+   }
+  },
+  {
+   "case": "heldout_forward_loaded_fourbar",
+   "variant": "tree_stiffer_sub100",
+   "mujoco": "4.1.0",
+   "substep_s": 1e-05,
+   "equalities": 1,
+   "closures": [
+    2
+   ],
+   "max_angle_error_rad": 6.742562064232516e-09,
+   "max_omega_error_rad_s": 0.00038638399411183855,
+   "max_position_error_m": 6.841729266460206e-10,
+   "max_constraint_violation_m": 9.677337264868413e-10,
+   "passed": {
+    "angle": true,
+    "omega": true,
+    "position": true,
+    "constraint": true
+   }
+  }
+ ]
+}

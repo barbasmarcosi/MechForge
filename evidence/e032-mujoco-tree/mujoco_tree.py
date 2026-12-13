@@ -5,6 +5,7 @@ A spanning tree from ground over the revolute joints becomes nested MJCF bodies 
 become `connect` equalities, which MuJoCo solves as soft constraints. Each body frame sits at its
 centre of mass with the body's initial orientation; hinge qpos 0 is the initial configuration.
 Motor torque and viscous damping act on the driver's hinge, which must connect it to ground.
+Constant COM wrenches (`loads`) are applied with xfrc_applied (world frame, at the body's centre of mass).
 stdin: {"forward": spec, "substeps": int, "solref": [tc, ratio] | null, "solimp": [5 numbers] | null,
         "initial_hinge_qvel": {body: relative angular velocity}}
 """
@@ -12,8 +13,6 @@ import json
 import math
 import sys
 
-import mujoco
-import numpy as np
 
 
 def tree(mech):
@@ -73,6 +72,8 @@ def mjcf(mech, f, dt, solref, solimp):
 
 
 def main():
+    import mujoco
+    import numpy as np
     req = json.load(sys.stdin); f = req['forward']; mech = f['mechanism']; n = req['substeps']
     xml, closures = mjcf(mech, f, f['dt_s'] / n, req.get('solref'), req.get('solimp'))
     m = mujoco.MjModel.from_xml_string(xml); d = mujoco.MjData(m)
@@ -91,6 +92,9 @@ def main():
             break
         for _ in range(n):
             d.qfrc_applied[dof] = f['motor_torque_nm']
+            for ld in mech.get('loads', []):  # constant world-frame wrench at the COM: [Fx, Fy, Mz]
+                fx, fy, mz = ld['wrench_com']
+                d.xfrc_applied[m.body(ld['body']).id] = [fx, fy, 0., 0., 0., mz]
             mujoco.mj_step(m, d)
     print(json.dumps({'mujoco': mujoco.__version__, 'nq': m.nq, 'neq': m.neq, 'closures': closures, 'timestep_s': m.opt.timestep,
                       'rows': rows, 'max_violation_m': max(r['violation_m'] for r in rows), 'xml': xml}))

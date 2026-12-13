@@ -30,3 +30,5 @@ mechanisms.
 First run, kept for the record: the four-bar was off by 0.7 rad because MJCF reads `euler` and
 the hinge `ref` in degrees by default; the probe now sets `<compiler angle="radian"/>`. The pendulum
 starts at angle 0 and was unaffected.
+
+Follow-up: E032 (`evidence/e032-mujoco-tree`) builds the mechanism in minimal coordinates with one loop-closure constraint and passes the gates with a declared stiff closure setting.
