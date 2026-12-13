@@ -1,0 +1,1232 @@
+{
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "candidates": [
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.01,
+          "ratio": 1,
+          "rod_m": 0.03
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.01
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.03
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "a:stroke"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.03498460093227196,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 884738.9501192578,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 10.616867401431094,
+            "peak_speed_m_s": 0.06626356969650785,
+            "sampled_stroke_m": 0.019999999999999997,
+            "stroke_m": 0.02,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.10560254997706632
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.01,
+          "rod": "rod_a",
+          "rod_m": 0.03
+        }
+      ],
+      "samples": 240
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.01,
+          "ratio": 1,
+          "rod_m": 0.08
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.01
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "a:stroke"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.04754460093227196,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 840947.0403200331,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 10.091364483840398,
+            "peak_speed_m_s": 0.06331859413352128,
+            "sampled_stroke_m": 0.01999999999999999,
+            "stroke_m": 0.02,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.10092203208787345
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.01,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 240
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.015,
+          "ratio": 1,
+          "rod_m": 0.03
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.015
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.03
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "a:bearing_pressure"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.03624060093227195,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 963307.3670772457,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 11.559688404926948,
+            "peak_speed_m_s": 0.10585880007037818,
+            "sampled_stroke_m": 0.030000000000000006,
+            "stroke_m": 0.03,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.16880361030892674
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.015,
+          "rod": "rod_a",
+          "rod_m": 0.03
+        }
+      ],
+      "samples": 240
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.015,
+          "ratio": 1,
+          "rod_m": 0.08
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.015
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [],
+      "metrics": {
+        "moving_mass_kg": 0.048800600932271954,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 849853.0030290181,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 10.198236036348217,
+            "peak_speed_m_s": 0.09589125747526156,
+            "sampled_stroke_m": 0.030000000000000013,
+            "stroke_m": 0.03,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.15294211815004466
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.015,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 240,
+      "verification": {
+        "failures": [],
+        "max_pose_error": 1.9733936706956e-12,
+        "max_torque_error_nm": 2.611982852229744e-11,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 849853.0030290181,
+            "cycles_per_motor_rev": 1,
+            "max_pin_force_error_n": 6.052075768103296e-12,
+            "peak_speed_m_s": 0.09589205506080714,
+            "stroke_m": 0.03
+          }
+        },
+        "peak_torque_nm": 0.15294211813979067
+      }
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "ratio": 1,
+          "rod_m": 0.03
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.02
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.03
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "a:bearing_pressure",
+        "peak_torque"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.03749660093227196,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 1118863.201206331,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 13.426358414475972,
+            "peak_speed_m_s": 0.1541794830704631,
+            "sampled_stroke_m": 0.039999999999999994,
+            "stroke_m": 0.04,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.24592231986908297
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.02,
+          "rod": "rod_a",
+          "rod_m": 0.03
+        }
+      ],
+      "samples": 240
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "ratio": 1,
+          "rod_m": 0.08
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.02
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "peak_torque"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.05005660093227196,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 862545.8837072089,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 10.350550604486507,
+            "peak_speed_m_s": 0.12954340503421022,
+            "sampled_stroke_m": 0.04,
+            "stroke_m": 0.04,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.20676457240641088
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.02,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 240
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.022,
+          "ratio": 1,
+          "rod_m": 0.03
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.022
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.03
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "a:bearing_pressure",
+        "peak_torque"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.03799900093227196,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 1226162.1142729567,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 14.71394537127548,
+            "peak_speed_m_s": 0.17733039688747282,
+            "sampled_stroke_m": 0.044,
+            "stroke_m": 0.044,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.2828985946642056
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.022,
+          "rod": "rod_a",
+          "rod_m": 0.03
+        }
+      ],
+      "samples": 240
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              10.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "choice": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.022,
+          "ratio": 1,
+          "rod_m": 0.08
+        }
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.022
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "failures": [
+        "peak_torque"
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.05055900093227196,
+        "outputs": {
+          "a": {
+            "bearing_pressure_pa": 868785.7095031333,
+            "cycles_per_motor_rev": 1,
+            "peak_pin_force_n": 10.4254285140376,
+            "peak_speed_m_s": 0.1433774460171319,
+            "sampled_stroke_m": 0.043999999999999984,
+            "stroke_m": 0.044,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.22893153002320699
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.022,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 240
+    }
+  ],
+  "limitations": [
+    "Finite declared grid, enumerated exhaustively: the winner is the best in that grid, not a global optimum.",
+    "Outputs on the same stage ratio share one stage; separate stages for equal ratios are not enumerated. Crank phases fixed at 0.",
+    "Analytic mass proxies, ideal joints and gear ratios, constant speed, constant slider loads, sampled peaks only, no contact, strength certification or clearance check."
+  ],
+  "schema_version": 2,
+  "summary": {
+    "coverage": "exhaustive over the declared finite space",
+    "evaluated": 8,
+    "feasible": 1,
+    "search_wall_s": 3.46964168548584,
+    "solved": 8,
+    "space_size": 8,
+    "status": "candidate_found",
+    "verification_failures": 0,
+    "verified": 1,
+    "verify_wall_s": 0.5194516181945801
+  },
+  "winner": {
+    "case": {
+      "id": "requirement",
+      "loads": [
+        {
+          "body": "a",
+          "wrench_com": [
+            10.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "rpm": 60.0
+    },
+    "choice": [
+      {
+        "axis_rad": 0.0,
+        "radius_m": 0.015,
+        "ratio": 1,
+        "rod_m": 0.08
+      }
+    ],
+    "design": {
+      "components": [
+        {
+          "id": "motor",
+          "kind": "motor",
+          "params": {
+            "position_m": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "crank_a",
+          "kind": "crank",
+          "params": {
+            "phase_rad": 0.0,
+            "radius_m": 0.015
+          }
+        },
+        {
+          "id": "rod_a",
+          "kind": "rod",
+          "params": {
+            "length_m": 0.08
+          }
+        },
+        {
+          "id": "a",
+          "kind": "slider",
+          "params": {
+            "axis_rad": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": [
+            "motor",
+            "shaft"
+          ],
+          "to": [
+            "crank_a",
+            "shaft"
+          ]
+        },
+        {
+          "from": [
+            "crank_a",
+            "pin"
+          ],
+          "to": [
+            "rod_a",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rod_a",
+            "b"
+          ],
+          "to": [
+            "a",
+            "pin"
+          ]
+        }
+      ]
+    },
+    "failures": [],
+    "metrics": {
+      "moving_mass_kg": 0.048800600932271954,
+      "outputs": {
+        "a": {
+          "bearing_pressure_pa": 849853.0030290181,
+          "cycles_per_motor_rev": 1,
+          "peak_pin_force_n": 10.198236036348217,
+          "peak_speed_m_s": 0.09589125747526156,
+          "sampled_stroke_m": 0.030000000000000013,
+          "stroke_m": 0.03,
+          "strokes_per_min": 60.0
+        }
+      },
+      "peak_torque_nm": 0.15294211815004466
+    },
+    "outputs": [
+      {
+        "axis_world": [
+          1.0,
+          0.0
+        ],
+        "body": "a",
+        "crank": "crank_a",
+        "cycles_per_motor_rev": 1,
+        "id": "a",
+        "phase_rad": 0.0,
+        "pivot_m": [
+          0.0,
+          0.0
+        ],
+        "radius_m": 0.015,
+        "rod": "rod_a",
+        "rod_m": 0.08
+      }
+    ],
+    "samples": 240,
+    "verification": {
+      "failures": [],
+      "max_pose_error": 1.9733936706956e-12,
+      "max_torque_error_nm": 2.611982852229744e-11,
+      "outputs": {
+        "a": {
+          "bearing_pressure_pa": 849853.0030290181,
+          "cycles_per_motor_rev": 1,
+          "max_pin_force_error_n": 6.052075768103296e-12,
+          "peak_speed_m_s": 0.09589205506080714,
+          "stroke_m": 0.03
+        }
+      },
+      "peak_torque_nm": 0.15294211813979067
+    }
+  }
+}
