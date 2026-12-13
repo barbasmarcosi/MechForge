@@ -1,0 +1,177 @@
+"""E017/E019: Project Chrono cross-check of MechForge planar graphs.
+
+The MechForge graph (bodies, joints, loads) is rebuilt as Chrono 3D bodies, planar
+mates, generic in-plane mates, shafts+gear for angular ratios, an RSDA damper and a
+rotation motor (prescribed speed). Chrono assembles and integrates its own equations
+(HHT, SparseQR). Shared inputs: the graph description and the initial generalized
+velocities (computed by the native kinematic solver and passed as initial state).
+
+Two modes:
+- forward: constant motor torque + viscous damping, compared with E011 RK4 run at a
+  refined step (reference_refinement) and subsampled to the comparison grid.
+- prescribed_speed: constant driver speed over one revolution, compared with E008
+  inverse dynamics: pose/velocity/acceleration, driver torque and joint reactions.
+
+Tolerances are inputs declared before execution. A failed or unavailable backend is
+reported as such; it is never converted into a passed comparison.
+"""
+import math
+
+from .backends import BACKENDS, run_worker
+
+FORWARD_METRICS = ('position_m', 'angle_rad', 'velocity_m_s', 'omega_rad_s', 'acceleration_m_s2',
+                   'alpha_rad_s2', 'work_j', 'constraint_violation', 'energy_residual_j')
+PRESCRIBED_METRICS = ('position_m', 'angle_rad', 'velocity_m_s', 'omega_rad_s', 'acceleration_m_s2',
+                      'alpha_rad_s2', 'driver_torque_nm', 'reaction_force_n', 'constraint_violation')
+CHRONO_KEYS = {'substeps', 'hht_alpha', 'newton_abs_tol', 'newton_rel_tol', 'newton_max_iters', 'shaft_inertia_kg_m2'}
+
+
+def _positive(x):
+    return type(x) in (int, float) and math.isfinite(x) and x > 0
+
+
+def _check_chrono(c):
+    if set(c) != CHRONO_KEYS:
+        raise ValueError('chrono settings require ' + ', '.join(sorted(CHRONO_KEYS)))
+    if type(c['substeps']) is not int or not 1 <= c['substeps'] <= 500:
+        raise ValueError('substeps must be an int in 1..500')
+    if not -1 / 3 <= c['hht_alpha'] <= 0:
+        raise ValueError('HHT alpha must be in [-1/3, 0]')
+    if type(c['newton_max_iters']) is not int or not 1 <= c['newton_max_iters'] <= 100:
+        raise ValueError('newton_max_iters must be in 1..100')
+    for k in ('newton_abs_tol', 'newton_rel_tol', 'shaft_inertia_kg_m2'):
+        if not _positive(c[k]):
+            raise ValueError(k + ' must be positive')
+
+
+def _initial_velocity(mech, omega):
+    import numpy as np
+    from .planar import Mechanism
+    m = Mechanism(mech)
+    q0 = m.initial
+    _, J, _ = m.equations(q0, q0[m.index[m.driver] + 2])
+    rhs = np.zeros(m.n); rhs[-1] = omega
+    v, _ = m.solve_linear(J, rhs)
+    return m, v.tolist()
+
+
+def _split(m, vec):
+    import numpy as np
+    vec = np.asarray(vec, dtype=float)
+    xy = np.arange(m.n) % 3 != 2
+    return vec[xy], vec[~xy]
+
+
+def search(spec):
+    import numpy as np
+    mode = spec.get('mode')
+    if mode == 'forward':
+        expected = {'mode', 'forward', 'reference_refinement', 'chrono', 'tolerances', 'timeout_s'}
+        metrics = FORWARD_METRICS
+    elif mode == 'prescribed_speed':
+        expected = {'mode', 'mechanism', 'rpm', 'samples', 'chrono', 'tolerances', 'timeout_s'}
+        metrics = PRESCRIBED_METRICS
+    else:
+        raise ValueError('mode must be forward or prescribed_speed')
+    if set(spec) != expected:
+        raise ValueError('Expected fields: ' + ', '.join(sorted(expected)))
+    limits = spec['tolerances']
+    if set(limits) != set(metrics) or not all(_positive(v) for v in limits.values()):
+        raise ValueError('Explicit positive tolerances required for every metric: ' + ', '.join(metrics))
+    if not _positive(spec['timeout_s']) or spec['timeout_s'] > 1800:
+        raise ValueError('timeout_s must be in (0, 1800]')
+    _check_chrono(spec['chrono'])
+
+    if mode == 'forward':
+        from .forward import simulate
+        f = spec['forward']
+        r = spec['reference_refinement']
+        if type(r) is not int or not 1 <= r <= 50:
+            raise ValueError('reference_refinement must be an int in 1..50')
+        if type(f['steps']) is not int or not 1 <= f['steps'] <= 500:
+            raise ValueError('Chrono comparison capped at 500 samples')
+        reference = simulate(f)  # native trajectory at the requested step, retained as-is
+        fine = simulate({**f, 'dt_s': f['dt_s'] / r, 'steps': f['steps'] * r}) if r > 1 else reference
+        ref_rows = fine['rows'][::r]
+        m, v0 = _initial_velocity(f['mechanism'], f['initial_omega_rad_s'])
+        payload = {'mode': 'forward', 'mechanism': f['mechanism'], 'dt_s': f['dt_s'], 'steps': f['steps'],
+                   'motor_torque_nm': f['motor_torque_nm'], 'motor_damping_nms': f['motor_damping_nms'],
+                   'omega_rad_s': f['initial_omega_rad_s'], 'initial_v': v0, 'step_control': False, 'initial_probe_step_s': 1e-6,
+                   **spec['chrono']}
+    else:
+        from .planar import Mechanism
+        rpm, samples = spec['rpm'], spec['samples']
+        reference = Mechanism(spec['mechanism']).simulate(rpm, samples)
+        ref_rows = reference['rows']
+        omega = rpm * 2 * math.pi / 60
+        m, v0 = _initial_velocity(spec['mechanism'], omega)
+        payload = {'mode': 'prescribed_speed', 'mechanism': spec['mechanism'], 'dt_s': 2 * math.pi / omega / samples,
+                   'steps': samples, 'motor_torque_nm': 0.0, 'motor_damping_nms': 0.0, 'omega_rad_s': omega,
+                   'initial_v': v0, 'step_control': False, 'initial_probe_step_s': 1e-6, **spec['chrono']}
+
+    run = run_worker('dynamics', BACKENDS['chrono']['worker'], payload, spec['timeout_s'])
+    base = {'schema_version': 1, 'mode': mode, 'backend_descriptor': BACKENDS['chrono'], 'worker_run': {k: v for k, v in run.items() if k != 'output'},
+            'reference': reference, 'winner': None}
+    limitations = [
+        'Chrono receives the same idealized planar graph (rigid bodies, ideal bilateral joints, constant COM wrenches); agreement verifies the numerical/dynamic formulation, not physical hardware.',
+        'Initial generalized velocities come from the native kinematic solver; Chrono solves its own constraints, mass matrix and integration thereafter.',
+        'Angular ratios use Chrono shafts with a small declared inertia (shaft_inertia_kg_m2) that the native model does not have.',
+        'HHT accelerations are less accurate than positions/velocities; acceleration tolerances must reflect that. Sampled comparison only, no continuous error bound.']
+    if run['status'] != 'executed':
+        summary = {'status': 'backend_' + run['status'], 'failed_metrics': None, 'max_errors': None, 'tolerances': limits}
+        return {**base, 'backend': {}, 'summary': summary, 'chrono_rows': None, 'limitations': limitations}
+
+    out = run['output']
+    rows = out['rows']
+    if len(rows) != len(ref_rows):
+        raise RuntimeError('Chrono returned %d rows, expected %d' % (len(rows), len(ref_rows)))
+    errs = dict.fromkeys(metrics, 0.)
+    E0 = rows[0]['kinetic_j'] + rows[0]['potential_j']
+    joints = (spec['mechanism'] if mode == 'prescribed_speed' else spec['forward']['mechanism'])['joints']
+    row_of = []  # first multiplier row of each joint in the native ordering
+    k = 0
+    for j in joints:
+        row_of.append(k)
+        k += {'revolute': 2, 'prismatic': 2, 'point_on_line': 1, 'angle_ratio': 1}[j['kind']]
+    initial = {}
+    if mode == 'prescribed_speed':
+        # Row 0 torque/reactions come from Chrono's acceleration-level assembly analysis
+        # (not a dynamic step); they are reported separately, not mixed into the gate.
+        initial['assembly_driver_torque_error_nm'] = abs(rows[0]['motor_torque_nm'] - ref_rows[0]['driver_torque_nm'])
+        initial['assembly_max_acceleration_error'] = float(np.max(abs(np.array(rows[0]['a']) - np.array(ref_rows[0]['a']))))
+    for index, (ref, ch) in enumerate(zip(ref_rows, rows)):
+        qx, qa = _split(m, np.array(ch['q']) - np.array(ref['q']))
+        vx, va = _split(m, np.array(ch['v']) - np.array(ref['v']))
+        ax, aa = _split(m, np.array(ch['a']) - np.array(ref['a']))
+        vals = {'position_m': np.max(abs(qx)), 'angle_rad': np.max(abs(qa)), 'velocity_m_s': np.max(abs(vx)),
+                'omega_rad_s': np.max(abs(va)), 'constraint_violation': ch['constraint_violation_inf']}
+        if mode == 'forward' or index > 0:
+            vals.update(acceleration_m_s2=np.max(abs(ax)), alpha_rad_s2=np.max(abs(aa)))
+        if mode == 'forward':
+            vals['work_j'] = abs(ch['motor_net_work_j'] - ref['motor_net_work_j'])
+            vals['energy_residual_j'] = abs(ch['kinetic_j'] + ch['potential_j'] - E0 - ch['motor_net_work_j'])
+        elif index > 0:
+            vals['driver_torque_nm'] = abs(ch['motor_torque_nm'] - ref['driver_torque_nm'])
+            worst = 0.
+            for rec in ch['reactions']:
+                j = joints[rec['joint_index']]
+                if j['kind'] != 'revolute':
+                    continue
+                i = row_of[rec['joint_index']]
+                lam = np.array(ref['constraint_multipliers'][i:i + 2])
+                worst = max(worst, float(np.max(abs(np.array(rec['force_on_b_n']) - lam))))
+            vals['reaction_force_n'] = worst
+        for key, value in vals.items():
+            value = float(value)
+            if not math.isfinite(value):
+                raise ValueError('Nonfinite comparison metric ' + key)
+            errs[key] = max(errs[key], value)
+    failed = [key for key in metrics if errs[key] > limits[key]]
+    summary = {'status': 'comparison_failed' if failed else 'comparison_passed', 'max_errors': errs,
+               'tolerances': limits, 'failed_metrics': failed, 'chrono_model': out['model'],
+               'chrono_wall_time_s': out['wall_time_s'], 'excluded_from_gate': initial}
+    if mode == 'forward':
+        summary['reference_refinement'] = spec['reference_refinement']
+    return {**base, 'backend': out['backend'], 'summary': summary, 'winner': None if failed else summary,
+            'chrono_rows': rows, 'reference_rows_compared': ref_rows if mode == 'forward' else None,
+            'limitations': limitations}

@@ -1,0 +1,122 @@
+"""Process boundary for optional external engineering backends (E017+).
+
+Heavy tools live in separate execution profiles (own interpreter, own native
+libraries) and are reached through small JSON workers in mechforge/workers/.
+The core never imports them. Each worker reads one JSON request on stdin and
+prints one JSON result on stdout; stderr, exit code, wall time and the exact
+worker source hash are retained by the caller.
+
+Profile interpreters are located, in order, from:
+  MECHFORGE_PYTHON_<PROFILE>  (explicit interpreter path)
+  MECHFORGE_ENV_ROOT/envs/mf-<profile>/bin/python  (micromamba/conda root)
+See docs/EXECUTION_PROFILES.md for the reproducible environment definitions.
+"""
+import hashlib
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+WORKERS = Path(__file__).with_name('workers')
+
+# Declared capabilities. Availability is discovered at run time, never assumed.
+BACKENDS = {
+    'chrono': {'profile': 'dynamics', 'module': 'pychrono', 'worker': 'chrono_planar.py',
+               'capabilities': ['planar_rigid_multibody_forward', 'planar_prescribed_speed_inverse',
+                                'joint_reactions', 'ideal_angle_ratio_via_shafts'],
+               'units': 'SI (m, kg, s, N, N*m, rad)', 'frames': 'MechForge planar x/y -> Chrono X/Y, rotation about +Z'},
+    'gmsh_calculix': {'profile': 'structural', 'module': 'gmsh', 'executables': ['ccx'],
+                      'worker': 'fem_solid.py',
+                      'capabilities': ['step_import', 'tetra_mesh_order2', 'linear_static_solid', 'reactions'],
+                      'units': 'SI (m, N, Pa)', 'frames': 'CAD global frame; STEP read in mm and scaled to m'},
+    'ross': {'profile': 'structural', 'module': 'ross', 'worker': 'ross_rotor.py',
+             'capabilities': ['rotor_modal', 'campbell', 'critical_speeds'],
+             'units': 'SI (m, kg, N/m, rad/s)', 'frames': 'shaft axis along local z (ROSS convention)'},
+}
+
+
+def interpreter(profile):
+    explicit = os.environ.get('MECHFORGE_PYTHON_' + profile.upper())
+    if explicit:
+        return Path(explicit)
+    root = os.environ.get('MECHFORGE_ENV_ROOT')
+    if root:
+        return Path(root) / 'envs' / ('mf-' + profile) / 'bin' / 'python'
+    return None
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run_worker(profile, worker, payload, timeout_s):
+    """Execute one worker; never raises for backend failures, returns a typed status."""
+    py = interpreter(profile)
+    source = WORKERS / worker
+    record = {'profile': profile, 'worker': worker, 'worker_sha256': sha256(source),
+              'interpreter': str(py) if py else None, 'timeout_s': timeout_s}
+    if py is None or not py.exists():
+        record.update(status='unavailable', reason='profile interpreter not configured or missing')
+        return record
+    env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}
+    env['OMP_NUM_THREADS'] = env.get('OMP_NUM_THREADS', '1')
+    started = time.perf_counter()
+    try:
+        # -I: isolated mode; the worker is a standalone file and imports nothing from MechForge.
+        proc = subprocess.run([str(py), '-I', str(source)], input=json.dumps(payload, allow_nan=False),
+                              capture_output=True, text=True, timeout=timeout_s, env=env)
+    except subprocess.TimeoutExpired as exc:
+        record.update(status='timeout', wall_time_s=time.perf_counter() - started,
+                      stderr=(exc.stderr or '')[-4000:] if isinstance(exc.stderr, str) else '')
+        return record
+    record.update(wall_time_s=time.perf_counter() - started, exit_code=proc.returncode,
+                  stderr=proc.stderr[-4000:])
+    if proc.returncode != 0:
+        record.update(status='error')
+        return record
+    try:
+        record.update(status='executed', output=json.loads(proc.stdout))
+    except json.JSONDecodeError:
+        record.update(status='error', reason='worker produced non-JSON stdout', stdout_tail=proc.stdout[-2000:])
+    return record
+
+
+PROBE = r'''
+import importlib, importlib.metadata, json, shutil, sys
+mods = json.loads(sys.argv[1]); exes = json.loads(sys.argv[2]); out = {'python': sys.version.split()[0]}
+for m in mods:
+    try:
+        importlib.import_module(m); found = True; err = None
+    except Exception as exc:
+        found = False; err = type(exc).__name__ + ': ' + str(exc)[:300]
+    try: ver = importlib.metadata.version(m)
+    except Exception: ver = None
+    out[m] = {'importable': found, 'version': ver, 'error': err}
+for e in exes: out[e] = {'path': shutil.which(e)}
+print(json.dumps(out))
+'''
+
+
+def probe():
+    """Effective availability per backend: interpreter exists, module imports, executables resolve."""
+    result = {}
+    for name, desc in BACKENDS.items():
+        py = interpreter(desc['profile'])
+        entry = {k: desc[k] for k in ('profile', 'capabilities', 'units', 'frames')}
+        if py is None or not py.exists():
+            entry['status'] = 'unavailable'; entry['reason'] = 'profile interpreter not configured'
+        else:
+            exes = desc.get('executables', [])
+            env = dict(os.environ)
+            env['PATH'] = str(py.parent) + os.pathsep + env.get('PATH', '')
+            try:
+                proc = subprocess.run([str(py), '-I', '-c', PROBE, json.dumps([desc['module']]), json.dumps(exes)],
+                                      capture_output=True, text=True, timeout=120, env=env)
+                info = json.loads(proc.stdout)
+                ok = info[desc['module']]['importable'] and all(info[e]['path'] for e in exes)
+                entry.update(status='available' if ok else 'unavailable', detail=info)
+            except (subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+                entry.update(status='unavailable', reason=type(exc).__name__)
+        result[name] = entry
+    return result

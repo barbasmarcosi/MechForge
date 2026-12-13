@@ -21,7 +21,7 @@ def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -64,6 +64,9 @@ def execute(request, output):
         elif task=='external_dynamics':
             from .external import search
             sources+=['external.py','forward.py','planar.py']
+        elif task=='chrono_dynamics':
+            from .chrono_dynamics import search
+            sources+=['chrono_dynamics.py','backends.py','workers/chrono_planar.py','forward.py','planar.py']
         else:
             from .assembly import search
             sources+=['assembly.py','beam_fem.py','compiler.py','drivetrain.py','graph_search.py','stage.py','shaft.py','actuation.py','forward.py','planar.py']
@@ -74,9 +77,9 @@ def execute(request, output):
             result['step']=step
         (stage/'result.json').write_bytes(canonical(result))
         artifacts={str(p.relative_to(stage)):digest(p.read_bytes()) for p in sorted(stage.rglob('*')) if p.is_file()}
-        manifest={'schema_version':1,'task':task,'status':result['summary']['status'] if task=='external_dynamics' else {'planar_graph':'graph_solved','forward_graph':'trajectory_solved','beam_fem':'beam_solved'}.get(task,'candidate_found' if result['winner'] is not None else 'no_candidate'),
+        manifest={'schema_version':1,'task':task,'status':result['summary']['status'] if task in ('external_dynamics','chrono_dynamics') else {'planar_graph':'graph_solved','forward_graph':'trajectory_solved','beam_fem':'beam_solved'}.get(task,'candidate_found' if result['winner'] is not None else 'no_candidate'),
                   'python':platform.python_version(),'platform':platform.system(),'backend':result.get('backend',{}),
-                  'source_sha256':{name:digest(Path(__file__).with_name(name).read_bytes()) for name in sources},
+                  'source_sha256':{name:digest((Path(__file__).parent/name).read_bytes()) for name in sources},
                   'artifacts_sha256':artifacts,'limitations':result['limitations']}
         (stage/'manifest.json').write_bytes(canonical(manifest))
         if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
