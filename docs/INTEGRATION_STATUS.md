@@ -63,7 +63,7 @@ choice, CQ Gears STEP solids, a cq_warehouse bearing, a ROSS modal check of the 
 clearance sweep, a Pint audit, `bom.json` and `report.md`. In the first run (`run`) the bearing STEP
 and the rotor gates fail, and the report says so. After E029 (separate bearing solids, Timoshenko
 rotor reference) the second run (`run2`) passes all six steps. E036 feeds the CAD gear masses back into
-the assembly screen: gear masses change by 1.3 % and 3.5 %, the decision does not. E043 (task `load_feedback`) puts the real mesh force and the rod pin, weight and inertia loads on both shafts: the crank shaft carries 14.5 % more than the mesh-only screen assumes, and 5 mm still passes (4 mm and 6 mm rejected). Loads are applied at mid-span because the axial layout is not defined. No fatigue, gear
+the assembly screen: gear masses change by 1.3 % and 3.5 %, the decision does not. E043 (task `load_feedback`) puts the real mesh force and the rod pin, weight and inertia loads on both shafts: the crank shaft carries 14.5 % more than the mesh-only screen assumes, and 5 mm still passes (4 mm and 6 mm rejected). Loads are applied at mid-span because the axial layout is not defined. E044 runs that 5 mm assembly in Chrono (prescribed speed in both load cases and forward with the motor, all within the E017 rule) and rejects a centre distance 80 µm short for tooth interference with the certified sweep. In that run, the collision task's CCD gates were found to judge FCL CCD while it was off (E028's CCD 'agrees clear' had passed without CCD running); they are now skipped when `ccd_steps` is 0. No fatigue, gear
 rating, fits, housing or material grades, and E037 gives the driven shaft's structural load case from the E028 stage (solid FEM).
 
 ## Drawings (evidence/e042-drawings)
@@ -87,4 +87,4 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 
 ## Tests
 
-Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 122 tests, all passed, 167.3 s (`python -m unittest discover -s tests`).
+Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 122 tests, all passed, 157.6 s (`python -m unittest discover -s tests`).

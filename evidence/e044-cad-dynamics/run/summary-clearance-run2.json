@@ -1,0 +1,54 @@
+{
+ "status": "checks_passed",
+ "summary": {
+  "failed_checks": [],
+  "fcl_ccd_failed_checks": [],
+  "method_failed_checks": [],
+  "status": "checks_passed"
+ },
+ "pairs": [
+  {
+   "id": "orbit_validation",
+   "reference": {
+    "contact_theta_rad": 0.6444817096159361
+   },
+   "sweep_status": "below_floor",
+   "certified_lower_bound_m": null,
+   "min_mesh_distance_m": 1.650283495441465e-06,
+   "fcl_ccd_status": null
+  },
+  {
+   "id": "gear_cad_delta80um:nominal",
+   "reference": {
+    "flank_gap_formula_m": 1.7410251762389468e-05,
+    "geometry_tolerance_m": 5e-06
+   },
+   "sweep_status": "clear",
+   "certified_lower_bound_m": 9.071804211017418e-06,
+   "min_mesh_distance_m": 1.7008763055866313e-05,
+   "fcl_ccd_status": "not_run (ccd_steps 0)"
+  },
+  {
+   "id": "gear_cad_delta80um:reduced_center",
+   "reference": {
+    "flank_gap_formula_m": -9.951359703664102e-06,
+    "geometry_tolerance_m": 5e-06
+   },
+   "sweep_status": "contact",
+   "certified_lower_bound_m": null,
+   "min_mesh_distance_m": 0.0,
+   "fcl_ccd_status": "not_run (ccd_steps 0)"
+  },
+  {
+   "id": "gear_cad_delta80um:increased_center",
+   "reference": {
+    "flank_gap_formula_m": 4.477186322844304e-05,
+    "geometry_tolerance_m": 5e-06
+   },
+   "sweep_status": "clear",
+   "certified_lower_bound_m": 2.448335110367222e-05,
+   "min_mesh_distance_m": 4.502812903325068e-05,
+   "fcl_ccd_status": "not_run (ccd_steps 0)"
+  }
+ ]
+}
