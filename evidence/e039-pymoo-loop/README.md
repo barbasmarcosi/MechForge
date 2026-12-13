@@ -35,8 +35,9 @@ would make the run development, not a held-out check, so this run stays as it is
 
 ## What this does and does not show
 
-The loop works: pymoo drives the search and MechForge evaluates on demand. On this grid the
-enumeration that scores it takes about 16 s, so pymoo is not needed here; the point is the
+The loop works: pymoo drives the search and MechForge evaluates on demand. One native stage
+evaluation takes about 1.2 ms here (timed on 20 points, not on the whole run), so enumerating this
+grid costs roughly 16 s and pymoo is not needed for it; the point is the
 mechanism, for spaces too large to enumerate. There, nothing would check the front, and that has to
 be said with any result. Objectives are the stage screen's nominal values, no tooth strength,
 fatigue or catalogue data.
