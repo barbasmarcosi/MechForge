@@ -17,7 +17,7 @@ not follow the milestone numbers E017 to E026 in the roadmap. Versions and insta
 | PyChrono 10.0.0 | EXTERNALLY_VERIFIED with a declared substep policy | evidence/e017-chrono, evidence/e030-chrono-convergence | task `chrono_dynamics`: 13 planar cases (prescribed and torque-driven; 4 held out) against the native RK4 and planar solvers | 12/13 pass on pose, speed, acceleration, torque, reactions, work and energy | E017 at fixed 100 substeps: held-out loaded four-bar fails work and energy (1.14e-6 and 2.43e-6 J against 1e-6), kept as recorded. E030: a self-convergence substep policy, declared before 4 new held-out cases ran, passes all 6 cases with unchanged tolerances; the Chrono-only error estimate is not a bound (it underestimated one case 12x) |
 | CQ Gears 0.62 (git e73874c) | EXTERNALLY_VERIFIED | evidence/e018-cq-gears | task `gear_cad`: 18/36, module 0.5 mm pair, 12 mesh phases, 3 centre distances, two backlash settings | tooth thickness within 2.6 µm of involute relations; STEP re-import within 2.3e-14; designed backlash pair clear at every phase | zero-backlash teeth are 1.2 to 1.75 µm thick, giving overlap at nominal centre distance (reported); CAD tolerance, not manufacturing |
 | CQ Warehouse 0.8.0 (git a57bb7a) | EXTERNALLY_VERIFIED with separate bearing solids | evidence/e018-cq-warehouse, evidence/e029-bearing-step | task `components`: bearing 625, M5x16 screw, M5 nut | all table dimensions within 1e-4 mm; screw and nut STEP round-trip within 1e-13 | fused bearing 625 STEP re-imports invalid and 7.7 % too large (E018, kept); exported as 14 separate solids it re-imports valid within 1.4e-12 (E029), and FreeCAD reads it the same (E034). Ball grooves are a CAD proxy. Catalogue ratings withheld (table cites no source) |
-| Gmsh 4.15.2 + CalculiX 2.24 | EXTERNALLY_VERIFIED | evidence/e019-gmsh-calculix | task `fem_solid`: 5 bar and shaft cases, 3 meshes each | largest error 0.73 % (cantilever tip deflection vs Timoshenko); equilibrium 8e-9 | raw FEM files (meshes, .frd) not committed for size, so `verify` lists them missing; first run's 6 failures kept; no simply supported point-load case yet |
+| Gmsh 4.15.2 + CalculiX 2.24 | EXTERNALLY_VERIFIED | evidence/e019-gmsh-calculix | task `fem_solid`: 5 bar and shaft cases, 3 meshes each | largest error 0.73 % (cantilever tip deflection vs Timoshenko); equilibrium 8e-9 | raw FEM files (meshes, .frd) not committed for size, so `verify` lists them missing; first run's 6 failures kept. E037: E028 driven shaft under its mesh load (split solid, load on an internal face) within 0.23 % deflection and 0.37 % stress of Timoshenko; first E037 attempt crashed on a plane tolerance and is kept |
 | ROSS 3.0.0 | EXTERNALLY_VERIFIED | evidence/e020-ross, evidence/e028-transmission, evidence/e029-bearing-step | task `rotor_modal`: plain shaft and Jeffcott rotor (L/d 30); E028 driven shaft (L/d 6) | slender cases within 0.53 % of closed form and native FE | on the L/d 6 shaft the gates against Euler-Bernoulli fail (2.96 %, 8.07 %; first E028 run, kept). Against a native Timoshenko FE reference (E029, checked against the exact Timoshenko root) ROSS agrees to 1.1e-12 at rest and 1.6e-9 in forward whirl. Pulls unused CoolProp and google-generativeai |
 
 ## Second priority
@@ -32,7 +32,7 @@ not follow the milestone numbers E017 to E026 in the roadmap. Versions and insta
 
 | tool | final status | evidence | result | open failures and limits |
 |---|---|---|---|---|
-| pymoo 0.6.2 | EXTERNALLY_VERIFIED | evidence/e024-optimization | NSGA-II on the stage grid: hypervolume 0.992 to 0.999 of the exact front over 5 seeds | about 1000 of 4160 designs evaluated per seed; no optimality claim |
+| pymoo 0.6.2 | EXTERNALLY_VERIFIED | evidence/e024-optimization | NSGA-II on the stage grid: hypervolume 0.992 to 0.999 of the exact front over 5 seeds | about 1000 of 4160 designs evaluated per seed; no optimality claim. E039: inside the search loop (task `stage_moo`, evidence/e039-pymoo-loop) on 13 680 designs: 4 of 5 seeds reach 0.99, seed 14 reaches 0.9876 (fail, kept); about 9 % of the grid evaluated per seed |
 | SALib 1.6.0 | EXTERNALLY_VERIFIED | evidence/e024-optimization | Sobol indices within 0.00041 (Ishigami) and 0.00018 (shaft) of exact values | uniform input ranges are assumed, not measured |
 | OpenMDAO 3.45.2 | EXTERNALLY_VERIFIED | evidence/e024-optimization | shaft sizing 4.570913741 mm, 3.8e-16 from the closed form; check_partials 0.0 | one design variable |
 | NetworkX 3.7 | EXTERNALLY_VERIFIED | evidence/e024-optimization | Grübler mobility equals the native Jacobian rank on 5 graphs | planar revolute and slider graphs only |
@@ -64,8 +64,19 @@ clearance sweep, a Pint audit, `bom.json` and `report.md`. In the first run (`ru
 and the rotor gates fail, and the report says so. After E029 (separate bearing solids, Timoshenko
 rotor reference) the second run (`run2`) passes all six steps. E036 feeds the CAD gear masses back into
 the assembly screen: gear masses change by 1.3 % and 3.5 %, the decision does not. No fatigue, gear
-rating, fits, housing or material grades, and no assembly-derived structural load case yet.
+rating, fits, housing or material grades, and E037 gives the driven shaft's structural load case from the E028 stage (solid FEM).
+
+## Agent adapter (evidence/e040-agent-adapter)
+
+`mechforge.agent_mcp` is a local MCP server over stdio with an allowlist, a run budget and a full
+protocol log. A scripted client (not a language model) found the E014 stage at 5 mm, checked the
+driven shaft with `beam_fem` (difference 8e-12), and under ten times the load stopped on budget
+with no candidate. A run with a language-model agent is BLOCKED: nothing local is authorized.
+
+## Benchmarks
+
+Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source chosen, nothing run.
 
 ## Tests
 
-Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 111 tests, all passed, none skipped, 201.3 s (`python -m unittest discover -s tests`).
+Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 117 tests, all passed, 209.9 s (`python -m unittest discover -s tests`).

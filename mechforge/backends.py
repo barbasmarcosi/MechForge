@@ -138,6 +138,9 @@ def run_worker_loop(profile, worker, job, answer, timeout_s):
         finally:
             timed_out = not timer.is_alive() and proc.returncode not in (0, None) and 'output' not in record
             timer.cancel()
+            for pipe in (proc.stdin, proc.stdout):
+                if pipe and not pipe.closed:
+                    pipe.close()
         err.seek(0); record['stderr'] = err.read()[-4000:]
     record.update(wall_time_s=time.perf_counter() - started, exit_code=proc.returncode)
     if 'output' in record and proc.returncode == 0:
