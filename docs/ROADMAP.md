@@ -32,6 +32,11 @@
 - Four reusable ideal constraint types; generic scaled Newton continuation, analytic Jacobians and acceleration bias, inverse dynamics. Four graph examples, including composition of angular transmission and Scotch yoke. Six local tests against closed-form geometry/kinematics, energy differences and invalid graphs.
 - Next: generic output constraints and dimensional search over graph templates, multiple operating cases, multi-DOF/forward dynamics, contact, actual CAD mapping and external benchmark. No claim of universal graph synthesis.
 
+## E009 — Multi-case graph synthesis
+- Generic bounded affine parameter grids, common output metrics and multiple load/speed cases. Mass/torque ranking, candidate rejection evidence and doubled-resolution winner checks.
+- Direct and ideal geared Scotch yoke example selects different graphs under different speed constraints; infeasible loaded case returns no candidate.
+- Next: CAD-derived parameter-dependent mass/inertia, robust tolerance distributions, output point/angle and timing requirements, graph composition/search beyond provided templates, external benchmarks and agent integration.
+
 ## Non-goals
 - Universal mechanical engineering automation claims without evidence.
 - Unvalidated safety-critical designs or autonomous fabrication.

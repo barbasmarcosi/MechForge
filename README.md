@@ -48,3 +48,6 @@ See [agent execution contract](docs/AGENT_INTERFACE.md). Run both supported task
 
 ## E008 — Composable planar mechanism graph
 See [planar graph contract](docs/PLANAR_GRAPH.md). Generic position, velocity, acceleration and inverse dynamics solver for supplied one-DOF rigid-body graphs. Four mechanism examples including an ideal angular transmission coupled to a Scotch yoke. Local example evidence in examples/planar-summary.json.
+
+## E009 — Multi-case parametric graph synthesis
+See [graph search contract](docs/GRAPH_SEARCH.md). Select among supplied graph templates using common functional constraints across multiple operating cases, with candidate rejection reasons and refined verification.
