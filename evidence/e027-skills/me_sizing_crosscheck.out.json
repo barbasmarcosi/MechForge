@@ -1,0 +1,71 @@
+{
+ "skill_repo": "BaratiLab/mechanical-engineering-skills",
+ "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+ "script_sha256": "d25987ab5c1ece4ee9a16bc3b843521f7b8ace525c2120f7f3292f9868eec40a",
+ "rows": [
+  {
+   "check": "driver_support0_C_required",
+   "skill_n": 212.29952470698228,
+   "native_n": 212.29952470698228,
+   "rel_difference": 0.0
+  },
+  {
+   "check": "driver_support1_C_required",
+   "skill_n": 212.29952470698228,
+   "native_n": 212.29952470698228,
+   "rel_difference": 0.0
+  },
+  {
+   "check": "driver_von_mises_at_skill_diameter",
+   "skill_pa": 154159394.99709132,
+   "native_pa": 154142634.9812227,
+   "rel_difference": 0.00010873056549653283,
+   "diameter_mm": 4.269326011243326,
+   "skill_n_y_printed": 3.438,
+   "native_n_y": 3.4383738156841774,
+   "rounding_half_width": 0.0005,
+   "within_rounding": true
+  },
+  {
+   "check": "driver_de_goodman_diameter",
+   "informational": true,
+   "d_required_mm": 4.269326011243326,
+   "Se_MPa": 222.46385179314407,
+   "native_bore_mm": 5.0,
+   "assumptions": "AISI 1045 cold-drawn from the skill table, Kf=Kfs=1, reliability 0.99, n=1.5"
+  },
+  {
+   "check": "driven_support0_C_required",
+   "skill_n": 267.48064006100367,
+   "native_n": 267.48064006100367,
+   "rel_difference": 0.0
+  },
+  {
+   "check": "driven_support1_C_required",
+   "skill_n": 267.48064006100367,
+   "native_n": 267.48064006100367,
+   "rel_difference": 0.0
+  },
+  {
+   "check": "driven_von_mises_at_skill_diameter",
+   "skill_pa": 141371032.27527338,
+   "native_pa": 141379768.99743217,
+   "rel_difference": 6.17961269900527e-05,
+   "diameter_mm": 4.072620438603045,
+   "skill_n_y_printed": 3.749,
+   "native_n_y": 3.7487683263199147,
+   "rounding_half_width": 0.0005,
+   "within_rounding": true
+  },
+  {
+   "check": "driven_de_goodman_diameter",
+   "informational": true,
+   "d_required_mm": 4.072620438603045,
+   "Se_MPa": 223.5894759795013,
+   "native_bore_mm": 5.0,
+   "assumptions": "AISI 1045 cold-drawn from the skill table, Kf=Kfs=1, reliability 0.99, n=1.5"
+  }
+ ],
+ "limit_rel": 1e-09,
+ "failed": []
+}
