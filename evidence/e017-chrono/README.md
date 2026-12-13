@@ -22,7 +22,7 @@ started from inconsistent accelerations. The adapter now receives the native con
 accelerations at t=0 as a shared initial condition; row 0 accelerations (and row 0 torque and
 reactions in prescribed mode) are therefore excluded from the gate and reported separately.
 
-## Open failure: heldout_forward_loaded_fourbar
+## Open failure: heldout_forward_loaded_fourbar (follow-up in E030)
 
 At the fixed configuration (100 HHT substeps per 1 ms sample) motor work differs by 1.14e-6 J and
 the energy residual by 2.43e-6 J against a 1e-6 J tolerance. The case still fails at that
@@ -47,3 +47,9 @@ Planar models only (Chrono bodies are 3D with planar mates); revolute, prismatic
 and ideal gear (`ChShaftsGear` with 1e-12 kg m^2 shaft inertia) joints; constant torques,
 viscous motor damping and constant wrenches; no contact, friction, compliance or backlash.
 Sampling at 1 ms is not a bound on behaviour between samples.
+
+## Follow-up
+
+E030 (`evidence/e030-chrono-convergence`) adds a substep self-convergence policy declared before
+new held-out cases ran. With it this case passes at 400 substeps and the four new held-out cases
+pass at 200. The E017 result above stays as recorded.

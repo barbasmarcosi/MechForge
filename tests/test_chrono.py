@@ -27,6 +27,27 @@ class Unavailable(unittest.TestCase):
         self.assertFalse(r.get('chrono_rows'))
 
 
+class SubstepPolicy(unittest.TestCase):
+    def test_policy_fields_are_validated(self):
+        base = chrono_examples.with_policy(chrono_examples.forward_request(chrono_examples.rotor(), dt=.002, steps=5, torque=.04))
+        for bad in ({'kind': 'self_convergence', 'safety': 2, 'max_substeps': 400},
+                    {'kind': 'other', 'safety': .5, 'max_substeps': 400},
+                    {'kind': 'self_convergence', 'safety': .5, 'max_substeps': 150},
+                    {'kind': 'self_convergence', 'safety': .5}):
+            with self.assertRaises(ValueError):
+                chrono_dynamics.search({**base, 'substep_policy': bad})
+
+    def test_richardson_estimate_uses_chrono_rows_only(self):
+        from mechforge.planar import Mechanism
+        mech = Mechanism(chrono_examples.rotor())
+        row = lambda angle, work: {'q': [0., 0., angle], 'v': [0., 0., 1.], 'motor_net_work_j': work,  # noqa: E731
+                                   'kinetic_j': .01, 'potential_j': 0.}
+        est = chrono_dynamics._self_estimate(mech, [row(0, 0), row(.3, .2)], [row(0, 0), row(.3 + 3e-6, .2 + 6e-9)])
+        self.assertAlmostEqual(est['angle_rad'], 1e-6, delta=1e-15)
+        self.assertAlmostEqual(est['work_j'], 2e-9, delta=1e-16)
+        self.assertAlmostEqual(est['energy_residual_j'], .2 + 6e-9, delta=1e-12)
+
+
 @unittest.skipUnless(HAVE_CHRONO, 'dynamics profile (PyChrono) not installed')
 class WithChrono(unittest.TestCase):
     def test_rotor_matches_closed_form(self):
@@ -47,3 +68,15 @@ class WithChrono(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(HAVE_CHRONO, 'dynamics profile (PyChrono) not installed')
+class PolicyWithChrono(unittest.TestCase):
+    def test_policy_refines_formerly_failing_loaded_fourbar(self):
+        spec = chrono_examples.convergence_cases()['dev_forward_loaded_fourbar'][1]
+        r = chrono_dynamics.search(spec)
+        s = r['summary']
+        self.assertEqual(s['status'], 'comparison_passed', s['failed_metrics'])
+        self.assertEqual(s['substep_policy']['chosen_substeps'], 400)
+        self.assertTrue(s['substep_policy']['converged'])
+        self.assertEqual(s['tolerances']['energy_residual_j'], 1e-6)  # E017 rule, unchanged
