@@ -51,6 +51,12 @@ class IRTest(unittest.TestCase):
         row = search(spec)['candidates'][0]
         self.assertEqual(row['failures'], ['a:stroke'])
         self.assertLess(row['metrics']['outputs']['a']['sampled_stroke_m'], .03)
+        spec['prefilter_stroke'] = True
+        filtered = search(spec)
+        self.assertEqual(filtered['summary']['solved'], 0)
+        self.assertEqual(filtered['candidates'][0]['failures'], row['failures'])
+        output['stroke_m'] = {'min': .03, 'max': .03}
+        self.assertEqual(search(spec)['summary']['verified'], 1)
 
     def test_rotated_loaded_branch(self):
         spec = self.pin_spec()

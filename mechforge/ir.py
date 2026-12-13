@@ -306,7 +306,8 @@ def _validate_v2(spec):
         if not isinstance(obj, dict) or set(obj) != set(names.split()):
             raise ValueError('Expected exactly: ' + names)
 
-    fields(spec, 'schema_version requirement material options samples_per_output_cycle max_candidates verify_tolerances')
+    fields({k:v for k,v in spec.items() if k != 'prefilter_stroke'},
+           'schema_version requirement material options samples_per_output_cycle max_candidates verify_tolerances')
     fields(spec['verify_tolerances'], 'pose torque_nm pin_force_n')
     fields(spec['material'], 'density_kg_m3 link_width_m link_thickness_m rotor_radius_m rotor_thickness_m '
                              'slider_width_m slider_height_m slider_thickness_m')
@@ -338,6 +339,9 @@ def search(spec):
     import itertools, time
     if type(spec['schema_version']) is not int or spec['schema_version'] not in (1, 2): raise ValueError('Unsupported IR search schema')
     pins = spec['schema_version'] == 2
+    prefilter = spec.get('prefilter_stroke', False)
+    if type(prefilter) is not bool:
+        raise ValueError('prefilter_stroke must be boolean')
     if pins:
         _validate_v2(spec)
     req = spec['requirement']; opt = spec['options']; tol = spec['verify_tolerances']; rpm = _num(req['motor_rpm'], True)
@@ -374,11 +378,20 @@ def search(spec):
     total = math.prod(len(x) for x in per_output)
     if total > spec['max_candidates']: raise ValueError('Candidate budget exceeded: %d > %d' % (total, spec['max_candidates']))
     case = {'id': 'requirement', 'rpm': rpm, 'loads': []}
-    rows = []; t0 = time.time(); solves = 0
+    rows = []; t0 = time.time(); solves = 0; screened = 0
     for choice in itertools.product(*per_output):
         design = _design(req, choice, opt); row = {'choice': [dict(zip(('ratio', 'radius_m', 'rod_m', 'axis_rad'), c)) for c in choice]}
         try:
             graph, outputs = compile_design(design, spec['material'])
+            if prefilter:
+                strokes = {out['id']: 2*out['radius_m'] for out in outputs}
+                failed = [o['id'] + ':stroke' for o in req['outputs']
+                          if not o['stroke_m']['min'] <= strokes[o['id']] <= o['stroke_m']['max']]
+                if failed:
+                    rows.append({**row, 'design': design, 'failures': failed,
+                                 'exact_stroke_m': strokes, 'dynamics': 'skipped_after_stroke'})
+                    screened += 1
+                    continue
             loads = [{'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(c[3]), o['load_n'] * math.sin(c[3]), 0.]} for o, c in zip(req['outputs'], choice)]
             cyc = max(abs(c[0]) for c in choice); c = {**case, 'loads': loads}
             if n * cyc > 3600: raise ValueError('Sample budget exceeded')
@@ -388,10 +401,11 @@ def search(spec):
         failures = []
         for o in req['outputs']:
             m = rep['outputs'][o['id']]
-            if pins:
+            if pins or prefilter:
                 # Centered slider, L > r. Dead centres need not land on samples.
                 m['sampled_stroke_m'] = m['stroke_m']
                 m['stroke_m'] = 2 * next(out['radius_m'] for out in outputs if out['id'] == o['id'])
+            if pins:
                 m['bearing_pressure_pa'] = m['peak_pin_force_n'] / areas[o['id']]
                 if m['bearing_pressure_pa'] > o['bearing_pressure_pa_max']:
                     failures.append(o['id'] + ':bearing_pressure')
@@ -434,6 +448,7 @@ def search(spec):
     status = 'verification_failed' if bad else ('candidate_found' if winner else 'no_candidate')
     return {'schema_version': spec['schema_version'], 'backend': {'numpy': np.__version__}, 'candidates': rows, 'winner': winner,
             'summary': {'status': status, 'space_size': total, 'evaluated': len(rows), 'solved': solves, 'feasible': len(feasible),
+                        'stroke_prefilter_rejections': screened,
                         'verified': len(feasible) - len(bad), 'verification_failures': len(bad), 'search_wall_s': search_s,
                         'verify_wall_s': time.time() - t1, 'coverage': 'exhaustive over the declared finite space'},
             'limitations': ['Finite declared grid, enumerated exhaustively: the winner is the best in that grid, not a global optimum.',
