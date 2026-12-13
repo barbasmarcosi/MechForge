@@ -42,6 +42,22 @@ class IRTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ligament'):
             search(spec)
 
+    def test_oblique_yoke_negative_ratio_and_slot_end(self):
+        spec = json.loads((Path(__file__).parents[1]/'examples/ir-mixed.json').read_bytes())['spec']
+        spec['requirement']['outputs'] = spec['requirement']['outputs'][1:]
+        spec['options']['rod_m'] = [.05, .08]
+        result = search(spec)
+        self.assertEqual(result['summary']['evaluated'], 2)
+        self.assertEqual(result['summary']['verified'], 1)
+        self.assertIn('pin sweep', result['candidates'][1]['error'])
+        row = result['winner']
+        self.assertAlmostEqual(row['verification']['outputs']['b']['peak_speed_m_s'], .04*math.pi)
+        graph, _ = compile_design(row['design'], spec['material'])
+        mass = next(b['mass_kg'] for b in graph['bodies'] if b['id'] == 'b')
+        self.assertAlmostEqual(mass, 7850*.008*(.02*.032-.003*.025))
+        m = row['metrics']['outputs']['b']
+        self.assertAlmostEqual(m['bearing_pressure_pa'], m['peak_pin_force_n']/(.008*.003))
+
     def test_unsampled_dead_centres(self):
         spec = self.pin_spec()
         spec['options'].update(radius_m=[.015], rod_m=[.08])

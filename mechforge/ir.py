@@ -12,6 +12,7 @@ Components (params in SI):
   crank        in rotary 'shaft', out pin 'pin'        radius_m, phase_rad
   rod          in pin 'a', out pin 'b'                 length_m
   slider       in pin 'pin', out linear 'out'          axis_rad (line through the crank pivot upstream)
+  yoke         in pin 'pin', out linear 'out'          axis_rad, slot_length_m, pin_diameter_m
 
 Mass proxies are analytic (not CAD): links as bars of width x thickness, slider as a box, shaft
 rotors as discs, all at one declared density. The compiled graph is solved by planar.Mechanism.
@@ -26,9 +27,10 @@ PORTS = {
     'crank': ({'shaft': 'rotary'}, {'pin': 'pin'}),
     'rod': ({'a': 'pin'}, {'b': 'pin'}),
     'slider': ({'pin': 'pin'}, {'out': 'linear'}),
+    'yoke': ({'pin': 'pin'}, {'out': 'linear'}),
 }
 PARAMS = {'motor': {'position_m'}, 'gear_stage': {'ratio', 'position_m'}, 'crank': {'radius_m', 'phase_rad'},
-          'rod': {'length_m'}, 'slider': {'axis_rad'}}
+          'rod': {'length_m'}, 'slider': {'axis_rad'}, 'yoke': {'axis_rad', 'slot_length_m', 'pin_diameter_m'}}
 
 
 def _num(x, positive=False):
@@ -125,6 +127,28 @@ def compile_design(design, material):
             if 'rod' in src:
                 raise ValueError('Serial rods require another constraint')
             pins[(cid, 'b')] = dict(src, rod=cid, length=L, chain=src['chain'] + [cid])
+        elif k == 'yoke':
+            src = pins[source[(cid, 'pin')]]
+            if 'rod' in src:
+                raise ValueError('Yoke requires a crank pin')
+            length = _num(P['slot_length_m'], True)
+            width = _num(P['pin_diameter_m'], True)
+            if length < 2*src['radius'] + width or length >= sh or width >= sw:
+                raise ValueError('Slot cannot contain pin sweep with positive outer ligaments')
+            ax = _num(P['axis_rad'])
+            u = np.array([math.cos(ax), math.sin(ax)])
+            pivot = np.array(src['pivot'])
+            center = pivot + ((src['world'] - pivot) @ u)*u
+            gross, cut = rho*st*sw*sh, rho*st*width*length
+            inertia = (gross*(sw*sw+sh*sh) - cut*(width*width+length*length))/12
+            bodies.append(dict(id=cid, pose=[*center.tolist(), ax], mass_kg=gross-cut, inertia_kg_m2=inertia))
+            joints.append(dict(kind='point_on_line', a=cid, b=src['body'], anchor_a_m=[0., 0.],
+                               anchor_b_m=src['anchor'], axis_a=[0., 1.]))
+            joints.append(dict(kind='prismatic', a='ground', b=cid, anchor_a_m=src['pivot'], anchor_b_m=[0., 0.],
+                               axis_a=u.tolist(), relative_angle_rad=ax))
+            outputs.append(dict(id=cid, body=cid, axis_world=u.tolist(), crank=src['body'], kind='yoke',
+                                radius_m=src['radius'], phase_rad=src['phase'], pivot_m=src['pivot'],
+                                cycles_per_motor_rev=src['cycles']))
         else:  # slider: closes the chain crank -> rod -> slider on a line through the crank pivot
             src = pins[source[(cid, 'pin')]]
             if 'rod' not in src: raise ValueError(cid + ': slider needs a crank and a rod upstream')
@@ -152,7 +176,13 @@ def _pin_forces(graph, output, rows):
     """World force on the slider. The revolute residual is p_slider - p_rod."""
     offset = 0
     for joint in graph['joints']:
-        if (joint['kind'], joint['a'], joint['b']) == ('revolute', output['rod'], output['body']):
+        if joint['kind'] == 'point_on_line' and joint['a'] == output['body']:
+            # Slot normal is -u. The yoke is joint body a, so the force is +lambda*u.
+            forces = np.outer([row['constraint_multipliers'][offset] for row in rows], output['axis_world'])
+            if not np.isfinite(forces).all():
+                raise ValueError('Nonfinite slot reaction')
+            return forces
+        if (joint['kind'], joint['a'], joint['b']) == ('revolute', output.get('rod'), output['body']):
             forces = np.array([row['constraint_multipliers'][offset:offset+2] for row in rows])
             if not np.isfinite(forces).all():
                 raise ValueError('Nonfinite pin reaction')
@@ -168,6 +198,8 @@ def _reference_force(o, bodies, gravity, rpm, load, theta):
     angle = o['cycles_per_motor_rev'] * theta + o['phase_rad'] - math.atan2(u[1], u[0])
     speed2 = (o['cycles_per_motor_rev'] * rpm * math.pi / 30)**2
     s = o['radius_m'] * math.cos(angle)
+    if o.get('kind') == 'yoke':
+        return (bodies[o['body']]['mass_kg'] * (-speed2*s - gravity @ u) - load)*u
     h = o['radius_m'] * math.sin(angle)
     b = math.sqrt(o['rod_m']**2 - h*h)
     # Rod vector (b,-h), angular speed squared and angular acceleration.
@@ -218,9 +250,14 @@ def _poses(design_graph, outputs, theta):
         if b['id'] in shaft_ratio and not any(o['crank'] == b['id'] for o in outputs):
             poses[b['id']] = (pivots[b['id']][0], pivots[b['id']][1], shaft_ratio[b['id']] * theta)
     for o in outputs:
-        k = o['cycles_per_motor_rev']; psi = k * theta + o['phase_rad']; r = o['radius_m']; L = o['rod_m']
+        k = o['cycles_per_motor_rev']; psi = k * theta + o['phase_rad']; r = o['radius_m']
         px, py = o['pivot_m']; u = np.array(o['axis_world']); n = np.array([-u[1], u[0]]); piv = np.array([px, py])
         pin = piv + r * np.array([math.cos(psi), math.sin(psi)])
+        if o.get('kind') == 'yoke':
+            poses[o['crank']] = (*((piv + pin)/2), psi)
+            poses[o['body']] = (*(piv + ((pin-piv) @ u)*u), math.atan2(u[1], u[0]))
+            continue
+        L = o['rod_m']
         s = float((pin - piv) @ u); h = float((pin - piv) @ n); end = piv + (s + math.sqrt(L * L - h * h)) * u
         poses[o['crank']] = (px + r / 2 * math.cos(psi), py + r / 2 * math.sin(psi), psi)
         mid = (pin + end) / 2; poses[o['rod']] = (mid[0], mid[1], math.atan2(end[1] - pin[1], end[0] - pin[0]))
@@ -270,7 +307,11 @@ def verify(graph, outputs, case, rows):
         tq_err = max(tq_err, abs(tau - r['driver_torque_nm'])); peak = max(peak, abs(tau))
     out = {}
     for o in outputs:  # exact stroke and densely sampled peak speed (not limited to the solver samples)
-        k = abs(o['cycles_per_motor_rev']); psi = np.linspace(0, 2 * math.pi, 200001); r = o['radius_m']; L = o['rod_m']
+        k = abs(o['cycles_per_motor_rev']); r = o['radius_m']
+        if o.get('kind') == 'yoke':
+            out[o['id']] = dict(stroke_m=2*r, peak_speed_m_s=r*k*omega, cycles_per_motor_rev=k)
+            continue
+        psi = np.linspace(0, 2 * math.pi, 200001); L = o['rod_m']
         a = psi + o['phase_rad'] - math.atan2(o['axis_world'][1], o['axis_world'][0])
         dx = -r * np.sin(a) - r * r * np.sin(a) * np.cos(a) / np.sqrt(L * L - (r * np.sin(a)) ** 2)
         out[o['id']] = {'stroke_m': 2*r, 'peak_speed_m_s': float(np.abs(dx).max() * k * omega), 'cycles_per_motor_rev': k}
@@ -292,6 +333,13 @@ def _design(req, choice, opt):
                 conns.append({'from': ['motor', 'shaft'], 'to': [sid, 'in']})
             src = [stages[ratio], 'out']
         n = o['id']
+        if o.get('kind') == 'yoke':
+            comps.extend([dict(id='crank_'+n, kind='crank', params=dict(radius_m=r, phase_rad=0.)),
+                          dict(id=n, kind='yoke', params=dict(axis_rad=ax, slot_length_m=o['slot_length_m'],
+                                                             pin_diameter_m=o['pin_diameter_m']))])
+            conns.extend([{'from': src, 'to': ['crank_'+n, 'shaft']},
+                          {'from': ['crank_'+n, 'pin'], 'to': [n, 'pin']}])
+            continue
         comps += [{'id': 'crank_' + n, 'kind': 'crank', 'params': {'radius_m': r, 'phase_rad': 0.}},
                   {'id': 'rod_' + n, 'kind': 'rod', 'params': {'length_m': L}},
                   {'id': n, 'kind': 'slider', 'params': {'axis_rad': ax}}]
@@ -300,7 +348,7 @@ def _design(req, choice, opt):
     return {'components': comps, 'connections': conns}
 
 
-def _validate_v2(spec):
+def _validate_screen(spec):
     """Fail closed on unrecognised requirements and malformed grids."""
     def fields(obj, names):
         if not isinstance(obj, dict) or set(obj) != set(names.split()):
@@ -325,7 +373,12 @@ def _validate_v2(spec):
         if not isinstance(opt[key], list) or not opt[key]:
             raise ValueError('Empty or invalid grid')
     for o in req['outputs']:
-        fields(o, 'id strokes_per_min stroke_m load_n axis_options_rad pin_diameter_m bearing_pressure_pa_max')
+        extra = ''
+        if spec['schema_version'] == 3:
+            if o.get('kind') not in ('slider', 'yoke'):
+                raise ValueError('Expected slider or yoke')
+            extra = ' kind slot_length_m' if o['kind'] == 'yoke' else ' kind'
+        fields(o, 'id strokes_per_min stroke_m load_n axis_options_rad pin_diameter_m bearing_pressure_pa_max'+extra)
         fields(o['stroke_m'], 'min max')
         if not isinstance(o['id'], str) or not o['id']:
             raise ValueError('Expected named outputs')
@@ -337,13 +390,13 @@ def _validate_v2(spec):
 
 def search(spec):
     import itertools, time
-    if type(spec['schema_version']) is not int or spec['schema_version'] not in (1, 2): raise ValueError('Unsupported IR search schema')
-    pins = spec['schema_version'] == 2
+    if type(spec['schema_version']) is not int or spec['schema_version'] not in (1, 2, 3): raise ValueError('Unsupported IR search schema')
+    pins = spec['schema_version'] >= 2
     prefilter = spec.get('prefilter_stroke', False)
     if type(prefilter) is not bool:
         raise ValueError('prefilter_stroke must be boolean')
     if pins:
-        _validate_v2(spec)
+        _validate_screen(spec)
     req = spec['requirement']; opt = spec['options']; tol = spec['verify_tolerances']; rpm = _num(req['motor_rpm'], True)
     n = spec['samples_per_output_cycle']
     if type(n) is not int or not 72 <= n <= 360: raise ValueError('samples_per_output_cycle in 72..360')
@@ -358,23 +411,28 @@ def search(spec):
         _num(tol['pin_force_n'], True)
     per_output = []
     for o in req['outputs']:
+        if spec['schema_version'] < 3 and 'kind' in o:
+            raise ValueError('Typed output selection requires schema 3')
+        yoke = o.get('kind') == 'yoke'
         _num(o['load_n'])
         if _num(o['stroke_m']['min']) > _num(o['stroke_m']['max']):
             raise ValueError('Invalid stroke interval')
         if pins:
             diameter = _num(o['pin_diameter_m'], True)
-            if diameter >= _num(spec['material']['link_width_m'], True):
+            if not yoke and diameter >= _num(spec['material']['link_width_m'], True):
                 raise ValueError('Pin leaves no rod ligament')
-            areas[o['id']] = diameter * _num(spec['material']['link_thickness_m'], True)
+            thickness = 'slider_thickness_m' if yoke else 'link_thickness_m'
+            areas[o['id']] = diameter * _num(spec['material'][thickness], True)
             _num(o['bearing_pressure_pa_max'], True)
         elif {'pin_diameter_m', 'bearing_pressure_pa_max'} & o.keys():
             raise ValueError('Pin requirements need IR schema 2')
         spm = _num(o['strokes_per_min'], True)
         ratios = [k for k in [1] + list(opt['stage_ratios']) if abs(abs(k) * rpm - spm) <= 1e-9 * spm]
-        size = len(ratios) * len(opt['radius_m']) * len(opt['rod_m']) * len(o['axis_options_rad'])
+        rods = [None] if yoke else opt['rod_m']
+        size = len(ratios) * len(opt['radius_m']) * len(rods) * len(o['axis_options_rad'])
         if size > spec['max_candidates']:
             raise ValueError('Candidate budget exceeded')
-        per_output.append([(k, r, L, ax) for k in ratios for r in opt['radius_m'] for L in opt['rod_m'] for ax in o['axis_options_rad']])
+        per_output.append([(k, r, L, ax) for k in ratios for r in opt['radius_m'] for L in rods for ax in o['axis_options_rad']])
     total = math.prod(len(x) for x in per_output)
     if total > spec['max_candidates']: raise ValueError('Candidate budget exceeded: %d > %d' % (total, spec['max_candidates']))
     case = {'id': 'requirement', 'rpm': rpm, 'loads': []}
