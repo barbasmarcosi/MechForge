@@ -1,0 +1,52 @@
+{
+ "reader": "freecad",
+ "versions": {
+  "freecad": "26.3.0",
+  "occt": "8.0.1"
+ },
+ "files": [
+  {
+   "path": "evidence/e028-transmission/run2/2_gears/cad/driven_z18.step",
+   "sha256": "0fa5edcfd044762b800d27e378b75c289b37cc5636c82958ddb9a80ea32d6c1e",
+   "solids": 1,
+   "is_valid": true,
+   "volume_mm3": 169.74346451280468,
+   "solid_volumes_mm3": [
+    169.74346451280468
+   ]
+  },
+  {
+   "path": "evidence/e028-transmission/run2/2_gears/cad/driver_z36.step",
+   "sha256": "b3502f74fd24a68c0b0f777c87fafee6be6f4324d871ef1b6f661b418a57d30d",
+   "solids": 1,
+   "is_valid": true,
+   "volume_mm3": 927.5299735022361,
+   "solid_volumes_mm3": [
+    927.5299735022361
+   ]
+  },
+  {
+   "path": "evidence/e028-transmission/run2/3_hardware/cad/bearing_625.step",
+   "sha256": "32e24b6d434e40341d46dd737c64c0fe716c814a27ee8df2fc06aece79453b69",
+   "solids": 14,
+   "is_valid": true,
+   "volume_mm3": 681.2902261308072,
+   "solid_volumes_mm3": [
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    5.964117303299373,
+    175.4850450092886,
+    434.235770257699
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+# MechForge probe env for FreeCAD (E034), headless use only. Create with:
+#   micromamba create -n mf-freecad -f environment-freecad.yml
+name: mf-freecad
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - freecad=2026.09.16
+  - occt=8.0.1
