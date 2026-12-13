@@ -1,0 +1,72 @@
+{
+ "limit_rel": 1e-09,
+ "rows": [
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_designed_backlash/cad/driven_z36.step",
+   "cadquery_in_memory_volume_mm3": 927.5299735022446,
+   "build123d_reimported_volume_mm3": 927.5299735022361,
+   "rel_difference": 9.192708670023986e-15,
+   "build123d_is_valid": true,
+   "solids": 1
+  },
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_designed_backlash/cad/driver_z18.step",
+   "cadquery_in_memory_volume_mm3": 169.74346451280275,
+   "build123d_reimported_volume_mm3": 169.74346451280468,
+   "rel_difference": 1.1385865410574922e-14,
+   "build123d_is_valid": true,
+   "solids": 1
+  },
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_zero_backlash/cad/driven_z36.step",
+   "cadquery_in_memory_volume_mm3": 930.6706467820042,
+   "build123d_reimported_volume_mm3": 930.6706467820255,
+   "rel_difference": 2.2965294506242392e-14,
+   "build123d_is_valid": true,
+   "solids": 1
+  },
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_zero_backlash/cad/driver_z18.step",
+   "cadquery_in_memory_volume_mm3": 171.14057422547262,
+   "build123d_reimported_volume_mm3": 171.14057422546944,
+   "rel_difference": 1.8600098022409556e-14,
+   "build123d_is_valid": true,
+   "solids": 1
+  },
+  {
+   "path": "evidence/e018-cq-warehouse/e015_hardware/cad/bearing_625.step",
+   "cadquery_in_memory_volume_mm3": 681.2902418452101,
+   "build123d_reimported_volume_mm3": 733.9125289246867,
+   "rel_difference": 0.07723916158985955,
+   "build123d_is_valid": false,
+   "solids": 1
+  },
+  {
+   "path": "evidence/e018-cq-warehouse/e015_hardware/cad/nut_m5.step",
+   "cadquery_in_memory_volume_mm3": 167.6993889513655,
+   "build123d_reimported_volume_mm3": 167.69938895131153,
+   "rel_difference": 3.218427124024278e-13,
+   "build123d_is_valid": true,
+   "solids": 1
+  },
+  {
+   "path": "evidence/e018-cq-warehouse/e015_hardware/cad/screw_m5x16.step",
+   "cadquery_in_memory_volume_mm3": 477.9063192924905,
+   "build123d_reimported_volume_mm3": 477.9063192925278,
+   "rel_difference": 7.814528639596019e-14,
+   "build123d_is_valid": true,
+   "solids": 1
+  }
+ ],
+ "passed": [
+  "evidence/e018-cq-gears/runs/e015_pair_designed_backlash/cad/driven_z36.step",
+  "evidence/e018-cq-gears/runs/e015_pair_designed_backlash/cad/driver_z18.step",
+  "evidence/e018-cq-gears/runs/e015_pair_zero_backlash/cad/driven_z36.step",
+  "evidence/e018-cq-gears/runs/e015_pair_zero_backlash/cad/driver_z18.step",
+  "evidence/e018-cq-warehouse/e015_hardware/cad/nut_m5.step",
+  "evidence/e018-cq-warehouse/e015_hardware/cad/screw_m5x16.step"
+ ],
+ "failed": [
+  "evidence/e018-cq-warehouse/e015_hardware/cad/bearing_625.step"
+ ]
+}

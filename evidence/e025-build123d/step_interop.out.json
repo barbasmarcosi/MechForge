@@ -1,0 +1,153 @@
+{
+ "build123d": "0.14.0",
+ "ocp": "8.0.1.1.0",
+ "files": [
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_designed_backlash/cad/driven_z36.step",
+   "sha256": "92373c9285a90dc6027df290d962c4caf72ac6c9b09cebbeffda878cc782a11c",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": true,
+   "volume_mm3": 927.5299735022361,
+   "solid_volumes_mm3": [
+    927.5299735022361
+   ],
+   "bbox_min_mm": [
+    -9.50000009309,
+    -9.50000009309,
+    -1e-07
+   ],
+   "bbox_max_mm": [
+    9.50000009309,
+    9.50000009309,
+    4.0000001
+   ]
+  },
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_designed_backlash/cad/driver_z18.step",
+   "sha256": "1ce95f33bb03bad4663501c2ca450129cc4c24727af092e0f07ead4619b37f5a",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": true,
+   "volume_mm3": 169.74346451280468,
+   "solid_volumes_mm3": [
+    169.74346451280468
+   ],
+   "bbox_min_mm": [
+    -5.00000006934325,
+    -4.9491981296750005,
+    -1e-07
+   ],
+   "bbox_max_mm": [
+    5.00000006934325,
+    4.9491981296750005,
+    4.0000001
+   ]
+  },
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_zero_backlash/cad/driven_z36.step",
+   "sha256": "726697ff3ef33d4917cc3f808af9e2f86e314e3af80f616fcec7bcc0677dbec0",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": true,
+   "volume_mm3": 930.6706467820255,
+   "solid_volumes_mm3": [
+    930.6706467820255
+   ],
+   "bbox_min_mm": [
+    -9.50000009129575,
+    -9.50000009129575,
+    -1e-07
+   ],
+   "bbox_max_mm": [
+    9.50000009129575,
+    9.50000009129575,
+    4.0000001
+   ]
+  },
+  {
+   "path": "evidence/e018-cq-gears/runs/e015_pair_zero_backlash/cad/driver_z18.step",
+   "sha256": "2f8eebe48956a0702080f814b49120a7d66e3def8360dedf017b6344a0447dcd",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": true,
+   "volume_mm3": 171.14057422546944,
+   "solid_volumes_mm3": [
+    171.14057422546944
+   ],
+   "bbox_min_mm": [
+    -5.000000059854501,
+    -4.950765792557,
+    -1e-07
+   ],
+   "bbox_max_mm": [
+    5.000000059854501,
+    4.950765792557,
+    4.0000001
+   ]
+  },
+  {
+   "path": "evidence/e018-cq-warehouse/e015_hardware/cad/bearing_625.step",
+   "sha256": "f689a6f1218dc126a09b7320f00f8c1a873455db065255db49dcc15bfd92acfd",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": false,
+   "volume_mm3": 733.9125289246867,
+   "solid_volumes_mm3": [
+    733.9125289246867
+   ],
+   "bbox_min_mm": [
+    -8.0,
+    -8.0,
+    0.0
+   ],
+   "bbox_max_mm": [
+    8.0,
+    8.0,
+    5.0
+   ]
+  },
+  {
+   "path": "evidence/e018-cq-warehouse/e015_hardware/cad/nut_m5.step",
+   "sha256": "fb3eab805df14202e3ba87620798c2462e0a5ab62ee2985f10c95d5d1fee761b",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": true,
+   "volume_mm3": 167.69938895131153,
+   "solid_volumes_mm3": [
+    167.69938895131153
+   ],
+   "bbox_min_mm": [
+    -4.617802153517,
+    -4.000000000000156,
+    0.0
+   ],
+   "bbox_max_mm": [
+    4.617802153517,
+    4.000000000000155,
+    4.7
+   ]
+  },
+  {
+   "path": "evidence/e018-cq-warehouse/e015_hardware/cad/screw_m5x16.step",
+   "sha256": "79f1e48666ee0d9758f24b9557f6f6057564af28cc8c518adbedc9ac5b7d2994",
+   "solids": 1,
+   "shells": 1,
+   "is_valid": true,
+   "volume_mm3": 477.9063192925278,
+   "solid_volumes_mm3": [
+    477.9063192925278
+   ],
+   "bbox_min_mm": [
+    -4.36,
+    -4.36,
+    -16.0
+   ],
+   "bbox_max_mm": [
+    4.36,
+    4.36,
+    5.0
+   ]
+  }
+ ]
+}
