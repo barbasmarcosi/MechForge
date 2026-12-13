@@ -51,3 +51,6 @@ See [planar graph contract](docs/PLANAR_GRAPH.md). Generic position, velocity, a
 
 ## E009 — Multi-case parametric graph synthesis
 See [graph search contract](docs/GRAPH_SEARCH.md). Select among supplied graph templates using common functional constraints across multiple operating cases, with candidate rejection reasons and refined verification.
+
+## E010 — Component-chain compiler
+See [compiler contract and experiments](docs/COMPILER.md). Generates graph candidates from a bounded composition grammar and derives mass/inertia from CAD proxy geometry. The new `compiled_chain` run task emits verified STEP proxy parts and an illustrative compound.

@@ -23,3 +23,6 @@ python -m mechforge.run execute request.json --out build/graph-search-001
 python -m mechforge.run verify build/graph-search-001
 ```
 A solved graph is not an accepted engineered design. No model or Codex calls were performed.
+
+## E010 extension
+`compiled_chain` takes the request spec from mechforge.compiler_examples.requirements. It preserves all candidates, the selected graph, CAD mass properties and individual/compound STEP proxies in the run manifest. Uses CadQuery and NumPy; no real gear geometry or physical assembly validation. See docs/COMPILER.md.

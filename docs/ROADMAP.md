@@ -13,7 +13,7 @@
 - E007 uses CAD-derived plate mass and inertia and an external signed rocker torque in inverse dynamics. Next: pin/spacer mass, general joint graph, external Project Chrono comparison (not available in current runtime), forward dynamics and sampled peak convergence.
 
 ## E004 — Agent loop
-- Versioned local execution CLI implemented for four tasks (including planar_graph and graph_search); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
+- Versioned local execution CLI implemented for five tasks (including planar_graph, graph_search and compiled_chain); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
 - Next: actual Codex/MCP adapter, bounded iterative revisions, stderr retention and independent evaluation of agent decisions. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
 
 ## E005 — Structural and manufacturing checks
@@ -36,6 +36,11 @@
 - Generic bounded affine parameter grids, common output metrics and multiple load/speed cases. Mass/torque ranking, candidate rejection evidence and doubled-resolution winner checks.
 - Direct and ideal geared Scotch yoke example selects different graphs under different speed constraints; infeasible loaded case returns no candidate.
 - Next: CAD-derived parameter-dependent mass/inertia, robust tolerance distributions, output point/angle and timing requirements, graph composition/search beyond provided templates, external benchmarks and agent integration.
+
+## E010 — Mechanical component-chain compiler
+- Compose up to two ideal angular-ratio stages and terminal yoke/slider-crank; compile geometry-dependent masses/inertias and graph incidence, solve multiple cases, refine selected candidate and export proxy STEP parts.
+- Four 12-candidate demonstration requests executed, selecting 0/1/2 stages and rejecting an infeasible torque case. Six new tests passed plus eleven previous graph tests.
+- Next: general typed ports and branching composition, physically realizable gear/shaft/support layouts, arbitrary motion outputs, forward dynamics, collision and structural verification, independent benchmarks.
 
 ## Non-goals
 - Universal mechanical engineering automation claims without evidence.
