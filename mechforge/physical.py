@@ -2,7 +2,7 @@
 import numpy as np
 from .compiler import search as compile_search, compile_chain
 from .graph_search import evaluate
-from .actuation import steady, startup, motor_model
+from .actuation import steady, startup, periodic, motor_model
 from .drivetrain import stage_loads, screen
 
 
@@ -36,6 +36,12 @@ def search(spec):
                     record['startup']=startup(graph,case,motor,spec['startup']); failures=record['startup']['failures']
                 except (ValueError,np.linalg.LinAlgError) as exc:
                     failures=['startup_solver']; record['error']=str(exc)
+            if not failures and 'periodic' in spec:
+                # E038 opt-in: long startup from several phases and periodic speed checks
+                try:
+                    record['periodic']=periodic(graph,case,motor,spec['periodic']); failures=['periodic:'+f for f in record['periodic']['failures']]
+                except (ValueError,np.linalg.LinAlgError) as exc:
+                    failures=['periodic_solver']; record['error']=str(exc)
             record['failures']=failures; rows.append(record)
             if not failures and winner is None: winner={**record,'mechanism':graph,'refined':refined}
     return {'schema_version':1,'backend':compiled['backend'],'compiler_candidates':compiled['candidates'],'candidates':rows,'winner':winner,

@@ -10,6 +10,17 @@ def simulate(spec, *, drive=None):
     if not all(type(v) in (int,float) and math.isfinite(v) for v in (dt,torque,damping,omega)) or not 0<dt<=.02 or damping<0 or type(steps) is not int or not 1<=steps<=2000:
         raise ValueError('Invalid integration parameters')
     theta=m.initial[m.index[m.driver]+2]; q=m.initial.copy()
+    if 'initial_theta_rad' in spec:
+        # start from another driver angle: given pose (e.g. the end of a previous segment) or walked to from the initial pose
+        target=spec['initial_theta_rad']
+        if type(target) not in (int,float) or not math.isfinite(target): raise ValueError('Invalid initial angle')
+        if spec.get('initial_q') is not None:
+            q=np.array(spec['initial_q'],dtype=float)
+            if q.shape!=m.initial.shape or not np.isfinite(q).all(): raise ValueError('Invalid initial pose')
+        else:
+            n=max(1,math.ceil(abs(target-theta)/.05))
+            for k in range(1,n+1): q,_,_=m.position(theta+(target-theta)*k/n,q)
+        theta=float(target)
     if np.linalg.norm(m.equations(q,theta)[0]/m.row_scale,np.inf)>1e-9: raise ValueError('Initial assembly inconsistent')
     force=m.external.copy()
     for i in range(0,m.n,3): force[i:i+2]+=m.mass[i]*m.gravity
