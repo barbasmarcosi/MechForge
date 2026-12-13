@@ -1,0 +1,35 @@
+{
+  "note": "First run of the E021 audit, before the circular-section extent check was corrected. The check assumed mesh nodes reach the extreme points of the circle; they do not, so the extent fell 1.03e-8 m short of d on the div4 meshes. The check is now one-sided (extent in [0.99 d, d]); rectangles and lengths stay at 1e-9 relative.",
+  "failed": [
+    {
+      "abs_error": 1.0276865082883835e-08,
+      "check": "shaft_bending:div4:mesh_extent_z_vs_case",
+      "limit": 1e-08,
+      "passed": false,
+      "reference": 0.01,
+      "unit": "meter",
+      "value": 0.009999989723134917,
+      "run": "evidence/e019-gmsh-calculix/run"
+    },
+    {
+      "abs_error": 1.0276865082883835e-08,
+      "check": "shaft_torsion:div4:mesh_extent_z_vs_case",
+      "limit": 1e-08,
+      "passed": false,
+      "reference": 0.01,
+      "unit": "meter",
+      "value": 0.009999989723134917,
+      "run": "evidence/e019-gmsh-calculix/run"
+    },
+    {
+      "abs_error": 1.0276865082883835e-08,
+      "check": "shaft_combined:div4:mesh_extent_z_vs_case",
+      "limit": 1e-08,
+      "passed": false,
+      "reference": 0.01,
+      "unit": "meter",
+      "value": 0.009999989723134917,
+      "run": "evidence/e019-gmsh-calculix/run"
+    }
+  ]
+}

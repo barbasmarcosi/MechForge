@@ -1,0 +1,1505 @@
+{
+  "runs": [
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 29,
+          "unitless_numeric_keys": 11,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 3073,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/forward_fourbar",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 31,
+          "unitless_numeric_keys": 14,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 3174,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/forward_geared_yoke",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 19,
+          "unitless_numeric_keys": 11,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 2467,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/forward_pendulum",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 19,
+          "unitless_numeric_keys": 11,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 2467,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/forward_rotor",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 30,
+          "unitless_numeric_keys": 13,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 3073,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/forward_slider_crank",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 29,
+          "unitless_numeric_keys": 12,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 6055,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/heldout_forward_loaded_fourbar",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 30,
+          "unitless_numeric_keys": 13,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 3073,
+          "unitless_numeric_keys": 19,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/heldout_forward_slider_crank_braking",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 28,
+          "unitless_numeric_keys": 13,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 6181,
+          "unitless_numeric_keys": 20,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/heldout_prescribed_geared_yoke_300rpm",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 26,
+          "unitless_numeric_keys": 11,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 5820,
+          "unitless_numeric_keys": 20,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/heldout_prescribed_loaded_fourbar_120rpm",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 26,
+          "unitless_numeric_keys": 10,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 5820,
+          "unitless_numeric_keys": 20,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/prescribed_fourbar",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 28,
+          "unitless_numeric_keys": 13,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 6181,
+          "unitless_numeric_keys": 20,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/prescribed_geared_yoke",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 23,
+          "unitless_numeric_keys": 12,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 5098,
+          "unitless_numeric_keys": 20,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/prescribed_scotch_yoke",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [],
+      "boundary_checks_defined": false,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 27,
+          "unitless_numeric_keys": 12,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 5820,
+          "unitless_numeric_keys": 20,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e017-chrono/runs/prescribed_slider_crank",
+      "status": "checks_passed",
+      "task": "chrono_dynamics"
+    },
+    {
+      "boundary_checks": [
+        {
+          "abs_error": 6.934328718871674e-11,
+          "check": "driver:tip_radius_step_mm_vs_module",
+          "limit": 5e-06,
+          "passed": true,
+          "reference": 0.005,
+          "unit": "meter",
+          "value": 0.005000000069343287
+        },
+        {
+          "abs_error": 0.0,
+          "check": "driver:mass_eq_density_x_volume",
+          "limit": 1.3324861964255017e-12,
+          "passed": true,
+          "reference": 0.0013324861964255016,
+          "unit": "kilogram",
+          "value": 0.0013324861964255016
+        },
+        {
+          "abs_error": 1.9322939109238726e-21,
+          "check": "driver:step_reimport_volume",
+          "limit": 1.6974346451280273e-13,
+          "passed": true,
+          "reference": 1.6974346451280275e-07,
+          "unit": "meter ** 3",
+          "value": 1.6974346451280468e-07
+        },
+        {
+          "abs_error": 9.309021782588633e-11,
+          "check": "driven:tip_radius_step_mm_vs_module",
+          "limit": 5e-06,
+          "passed": true,
+          "reference": 0.0095,
+          "unit": "meter",
+          "value": 0.009500000093090218
+        },
+        {
+          "abs_error": 0.0,
+          "check": "driven:mass_eq_density_x_volume",
+          "limit": 7.28111029199262e-12,
+          "passed": true,
+          "reference": 0.00728111029199262,
+          "unit": "kilogram",
+          "value": 0.00728111029199262
+        },
+        {
+          "abs_error": 8.470329472543003e-21,
+          "check": "driven:step_reimport_volume",
+          "limit": 9.275299735022445e-13,
+          "passed": true,
+          "reference": 9.275299735022446e-07,
+          "unit": "meter ** 3",
+          "value": 9.275299735022361e-07
+        },
+        {
+          "abs_error": 0.0,
+          "check": "mesh:nominal_center_distance",
+          "limit": 1.35e-11,
+          "passed": true,
+          "reference": 0.0135,
+          "unit": "meter",
+          "value": 0.0135
+        }
+      ],
+      "boundary_checks_defined": true,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 8,
+          "unitless_numeric_keys": 4,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 235,
+          "unitless_numeric_keys": 15,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e018-cq-gears/runs/e015_pair_designed_backlash",
+      "status": "checks_passed",
+      "task": "gear_cad"
+    },
+    {
+      "boundary_checks": [
+        {
+          "abs_error": 5.985451283913035e-11,
+          "check": "driver:tip_radius_step_mm_vs_module",
+          "limit": 5e-06,
+          "passed": true,
+          "reference": 0.005,
+          "unit": "meter",
+          "value": 0.005000000059854513
+        },
+        {
+          "abs_error": 0.0,
+          "check": "driver:mass_eq_density_x_volume",
+          "limit": 1.3434535076699602e-12,
+          "passed": true,
+          "reference": 0.0013434535076699602,
+          "unit": "kilogram",
+          "value": 0.0013434535076699602
+        },
+        {
+          "abs_error": 3.1763735522036263e-21,
+          "check": "driver:step_reimport_volume",
+          "limit": 1.7114057422547263e-13,
+          "passed": true,
+          "reference": 1.7114057422547263e-07,
+          "unit": "meter ** 3",
+          "value": 1.7114057422546945e-07
+        },
+        {
+          "abs_error": 9.129554404130324e-11,
+          "check": "driven:tip_radius_step_mm_vs_module",
+          "limit": 5e-06,
+          "passed": true,
+          "reference": 0.0095,
+          "unit": "meter",
+          "value": 0.009500000091295544
+        },
+        {
+          "abs_error": 0.0,
+          "check": "driven:mass_eq_density_x_volume",
+          "limit": 7.305764577238732e-12,
+          "passed": true,
+          "reference": 0.007305764577238733,
+          "unit": "kilogram",
+          "value": 0.007305764577238733
+        },
+        {
+          "abs_error": 2.1387581918171084e-20,
+          "check": "driven:step_reimport_volume",
+          "limit": 9.306706467820042e-13,
+          "passed": true,
+          "reference": 9.306706467820042e-07,
+          "unit": "meter ** 3",
+          "value": 9.306706467820256e-07
+        },
+        {
+          "abs_error": 0.0,
+          "check": "mesh:nominal_center_distance",
+          "limit": 1.35e-11,
+          "passed": true,
+          "reference": 0.0135,
+          "unit": "meter",
+          "value": 0.0135
+        }
+      ],
+      "boundary_checks_defined": true,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 8,
+          "unitless_numeric_keys": 4,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 235,
+          "unitless_numeric_keys": 15,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e018-cq-gears/runs/e015_pair_zero_backlash",
+      "status": "checks_passed",
+      "task": "gear_cad"
+    },
+    {
+      "boundary_checks": [
+        {
+          "abs_error": 0.0,
+          "check": "bearing_625:bore_d_m_vs_table_mm",
+          "limit": 5e-09,
+          "passed": true,
+          "reference": 5,
+          "unit": "millimeter",
+          "value": 5.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bearing_625:outer_D_m_vs_table_mm",
+          "limit": 1.6e-08,
+          "passed": true,
+          "reference": 16,
+          "unit": "millimeter",
+          "value": 16.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bearing_625:width_B_m_vs_table_mm",
+          "limit": 5e-09,
+          "passed": true,
+          "reference": 5,
+          "unit": "millimeter",
+          "value": 5.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bearing_625:step_outer_D_vs_record",
+          "limit": 1e-06,
+          "passed": true,
+          "reference": 0.016,
+          "unit": "meter",
+          "value": 0.016
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bearing_625:step_width_B_vs_record",
+          "limit": 1e-06,
+          "passed": true,
+          "reference": 0.005,
+          "unit": "meter",
+          "value": 0.005
+        },
+        {
+          "abs_error": 0.0,
+          "check": "screw_m5x16:head_diameter_dk_m_vs_table_mm",
+          "limit": 8.720000000000001e-09,
+          "passed": true,
+          "reference": 8.72,
+          "unit": "millimeter",
+          "value": 8.72
+        },
+        {
+          "abs_error": 0.0,
+          "check": "screw_m5x16:head_height_k_m_vs_table_mm",
+          "limit": 5e-09,
+          "passed": true,
+          "reference": 5,
+          "unit": "millimeter",
+          "value": 5.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "screw_m5x16:socket_s_m_vs_table_mm",
+          "limit": 4e-09,
+          "passed": true,
+          "reference": 4,
+          "unit": "millimeter",
+          "value": 4.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "screw_m5x16:step_length_vs_record",
+          "limit": 1e-06,
+          "passed": true,
+          "reference": 0.016,
+          "unit": "meter",
+          "value": 0.016
+        },
+        {
+          "abs_error": 0.0,
+          "check": "nut_m5:across_flats_s_m_vs_table_mm",
+          "limit": 8e-09,
+          "passed": true,
+          "reference": 8,
+          "unit": "millimeter",
+          "value": 8.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "nut_m5:height_m_m_vs_table_mm",
+          "limit": 4.700000000000001e-09,
+          "passed": true,
+          "reference": 4.7,
+          "unit": "millimeter",
+          "value": 4.7
+        }
+      ],
+      "boundary_checks_defined": true,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 4,
+          "unitless_numeric_keys": 1,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 27,
+          "unitless_numeric_keys": 33,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e018-cq-warehouse/e015_hardware",
+      "status": "checks_passed",
+      "task": "components"
+    },
+    {
+      "boundary_checks": [
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:ref_tip_deflection",
+          "limit": 1.9193333333333334e-13,
+          "passed": true,
+          "reference": -0.00019193333333333333,
+          "unit": "newton / meter / pascal",
+          "value": -0.00019193333333333333
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:ref_bending_stress",
+          "limit": 0.03,
+          "passed": true,
+          "reference": 29999999.999999996,
+          "unit": "newton / meter ** 2",
+          "value": 29999999.999999996
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div3:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div3:mesh_extent_y_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div3:mesh_extent_z_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 1.4210854715202004e-14,
+          "check": "bar_cantilever:div3:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -100.00000000000001
+        },
+        {
+          "abs_error": 3.552713678800501e-15,
+          "check": "bar_cantilever:div3:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -10.000000000000004
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div4:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div4:mesh_extent_y_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div4:mesh_extent_z_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 4.263256414560601e-14,
+          "check": "bar_cantilever:div4:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -99.99999999999996
+        },
+        {
+          "abs_error": 7.105427357601002e-15,
+          "check": "bar_cantilever:div4:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -9.999999999999993
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div6:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div6:mesh_extent_y_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_cantilever:div6:mesh_extent_z_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 7.105427357601002e-14,
+          "check": "bar_cantilever:div6:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -100.00000000000007
+        },
+        {
+          "abs_error": 1.7763568394002505e-15,
+          "check": "bar_cantilever:div6:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -9.999999999999998
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:ref_midspan_deflection",
+          "limit": 7.622619047619047e-14,
+          "passed": true,
+          "reference": -7.622619047619047e-05,
+          "unit": "newton / meter / pascal",
+          "value": -7.622619047619047e-05
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:ref_bending_stress",
+          "limit": 0.07499999999999998,
+          "passed": true,
+          "reference": -74999999.99999999,
+          "unit": "newton / meter ** 2",
+          "value": -74999999.99999999
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div3:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div3:mesh_extent_y_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div3:mesh_extent_z_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 3.410605131648481e-13,
+          "check": "bar_simply_supported:div3:load_resultant_y",
+          "limit": 1.0000000000000002e-06,
+          "passed": true,
+          "reference": -1000.0,
+          "unit": "newton",
+          "value": -999.9999999999997
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div4:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div4:mesh_extent_y_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div4:mesh_extent_z_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 3.524291969370097e-12,
+          "check": "bar_simply_supported:div4:load_resultant_y",
+          "limit": 1.0000000000000002e-06,
+          "passed": true,
+          "reference": -1000.0,
+          "unit": "newton",
+          "value": -999.9999999999965
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div6:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div6:mesh_extent_y_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 0.0,
+          "check": "bar_simply_supported:div6:mesh_extent_z_vs_case",
+          "limit": 1.0000000000000001e-11,
+          "passed": true,
+          "reference": 0.01,
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 7.958078640513122e-13,
+          "check": "bar_simply_supported:div6:load_resultant_y",
+          "limit": 1.0000000000000002e-06,
+          "passed": true,
+          "reference": -1000.0,
+          "unit": "newton",
+          "value": -999.9999999999992
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_bending:ref_tip_deflection",
+          "limit": 3.251409173920524e-13,
+          "passed": true,
+          "reference": -0.0003251409173920524,
+          "unit": "newton / meter / pascal",
+          "value": -0.0003251409173920524
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_bending:ref_bending_stress",
+          "limit": 0.05092958178940652,
+          "passed": true,
+          "reference": 50929581.789406516,
+          "unit": "newton / meter ** 2",
+          "value": 50929581.789406516
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_bending:div3:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_bending:div3:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_bending:div3:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 2.842170943040401e-14,
+          "check": "shaft_bending:div3:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -99.99999999999997
+        },
+        {
+          "abs_error": 1.7763568394002505e-15,
+          "check": "shaft_bending:div3:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -9.999999999999998
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_bending:div4:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_bending:div4:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_bending:div4:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.009999989723134917
+        },
+        {
+          "abs_error": 9.947598300641403e-14,
+          "check": "shaft_bending:div4:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -100.0000000000001
+        },
+        {
+          "abs_error": 1.7763568394002505e-14,
+          "check": "shaft_bending:div4:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -10.000000000000018
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_bending:div6:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_bending:div6:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_bending:div6:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 8.526512829121202e-14,
+          "check": "shaft_bending:div6:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -99.99999999999991
+        },
+        {
+          "abs_error": 1.2434497875801753e-14,
+          "check": "shaft_bending:div6:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -9.999999999999988
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:ref_tip_twist",
+          "limit": 1.2611134538329232e-11,
+          "passed": true,
+          "reference": 0.012611134538329231,
+          "unit": "radian",
+          "value": 0.012611134538329231
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:ref_surface_shear",
+          "limit": 0.05092958178940652,
+          "passed": true,
+          "reference": 50929581.789406516,
+          "unit": "newton / meter ** 2",
+          "value": 50929581.789406516
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:div3:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_torsion:div3:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_torsion:div3:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 1.163513729807164e-13,
+          "check": "shaft_torsion:div3:load_resultant_y",
+          "limit": 1e-09,
+          "passed": true,
+          "reference": -0.0,
+          "unit": "newton",
+          "value": 1.163513729807164e-13
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:div3:load_moment_x",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": 10.0,
+          "unit": "meter * newton",
+          "value": 10.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:div4:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_torsion:div4:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_torsion:div4:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.009999989723134917
+        },
+        {
+          "abs_error": 4.54081217071689e-14,
+          "check": "shaft_torsion:div4:load_resultant_y",
+          "limit": 1e-09,
+          "passed": true,
+          "reference": -0.0,
+          "unit": "newton",
+          "value": -4.54081217071689e-14
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:div4:load_moment_x",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": 10.0,
+          "unit": "meter * newton",
+          "value": 10.0
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_torsion:div6:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_torsion:div6:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_torsion:div6:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 2.3447910280083306e-13,
+          "check": "shaft_torsion:div6:load_resultant_y",
+          "limit": 1e-09,
+          "passed": true,
+          "reference": -0.0,
+          "unit": "newton",
+          "value": -2.3447910280083306e-13
+        },
+        {
+          "abs_error": 1.7763568394002505e-15,
+          "check": "shaft_torsion:div6:load_moment_x",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": 10.0,
+          "unit": "meter * newton",
+          "value": 10.000000000000002
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:ref_tip_deflection",
+          "limit": 3.251409173920524e-13,
+          "passed": true,
+          "reference": -0.0003251409173920524,
+          "unit": "newton / meter / pascal",
+          "value": -0.0003251409173920524
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:ref_bending_stress",
+          "limit": 0.05092958178940652,
+          "passed": true,
+          "reference": 50929581.789406516,
+          "unit": "newton / meter ** 2",
+          "value": 50929581.789406516
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:ref_tip_twist",
+          "limit": 1.2611134538329232e-11,
+          "passed": true,
+          "reference": 0.012611134538329231,
+          "unit": "radian",
+          "value": 0.012611134538329231
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:ref_surface_shear",
+          "limit": 0.05092958178940652,
+          "passed": true,
+          "reference": 50929581.789406516,
+          "unit": "newton / meter ** 2",
+          "value": 50929581.789406516
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:div3:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_combined:div3:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_combined:div3:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 1.5631940186722204e-13,
+          "check": "shaft_combined:div3:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -100.00000000000016
+        },
+        {
+          "abs_error": 1.7763568394002505e-15,
+          "check": "shaft_combined:div3:load_moment_x",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": 10.0,
+          "unit": "meter * newton",
+          "value": 9.999999999999998
+        },
+        {
+          "abs_error": 3.375077994860476e-14,
+          "check": "shaft_combined:div3:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -9.999999999999966
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:div4:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_combined:div4:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_combined:div4:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.009999989723134917
+        },
+        {
+          "abs_error": 5.968558980384842e-13,
+          "check": "shaft_combined:div4:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -100.0000000000006
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:div4:load_moment_x",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": 10.0,
+          "unit": "meter * newton",
+          "value": 10.0
+        },
+        {
+          "abs_error": 8.881784197001252e-15,
+          "check": "shaft_combined:div4:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -10.000000000000009
+        },
+        {
+          "abs_error": 0.0,
+          "check": "shaft_combined:div6:mesh_length_vs_case",
+          "limit": 1.0000000000000002e-10,
+          "passed": true,
+          "reference": 0.1,
+          "unit": "meter",
+          "value": 0.1
+        },
+        {
+          "check": "shaft_combined:div6:mesh_extent_y_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "check": "shaft_combined:div6:mesh_extent_z_vs_case",
+          "passed": true,
+          "range": [
+            0.0099,
+            0.010000000010000001
+          ],
+          "unit": "meter",
+          "value": 0.01
+        },
+        {
+          "abs_error": 2.842170943040401e-14,
+          "check": "shaft_combined:div6:load_resultant_y",
+          "limit": 1.0000000000000001e-07,
+          "passed": true,
+          "reference": -100.0,
+          "unit": "newton",
+          "value": -99.99999999999997
+        },
+        {
+          "abs_error": 8.881784197001252e-15,
+          "check": "shaft_combined:div6:load_moment_x",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": 10.0,
+          "unit": "meter * newton",
+          "value": 9.999999999999991
+        },
+        {
+          "abs_error": 3.552713678800501e-15,
+          "check": "shaft_combined:div6:load_moment_z",
+          "limit": 1e-08,
+          "passed": true,
+          "reference": -10.0,
+          "unit": "meter * newton",
+          "value": -9.999999999999996
+        }
+      ],
+      "boundary_checks_defined": true,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 20,
+          "unitless_numeric_keys": 7,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 338,
+          "unitless_numeric_keys": 12,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e019-gmsh-calculix/run",
+      "status": "checks_passed",
+      "task": "fem_solid"
+    },
+    {
+      "boundary_checks": [
+        {
+          "abs_error": 2.7755575615628914e-17,
+          "check": "disk0:mass_vs_geometry",
+          "limit": 2.157881453934489e-07,
+          "passed": true,
+          "reference": 0.2157881453934489,
+          "unit": "kilogram",
+          "value": 0.21578814539344893
+        },
+        {
+          "abs_error": 5.551115123125783e-17,
+          "check": "rotor_mass_vs_geometry",
+          "limit": 4.0074941287354796e-07,
+          "passed": true,
+          "reference": 0.400749412873548,
+          "unit": "kilogram",
+          "value": 0.40074941287354804
+        }
+      ],
+      "boundary_checks_defined": true,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 13,
+          "unitless_numeric_keys": 10,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 15,
+          "unitless_numeric_keys": 5,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e020-ross/runs/jeffcott_rotor",
+      "status": "checks_passed",
+      "task": "rotor_modal"
+    },
+    {
+      "boundary_checks": [
+        {
+          "abs_error": 5.551115123125783e-17,
+          "check": "rotor_mass_vs_geometry",
+          "limit": 1.8496126748009907e-07,
+          "passed": true,
+          "reference": 0.18496126748009908,
+          "unit": "kilogram",
+          "value": 0.18496126748009914
+        }
+      ],
+      "boundary_checks_defined": true,
+      "failed_checks": [],
+      "key_audit": {
+        "request": {
+          "mismatches": [],
+          "unit_keys": 10,
+          "unitless_numeric_keys": 8,
+          "unparsed": []
+        },
+        "result": {
+          "mismatches": [],
+          "unit_keys": 12,
+          "unitless_numeric_keys": 5,
+          "unparsed": []
+        }
+      },
+      "pint": "0.26.2",
+      "run": "evidence/e020-ross/runs/plain_shaft",
+      "status": "checks_passed",
+      "task": "rotor_modal"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_runs": [],
+    "runs": 19
+  }
+}
