@@ -41,3 +41,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E015/E016 extensions
 `assembly_screen` and `beam_fem` inputs are documented in docs/ASSEMBLY_AND_FEM.md. Both preserve source and artifact hashes. `beam_solved` indicates numerical solution only. `assembly_screen` performs a bounded local equivalent-model search, not a physical assembly certification.
+
+## E017 extension
+`external_dynamics` accepts `examples/external-dynamics.json` (complete request). Requires optional `requirements-external.txt`; returns `comparison_passed` or `comparison_failed` for a completed numerical comparison, not physical candidate acceptance. Both trajectories, ten explicit tolerance gates, backend versions and module availability are retained. See `docs/EXTERNAL_DYNAMICS.md`. Missing dependency or solver exception uses the existing CLI stderr/error path; no success artifact is published.
