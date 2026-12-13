@@ -1,0 +1,39 @@
+{
+  "artifacts_sha256": {
+    "cad/fixed60.step": "8a996fd10808f60e451245dfed87c3f5a0fb22d8233330f172cdb987324e4a06",
+    "cad/orbit.step": "1ff26a682ce06f4f2176ae68fee3e84813fd13f052b51d1624712f5327d51796",
+    "inputs/e015_pair_designed_backlash/driven_z36.step": "92373c9285a90dc6027df290d962c4caf72ac6c9b09cebbeffda878cc782a11c",
+    "inputs/e015_pair_designed_backlash/driver_z18.step": "1ce95f33bb03bad4663501c2ca450129cc4c24727af092e0f07ead4619b37f5a",
+    "inputs/e015_pair_designed_backlash/request.json": "8b0d64834aba436d4846e4397b7ee8225ce472e793cbbd715217fd51e388536b",
+    "inputs/e015_pair_designed_backlash/result.json": "a1067fadc2a5bda73e21e0dc57d20a2cf5971793ce5f9273dfa29a85fc8f51b0",
+    "inputs/e015_pair_zero_backlash/driven_z36.step": "726697ff3ef33d4917cc3f808af9e2f86e314e3af80f616fcec7bcc0677dbec0",
+    "inputs/e015_pair_zero_backlash/driver_z18.step": "2f8eebe48956a0702080f814b49120a7d66e3def8360dedf017b6344a0447dcd",
+    "inputs/e015_pair_zero_backlash/request.json": "94f3f51bc3ef7c25e49b0b7016bb456273552c8efc5c693ff3fa3d8249539517",
+    "inputs/e015_pair_zero_backlash/result.json": "7653cafbfc99688af4c361f9f939e42bfe34d4194f76dd92fa6c557fe5a6716f",
+    "request.json": "dbc238eaea7aa2180852671f0589295b691784cc80eb86ec799045325f26cc53",
+    "result.json": "5e5fd52977333f160f42bc8c167c7b6ef485d0a10d30176283fc24b8dab5d689"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "numpy": "2.3.5",
+    "python": "3.13.18",
+    "python-fcl": "0.7.0.11"
+  },
+  "limitations": [
+    "Rigid bodies on fixed parallel axes with an exact angle ratio; no shaft deflection, bearing play, tooth deflection or manufacturing error.",
+    "Certified for the tessellated solids plus the deflection OpenCASCADE reports for its own triangulation; that deflection is an estimate from the mesher, not a proven bound.",
+    "Gear solids are the E018 CQ Gears STEP files; the gap formula is the E018 one."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "0503fab8daebd08caa8cc42490ca6709204d8a2891fcb6e8c2fe8fdf384c38d8",
+    "collision.py": "fd9ba689b50ffa35d90e862fdbd7749cdf2e9dcfecd2f99a5ffb47446c6b7be3",
+    "run.py": "0dfa7b7f3918868e785403d87028af5554d6345d8bd55f37f369288cc1cfaec9",
+    "workers/fcl_sweep.py": "87a37bdf039fd0743e606f45e81726d60edd5b4ae2e91131967ba803c017856f"
+  },
+  "status": "checks_failed",
+  "task": "collision_sweep"
+}

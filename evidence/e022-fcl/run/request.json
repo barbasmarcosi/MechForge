@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "ccd_steps": 12,
+    "extra_cases": [
+      {
+        "center_delta_m": -6e-05,
+        "label": "center_minus_60um",
+        "run": "evidence/e018-cq-gears/runs/e015_pair_designed_backlash"
+      }
+    ],
+    "floor_m": 5e-07,
+    "gear_runs": [
+      "evidence/e018-cq-gears/runs/e015_pair_designed_backlash",
+      "evidence/e018-cq-gears/runs/e015_pair_zero_backlash"
+    ],
+    "tessellation": {
+      "angular_rad": 0.05,
+      "linear_m": 5e-07
+    },
+    "timeout_s": 1800
+  },
+  "task": "collision_sweep"
+}
