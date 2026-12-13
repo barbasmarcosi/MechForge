@@ -1,0 +1,29 @@
+{
+  "artifacts_sha256": {
+    "request.json": "94e31d19b3d55fd8f4d38ddf47f14de84279e88be93fb484587ffd008393ebc4",
+    "result.json": "be045d201562678b243e74f246a0fe82b24ace1220bf83f53dc6c9d37b6b8cbf"
+  },
+  "backend": {},
+  "limitations": [
+    "The stage space is small enough to enumerate, so pymoo is scored here, not needed; the check shows the adapter and the scoring, for spaces that cannot be enumerated.",
+    "Sobol indices are for the stated uniform input ranges, which are illustrative, not measured tolerances.",
+    "The shaft model is the E013 static screen (centred load, nominal stress, no fatigue or stress concentration).",
+    "Gruebler counts are topological; the native Jacobian rank is checked at the initial pose only.",
+    "The PI loop uses illustrative inertia, damping and gains, with no motor, current loop, saturation or delay."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "8ab2fb51531f66a4dc3487ca8599b53f748bc9ff7309b3fe99c9c8da3a7c3d81",
+    "complementary.py": "c044ae1767d1d359e2f6f86bb0f4c37c5cf68674b5c5a1d56c2aa3981a651dbb",
+    "drivetrain.py": "75c2e7b202d173e75c9327d9a9b952067ff756e7482d6be62b32ae3a85cc1d1a",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338",
+    "stage.py": "d4800b8c35c8717d6668fa5aa9a6b86e7fb85c1e4c3544b103d5f9f61e489341",
+    "workers/opt_tools.py": "5c8a329dfa567b827af9f154f16567d9e11a1ce39c5afacd60419101dddc14c6"
+  },
+  "status": "checks_passed",
+  "task": "complementary_checks"
+}
