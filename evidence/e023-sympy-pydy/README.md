@@ -37,11 +37,11 @@ At every native sample (101 to 361 per case):
 | Check | Limit | Worst value / limit |
 |---|---|---|
 | Native coordinates satisfy the symbolic loop closure | joints × 1e-11 × length scale | 0.50 |
-| Dependent speeds vs native body velocities | 1e-10 | < 0.01 |
-| Crank acceleration vs native forward dynamics | 1e-8 × max(1, peak α) | 0.12 |
-| Kinetic energy | 1e-10 × peak KE | 0.0008 |
-| Driver torque at constant speed vs native inverse dynamics | 1e-8 × peak torque | 1e-5 |
-| PyDy trajectory (LSODA, rtol = atol = 1e-12) vs native RK4 at dt/10 | 1e-8 rad, 1e-7 rad/s | 0.054 |
+| Dependent speeds vs native body velocities | 1e-10 | 0.0002 |
+| Crank acceleration vs native forward dynamics | 1e-8 × max(1, peak α) | 0.000003 |
+| Kinetic energy | 1e-10 × peak KE | 0.00001 |
+| Driver torque at constant speed vs native inverse dynamics | 1e-8 × peak torque | 0.0000002 |
+| PyDy trajectory (LSODA, rtol = atol = 1e-12) vs native RK4 at dt/10 | 1e-8 rad, 1e-7 rad/s | 0.005 (angle), 0.054 (rate) |
 
 PyDy trajectories cover rotor, pendulum and geared yoke, the families with no loop closure.
 
