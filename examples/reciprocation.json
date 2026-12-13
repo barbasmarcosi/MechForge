@@ -1,0 +1,14 @@
+{
+  "stroke_mm": 40,
+  "rpm": 120,
+  "output_force_n": 15,
+  "rod_options_mm": [20, 40, 60, 80, 120],
+  "samples": 1440,
+  "limits": {
+    "peak_speed_m_s": 0.35,
+    "peak_acceleration_m_s2": 5,
+    "peak_torque_nm": 0.4,
+    "min_endpoint_ratio": 1,
+    "max_endpoint_ratio": 1.1
+  }
+}

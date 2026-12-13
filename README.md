@@ -35,3 +35,10 @@ mkdir -p build
 python -m mechforge.pipeline examples/pipeline.json --output build/pipeline.json --cad build/cad
 ```
 The full result includes all candidate rejection reasons, CAD-derived plate mass/inertia, sampled dynamic loads, conservative ideal pin-to-plate/pin clearance and nominal stress screens. The selected candidate is refined at twice the angular resolution and exported as an eight-solid STEP with static overlap and roundtrip checks. A null winner means no accepted candidate, not proof of impossibility. See examples/pipeline-summary.json. No manufacturing or safety certification.
+
+## E006 — First architecture selection
+```sh
+python -m mechforge.architectures examples/reciprocation.json --output build/reciprocation.json
+python -m mechforge.architectures examples/reciprocation-asymmetric.json --output build/reciprocation-asymmetric.json
+```
+Compares ideal Scotch yoke and centered slider-crank mechanisms for the same linear stroke, speed, force and endpoint acceleration constraints. Different requirements select different architectures. Quasi-static virtual work only: not comparable to full inverse dynamics of E003.

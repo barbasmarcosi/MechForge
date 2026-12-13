@@ -19,7 +19,8 @@
 - Evaluate CalculiX, material provenance, convergence, load cases, fatigue, tolerances and component sourcing. Validate against independent benchmarks. Physical review required before fabrication.
 
 ## E006 — Architecture synthesis
-- Explore choosing among linkage, cam, gear and linear-actuator architectures from functional requirements. Compare against independent published engineering benchmark problems; report failure rates and solver coverage.
+- Initial architecture selector for centered slider-crank versus Scotch yoke, with common linear-motion requirements and exact endpoint acceleration ratio. Two test specs select distinct architectures; sampled peak checks and finite differences verified.
+- Next: CAD and loaded dynamic models for these architectures, additional mechanisms, common typed representation, published engineering benchmarks and explicit coverage/failure rates.
 
 ## E007 — Integrated design search (first end-to-end experiment)
 - Exact crank-rocker constraint filtering, bounded dimensional grid, CAD mass/inertia, Newton–Euler loads, conservative ideal pin clearance, nominal bearing/shear screens, mass ranking, selected-candidate refinement and STEP output implemented.
