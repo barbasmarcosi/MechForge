@@ -37,6 +37,12 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V43](../evidence/e043-load-feedback/) | load_feedback / load_feedback | cad | factored crank-shaft force 128.6 vs 112.3 N, 5 mm passes, 4 and 6 mm rejected | mid-span force assumption |
 | [V44](../evidence/e044-cad-dynamics/) | chrono_dynamics, collision / chrono, collision | dynamics, cad | two prescribed cases and one forward case pass, 80 µm short spacing rejected | gear envelope only, disabled CCD checks skipped |
 | [V45](../evidence/e045-ir/) | ir, ir_examples / ir | core | 54/54 solved, 2 feasible, both verified against closed form and energy torque, worst pose error 6.8e-13 and torque error 5.1e-11 N·m | stroke explains all rejections, 56.2 s search and 2.9 s verification in archived report |
+| [V46](../evidence/e046-pin/) | ir / ir | core | one of eight passes at both resolutions, every gate active | synthetic pressure limit |
+| [V47](../evidence/e047-refine/) | ir_refine / ir_refine | SciPy 1.17 | lighter boundary design, infeasible case stopped | rejected by V48 |
+| [V48](../evidence/e048-pressure/) | ir_refine / ir_refine | SciPy 1.17 | dense peak check and corrected refinement | negligible margin |
+| [V49](../evidence/e049-corners/) | run.py / ir | core + SciPy | only the 80 mm rod passed all eight corners | assumed finite perturbations |
+| [V50](../evidence/e050-prefilter/) | ir / ir | core | two dynamic solves and 52 exact rejections, same V45 decision | no skipped loads |
+| [V51](../evidence/e051-ir-chrono/) | ir_chrono, chrono_dynamics / ir_chrono, chrono | PyChrono 10.0.0 | V46 and V48 archived nominal winners passed nine comparisons each | shared analytical masses and joints |
 
 ## Reading the evidence
 

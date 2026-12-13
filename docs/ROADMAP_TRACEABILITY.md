@@ -57,10 +57,10 @@ Status applies to the scope in the evidence column. NOT_STARTED and REFERENCE_RE
 | R20d | EXTERNALLY_VERIFIED | V20, V28, V29 modes and whirl | Recheck actual supports and rotor inertia, assess scikit-fem only for an unmet reference need |
 | R20X | EXTERNALLY_VERIFIED | V19 then V37 satisfy reference and derived load comparison | Keep nominal, FE and physical conclusions separate, retain R20a–d obligations |
 | R21a | INTEGRATED | V45 typed rotary branches, pin and linear ports | Add yoke, four-bar, rocker and rotary outputs, multiple stages and mixed topologies under common checks |
-| R21b | EXECUTED | H09, V45 stroke, frequency, mass and torque | Reuse position, timing, trajectory, speed, acceleration, load, power, envelope, clearance and stiffness limits. Exercise simultaneous geometry, dynamic and structural gates |
+| R21b | EXECUTED | H09, V45, V46, V50 stroke, frequency, mass, torque and nominal pressure | Reuse position, timing, trajectory, speed, acceleration, load, power, envelope, clearance and stiffness limits. Extend the coupled nominal screen to sourced ratings and additional assemblies |
 | R21c | EXTERNALLY_VERIFIED | V24 mobility, sensitivity and sizing, V39 discrete Pareto loop | Compare mixed and discrete search against enumeration with declared objectives, hard limits, budgets, seeds, costs, front quality and all failures L08 |
-| R21d | NOT_STARTED | SciPy constrained continuous synthesis | Compare feasible sets and quality with small exact references, retain solver failures and independently recheck solutions |
-| R21e | EXECUTED | V24 assumed sensitivity ranges | Propagate sourced uncertainty and manufacturing tolerances, keep hypothetical ranges labeled |
+| R21d | INTERNALLY_VERIFIED | V47?V48 SciPy COBYLA versus a discrete grid and a denser pressure check | Compare feasible sets and quality with small exact references, retain solver failures and independently recheck solutions |
+| R21e | EXECUTED | V24, V49 assumed sensitivity ranges | Propagate sourced uncertainty and manufacturing tolerances, keep hypothetical ranges labeled |
 | R21X | INTERNALLY_VERIFIED | V45 exhaustive variant, all feasible checked | Maintain every-candidate verification and report coverage and cost for extensions, no global claim outside the grid |
 | R22a | REJECTED_WITH_EVIDENCE | V27 LInK license, checkpoint and CUDA burden | Require verified identity, data rights, runtime and supported mechanisms before any new evaluation |
 | R22b | BLOCKED | V27 LinkD unavailable trained weights | Verify dataset, weights, license and actual inference, or pursue a separate native proposal generator |

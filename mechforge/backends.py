@@ -191,3 +191,7 @@ def probe():
                 entry.update(status='unavailable', reason=type(exc).__name__)
         result[name] = entry
     return result
+
+
+if __name__ == '__main__':
+    print(json.dumps(probe(), indent=2, sort_keys=True))

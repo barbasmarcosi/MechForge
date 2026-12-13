@@ -114,6 +114,31 @@ def _split(m, vec):
     return vec[xy], vec[~xy]
 
 
+def _reaction_error(joints, row_of, reactions, multipliers):
+    """Compare every revolute, including the pivot replaced by a speed motor."""
+    import numpy as np
+    remaining = {i for i, joint in enumerate(joints) if joint['kind'] == 'revolute'}
+    worst = 0.
+    for rec in reactions:
+        index = rec['joint_index']
+        if type(index) is not int or not 0 <= index < len(joints):
+            raise ValueError('Invalid reaction joint index')
+        if joints[index]['kind'] != 'revolute':
+            continue
+        if index not in remaining:
+            raise ValueError('Duplicate revolute reaction')
+        remaining.remove(index)
+        i = row_of[index]
+        reference = np.asarray(multipliers[i:i + 2])
+        force = np.asarray(rec['force_on_b_n'])
+        if force.shape != (2,) or reference.shape != (2,) or not np.isfinite(force-reference).all():
+            raise ValueError('Invalid revolute force vector')
+        worst = max(worst, float(np.max(abs(force-reference))))
+    if remaining:
+        raise ValueError('Missing revolute reactions')
+    return worst
+
+
 def search(spec):
     import numpy as np
     mode = spec.get('mode')
@@ -214,15 +239,8 @@ def search(spec):
             vals['energy_residual_j'] = abs(ch['kinetic_j'] + ch['potential_j'] - E0 - ch['motor_net_work_j'])
         elif index > 0:
             vals['driver_torque_nm'] = abs(ch['motor_torque_nm'] - ref['driver_torque_nm'])
-            worst = 0.
-            for rec in ch['reactions']:
-                j = joints[rec['joint_index']]
-                if j['kind'] != 'revolute':
-                    continue
-                i = row_of[rec['joint_index']]
-                lam = np.array(ref['constraint_multipliers'][i:i + 2])
-                worst = max(worst, float(np.max(abs(np.array(rec['force_on_b_n']) - lam))))
-            vals['reaction_force_n'] = worst
+            vals['reaction_force_n'] = _reaction_error(joints, row_of, ch['reactions'],
+                                                       ref['constraint_multipliers'])
         for key, value in vals.items():
             value = float(value)
             if not math.isfinite(value):

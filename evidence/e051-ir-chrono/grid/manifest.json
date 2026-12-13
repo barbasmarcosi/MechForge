@@ -1,0 +1,34 @@
+{
+  "artifacts_sha256": {
+    "request.json": "d6141f777f462e7f2d899dc3242c82decc1b4b91425d97bd57f546cd91636b99",
+    "result.json": "c9e3c48f332b3de556174b19bb74db7659657ad1fc92694be31ecafe06c5c667"
+  },
+  "backend": {
+    "numpy": "2.5.5",
+    "pychrono": {
+      "build": "py312h98ab86c_1198",
+      "channel": "projectchrono",
+      "version": "10.0.0"
+    },
+    "python": "3.12.16"
+  },
+  "limitations": [
+    "Chrono receives the same idealized planar graph (rigid bodies, ideal bilateral joints, constant COM wrenches); agreement verifies the numerical/dynamic formulation, not physical hardware.",
+    "Initial generalized velocities and accelerations (consistent initial conditions) come from the native solver; Chrono 10 has no initial acceleration solve with velocity-dependent terms. Row 0 accelerations are therefore excluded from the gate; Chrono solves its own constraints, mass matrix and integration thereafter.",
+    "Angular ratios use Chrono shafts with a small declared inertia (shaft_inertia_kg_m2) that the native model does not have.",
+    "HHT accelerations are less accurate than positions/velocities; acceleration tolerances must reflect that. Sampled comparison only, no continuous error bound."
+  ],
+  "platform": "Linux",
+  "python": "3.12.16",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "2f30d8263e7825439982784e0aaa922a948ba635a45f22a80f0c454dc988c9b2",
+    "chrono_dynamics.py": "008dc44d55b50c7a3ca110ca87ce72184445f49421a4a77e658c196d8ba62f1f",
+    "forward.py": "66518c970f9eabdc237c1964a7c5d3bea1e134260c01dc804e981a46a0a9b52b",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "288493531cd292c0403bc86ae93200aef0dbdeed55ca7b81a356a374e1157c5d",
+    "workers/chrono_planar.py": "62f2cba9d31e862b551a44a23024eaacdb8297a788a6d6b0bc13c94abdd6c98e"
+  },
+  "status": "comparison_passed",
+  "task": "chrono_dynamics"
+}
