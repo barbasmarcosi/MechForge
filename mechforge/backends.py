@@ -16,6 +16,7 @@ import json
 import os
 import subprocess
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -96,6 +97,53 @@ def run_worker(profile, worker, payload, timeout_s):
         record.update(status='executed', output=json.loads(proc.stdout))
     except json.JSONDecodeError:
         record.update(status='error', reason='worker produced non-JSON stdout', stdout_tail=proc.stdout[-2000:])
+    return record
+
+
+def run_worker_loop(profile, worker, job, answer, timeout_s):
+    """Run an interactive worker (JSON lines): send job, answer each request with answer(msg), until 'done'.
+
+    Used where the external tool must call back into MechForge inside its own loop (E039, pymoo
+    asking for objectives). Same isolation as run_worker; never raises for backend failures.
+    """
+    py = interpreter(profile)
+    source = WORKERS / worker
+    record = {'profile': profile, 'worker': worker, 'worker_sha256': sha256(source),
+              'interpreter': str(py) if py else None, 'timeout_s': timeout_s, 'requests': 0}
+    if py is None or not py.exists():
+        record.update(status='unavailable', reason='profile interpreter not configured or missing')
+        return record
+    env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}
+    env['OMP_NUM_THREADS'] = env.get('OMP_NUM_THREADS', '1')
+    started = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix='mf-worker-') as cwd, tempfile.TemporaryFile(mode='w+') as err:
+        proc = subprocess.Popen([str(py), '-I', str(source)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err,
+                                text=True, env=env, cwd=cwd, bufsize=1)
+        timer = threading.Timer(timeout_s, proc.kill); timer.start()
+        try:
+            proc.stdin.write(json.dumps(job, allow_nan=False) + '\n'); proc.stdin.flush()
+            while True:
+                line = proc.stdout.readline()
+                if not line:
+                    break
+                msg = json.loads(line)
+                if msg.get('type') == 'done':
+                    record['output'] = msg
+                    break
+                record['requests'] += 1
+                proc.stdin.write(json.dumps(answer(msg), allow_nan=False) + '\n'); proc.stdin.flush()
+            proc.stdin.close(); proc.wait()
+        except (BrokenPipeError, json.JSONDecodeError, ValueError) as exc:
+            proc.kill(); proc.wait(); record['reason'] = type(exc).__name__ + ': ' + str(exc)[:500]
+        finally:
+            timed_out = not timer.is_alive() and proc.returncode not in (0, None) and 'output' not in record
+            timer.cancel()
+        err.seek(0); record['stderr'] = err.read()[-4000:]
+    record.update(wall_time_s=time.perf_counter() - started, exit_code=proc.returncode)
+    if 'output' in record and proc.returncode == 0:
+        record['status'] = 'executed'
+    else:
+        record['status'] = 'timeout' if timed_out else 'error'
     return record
 
 
