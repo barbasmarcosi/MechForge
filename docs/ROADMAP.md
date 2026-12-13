@@ -2,7 +2,7 @@
 
 ## E001 — Four-bar kinematic synthesis (initial local experiment)
 - JSON requirements, analytical full-rotation feasibility and transmission-angle bound; sampled oscillation sweep; discrete exhaustive search and tests.
-- Next: independent analytical extrema or external solver, both assembly branches, exact constraint checks and adversarial cases. Record provenance, failures and solver version in reproducible experiment manifests.
+- Closed-form extrema independently cross-checked on the initial grid (170 designs, no acceptance disagreements). Next: promote exact constraints to synthesis acceptance, both assembly branches, adversarial cases and external solver. Record provenance, failures and solver version in reproducible experiment manifests.
 
 ## E002 — CAD generation (initial STEP roundtrip verified)
 - CadQuery 2.8.0 selected because it was available in the local execution environment. Parametric Python source and STEP export; static compound with four separated layers, not a constrained CAD assembly.

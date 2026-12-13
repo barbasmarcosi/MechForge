@@ -1,0 +1,23 @@
+{
+  "samples": 360,
+  "checked": 170,
+  "excluded": 10,
+  "exact_accepted": 9,
+  "max_sampled_sweep_error_deg": 0.0035896513082747106,
+  "max_transmission_error_deg": 7.105427357601002e-15,
+  "acceptance_disagreements": [],
+  "best_exact": {
+    "design_mm": {
+      "ground": 100,
+      "crank": 25,
+      "coupler": 110,
+      "rocker": 55
+    },
+    "rocker_sweep_deg": 60.03284436631782,
+    "min_transmission_deg": 38.26785485822296,
+    "sweep_error_deg": 0.03284436631781773
+  },
+  "limitations": [
+    "Strict ideal planar crank-rocker geometry only; independent closed-form sweep, shared physical assumptions; no physical validation."
+  ]
+}

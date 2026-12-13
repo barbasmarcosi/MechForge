@@ -15,3 +15,8 @@ python -m mechforge.cad result.json build/cad --theta 90
 ```
 E001 searches 180 four-bar candidates; E002 generates four parametric link plates, individual STEP files and a static compound STEP, then checks imported geometry against analytical dimensions. See docs/ROADMAP.md and docs/EXPERIMENTS.md.
 No CI or paid services configured. License pending owner choice.
+
+Cross-check the sampled synthesis with a closed-form geometric solution:
+```sh
+python -m mechforge.verify examples/fourbar.json
+```
