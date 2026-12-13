@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "task": "ir_search",
+  "spec": {
+    "schema_version": 3,
+    "requirement": {
+      "motor_rpm": 60.0,
+      "peak_torque_nm_max": 0.5,
+      "outputs": [
+        {
+          "id": "a",
+          "strokes_per_min": 60.0,
+          "stroke_m": {
+            "min": 0.029,
+            "max": 0.045
+          },
+          "load_n": 10.0,
+          "axis_options_rad": [
+            0.0
+          ],
+          "pin_diameter_m": 0.003,
+          "bearing_pressure_pa_max": 900000.0,
+          "kind": "slider"
+        },
+        {
+          "id": "b",
+          "strokes_per_min": 120.0,
+          "stroke_m": {
+            "min": 0.019,
+            "max": 0.021
+          },
+          "load_n": -4.0,
+          "axis_options_rad": [
+            0.3
+          ],
+          "pin_diameter_m": 0.003,
+          "bearing_pressure_pa_max": 900000.0,
+          "kind": "yoke",
+          "slot_length_m": 0.025
+        }
+      ]
+    },
+    "options": {
+      "radius_m": [
+        0.01,
+        0.015
+      ],
+      "rod_m": [
+        0.08
+      ],
+      "stage_ratios": [
+        -2,
+        -3
+      ],
+      "stage_spacing_m": 0.03
+    },
+    "material": {
+      "density_kg_m3": 7850.0,
+      "link_width_m": 0.008,
+      "link_thickness_m": 0.004,
+      "rotor_radius_m": 0.01,
+      "rotor_thickness_m": 0.004,
+      "slider_width_m": 0.02,
+      "slider_height_m": 0.032,
+      "slider_thickness_m": 0.008
+    },
+    "samples_per_output_cycle": 120,
+    "max_candidates": 64,
+    "verify_tolerances": {
+      "pose": 1e-09,
+      "torque_nm": 1e-08,
+      "pin_force_n": 1e-07
+    }
+  }
+}
