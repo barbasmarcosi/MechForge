@@ -54,3 +54,6 @@ See [graph search contract](docs/GRAPH_SEARCH.md). Select among supplied graph t
 
 ## E010 — Component-chain compiler
 See [compiler contract and experiments](docs/COMPILER.md). Generates graph candidates from a bounded composition grammar and derives mass/inertia from CAD proxy geometry. The new `compiled_chain` run task emits verified STEP proxy parts and an illustrative compound.
+
+## E011 — Torque-driven forward dynamics
+See [forward dynamics and experiment](docs/FORWARD.md). Simulate a supplied planar graph with a constant applied motor torque and damping, rather than assuming constant RPM. New `forward_graph` run task retains complete trajectory and energy-balance evidence.

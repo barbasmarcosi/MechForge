@@ -30,3 +30,6 @@ Extended the existing versioned run interface with planar_graph (graph_solved st
 
 ## E010 — Component-chain compiler (local execution)
 Four 12-candidate requests evaluated with two cases each; three selected slider-crank with 0/1/2 ideal stages and fourth had no candidate. CAD-derived proxy masses 13.876/27.448/41.019 g, worst sampled torque 0.316635/0.633361/1.267456 N*m. Five individual solids and compound STEP roundtrip verified. Six new tests passed (29.513 s reported by unittest before outer tool timeout), and eleven previous graph tests passed in separate batches (6+3+2). Full prior regression not run; DNS clone unavailable. See docs/COMPILER.md for requirements, exact metrics, limitations and reproduction. No paid services or CI added.
+
+## E011 — Forward dynamics (local execution)
+Torque-driven graph with CAD proxy properties from E010, 15 N signed output force, 0.04 N*m*s/rad damping, 0.1 s from rest. Refined step 0.25 ms: 0.8 N*m yields 0.135218 rad and 2.477419e-06 rad/s; 1.6 N*m yields 2.090555 rad and 16.881099 rad/s. Max energy residual 1.310448e-06 and 6.316972e-06 J respectively; coarse 0.5 ms checked. Five forward tests passed in 3.070 s; no physical motor or external solver validation. See docs/FORWARD.md. No CI or paid services.

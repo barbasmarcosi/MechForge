@@ -26,3 +26,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E010 extension
 `compiled_chain` takes the request spec from mechforge.compiler_examples.requirements. It preserves all candidates, the selected graph, CAD mass properties and individual/compound STEP proxies in the run manifest. Uses CadQuery and NumPy; no real gear geometry or physical assembly validation. See docs/COMPILER.md.
+
+## E011 extension
+`forward_graph` accepts the spec defined in docs/FORWARD.md and returns trajectory_solved with complete time history, energy balance and source hashes. No candidate acceptance or real motor validation implied.

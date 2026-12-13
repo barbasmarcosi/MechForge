@@ -1,0 +1,50 @@
+"""Torque-driven one-DOF planar dynamics via reduced coordinates and RK4."""
+import math
+import numpy as np
+from .planar import Mechanism
+
+
+def simulate(spec):
+    m=Mechanism(spec['mechanism']); dt=spec['dt_s']; steps=spec['steps']
+    torque=spec['motor_torque_nm']; damping=spec['motor_damping_nms']; omega=spec['initial_omega_rad_s']
+    if not all(type(v) in (int,float) and math.isfinite(v) for v in (dt,torque,damping,omega)) or not 0<dt<=.02 or damping<0 or type(steps) is not int or not 1<=steps<=2000:
+        raise ValueError('Invalid integration parameters')
+    theta=m.initial[m.index[m.driver]+2]; q=m.initial.copy()
+    if np.linalg.norm(m.equations(q,theta)[0]/m.row_scale,np.inf)>1e-9: raise ValueError('Initial assembly inconsistent')
+    force=m.external.copy()
+    for i in range(0,m.n,3): force[i:i+2]+=m.mass[i]*m.gravity
+    rhs=np.zeros(m.n); rhs[-1]=1.
+    def state(z,guess):
+        angle,rate,work=z
+        q,err,cond=m.position(angle,guess)
+        _,J,_=m.equations(q,angle); tangent,_=m.solve_linear(J,rhs)
+        _,_,bias=m.equations(q,angle,tangent); curvature,_=m.solve_linear(J,-bias)
+        H=float((m.mass*tangent)@tangent)
+        applied=torque-damping*rate
+        accel=(float(tangent@force)+applied-rate**2*float((m.mass*tangent)@curvature))/H
+        v=tangent*rate; a=tangent*accel+curvature*rate**2
+        energy=float(.5*(m.mass*v)@v-force@q)
+        power=applied*rate
+        if not all(math.isfinite(x) for x in (accel,H,energy,power)) or H<=0: raise ValueError('Non-finite dynamics')
+        return np.array([rate,accel,power]),q,{'theta_rad':float(angle),'omega_rad_s':float(rate),'alpha_rad_s2':float(accel),'q':q.tolist(),'v':v.tolist(),'a':a.tolist(),'effective_inertia_kg_m2':H,'energy_j':energy,'motor_net_work_j':float(work),'scaled_position_error':err,'scaled_jacobian_condition':cond}
+    z=np.array([theta,omega,0.]); rows=[]
+    for i in range(steps+1):
+        k1,q,row=state(z,q); rows.append({'time_s':i*dt,**row})
+        if i==steps: break
+        # Reject excessively large stage excursions rather than silently crossing branches.
+        def stage(dz):
+            if abs(dz[0])>.2: raise ValueError('Angular step too large; reduce dt')
+            return state(z+dz,q)[0]
+        k2=stage(dt*k1/2); k3=stage(dt*k2/2); k4=stage(dt*k3)
+        dz=dt*(k1+2*k2+2*k3+k4)/6
+        if abs(dz[0])>.2 or not np.isfinite(dz).all(): raise ValueError('Integration step rejected')
+        z=z+dz
+    initial=rows[0]['energy_j']
+    for row in rows: row['energy_balance_error_j']=row['energy_j']-initial-row['motor_net_work_j']
+    return {'body_order':m.ids,'rows':rows,'summary':{'steps':steps,'dt_s':dt,'duration_s':steps*dt,'final_theta_rad':rows[-1]['theta_rad'],'final_omega_rad_s':rows[-1]['omega_rad_s'],'max_energy_balance_error_j':max(abs(r['energy_balance_error_j']) for r in rows),'max_scaled_position_error':max(r['scaled_position_error'] for r in rows),'max_scaled_jacobian_condition':max(r['scaled_jacobian_condition'] for r in rows)}}
+
+
+def search(spec):
+    result=simulate(spec)
+    return {'schema_version':1,'backend':{'numpy':np.__version__},'winner':result['summary'],**result,
+            'limitations':['One-DOF rigid planar graph, ideal bilateral constraints and constant COM wrenches, constant motor torque plus linear viscous damping.','Fixed-step RK4, no event detection, contact, motor electrical model, friction beyond damping or guaranteed numerical error bounds. Energy residual is a diagnostic, not external validation.']}
