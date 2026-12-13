@@ -57,6 +57,11 @@ class IRTest(unittest.TestCase):
         self.assertAlmostEqual(mass, 7850*.008*(.02*.032-.003*.025))
         m = row['metrics']['outputs']['b']
         self.assertAlmostEqual(m['bearing_pressure_pa'], m['peak_pin_force_n']/(.008*.003))
+        self.assertLess(m['sampled_pin_force_n'], m['peak_pin_force_n'])
+        del spec['options']['rod_m']
+        spec['requirement']['outputs'][0]['bearing_pressure_pa_max'] = (
+            (m['sampled_pin_force_n'] + m['peak_pin_force_n']) / (2*.008*.003))
+        self.assertEqual(search(spec)['candidates'][0]['failures'], ['b:bearing_pressure'])
 
     def test_unsampled_dead_centres(self):
         spec = self.pin_spec()

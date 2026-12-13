@@ -363,13 +363,14 @@ def _validate_screen(spec):
         _num(value, True)
     req, opt = spec['requirement'], spec['options']
     fields(req, 'motor_rpm peak_torque_nm_max outputs')
-    fields(opt, 'stage_ratios stage_spacing_m radius_m rod_m')
+    needs_rods = any(o.get('kind') != 'yoke' for o in req['outputs'])
+    fields(opt, 'stage_ratios stage_spacing_m radius_m' + (' rod_m' if needs_rods or 'rod_m' in opt else ''))
     _num(opt['stage_spacing_m'], True)
     if type(spec['max_candidates']) is not int or spec['max_candidates'] < 1:
         raise ValueError('Expected positive candidate budget')
     if not isinstance(req['outputs'], list) or not isinstance(opt['stage_ratios'], list):
         raise ValueError('Expected lists of outputs and ratios')
-    for key in ('radius_m', 'rod_m'):
+    for key in (('radius_m', 'rod_m') if needs_rods else ('radius_m',)):
         if not isinstance(opt[key], list) or not opt[key]:
             raise ValueError('Empty or invalid grid')
     for o in req['outputs']:
@@ -401,7 +402,7 @@ def search(spec):
     n = spec['samples_per_output_cycle']
     if type(n) is not int or not 72 <= n <= 360: raise ValueError('samples_per_output_cycle in 72..360')
     if not 1 <= len(req['outputs']) <= 3 or len({o['id'] for o in req['outputs']}) != len(req['outputs']): raise ValueError('1 to 3 named outputs')
-    for k in ('radius_m', 'rod_m'): [_num(x, True) for x in opt[k]]
+    for k in ('radius_m', 'rod_m'): [_num(x, True) for x in opt.get(k, [])]
     if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in opt['stage_ratios']): raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
     _num(req['peak_torque_nm_max'])
     for key in ('pose', 'torque_nm'):
@@ -462,7 +463,14 @@ def search(spec):
             if pins or prefilter:
                 # Centered slider, L > r. Dead centres need not land on samples.
                 m['sampled_stroke_m'] = m['stroke_m']
-                m['stroke_m'] = 2 * next(out['radius_m'] for out in outputs if out['id'] == o['id'])
+                out = next(out for out in outputs if out['id'] == o['id'])
+                m['stroke_m'] = 2 * out['radius_m']
+                if out.get('kind') == 'yoke':
+                    mass = next(b['mass_kg'] for b in graph['bodies'] if b['id'] == out['body'])
+                    omega = rpm * out['cycles_per_motor_rev'] * math.pi / 30
+                    bias = o['load_n'] + mass * float(np.dot(graph['gravity_m_s2'], out['axis_world']))
+                    m['sampled_pin_force_n'] = m['peak_pin_force_n']
+                    m['peak_pin_force_n'] = abs(bias) + mass * out['radius_m'] * omega**2
             if pins:
                 m['bearing_pressure_pa'] = m['peak_pin_force_n'] / areas[o['id']]
                 if m['bearing_pressure_pa'] > o['bearing_pressure_pa_max']:
@@ -494,6 +502,14 @@ def search(spec):
                 actual = _pin_forces(r['graph'], outputs[name], sim['rows'])
                 error = float(np.linalg.norm(ref - actual, axis=1).max())
                 pressure = float(np.linalg.norm(ref, axis=1).max()) / areas[name]
+                if outputs[name].get('kind') == 'yoke':
+                    # Independent force balance at the two dead centres.
+                    out = outputs[name]
+                    direction = math.atan2(out['axis_world'][1], out['axis_world'][0])
+                    for angle in (direction, direction + math.pi):
+                        theta = (angle - out['phase_rad']) / out['cycles_per_motor_rev']
+                        force = _reference_force(out, bodies, gravity, rpm, o['load_n'], theta)
+                        pressure = max(pressure, math.hypot(*force) / areas[name])
                 co.update(max_pin_force_error_n=error, bearing_pressure_pa=pressure)
                 if not error <= tol['pin_force_n']: fails.append(name + ':pin_force')
                 if not pressure <= o['bearing_pressure_pa_max']: fails.append(name + ':reference_pressure')
