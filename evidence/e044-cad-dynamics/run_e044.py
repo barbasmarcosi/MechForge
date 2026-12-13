@@ -21,7 +21,7 @@ runs = {
     'prescribed_loaded_90rpm': prescribed_request({**graph, 'loads': cases['loaded']['loads']}, rpm=cases['loaded']['rpm'], samples=360),
 }
 bodies = [{**b, 'inertia_kg_m2': b['inertia_kg_m2'] + (motor['rotor_inertia_kg_m2'] if b['id'] == graph['driver_body'] else 0.)} for b in graph['bodies']]
-runs['forward_loaded_motor'] = with_policy(forward_request({**graph, 'bodies': bodies, 'loads': cases['loaded']['loads']}, steps=200, torque=1.0, damping=.005, omega=2.))
+runs['forward_loaded_motor'] = with_policy(forward_request({**graph, 'bodies': bodies, 'loads': cases['loaded']['loads']}, dt=5e-4, steps=100, torque=1.0, damping=.005, omega=2.))
 for name, s in runs.items():
     try:
         man = execute({'schema_version': 1, 'task': 'chrono_dynamics', 'spec': s}, out / name)

@@ -15,7 +15,11 @@ the same masses.
    uses for the shaft loads.
 2. Chrono `forward` with the E030 substep policy: `loaded` case, motor rotor inertia added to the driver
    body as `actuation.startup` does, constant 1.0 N·m motor torque, 0.005 N·m·s damping, 2 rad/s
-   initial speed, 200 steps of 1 ms. Compared with the native RK4 refined 10×.
+   initial speed, 100 steps of 0.5 ms. Compared with the native RK4 refined 10×.
+   Declared first as 200 steps of 1 ms (9a8894e). Building that request stopped on input validation
+   before any run: the native reference rejects an angular step above 0.2 rad, and with the rotor
+   inertia the driver passes that speed. The step and count were changed before anything ran; no
+   result existed to look at.
 3. Tooth clearance with a case that must be rejected: CQ Gears for the same pair with
    `center_delta_m` = 80 µm, then the FCL certified sweep. The flank-gap formula from E028 (17.4 µm at
    nominal, minus 80 µm × sin 20°) predicts about −10 µm for the reduced centre distance, beyond the
