@@ -67,6 +67,76 @@
 - Euler-Bernoulli element stiffness, simple/cantilever constraints, point and uniform loads, refinement, energy and reaction diagnostics; closed-form comparisons and shaft deflection cross-check.
 - Next: solid/shell FEM, mesh convergence, published external benchmark cases and independent external solver comparison.
 
+## Integration strategy — active forward roadmap
+
+E001–E016 above are historical experiments and their original follow-up notes, not a sequential backlog to repeat. Preserve their identifiers, deterministic reference implementations and evidence. E014–E016 already establish nominal gear/shaft coupling, equivalent inertia feedback and an internal beam FEM cross-check; the next increment must replace proxy assumptions with independently checked physical models, not repeat those experiments.
+
+MechForge owns requirements, typed mechanical semantics, candidate generation, acceptance gates and evidence. Delegate established numerical, geometry and physics algorithms to interchangeable tools. Keep internal analytical solvers as cheap reference checks. Optional dependencies are not mandatory for the current deterministic core. The tools named below are candidates, not integrations already verified.
+
+### E017 — External backend seam and first executable cross-check (next)
+- Extend the existing versioned execution contract rather than introduce a competing harness. Define typed backend capability discovery, explicit SI boundary (evaluate Pint for input conversion), geometry units and coordinate frames, solver inputs/outputs, statuses, tolerances and provenance.
+- Use a small mechanical IR extension only as required for the first two consumers: body/component identity, mass/COM/inertia, reference frames, joints, loads, operating cases, dimensions and artifact references. Do not redesign the entire core up front.
+- First vertical slice: attempt PyChrono on the existing E008/E015 one-DOF mechanism, comparing the common idealized model with the reference solver for pose, speed, reaction/torque (where equivalent), and energy. Evaluate SciPy adaptive integration on E011 separately if it resolves a demonstrated numerical limitation. SymPy Mechanics/PyDy is a fallback/reference option, not a reason to install a second full runtime immediately.
+- Record installability, versions, dependency/license compatibility, execution command, resource budget, stderr, raw output and reproducible comparison. Set numerical tolerances before execution; distinguish unsupported/unavailable/timeout from failed physical acceptance. If PyChrono is unavailable, retain the blocked result and continue independent work; do not simulate a successful external run.
+- Start evaluating scoped Barati Lab Mechanical Engineering Skills and earthtojake/text-to-cad workflows for the development agent now. Inspect instructions, code, license and dependency footprint before adoption. Pin reviewed revisions; no wholesale prompt bundles, untrusted executable skills, credentials or paid API use. Skills are advisory, never an acceptance oracle.
+- Exit: at least one external numerical comparison actually run with reproducible evidence for the overlapping model, or explicitly mark the external comparison blocked and keep E017 open. Backend absence must not break existing CLI tasks. No new CI.
+
+### E018 — Real component geometry and coupled physical assembly
+- Evaluate CQ Gears and CQ Warehouse against pinned CadQuery 2.8.0; build actual involute gears, shafts, bearings, retainers and supports with documented nominal dimensions. Prefer existing CAD backend over migration to build123d/FreeCAD. Treat generated bearing shapes separately from verified catalog ratings.
+- Replace E015 annulus/shaft proxies with CAD mass properties, actual center distance, placements and joint anchors. Recompute dynamic loads, shaft sizing and motor envelopes; iterate incompatibilities instead of silently relaxing requirements.
+- Introduce a minimal component record (part ID, parameter range, source/revision, material/density, fit assumptions, ratings, local ports and geometry). Evaluate PartCAD only after this vertical slice demonstrates a need for its catalog/assembly features.
+- Check STEP roundtrip, units, component counts, mass/COM/inertia and static intersections. Distinguish intended gear tooth contact/fit from prohibited interference; document tolerances and absent catalog data.
+- Exit: one existing stage exported as a physical assembly with coupled geometry and mass/load feedback, including explicit rejection of incompatible alternatives. No manufacture-ready claim.
+
+### E019 — External dynamics and collision envelope
+- Expand the E017 Chrono adapter to physical assembly-derived masses, joints and time-dependent operating cases. Evaluate python-fcl for broad-phase/narrow-phase collision and distance checks; use exact CAD checks on critical configurations where practical.
+- Cover startup from multiple phases, steady periodic operation, load reversals, complete shaft/linkage load paths, and explicit assumptions about losses, backlash and contact. Use adaptive time sampling or conservative bounds; sampled clearance alone is not a continuous proof.
+- Add spatial/multi-DOF IR constructs when driven by an actual example. MuJoCo is an optional robotics/contact backend only when a distinct need is identified.
+- Exit: comparable internal/external results on shared assumptions, explicit discrepancies, and one dynamic assembly with collision/clearance evidence and meaningful rejected cases.
+
+### E020 — External structural verification and drivetrain ratings
+- Evaluate Gmsh STEP meshing plus CalculiX for solid/shell structural analysis. Begin with a published beam/shaft benchmark and E016, then evaluate a real E018 part under E019 load cases. Preserve geometry-to-mesh entity mapping, load application, boundary conditions, element type, mesh refinement, reaction balance and raw solver outputs.
+- Add material/source provenance, fatigue and bearing/gear rating checks only within explicitly supported assumptions; do not infer strength from CAD geometry. Evaluate ROSS on a shaft/rotor critical-speed example after supports and inertia are defined. scikit-fem may provide a lightweight independent benchmark if useful.
+- Exit: mesh-converged comparison on a well-posed reference with declared tolerances, then an assembly-derived load case; clearly separate nominal screens, solver verification and physical validation.
+
+### E021 — General mechanical IR and robust multiobjective search
+- Generalize reusable typed ports, branching graphs and functional outputs without hard-coding a particular machine. Evaluate NetworkX for graph operations, SciPy for constrained continuous search and pymoo for mixed/discrete multiobjective candidates. Keep enumeration as a small-space reference.
+- Add declared objectives, hard constraints, budgets, random seeds, Pareto evidence and failure reasons. Use SALib for sensitivity screening and explicit tolerance/uncertainty models where data exists; never invent probability distributions.
+- Exit: independently verify every returned candidate; compare against exhaustive small-space results and an unseen requirement variant. Report coverage and cost, not global optimality unless proven.
+
+### E022 — Inverse mechanism synthesis and architecture discovery
+- Evaluate MIT LInK and Barati Lab LinkD/linkage-synthesis as optional proposal generators for requested trajectories. Verify project identity, license, weights/dataset availability, runtime and supported mechanism domain before running. No mandatory GPU or paid API.
+- Keep proposal generation separate from deterministic evaluation: topology validity, mobility, path error, branch continuity, load cases, collision, manufacturability limits and independent verification.
+- Compare with existing grammar/search baselines on predeclared held-out curves and infeasible cases. Reject visually plausible mechanisms that fail constraints.
+- Exit: demonstrated incremental coverage or quality on held-out requirements; otherwise keep experimental or reject integration.
+
+### E023 — Multiphysics and control
+- Evaluate OpenModelica/OMPython and FMPy/FMI for electromechanical co-simulation; Python Control for controller/stability analysis. Model motor electrical/thermal limits and operating duty with sourced inputs. Define coupling, time step, units, stability and energy balance.
+- Add hydraulics, pneumatics, fluids or electronics only on evidence-driven demand; OpenFOAM/KiCad are domain-specific candidates, not core requirements.
+- Exit: one coupled system with independent reference and explicit limits; not merely successful file export.
+
+### E024 — Agent execution and reusable engineering knowledge
+- Connect the E004 CLI through an optional local Codex or MCP adapter with bounded revision budgets, allowlisted tools, isolated working directories, raw input/output/stderr and stop conditions. Use existing subscription/local execution only where supported; no API keys, added billing or credential extraction. Agent-assisted development and solver integration are separate from automated agent execution.
+- Evaluate selected reviewed skills from Barati Lab, text-to-cad and related CAD Agent workflows on the same held-out tasks against an unassisted baseline. Adopt only if they improve verified outcome or cost. Record provenance and assumptions; never relax hard constraints or permit arbitrary downloaded scripts as a side effect of reading a skill.
+- Exit: a reproducible requirements-to-candidate loop with an independently checked result and a recorded failure/stop case. If subscription execution is unavailable, document the blocker rather than fabricate evidence.
+
+### E025 — Engineering deliverables and visualization
+- Add sourced BOM, drawings, fits/tolerances, assembly instructions and DXF where suitable. Evaluate FreeCAD for editable review and drawings, PartCAD for versioned component exchange, build123d only for a demonstrated CAD capability gap.
+- Blender/Blender Skills can be used earlier for development inspection, but the product integration belongs here: headless rendering, exploded views and animation driven by verified STEP-derived geometry and solver trajectories, not invented physics. Validate transforms, scale and frame correspondence.
+- Exit: reproducible machine package with traceable dimensions and clearly identified assumptions/unverified items. No automatic fabrication or safety certification.
+
+### E026+ — Independent validation and generalization
+- Define a frozen benchmark protocol early (during E017), then select five independently authored, sufficiently complete mechanical system requirements across distinct architectures (e.g. reducer, reciprocating machine, manipulator, pump, handling/classification machine). Examples are candidate domains, not selected benchmark sources. Record source/license, scope, missing data, acceptance criteria and test splits before implementation. Do not silently fill missing requirements or adapt the engine uniquely to each case.
+- Evaluate verified task coverage, hard-constraint violations, unsupported cases, candidate quality, runtime/resource cost, reproducibility, and independent solver/physical evidence. Keep development cases separate from held-out cases; report failures.
+- Exit criteria are scoped to supported domains. Physical testing and qualified engineering review remain necessary before manufacture/use.
+
+### Execution policy and dependency decisions
+- Parallelizable: E017 backend feasibility and reviewed skill audit; E018 geometry and E020 simple external structural benchmark; benchmark source collection from E017 onward. Full assembly dynamics precede assembly-derived structural acceptance. Agent skills can inform development throughout; E024 concerns automated agent execution. Do not block all progress on one unavailable dependency.
+- Status per tool: proposed / feasibility checked / integrated / externally cross-checked / rejected or blocked. Each adapter must earn adoption through executable evidence; a dependency import, sample render, or literature claim is insufficient.
+- Keep heavyweight tools behind optional profiles/process adapters, version pins and resource/time limits. Preserve existing run artifacts, source hashes, complete rejection logs and limitations. Use local targeted tests and relevant regression batches; no new CI or paid services without explicit approval.
+- Licensing: project license remains undecided; review each candidate's license and redistribution constraints before vendoring or distributing. Do not assume all optional libraries have compatible terms.
+- References for evaluation (not compatibility claims): [Chrono](https://projectchrono.org/), [CadQuery](https://github.com/CadQuery/cadquery), [CQ Gears](https://github.com/meadiode/cq_gears), [CQ Warehouse](https://github.com/gumyr/cq_warehouse), [Gmsh](https://gmsh.info/), [CalculiX](https://www.calculix.de/), [ROSS](https://ross.readthedocs.io/), [pymoo](https://pymoo.org/), [LInK](https://github.com/ahnobari/LInK), [Barati Lab skills](https://github.com/BaratiLab/mechanical-engineering-skills), [text-to-cad](https://github.com/earthtojake/text-to-cad), [OpenModelica](https://openmodelica.org/), [PartCAD](https://github.com/partcad/partcad), [Blender Skills](https://github.com/el4cteo/blender-skills).
+
 ## Non-goals
 - Universal mechanical engineering automation claims without evidence.
 - Unvalidated safety-critical designs or autonomous fabrication.
