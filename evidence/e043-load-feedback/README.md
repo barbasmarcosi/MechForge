@@ -1,6 +1,9 @@
 # E043: load feedback from the CAD assembly into the shaft screen (E018)
 
-Status: CRITERIA DECLARED, NOT YET RUN. This file was committed before the run.
+Status: EXECUTED, checks pass. The criteria below were committed (0d3ee5a) before the run. With the
+real loads, the crank shaft carries 128.6 N factored instead of the 112.3 N mesh-only load the screen
+uses (+14.5 %). The 5 mm bore still passes every gate, so the screen's choice stands; 4 mm and 6 mm
+are rejected.
 
 ## Why
 
@@ -45,3 +48,40 @@ weight and inertia. E043 puts those loads back and re-runs the shaft gate.
   overhung crank would load the shaft more than this.
 - Ideal involute line of action at the pitch point, no friction, tooth compliance or load sharing.
 - Nominal static stress only: no fatigue, keys, shoulders or catalog bearing ratings (no sourced data).
+
+## Results (`run/`, `run/summary.json`)
+
+All five run folders verify valid. Every CAD gear run passed its own checks. Equilibrium residual of
+the rebuilt loads ≤ 5.0e-16 relative on every bore; startup driver torque matches the applied motor
+torque within 4.4e-16 relative.
+
+Factored shaft loads with the 5 mm bore:
+
+| shaft | screen (mesh only) | feedback (all loads) | stress screen → feedback | deflection screen → feedback |
+|---|---|---|---|---|
+| driver | 112.33 N | 112.32 N | 95.96 → 95.95 MPa | 10.30 → 10.30 µm |
+| driven (crank) | 112.33 N | 128.59 N | 76.40 → 85.44 MPa | 10.30 → 11.79 µm |
+
+The driver shaft carries only its gear, so the mesh force is nearly all of it (its own weight takes off
+a few hundredths of a newton). The crank shaft adds the rod pin reaction, weight and inertia; the peak
+comes from the steady `loaded` case (startup peak 128.17 N). The per-sample maxima equal or stay below
+the envelope, as expected.
+
+Decision by bore:
+
+| bore | screen | feedback | rejected by |
+|---|---|---|---|
+| 4 mm | fail | fail | stress and deflection on both shafts (crank 166.9 MPa, 28.8 µm) |
+| 5 mm | pass | pass | winner |
+| 5.5 mm | pass | pass | not the smallest |
+| 6 mm | fail | (shaft would pass) | gear rim 0.875 mm, below the 1 mm minimum |
+
+The driver shaft at 5 mm is at 96 % of the stress limit with or without feedback; that margin comes
+from the mesh force and torque, not from the new loads.
+
+## What this does not close
+
+E018 stays open. The parts are exported separately (E028) but there is no single STEP of the stage with
+gears, shafts and bearings at their positions, because the axial layout is not defined. The component
+record has no fit assumptions or local ports, and catalog ratings stay withheld (no sourced data).
+Results hold only for the mid-span coplanar load assumption above.

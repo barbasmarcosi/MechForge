@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "compiler": {
+      "cases": [
+        {
+          "id": "nominal",
+          "limits": {
+            "peak_speed_m_s": {
+              "min": 0.2
+            },
+            "peak_torque_nm": {
+              "max": 2.0
+            },
+            "stroke_m": {
+              "max": 0.041,
+              "min": 0.039
+            }
+          },
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                10,
+                0,
+                0
+              ]
+            }
+          ],
+          "rpm": 60
+        },
+        {
+          "id": "loaded",
+          "limits": {
+            "peak_speed_m_s": {
+              "min": 0.2
+            },
+            "peak_torque_nm": {
+              "max": 2.0
+            },
+            "stroke_m": {
+              "max": 0.041,
+              "min": 0.039
+            }
+          },
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                15,
+                0,
+                0
+              ]
+            }
+          ],
+          "rpm": 90
+        }
+      ],
+      "converters": [
+        "slider_crank"
+      ],
+      "geometry": {
+        "density_kg_m3": 2700.0,
+        "hole_m": 0.006,
+        "link_thickness_m": 0.003,
+        "link_width_m": 0.012,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "shaft_spacing_m": 0.05,
+        "slider_height_m": 0.02,
+        "slider_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slot_margin_m": 0.005,
+        "slot_width_m": 0.006
+      },
+      "max_stages": 1,
+      "radius_options_m": [
+        0.02
+      ],
+      "rod_options_m": [
+        0.06
+      ],
+      "samples": 72,
+      "schema_version": 1,
+      "stage_ratios": [
+        -2
+      ]
+    },
+    "diameters_m": [
+      0.004,
+      0.005,
+      0.0055,
+      0.006
+    ],
+    "gear": {
+      "allowable_mesh_force_n": 200.0,
+      "bore_m": 0.004,
+      "driven_teeth": [
+        18
+      ],
+      "max_center_distance_m": 0.05,
+      "min_contact_ratio": 1.3,
+      "min_rim_m": 0.001,
+      "modules_m": [
+        0.0005
+      ],
+      "service_factor": 1.5
+    },
+    "gear_properties": [
+      {
+        "bore_m": 0.004,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.007503063812968746,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 3.186360977492453e-07,
+        "source": "gear_cad_4mm/result.json sha256 e8b821c711a9a57bdc1cd4428e8eb2bfc7b3ca2d48751853d72a0a2fe31e9d6b gear driver",
+        "teeth": 36,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.004,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.00155443971740162,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 1.9264611847262916e-08,
+        "source": "gear_cad_4mm/result.json sha256 e8b821c711a9a57bdc1cd4428e8eb2bfc7b3ca2d48751853d72a0a2fe31e9d6b gear driven",
+        "teeth": 18,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.005,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.00728111029199262,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 3.1749858595424247e-07,
+        "source": "gear_cad_5mm/result.json sha256 fe91900754620b55ba368dd6a41ea49d6e670d7548665c74dd2017fc2a8862e2 gear driver",
+        "teeth": 36,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.005,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.0013324861964255016,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 1.8127100052260305e-08,
+        "source": "gear_cad_5mm/result.json sha256 fe91900754620b55ba368dd6a41ea49d6e670d7548665c74dd2017fc2a8862e2 gear driven",
+        "teeth": 18,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.0055,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.0071516374047565535,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 3.1660441382676867e-07,
+        "source": "gear_cad_5.5mm/result.json sha256 b74383a1ce27b7c1c3a5958fddf7f9501fffb4b2a2dc8bf9523fbfd1dfc19f49 gear driver",
+        "teeth": 36,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.0055,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.0012030133091894327,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 1.7232927924786194e-08,
+        "source": "gear_cad_5.5mm/result.json sha256 b74383a1ce27b7c1c3a5958fddf7f9501fffb4b2a2dc8bf9523fbfd1dfc19f49 gear driven",
+        "teeth": 18,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.006,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.007009833766355147,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 3.154301024462568e-07,
+        "source": "gear_cad_6mm/result.json sha256 f6866b066971f3b8a8a2ad0b186750b1ade3397576d26e9e6eb7db431b8a176e gear driver",
+        "teeth": 36,
+        "width_m": 0.004
+      },
+      {
+        "bore_m": 0.006,
+        "density_kg_m3": 7850.0,
+        "mass_kg": 0.0010612096707880226,
+        "module_m": 0.0005,
+        "polar_inertia_kg_m2": 1.6058616544274512e-08,
+        "source": "gear_cad_6mm/result.json sha256 f6866b066971f3b8a8a2ad0b186750b1ade3397576d26e9e6eb7db431b8a176e gear driven",
+        "teeth": 18,
+        "width_m": 0.004
+      }
+    ],
+    "geometry": {
+      "density_kg_m3": 7850.0,
+      "gear_width_m": 0.004,
+      "shaft_length_m": 0.03
+    },
+    "max_equilibrium_residual": 1e-09,
+    "motor": {
+      "brake_torque_nm": 1.0,
+      "continuous_torque_nm": 1.0,
+      "gain_nms": 0.3,
+      "id": "large",
+      "no_load_rpm": 300,
+      "rotor_inertia_kg_m2": 0.0002,
+      "stall_torque_nm": 2.0
+    },
+    "radius_m": 0.02,
+    "ratios": [
+      -2
+    ],
+    "rod_m": 0.06,
+    "schema_version": 1,
+    "shaft": {
+      "driven": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      },
+      "driver": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      }
+    },
+    "startup": {
+      "dt_s": 0.001,
+      "duration_s": 0.12,
+      "max_energy_error_j": 0.001,
+      "max_refinement_revolutions": 0.001,
+      "max_refinement_rpm": 0.1,
+      "min_revolutions": 0.1,
+      "speed_tolerance_fraction": 0.25
+    },
+    "startup_case": "loaded"
+  },
+  "task": "load_feedback"
+}

@@ -1,0 +1,633 @@
+{
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "candidates": [
+    {
+      "bore_m": 0.004,
+      "equilibrium": {
+        "max_relative_residual": 4.968366781424782e-16,
+        "startup_driver_torque_relative_error": 4.4264062657073834e-16
+      },
+      "failures": [
+        "driver:nominal_stress",
+        "driver:deflection",
+        "driven:nominal_stress",
+        "driven:deflection"
+      ],
+      "feedback_shafts": [
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.8422320125195923,
+            "peak_deflection_m": 2.5133510254261537e-05,
+            "peak_torsion_nm": 0.950041894038453,
+            "peak_von_mises_pa": 187390294.09614775,
+            "support_loads_n": [
+              56.148800834639495,
+              56.148800834639495
+            ]
+          },
+          "factored_peak_load_n": 112.29760166927899,
+          "factored_peak_torque_nm": 0.950041894038453,
+          "failures": [
+            "nominal_stress",
+            "deflection"
+          ],
+          "per_sample_max": {
+            "peak_deflection_m": 2.5133510254261533e-05,
+            "peak_von_mises_pa": 187298585.50241295,
+            "support_load_n": 56.148800834639495
+          },
+          "side": "driver",
+          "startup_only": 112.29553809243967,
+          "steady_only": 112.29760166927899
+        },
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.9643190053472234,
+            "peak_deflection_m": 2.8776775578463205e-05,
+            "peak_torsion_nm": 0.4750209470192265,
+            "peak_von_mises_pa": 166858213.81568304,
+            "support_loads_n": [
+              64.28793368981489,
+              64.28793368981489
+            ]
+          },
+          "factored_peak_load_n": 128.57586737962978,
+          "factored_peak_torque_nm": 0.4750209470192265,
+          "failures": [
+            "nominal_stress",
+            "deflection"
+          ],
+          "per_sample_max": {
+            "peak_deflection_m": 2.8776775578463205e-05,
+            "peak_von_mises_pa": 166858213.81568304,
+            "support_load_n": 64.28793368981489
+          },
+          "side": "driven",
+          "startup_only": 128.1845231384717,
+          "steady_only": 128.57586737962978
+        }
+      ],
+      "motor_steady": [
+        {
+          "available_motoring_nm": 1.6,
+          "braking_peak_nm": 0.4223846180825214,
+          "failures": [],
+          "id": "nominal",
+          "motoring_peak_nm": 0.4213589781103259,
+          "rms_nm": 0.28698534809859594
+        },
+        {
+          "available_motoring_nm": 1.4,
+          "braking_peak_nm": 0.633361262692302,
+          "failures": [],
+          "id": "loaded",
+          "motoring_peak_nm": 0.6323356227201065,
+          "rms_nm": 0.4304817580529512
+        }
+      ],
+      "properties": [
+        {
+          "body": "drive_0",
+          "combined_inertia_kg_m2": 3.245548583086085e-07,
+          "combined_mass_kg": 0.010462444092650331,
+          "gear_mass_kg": 0.007503063812968746,
+          "gear_source": "gear_cad_4mm/result.json sha256 e8b821c711a9a57bdc1cd4428e8eb2bfc7b3ca2d48751853d72a0a2fe31e9d6b gear driver",
+          "shaft_mass_kg": 0.0029593802796815854
+        },
+        {
+          "body": "crank",
+          "combined_inertia_kg_m2": 3.7697589547738943e-07,
+          "combined_mass_kg": 0.006915864205976598,
+          "gear_mass_kg": 0.00155443971740162,
+          "gear_source": "gear_cad_4mm/result.json sha256 e8b821c711a9a57bdc1cd4428e8eb2bfc7b3ca2d48751853d72a0a2fe31e9d6b gear driven",
+          "shaft_mass_kg": 0.0029593802796815854
+        }
+      ],
+      "screen": {
+        "factored_mesh_force_n": 112.33482961740415,
+        "failures": [
+          "driver:nominal_stress",
+          "driver:deflection",
+          "driven:nominal_stress",
+          "driven:deflection"
+        ],
+        "gear_failures": [],
+        "shafts": [
+          {
+            "failures": [
+              "nominal_stress",
+              "deflection"
+            ],
+            "peak_deflection_m": 2.5141842302337723e-05,
+            "peak_von_mises_pa": 187422084.08845267,
+            "side": "driver",
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ]
+          },
+          {
+            "failures": [
+              "nominal_stress",
+              "deflection"
+            ],
+            "peak_deflection_m": 2.5141842302337723e-05,
+            "peak_von_mises_pa": 149220710.3608654,
+            "side": "driven",
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bore_m": 0.005,
+      "equilibrium": {
+        "max_relative_residual": 4.967843951331223e-16,
+        "startup_driver_torque_relative_error": 4.31863337775788e-16
+      },
+      "failures": [],
+      "feedback_shafts": [
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.8423816574129668,
+            "peak_deflection_m": 1.0296514924586281e-05,
+            "peak_torsion_nm": 0.9500418940384532,
+            "peak_von_mises_pa": 95952553.77291071,
+            "support_loads_n": [
+              56.15877716086445,
+              56.15877716086445
+            ]
+          },
+          "factored_peak_load_n": 112.3175543217289,
+          "factored_peak_torque_nm": 0.9500418940384532,
+          "failures": [],
+          "per_sample_max": {
+            "peak_deflection_m": 1.0296514924586281e-05,
+            "peak_von_mises_pa": 95888160.59847283,
+            "support_load_n": 56.15877716086445
+          },
+          "side": "driver",
+          "startup_only": 112.31548688843277,
+          "steady_only": 112.3175543217289
+        },
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.9644592111131147,
+            "peak_deflection_m": 1.1788681025983646e-05,
+            "peak_torsion_nm": 0.4750209470192266,
+            "peak_von_mises_pa": 85441914.29705289,
+            "support_loads_n": [
+              64.29728074087431,
+              64.29728074087431
+            ]
+          },
+          "factored_peak_load_n": 128.59456148174863,
+          "factored_peak_torque_nm": 0.4750209470192266,
+          "failures": [],
+          "per_sample_max": {
+            "peak_deflection_m": 1.1788681025983646e-05,
+            "peak_von_mises_pa": 85441914.29705288,
+            "support_load_n": 64.29728074087431
+          },
+          "side": "driven",
+          "startup_only": 128.1658389751848,
+          "steady_only": 128.59456148174863
+        }
+      ],
+      "motor_steady": [
+        {
+          "available_motoring_nm": 1.6,
+          "braking_peak_nm": 0.4223846180825215,
+          "failures": [],
+          "id": "nominal",
+          "motoring_peak_nm": 0.42135897811032585,
+          "rms_nm": 0.28698534809859594
+        },
+        {
+          "available_motoring_nm": 1.4,
+          "braking_peak_nm": 0.6333612626923021,
+          "failures": [],
+          "id": "loaded",
+          "motoring_peak_nm": 0.6323356227201063,
+          "rms_nm": 0.4304817580529512
+        }
+      ],
+      "properties": [
+        {
+          "body": "drive_0",
+          "combined_inertia_kg_m2": 3.319486849761252e-07,
+          "combined_mass_kg": 0.011905141978995098,
+          "gear_mass_kg": 0.00728111029199262,
+          "gear_source": "gear_cad_5mm/result.json sha256 fe91900754620b55ba368dd6a41ea49d6e670d7548665c74dd2017fc2a8862e2 gear driver",
+          "shaft_mass_kg": 0.004624031687002477
+        },
+        {
+          "body": "crank",
+          "combined_inertia_kg_m2": 3.9876961821630353e-07,
+          "combined_mass_kg": 0.008358562092321371,
+          "gear_mass_kg": 0.0013324861964255016,
+          "gear_source": "gear_cad_5mm/result.json sha256 fe91900754620b55ba368dd6a41ea49d6e670d7548665c74dd2017fc2a8862e2 gear driven",
+          "shaft_mass_kg": 0.004624031687002477
+        }
+      ],
+      "screen": {
+        "factored_mesh_force_n": 112.33482961740415,
+        "failures": [],
+        "gear_failures": [],
+        "shafts": [
+          {
+            "failures": [],
+            "peak_deflection_m": 1.0298098607037534e-05,
+            "peak_von_mises_pa": 95960107.05328774,
+            "side": "driver",
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ]
+          },
+          {
+            "failures": [],
+            "peak_deflection_m": 1.0298098607037534e-05,
+            "peak_von_mises_pa": 76401003.70476307,
+            "side": "driven",
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bore_m": 0.0055,
+      "equilibrium": {
+        "max_relative_residual": 5.002829160493407e-16,
+        "startup_driver_torque_relative_error": 4.440892098500626e-16
+      },
+      "failures": [],
+      "feedback_shafts": [
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.8424689518885192,
+            "peak_deflection_m": 7.033387018412721e-06,
+            "peak_torsion_nm": 0.950041894038453,
+            "peak_von_mises_pa": 72094397.25593036,
+            "support_loads_n": [
+              56.16459679256795,
+              56.16459679256795
+            ]
+          },
+          "factored_peak_load_n": 112.3291935851359,
+          "factored_peak_torque_nm": 0.950041894038453,
+          "failures": [],
+          "per_sample_max": {
+            "peak_deflection_m": 7.03338701841272e-06,
+            "peak_von_mises_pa": 72038375.04818232,
+            "support_load_n": 56.16459679256795
+          },
+          "side": "driver",
+          "startup_only": 112.32712311914857,
+          "steady_only": 112.3291935851359
+        },
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.964541000535724,
+            "peak_deflection_m": 8.052510584143733e-06,
+            "peak_torsion_nm": 0.4750209470192265,
+            "peak_von_mises_pa": 64198380.73401096,
+            "support_loads_n": [
+              64.30273336904827,
+              64.30273336904827
+            ]
+          },
+          "factored_peak_load_n": 128.60546673809654,
+          "factored_peak_torque_nm": 0.4750209470192265,
+          "failures": [],
+          "per_sample_max": {
+            "peak_deflection_m": 8.052510584143733e-06,
+            "peak_von_mises_pa": 64198380.73401096,
+            "support_load_n": 64.30273336904827
+          },
+          "side": "driven",
+          "startup_only": 128.1549400859793,
+          "steady_only": 128.60546673809654
+        }
+      ],
+      "motor_steady": [
+        {
+          "available_motoring_nm": 1.6,
+          "braking_peak_nm": 0.42238461808252137,
+          "failures": [],
+          "id": "nominal",
+          "motoring_peak_nm": 0.4213589781103258,
+          "rms_nm": 0.2869853480985959
+        },
+        {
+          "available_motoring_nm": 1.4,
+          "braking_peak_nm": 0.633361262692302,
+          "failures": [],
+          "id": "loaded",
+          "motoring_peak_nm": 0.6323356227201063,
+          "rms_nm": 0.43048175805295114
+        }
+      ],
+      "properties": [
+        {
+          "body": "drive_0",
+          "combined_inertia_kg_m2": 3.3776080380470716e-07,
+          "combined_mass_kg": 0.01274671574602955,
+          "gear_mass_kg": 0.0071516374047565535,
+          "gear_source": "gear_cad_5.5mm/result.json sha256 b74383a1ce27b7c1c3a5958fddf7f9501fffb4b2a2dc8bf9523fbfd1dfc19f49 gear driver",
+          "shaft_mass_kg": 0.005595078341272996
+        },
+        {
+          "body": "crank",
+          "combined_inertia_kg_m2": 4.108960829354118e-07,
+          "combined_mass_kg": 0.00920013585935582,
+          "gear_mass_kg": 0.0012030133091894327,
+          "gear_source": "gear_cad_5.5mm/result.json sha256 b74383a1ce27b7c1c3a5958fddf7f9501fffb4b2a2dc8bf9523fbfd1dfc19f49 gear driven",
+          "shaft_mass_kg": 0.005595078341272996
+        }
+      ],
+      "screen": {
+        "factored_mesh_force_n": 112.33482961740415,
+        "failures": [],
+        "gear_failures": [],
+        "shafts": [
+          {
+            "failures": [],
+            "peak_deflection_m": 7.033739913282929e-06,
+            "peak_von_mises_pa": 72096248.725235,
+            "side": "driver",
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ]
+          },
+          {
+            "failures": [],
+            "peak_deflection_m": 7.033739913282929e-06,
+            "peak_von_mises_pa": 57401204.88712481,
+            "side": "driven",
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "bore_m": 0.006,
+      "equilibrium": {
+        "max_relative_residual": 5.004762368911454e-16,
+        "startup_driver_torque_relative_error": 3.9948571148663667e-16
+      },
+      "failures": [
+        "gear:rim"
+      ],
+      "feedback_shafts": [
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.842564561493648,
+            "peak_deflection_m": 4.966604253176641e-06,
+            "peak_torsion_nm": 0.9500418940384532,
+            "peak_von_mises_pa": 55534268.9594149,
+            "support_loads_n": [
+              56.1709707662432,
+              56.1709707662432
+            ]
+          },
+          "factored_peak_load_n": 112.3419415324864,
+          "factored_peak_torque_nm": 0.9500418940384532,
+          "failures": [],
+          "per_sample_max": {
+            "peak_deflection_m": 4.966604253176641e-06,
+            "peak_von_mises_pa": 55490391.47844798,
+            "support_load_n": 56.1709707662432
+          },
+          "side": "driver",
+          "startup_only": 112.33986708206008,
+          "steady_only": 112.3419415324864
+        },
+        {
+          "envelope": {
+            "deflection_refinement_m": 0.0,
+            "peak_bending_nm": 0.9646305817309618,
+            "peak_deflection_m": 5.686137975559006e-06,
+            "peak_torsion_nm": 0.4750209470192266,
+            "peak_von_mises_pa": 49452985.72609579,
+            "support_loads_n": [
+              64.30870544873079,
+              64.30870544873079
+            ]
+          },
+          "factored_peak_load_n": 128.61741089746158,
+          "factored_peak_torque_nm": 0.4750209470192266,
+          "failures": [],
+          "per_sample_max": {
+            "peak_deflection_m": 5.686137975559006e-06,
+            "peak_von_mises_pa": 49452985.72609579,
+            "support_load_n": 64.30870544873079
+          },
+          "side": "driven",
+          "startup_only": 128.14300338082046,
+          "steady_only": 128.61741089746158
+        }
+      ],
+      "motor_steady": [
+        {
+          "available_motoring_nm": 1.6,
+          "braking_peak_nm": 0.4223846180825214,
+          "failures": [],
+          "id": "nominal",
+          "motoring_peak_nm": 0.4213589781103259,
+          "rms_nm": 0.28698534809859594
+        },
+        {
+          "available_motoring_nm": 1.4,
+          "braking_peak_nm": 0.6333612626923021,
+          "failures": [],
+          "id": "loaded",
+          "motoring_peak_nm": 0.6323356227201065,
+          "rms_nm": 0.43048175805295125
+        }
+      ],
+      "properties": [
+        {
+          "body": "drive_0",
+          "combined_inertia_kg_m2": 3.4539382777803286e-07,
+          "combined_mass_kg": 0.013668439395638714,
+          "gear_mass_kg": 0.007009833766355147,
+          "gear_source": "gear_cad_6mm/result.json sha256 f6866b066971f3b8a8a2ad0b186750b1ade3397576d26e9e6eb7db431b8a176e gear driver",
+          "shaft_mass_kg": 0.006658605629283567
+        },
+        {
+          "body": "crank",
+          "combined_inertia_kg_m2": 4.242400545364326e-07,
+          "combined_mass_kg": 0.010121859508964982,
+          "gear_mass_kg": 0.0010612096707880226,
+          "gear_source": "gear_cad_6mm/result.json sha256 f6866b066971f3b8a8a2ad0b186750b1ade3397576d26e9e6eb7db431b8a176e gear driven",
+          "shaft_mass_kg": 0.006658605629283567
+        }
+      ],
+      "screen": {
+        "factored_mesh_force_n": 112.33482961740415,
+        "failures": [
+          "rim"
+        ],
+        "gear_failures": [
+          "rim"
+        ],
+        "shafts": []
+      }
+    }
+  ],
+  "limitations": [
+    "Mesh force rebuilt at the pitch point from the ideal ratio multiplier, ideal involute line of action, no friction, tooth compliance or contact-ratio load sharing.",
+    "Shaft load = everything on the gear body except its ground pivot, applied as one coplanar load at mid-span; the axial layout (gear and crank positions along the shaft, bearing spacing) is not defined, and an overhung crank would load the shaft more.",
+    "Same service factor, limits and nominal static stress as the stage screen; no fatigue, stress concentration, keys or bearing catalog ratings. Gear masses from CAD; shafts are uniform cylinders."
+  ],
+  "schema_version": 1,
+  "summary": {
+    "screen_pass_bores_m": [
+      0.005,
+      0.0055
+    ],
+    "status": "candidate_found",
+    "winner_bore_m": 0.005
+  },
+  "winner": {
+    "bore_m": 0.005,
+    "equilibrium": {
+      "max_relative_residual": 4.967843951331223e-16,
+      "startup_driver_torque_relative_error": 4.31863337775788e-16
+    },
+    "failures": [],
+    "feedback_shafts": [
+      {
+        "envelope": {
+          "deflection_refinement_m": 0.0,
+          "peak_bending_nm": 0.8423816574129668,
+          "peak_deflection_m": 1.0296514924586281e-05,
+          "peak_torsion_nm": 0.9500418940384532,
+          "peak_von_mises_pa": 95952553.77291071,
+          "support_loads_n": [
+            56.15877716086445,
+            56.15877716086445
+          ]
+        },
+        "factored_peak_load_n": 112.3175543217289,
+        "factored_peak_torque_nm": 0.9500418940384532,
+        "failures": [],
+        "per_sample_max": {
+          "peak_deflection_m": 1.0296514924586281e-05,
+          "peak_von_mises_pa": 95888160.59847283,
+          "support_load_n": 56.15877716086445
+        },
+        "side": "driver",
+        "startup_only": 112.31548688843277,
+        "steady_only": 112.3175543217289
+      },
+      {
+        "envelope": {
+          "deflection_refinement_m": 0.0,
+          "peak_bending_nm": 0.9644592111131147,
+          "peak_deflection_m": 1.1788681025983646e-05,
+          "peak_torsion_nm": 0.4750209470192266,
+          "peak_von_mises_pa": 85441914.29705289,
+          "support_loads_n": [
+            64.29728074087431,
+            64.29728074087431
+          ]
+        },
+        "factored_peak_load_n": 128.59456148174863,
+        "factored_peak_torque_nm": 0.4750209470192266,
+        "failures": [],
+        "per_sample_max": {
+          "peak_deflection_m": 1.1788681025983646e-05,
+          "peak_von_mises_pa": 85441914.29705288,
+          "support_load_n": 64.29728074087431
+        },
+        "side": "driven",
+        "startup_only": 128.1658389751848,
+        "steady_only": 128.59456148174863
+      }
+    ],
+    "motor_steady": [
+      {
+        "available_motoring_nm": 1.6,
+        "braking_peak_nm": 0.4223846180825215,
+        "failures": [],
+        "id": "nominal",
+        "motoring_peak_nm": 0.42135897811032585,
+        "rms_nm": 0.28698534809859594
+      },
+      {
+        "available_motoring_nm": 1.4,
+        "braking_peak_nm": 0.6333612626923021,
+        "failures": [],
+        "id": "loaded",
+        "motoring_peak_nm": 0.6323356227201063,
+        "rms_nm": 0.4304817580529512
+      }
+    ],
+    "properties": [
+      {
+        "body": "drive_0",
+        "combined_inertia_kg_m2": 3.319486849761252e-07,
+        "combined_mass_kg": 0.011905141978995098,
+        "gear_mass_kg": 0.00728111029199262,
+        "gear_source": "gear_cad_5mm/result.json sha256 fe91900754620b55ba368dd6a41ea49d6e670d7548665c74dd2017fc2a8862e2 gear driver",
+        "shaft_mass_kg": 0.004624031687002477
+      },
+      {
+        "body": "crank",
+        "combined_inertia_kg_m2": 3.9876961821630353e-07,
+        "combined_mass_kg": 0.008358562092321371,
+        "gear_mass_kg": 0.0013324861964255016,
+        "gear_source": "gear_cad_5mm/result.json sha256 fe91900754620b55ba368dd6a41ea49d6e670d7548665c74dd2017fc2a8862e2 gear driven",
+        "shaft_mass_kg": 0.004624031687002477
+      }
+    ],
+    "screen": {
+      "factored_mesh_force_n": 112.33482961740415,
+      "failures": [],
+      "gear_failures": [],
+      "shafts": [
+        {
+          "failures": [],
+          "peak_deflection_m": 1.0298098607037534e-05,
+          "peak_von_mises_pa": 95960107.05328774,
+          "side": "driver",
+          "support_loads_n": [
+            56.16741480870208,
+            56.16741480870208
+          ]
+        },
+        {
+          "failures": [],
+          "peak_deflection_m": 1.0298098607037534e-05,
+          "peak_von_mises_pa": 76401003.70476307,
+          "side": "driven",
+          "support_loads_n": [
+            56.16741480870208,
+            56.16741480870208
+          ]
+        }
+      ]
+    }
+  }
+}

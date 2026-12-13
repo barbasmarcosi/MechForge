@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "bore_m": 0.004,
+    "center_delta_m": 2e-05,
+    "cq_gears_backlash": 0.1099,
+    "density_kg_m3": 7850.0,
+    "geometry_tolerance_m": 5e-06,
+    "mesh_samples": 12,
+    "module_m": 0.0005,
+    "pressure_angle_deg": 20.0,
+    "teeth": [
+      36,
+      18
+    ],
+    "timeout_s": 1800,
+    "width_m": 0.004
+  },
+  "task": "gear_cad"
+}

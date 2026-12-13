@@ -1,0 +1,32 @@
+{
+  "artifacts_sha256": {
+    "request.json": "a2208c5db61d61bae54c9589212b97db93024e28285350089e463e3fa1fe8feb",
+    "result.json": "95ec80e435809e6270a4db66d77ab6442ee36df5ec77fdd7a276dd09086339c2"
+  },
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Mesh force rebuilt at the pitch point from the ideal ratio multiplier, ideal involute line of action, no friction, tooth compliance or contact-ratio load sharing.",
+    "Shaft load = everything on the gear body except its ground pivot, applied as one coplanar load at mid-span; the axial layout (gear and crank positions along the shaft, bearing spacing) is not defined, and an overhung crank would load the shaft more.",
+    "Same service factor, limits and nominal static stress as the stage screen; no fatigue, stress concentration, keys or bearing catalog ratings. Gear masses from CAD; shafts are uniform cylinders."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "actuation.py": "2a4bd9994418f7ab00ba7a3137f3ff61e2b48f46776e81f66900e3c76f7e4458",
+    "assembly.py": "7b44daa8ce9edcc4bb45172993f493fc59216850c20f73a4e18b9b980fe881cb",
+    "compiler.py": "3ac4dceab28e1bad6c142ecb47506d12024490ec180568b38ea3edf91b63f1a5",
+    "drivetrain.py": "75c2e7b202d173e75c9327d9a9b952067ff756e7482d6be62b32ae3a85cc1d1a",
+    "forward.py": "66518c970f9eabdc237c1964a7c5d3bea1e134260c01dc804e981a46a0a9b52b",
+    "graph_search.py": "f449178a67a536bdc4e1b0f39a747c56798d575e4e94ff53889214a4ff396528",
+    "load_feedback.py": "f0b6a9514678d99a2693a54bdc3c58a805ad288adeceee129afdf39a64f341a9",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "dd32bb631b70bbf3071052eba2f828149cb8723ec03a7f4feee6d152bcfe95f0",
+    "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338",
+    "stage.py": "d4800b8c35c8717d6668fa5aa9a6b86e7fb85c1e4c3544b103d5f9f61e489341"
+  },
+  "status": "candidate_found",
+  "task": "load_feedback"
+}

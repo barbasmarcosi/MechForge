@@ -1,0 +1,254 @@
+{
+ "gear_cad": {
+  "0.004": {
+   "status": "checks_passed",
+   "masses_kg": [
+    0.007503063812968746,
+    0.00155443971740162
+   ],
+   "valid": [
+    true,
+    true
+   ]
+  },
+  "0.005": {
+   "status": "checks_passed",
+   "masses_kg": [
+    0.00728111029199262,
+    0.0013324861964255016
+   ],
+   "valid": [
+    true,
+    true
+   ]
+  },
+  "0.0055": {
+   "status": "checks_passed",
+   "masses_kg": [
+    0.0071516374047565535,
+    0.0012030133091894327
+   ],
+   "valid": [
+    true,
+    true
+   ]
+  },
+  "0.006": {
+   "status": "checks_passed",
+   "masses_kg": [
+    0.007009833766355147,
+    0.0010612096707880226
+   ],
+   "valid": [
+    true,
+    true
+   ]
+  }
+ },
+ "feedback_status": "candidate_found",
+ "summary": {
+  "screen_pass_bores_m": [
+   0.005,
+   0.0055
+  ],
+  "status": "candidate_found",
+  "winner_bore_m": 0.005
+ },
+ "candidates": [
+  {
+   "bore_m": 0.004,
+   "failures": [
+    "driver:nominal_stress",
+    "driver:deflection",
+    "driven:nominal_stress",
+    "driven:deflection"
+   ],
+   "screen": {
+    "failures": [
+     "driver:nominal_stress",
+     "driver:deflection",
+     "driven:nominal_stress",
+     "driven:deflection"
+    ],
+    "factored_mesh_force_n": 112.33482961740415,
+    "shafts": {
+     "driver": {
+      "von_mises_mpa": 187.42208408845266,
+      "deflection_um": 25.14184230233772
+     },
+     "driven": {
+      "von_mises_mpa": 149.2207103608654,
+      "deflection_um": 25.14184230233772
+     }
+    }
+   },
+   "equilibrium": {
+    "max_relative_residual": 4.968366781424782e-16,
+    "startup_driver_torque_relative_error": 4.4264062657073834e-16
+   },
+   "feedback": {
+    "driver": {
+     "factored_peak_load_n": 112.29760166927899,
+     "steady_only_n": 112.29760166927899,
+     "startup_only_n": 112.29553809243967,
+     "factored_peak_torque_nm": 0.950041894038453,
+     "envelope_von_mises_mpa": 187.39029409614776,
+     "envelope_deflection_um": 25.133510254261537,
+     "per_sample_von_mises_mpa": 187.29858550241295,
+     "per_sample_deflection_um": 25.133510254261534,
+     "failures": [
+      "nominal_stress",
+      "deflection"
+     ]
+    },
+    "driven": {
+     "factored_peak_load_n": 128.57586737962978,
+     "steady_only_n": 128.57586737962978,
+     "startup_only_n": 128.1845231384717,
+     "factored_peak_torque_nm": 0.4750209470192265,
+     "envelope_von_mises_mpa": 166.85821381568303,
+     "envelope_deflection_um": 28.776775578463205,
+     "per_sample_von_mises_mpa": 166.85821381568303,
+     "per_sample_deflection_um": 28.776775578463205,
+     "failures": [
+      "nominal_stress",
+      "deflection"
+     ]
+    }
+   }
+  },
+  {
+   "bore_m": 0.005,
+   "failures": [],
+   "screen": {
+    "failures": [],
+    "factored_mesh_force_n": 112.33482961740415,
+    "shafts": {
+     "driver": {
+      "von_mises_mpa": 95.96010705328774,
+      "deflection_um": 10.298098607037534
+     },
+     "driven": {
+      "von_mises_mpa": 76.40100370476307,
+      "deflection_um": 10.298098607037534
+     }
+    }
+   },
+   "equilibrium": {
+    "max_relative_residual": 4.967843951331223e-16,
+    "startup_driver_torque_relative_error": 4.31863337775788e-16
+   },
+   "feedback": {
+    "driver": {
+     "factored_peak_load_n": 112.3175543217289,
+     "steady_only_n": 112.3175543217289,
+     "startup_only_n": 112.31548688843277,
+     "factored_peak_torque_nm": 0.9500418940384532,
+     "envelope_von_mises_mpa": 95.95255377291072,
+     "envelope_deflection_um": 10.296514924586281,
+     "per_sample_von_mises_mpa": 95.88816059847284,
+     "per_sample_deflection_um": 10.296514924586281,
+     "failures": []
+    },
+    "driven": {
+     "factored_peak_load_n": 128.59456148174863,
+     "steady_only_n": 128.59456148174863,
+     "startup_only_n": 128.1658389751848,
+     "factored_peak_torque_nm": 0.4750209470192266,
+     "envelope_von_mises_mpa": 85.44191429705289,
+     "envelope_deflection_um": 11.788681025983646,
+     "per_sample_von_mises_mpa": 85.44191429705288,
+     "per_sample_deflection_um": 11.788681025983646,
+     "failures": []
+    }
+   }
+  },
+  {
+   "bore_m": 0.0055,
+   "failures": [],
+   "screen": {
+    "failures": [],
+    "factored_mesh_force_n": 112.33482961740415,
+    "shafts": {
+     "driver": {
+      "von_mises_mpa": 72.096248725235,
+      "deflection_um": 7.033739913282929
+     },
+     "driven": {
+      "von_mises_mpa": 57.401204887124806,
+      "deflection_um": 7.033739913282929
+     }
+    }
+   },
+   "equilibrium": {
+    "max_relative_residual": 5.002829160493407e-16,
+    "startup_driver_torque_relative_error": 4.440892098500626e-16
+   },
+   "feedback": {
+    "driver": {
+     "factored_peak_load_n": 112.3291935851359,
+     "steady_only_n": 112.3291935851359,
+     "startup_only_n": 112.32712311914857,
+     "factored_peak_torque_nm": 0.950041894038453,
+     "envelope_von_mises_mpa": 72.09439725593036,
+     "envelope_deflection_um": 7.0333870184127205,
+     "per_sample_von_mises_mpa": 72.03837504818232,
+     "per_sample_deflection_um": 7.03338701841272,
+     "failures": []
+    },
+    "driven": {
+     "factored_peak_load_n": 128.60546673809654,
+     "steady_only_n": 128.60546673809654,
+     "startup_only_n": 128.1549400859793,
+     "factored_peak_torque_nm": 0.4750209470192265,
+     "envelope_von_mises_mpa": 64.19838073401095,
+     "envelope_deflection_um": 8.052510584143732,
+     "per_sample_von_mises_mpa": 64.19838073401095,
+     "per_sample_deflection_um": 8.052510584143732,
+     "failures": []
+    }
+   }
+  },
+  {
+   "bore_m": 0.006,
+   "failures": [
+    "gear:rim"
+   ],
+   "screen": {
+    "failures": [
+     "rim"
+    ],
+    "factored_mesh_force_n": 112.33482961740415,
+    "shafts": {}
+   },
+   "equilibrium": {
+    "max_relative_residual": 5.004762368911454e-16,
+    "startup_driver_torque_relative_error": 3.9948571148663667e-16
+   },
+   "feedback": {
+    "driver": {
+     "factored_peak_load_n": 112.3419415324864,
+     "steady_only_n": 112.3419415324864,
+     "startup_only_n": 112.33986708206008,
+     "factored_peak_torque_nm": 0.9500418940384532,
+     "envelope_von_mises_mpa": 55.5342689594149,
+     "envelope_deflection_um": 4.966604253176641,
+     "per_sample_von_mises_mpa": 55.49039147844798,
+     "per_sample_deflection_um": 4.966604253176641,
+     "failures": []
+    },
+    "driven": {
+     "factored_peak_load_n": 128.61741089746158,
+     "steady_only_n": 128.61741089746158,
+     "startup_only_n": 128.14300338082046,
+     "factored_peak_torque_nm": 0.4750209470192266,
+     "envelope_von_mises_mpa": 49.45298572609579,
+     "envelope_deflection_um": 5.6861379755590065,
+     "per_sample_von_mises_mpa": 49.45298572609579,
+     "per_sample_deflection_um": 5.6861379755590065,
+     "failures": []
+    }
+   }
+  }
+ ]
+}
