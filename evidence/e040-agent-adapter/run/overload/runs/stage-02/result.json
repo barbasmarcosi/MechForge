@@ -1,0 +1,717 @@
+{
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "candidates": [
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "undercut_screen",
+        "rim",
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.009000000000000001,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 576.3116178931372,
+        "factored_tangential_force_n": 1583.403156730755,
+        "failures": [
+          "undercut_screen",
+          "rim",
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.006,
+          0.003
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.0053750000000000004,
+          0.002375
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.006500000000000001,
+          0.0035
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.013500000000000002,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 384.20774526209146,
+        "factored_tangential_force_n": 1055.60210448717,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.009000000000000001,
+          0.0045000000000000005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.008375,
+          0.0038750000000000004
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.009500000000000001,
+          0.005000000000000001
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.015,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 345.78697073588233,
+        "factored_tangential_force_n": 950.041894038453,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.01,
+          0.005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.009375,
+          0.004375
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0105,
+          0.0055
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "undercut_screen",
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.018000000000000002,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 288.1558089465686,
+        "factored_tangential_force_n": 791.7015783653775,
+        "failures": [
+          "undercut_screen",
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.012,
+          0.006
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.010750000000000001,
+          0.00475
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 192.10387263104573,
+        "factored_tangential_force_n": 527.801052243585,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01675,
+          0.007750000000000001
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.019000000000000003,
+          0.010000000000000002
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.03,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 172.89348536794117,
+        "factored_tangential_force_n": 475.0209470192265,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.02,
+          0.01
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01875,
+          0.00875
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.021,
+          0.011
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "undercut_screen",
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.511122230542502,
+        "factored_radial_force_n": 192.10387263104573,
+        "factored_tangential_force_n": 527.801052243585,
+        "failures": [
+          "undercut_screen",
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.016125,
+          0.007125000000000001
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.019500000000000003,
+          0.0105
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.0405,
+        "contact_ratio": 1.6111060667858843,
+        "factored_radial_force_n": 128.06924842069716,
+        "factored_tangential_force_n": 351.86736816239005,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.027,
+          0.0135
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.025125,
+          0.011625
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.0285,
+          0.015
+        ]
+      }
+    },
+    {
+      "bore_m": 0.003,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.045,
+        "contact_ratio": 1.6351859635714616,
+        "factored_radial_force_n": 115.26232357862744,
+        "factored_tangential_force_n": 316.680631346151,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.03,
+          0.015
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.028124999999999997,
+          0.013125
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0315,
+          0.0165
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "undercut_screen",
+        "rim",
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.009000000000000001,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 576.3116178931372,
+        "factored_tangential_force_n": 1583.403156730755,
+        "failures": [
+          "undercut_screen",
+          "rim",
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.006,
+          0.003
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.0053750000000000004,
+          0.002375
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.006500000000000001,
+          0.0035
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.013500000000000002,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 384.20774526209146,
+        "factored_tangential_force_n": 1055.60210448717,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.009000000000000001,
+          0.0045000000000000005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.008375,
+          0.0038750000000000004
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.009500000000000001,
+          0.005000000000000001
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.015,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 345.78697073588233,
+        "factored_tangential_force_n": 950.041894038453,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0005,
+        "pitch_radius_m": [
+          0.01,
+          0.005
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000125,
+        "root_radius_m": [
+          0.009375,
+          0.004375
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0105,
+          0.0055
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "undercut_screen",
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.018000000000000002,
+        "contact_ratio": 1.5111222305425025,
+        "factored_radial_force_n": 288.1558089465686,
+        "factored_tangential_force_n": 791.7015783653775,
+        "failures": [
+          "undercut_screen",
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.012,
+          0.006
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.010750000000000001,
+          0.00475
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.013000000000000001,
+          0.007
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.6111060667858883,
+        "factored_radial_force_n": 192.10387263104573,
+        "factored_tangential_force_n": 527.801052243585,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01675,
+          0.007750000000000001
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.019000000000000003,
+          0.010000000000000002
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.03,
+        "contact_ratio": 1.635185963571461,
+        "factored_radial_force_n": 172.89348536794117,
+        "factored_tangential_force_n": 475.0209470192265,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.001,
+        "pitch_radius_m": [
+          0.02,
+          0.01
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.00025,
+        "root_radius_m": [
+          0.01875,
+          0.00875
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.021,
+          0.011
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "undercut_screen",
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.027000000000000003,
+        "contact_ratio": 1.511122230542502,
+        "factored_radial_force_n": 192.10387263104573,
+        "factored_tangential_force_n": 527.801052243585,
+        "failures": [
+          "undercut_screen",
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.018000000000000002,
+          0.009000000000000001
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.016125,
+          0.007125000000000001
+        ],
+        "teeth": [
+          24,
+          12
+        ],
+        "tip_radius_m": [
+          0.019500000000000003,
+          0.0105
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.0405,
+        "contact_ratio": 1.6111060667858843,
+        "factored_radial_force_n": 128.06924842069716,
+        "factored_tangential_force_n": 351.86736816239005,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.027,
+          0.0135
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.025125,
+          0.011625
+        ],
+        "teeth": [
+          36,
+          18
+        ],
+        "tip_radius_m": [
+          0.0285,
+          0.015
+        ]
+      }
+    },
+    {
+      "bore_m": 0.004,
+      "failures": [
+        "mesh_force"
+      ],
+      "gear": {
+        "center_distance_m": 0.045,
+        "contact_ratio": 1.6351859635714616,
+        "factored_radial_force_n": 115.26232357862744,
+        "factored_tangential_force_n": 316.680631346151,
+        "failures": [
+          "mesh_force"
+        ],
+        "minimum_teeth": 18,
+        "module_m": 0.0015,
+        "pitch_radius_m": [
+          0.03,
+          0.015
+        ],
+        "pressure_angle_deg": 20.0,
+        "root_clearance_m": 0.000375,
+        "root_radius_m": [
+          0.028124999999999997,
+          0.013125
+        ],
+        "teeth": [
+          40,
+          20
+        ],
+        "tip_radius_m": [
+          0.0315,
+          0.0165
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "One external spur pair, common nominal bore/shaft diameter, separate uniform centered-load simply supported shafts, factored mesh force and torque only. No fit/tolerances, actual teeth, hub/key, actual bearing selection, additional mechanism loads, fatigue, critical speed or coupled inertia/layout feedback.",
+    "Finite geometry grid and ideal sampled load envelope. This is a local component compatibility screen, not validation of the full drivetrain or certification."
+  ],
+  "schema_version": 1,
+  "spec": {
+    "diameters_m": [
+      0.003,
+      0.004
+    ],
+    "gear": {
+      "allowable_mesh_force_n": 200.0,
+      "bore_m": 0.004,
+      "driven_teeth": [
+        12,
+        18,
+        20
+      ],
+      "max_center_distance_m": 0.05,
+      "min_contact_ratio": 1.3,
+      "min_rim_m": 0.001,
+      "modules_m": [
+        0.0005,
+        0.001,
+        0.0015
+      ],
+      "service_factor": 1.5
+    },
+    "schema_version": 1,
+    "shaft": {
+      "driven": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      },
+      "driver": {
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "samples": 100,
+        "span_m": 0.03,
+        "young_pa": 200000000000.0
+      }
+    },
+    "stage": {
+      "cases": [
+        {
+          "peak_driven_rpm": 180.0,
+          "peak_driven_torque_nm": 3.1668063134615103
+        }
+      ],
+      "ratio": -2
+    }
+  },
+  "winner": null
+}

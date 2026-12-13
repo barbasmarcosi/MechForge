@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "elements": 20,
+    "length_m": 0.03,
+    "point_loads": [
+      {
+        "force_n": -112.33482961740415,
+        "x_m": 0.015
+      }
+    ],
+    "second_moment_m4": 3.067961575771282e-11,
+    "support": "simple",
+    "young_pa": 200000000000.0
+  },
+  "task": "beam_fem"
+}

@@ -1,6 +1,6 @@
 # E040: agent adapter with budget and stop (roadmap E024)
 
-Status: declared, not yet run.
+Status: run once; all four declared criteria pass. Results in `summary.json`, raw sessions in `run/`.
 
 ## What is tested
 
@@ -42,6 +42,25 @@ Policy of the client:
 
 A smoke run of both cases was made in a temporary folder while writing the client. It is not this
 evidence.
+
+## Results
+
+**Nominal (budget 6, 4 used):**
+- 3 mm and 3+4 mm gave no candidate. The failures were undercut, rim, and shaft stress and deflection.
+- 3+4+5 mm gave a candidate: bore 5 mm, 36/18 teeth, module 0.5 mm.
+- `beam_fem` deflection 10.2981 µm against 10.2981 µm from the screen; relative difference 8.1e-12.
+- Both run folders verify.
+- The `gear_cad` probe was refused as not allowlisted and did not use budget.
+
+**Overload (budget 3):**
+- All three runs (3, 4 and 5 mm) gave no candidate. The fourth call was refused with `budget_exhausted` and the session stopped.
+- Every candidate failed on `mesh_force`, `rim` or `undercut_screen`, which a larger bore cannot fix.
+- The scripted policy still spent its budget on bores. A better agent would read the failures and
+  stop sooner, or ask for a change of module or material. That limit belongs to the client, not to
+  the server.
+
+Each folder `run/<case>/` keeps `mcp-log.jsonl` (every protocol line), `agent-decisions.jsonl`
+and `runs/<id>/` with request, result and manifest.
 
 ## Not covered
 

@@ -1,0 +1,21 @@
+{
+  "artifacts_sha256": {
+    "request.json": "8b6311d9e6ebda00519da0be0291bd681a0b8d880d3bea4bc59e5951ddcc9cde",
+    "result.json": "943952ab72d4a4e99fcd52b4ca261b323beea146d302075efdc04c86a9966e2b"
+  },
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Linear Euler-Bernoulli beam elements, prismatic section, small displacement, nodal deflection peaks only. No 3D stress, shear deformation, contact or fatigue. Independent implementation but same beam assumptions as closed form."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "beam_fem.py": "834494dac3a30eed5b933fb9e396316d3100b13854b7df1af7fa8126fc0628b3",
+    "run.py": "2214754b11dd689af7f85c04c7435d0cb591854ddda945f25f83c28b3fb8f6a4"
+  },
+  "status": "beam_solved",
+  "task": "beam_fem"
+}

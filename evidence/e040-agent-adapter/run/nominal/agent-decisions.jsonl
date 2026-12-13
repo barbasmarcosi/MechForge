@@ -1,0 +1,11 @@
+{"step": "tools", "tools": ["list_tasks", "execute", "verify", "read_result"]}
+{"step": "allowlist_probe", "is_error": true, "response": {"error": "ValueError: task not allowlisted: 'gear_cad'"}}
+{"step": "execute", "run_id": "stage-01", "bores_m": [0.003], "is_error": false, "response": {"run_id": "stage-01", "status": "no_candidate", "runs_left": 5}}
+{"step": "read_result", "run_id": "stage-01", "status": "no_candidate", "distinct_failures": ["driven:deflection", "driven:nominal_stress", "driver:deflection", "driver:nominal_stress", "rim", "undercut_screen"]}
+{"step": "execute", "run_id": "stage-02", "bores_m": [0.003, 0.004], "is_error": false, "response": {"run_id": "stage-02", "status": "no_candidate", "runs_left": 4}}
+{"step": "read_result", "run_id": "stage-02", "status": "no_candidate", "distinct_failures": ["driven:deflection", "driven:nominal_stress", "driver:deflection", "driver:nominal_stress", "rim", "undercut_screen"]}
+{"step": "execute", "run_id": "stage-03", "bores_m": [0.003, 0.004, 0.005], "is_error": false, "response": {"run_id": "stage-03", "status": "candidate_found", "runs_left": 3}}
+{"step": "read_result", "run_id": "stage-03", "status": "candidate_found", "distinct_failures": ["driven:deflection", "driven:nominal_stress", "driver:deflection", "driver:nominal_stress", "rim", "undercut_screen"]}
+{"step": "execute", "run_id": "check-beam", "is_error": false, "response": {"run_id": "check-beam", "status": "beam_solved", "runs_left": 2}}
+{"step": "read_result", "run_id": "check-beam", "status": "beam_solved"}
+{"step": "stop", "stop": "candidate_found", "run_id": "stage-03", "bore_m": 0.005, "teeth": [36, 18], "module_m": 0.0005, "screen_driven_deflection_m": 1.0298098607037534e-05, "beam_fem_deflection_m": 1.0298098606954269e-05, "independent_check_rel": 8.085476354255378e-12, "independent_check_passed": true, "runs_verified": true}

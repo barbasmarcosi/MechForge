@@ -1,0 +1,10 @@
+{"step": "tools", "tools": ["list_tasks", "execute", "verify", "read_result"]}
+{"step": "allowlist_probe", "is_error": true, "response": {"error": "ValueError: task not allowlisted: 'gear_cad'"}}
+{"step": "execute", "run_id": "stage-01", "bores_m": [0.003], "is_error": false, "response": {"run_id": "stage-01", "status": "no_candidate", "runs_left": 2}}
+{"step": "read_result", "run_id": "stage-01", "status": "no_candidate", "distinct_failures": ["mesh_force", "rim", "undercut_screen"]}
+{"step": "execute", "run_id": "stage-02", "bores_m": [0.003, 0.004], "is_error": false, "response": {"run_id": "stage-02", "status": "no_candidate", "runs_left": 1}}
+{"step": "read_result", "run_id": "stage-02", "status": "no_candidate", "distinct_failures": ["mesh_force", "rim", "undercut_screen"]}
+{"step": "execute", "run_id": "stage-03", "bores_m": [0.003, 0.004, 0.005], "is_error": false, "response": {"run_id": "stage-03", "status": "no_candidate", "runs_left": 0}}
+{"step": "read_result", "run_id": "stage-03", "status": "no_candidate", "distinct_failures": ["mesh_force", "rim", "undercut_screen"]}
+{"step": "execute", "run_id": "stage-04", "bores_m": [0.003, 0.004, 0.005, 0.006], "is_error": true, "response": {"error": "ValueError: budget_exhausted: no runs left in this session"}}
+{"step": "stop", "stop": "budget_exhausted", "detail": {"error": "ValueError: budget_exhausted: no runs left in this session"}}
