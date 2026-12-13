@@ -1,0 +1,82 @@
+{
+  "backend": "CadQuery 2.8.0",
+  "theta_deg": 90,
+  "design_mm": {
+    "ground": 100,
+    "crank": 25,
+    "coupler": 110,
+    "rocker": 55
+  },
+  "plate_mm": {
+    "width": 16,
+    "thickness": 5,
+    "hole_diameter": 6,
+    "layer_gap": 1
+  },
+  "links": {
+    "ground": {
+      "center_distance_mm": 100,
+      "volume_mm3": 8722.566310325688,
+      "hole_centers_mm": [
+        [
+          100,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "z_mm": 0
+    },
+    "crank": {
+      "center_distance_mm": 25,
+      "volume_mm3": 2722.5663103256893,
+      "hole_centers_mm": [
+        [
+          1.7763568394e-15,
+          25
+        ],
+        [
+          -1.7763568394e-15,
+          0
+        ]
+      ],
+      "z_mm": 6
+    },
+    "coupler": {
+      "center_distance_mm": 110,
+      "volume_mm3": 9522.566310314198,
+      "hole_centers_mm": [
+        [
+          105.92011395962,
+          54.68045583849
+        ],
+        [
+          0,
+          25
+        ]
+      ],
+      "z_mm": 12
+    },
+    "rocker": {
+      "center_distance_mm": 55,
+      "volume_mm3": 5122.566310322273,
+      "hole_centers_mm": [
+        [
+          105.92011395962,
+          54.68045583849
+        ],
+        [
+          100,
+          0
+        ]
+      ],
+      "z_mm": 18
+    }
+  },
+  "assembly_solids": 4,
+  "limitations": [
+    "Static pose only; plates on separate Z layers. No pins, spacers, physical joints, collision sweep, loads or fabrication validation."
+  ]
+}

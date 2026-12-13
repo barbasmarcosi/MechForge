@@ -1,0 +1,1 @@
+{"ground_mm":100,"target_sweep_deg":60,"tolerance_deg":3,"min_transmission_deg":35,"crank_options_mm":[20,25,30,35,40],"coupler_options_mm":[70,80,90,100,110,120],"rocker_options_mm":[55,65,75,85,95,105]}
