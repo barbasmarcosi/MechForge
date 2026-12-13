@@ -27,3 +27,11 @@ python -m pip install -r requirements-dynamics.txt
 python -m mechforge.dynamics examples/dynamics.json --output dynamics-result.json
 ```
 The result contains every sampled position, input torque, joint reaction magnitudes, power balance and summary. This is an idealized rigid-body model, not a motor selection or structural safety certificate.
+
+## E007 — Integrated design search
+```sh
+python -m pip install -r requirements-cad.txt -r requirements-dynamics.txt
+mkdir -p build
+python -m mechforge.pipeline examples/pipeline.json --output build/pipeline.json --cad build/cad
+```
+The full result includes all candidate rejection reasons, CAD-derived plate mass/inertia, sampled dynamic loads, conservative ideal pin-to-plate/pin clearance and nominal stress screens. The selected candidate is refined at twice the angular resolution and exported as an eight-solid STEP with static overlap and roundtrip checks. A null winner means no accepted candidate, not proof of impossibility. See examples/pipeline-summary.json. No manufacturing or safety certification.

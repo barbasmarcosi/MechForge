@@ -34,10 +34,14 @@ def kinematics(d, theta, omega):
             (g,b,vb/2,ab/2,wr,ar)]
 
 
-def state(d, theta, omega, masses, gravity, damping):
+def state(d, theta, omega, masses, gravity, damping, inertias=None, external_torque=0.):
     links = kinematics(d, theta, omega)
-    inertias = [m*np.dot(q-p,q-p)/12 for m,(p,q,*_) in zip(masses,links)]
-    load = -damping*links[2][4]
+    if inertias is None:
+        inertias = [m*np.dot(q-p,q-p)/12 for m,(p,q,*_) in zip(masses,links)]
+    elif len(inertias)!=3 or any(not math.isfinite(I) or I<=0 for I in inertias):
+        raise ValueError("Three positive finite inertias required")
+    if not math.isfinite(external_torque): raise ValueError("Invalid external torque")
+    load = external_torque-damping*links[2][4]
     grav = np.array([0.,-gravity])
     def residual(x):
         f0,fa,fb,fg = x[:2],x[2:4],x[4:6],x[6:8]

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "backend": {
+    "cadquery": "2.8.0",
+    "numpy": "2.3.5"
+  },
+  "examined": 720,
+  "coarse_accepted": 2,
+  "rejection_counts": {
+    "kinematic_requirements": 644,
+    "kinematic_domain": 40,
+    "peak_torque_nm": 34
+  },
+  "winner": {
+    "design_mm": {
+      "ground": 100,
+      "crank": 30,
+      "coupler": 100,
+      "rocker": 65
+    },
+    "width_mm": 12,
+    "thickness_mm": 3,
+    "moving_plate_mass_kg": 0.02032813262668018,
+    "plate_properties": [
+      {
+        "mass_kg": 0.010178044208893395,
+        "inertia_kg_m2": 0.000009609458914813622,
+        "volume_mm3": 3769.6460032938494
+      },
+      {
+        "mass_kg": 0.0033740442088933914,
+        "inertia_kg_m2": 4.41164339581155e-7,
+        "volume_mm3": 1249.6460032938487
+      },
+      {
+        "mass_kg": 0.010178044208893395,
+        "inertia_kg_m2": 0.000009609458914813622,
+        "volume_mm3": 3769.6460032938494
+      },
+      {
+        "mass_kg": 0.006776044208893392,
+        "inertia_kg_m2": 0.0000029501480882237877,
+        "volume_mm3": 2509.646003293849
+      }
+    ],
+    "peak_torque_nm": 0.0787113633261212,
+    "peak_joint_n": 2.7093643864852517,
+    "nominal_bearing_mpa": 0.15571059692443975,
+    "nominal_pin_shear_mpa": 0.1025466670026797,
+    "clearance": {
+      "sampled_mm": 24.199999999999996,
+      "continuous_lower_mm": 23.448519753550407,
+      "samples": 360
+    },
+    "max_power_error_w": 5.950101522600448e-16,
+    "failures": []
+  },
+  "step": {
+    "solids": 8,
+    "volume_mm3": 12249.73260497321,
+    "pose_deg": 0
+  },
+  "limitations": [
+    "Finite grid, mass-minimizing ranking among coarse passes; only selected candidates refined. Dynamic peaks sampled, not bounded.",
+    "Uniform plates, ideal joints; pin mass and spacers/retainers omitted. Pin clearance bound applies to modeled capsules/cylinders only; no tolerances, fatigue, bending, FEM, motor or safety certification."
+  ]
+}
