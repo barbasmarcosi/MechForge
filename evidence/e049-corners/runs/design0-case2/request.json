@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "material": {
+      "density_kg_m3": 7850.0,
+      "link_thickness_m": 0.004,
+      "link_width_m": 0.008,
+      "rotor_radius_m": 0.01,
+      "rotor_thickness_m": 0.004,
+      "slider_height_m": 0.012,
+      "slider_thickness_m": 0.008,
+      "slider_width_m": 0.02
+    },
+    "max_candidates": 64,
+    "options": {
+      "radius_m": [
+        0.015
+      ],
+      "rod_m": [
+        0.039949091405579645
+      ],
+      "stage_ratios": [],
+      "stage_spacing_m": 0.03
+    },
+    "requirement": {
+      "motor_rpm": 60.0,
+      "outputs": [
+        {
+          "axis_options_rad": [
+            0.0
+          ],
+          "bearing_pressure_pa_max": 900000.0,
+          "id": "a",
+          "load_n": 9.9,
+          "pin_diameter_m": 0.00303,
+          "stroke_m": {
+            "max": 0.045,
+            "min": 0.029
+          },
+          "strokes_per_min": 60.0
+        }
+      ],
+      "peak_torque_nm_max": 0.19
+    },
+    "samples_per_output_cycle": 240,
+    "schema_version": 2,
+    "verify_tolerances": {
+      "pin_force_n": 1e-07,
+      "pose": 1e-09,
+      "torque_nm": 1e-08
+    }
+  },
+  "task": "ir_search"
+}

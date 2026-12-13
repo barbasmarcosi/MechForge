@@ -1,0 +1,406 @@
+{
+  "designs": [
+    {
+      "corners": [
+        {
+          "failures": [
+            "a:bearing_pressure"
+          ],
+          "mass_kg": 0.03873981269335356,
+          "passed": false,
+          "pressure": {
+            "angle_rad": 4.718142059527571,
+            "evaluations": 3852,
+            "passed": false,
+            "peak_pa": 900379.2635191539,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case0",
+          "status": "no_candidate"
+        },
+        {
+          "failures": [
+            "a:bearing_pressure"
+          ],
+          "mass_kg": 0.03873981269335356,
+          "passed": false,
+          "pressure": {
+            "angle_rad": 4.718028094238145,
+            "evaluations": 3852,
+            "passed": false,
+            "peak_pa": 918543.1050967753,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case1",
+          "status": "no_candidate"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.03873981269335356,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.718142059529509,
+            "evaluations": 3862,
+            "passed": true,
+            "peak_pa": 882549.9711722399,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case2",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [
+            "a:bearing_pressure"
+          ],
+          "mass_kg": 0.03873981269335356,
+          "passed": false,
+          "pressure": {
+            "angle_rad": 4.718028094239309,
+            "evaluations": 3852,
+            "passed": false,
+            "peak_pa": 900354.1327186213,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case3",
+          "status": "no_candidate"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.03879005269335356,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.718207463033432,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 899649.3285132798,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case4",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [
+            "a:bearing_pressure"
+          ],
+          "mass_kg": 0.03879005269335356,
+          "passed": false,
+          "pressure": {
+            "angle_rad": 4.718092210995173,
+            "evaluations": 3852,
+            "passed": false,
+            "peak_pa": 917798.3723036034,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case5",
+          "status": "no_candidate"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.03879005269335356,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.718207463035307,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 881834.4903248982,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case6",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.03879005269335356,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.718092210995621,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 899624.1471094727,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design0-case7",
+          "status": "candidate_found"
+        }
+      ],
+      "nominal_rod_m": 0.04004909140557965,
+      "passes": 4,
+      "worst_mass_kg": 0.03879005269335356
+    },
+    {
+      "corners": [
+        {
+          "failures": [],
+          "mass_kg": 0.039983480932271956,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.719849722512517,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 885440.3134698198,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case0",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [
+            "a:bearing_pressure"
+          ],
+          "mass_kg": 0.039983480932271956,
+          "passed": false,
+          "pressure": {
+            "angle_rad": 4.719702276276269,
+            "evaluations": 3852,
+            "passed": false,
+            "peak_pa": 903301.2412723197,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case1",
+          "status": "no_candidate"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.039983480932271956,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.719849722512658,
+            "evaluations": 3862,
+            "passed": true,
+            "peak_pa": 867906.8419159618,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case2",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.039983480932271956,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.719702276278126,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 885414.0879797984,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case3",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.040033720932271956,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.7199225679822145,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 884951.0578181283,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case4",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [
+            "a:bearing_pressure"
+          ],
+          "mass_kg": 0.040033720932271956,
+          "passed": false,
+          "pressure": {
+            "angle_rad": 4.719773696142046,
+            "evaluations": 3852,
+            "passed": false,
+            "peak_pa": 902802.0624444983,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case5",
+          "status": "no_candidate"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.040033720932271956,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.719922567981574,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 867427.2744949969,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case6",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.040033720932271956,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.719773696144131,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 884924.793881241,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design1-case7",
+          "status": "candidate_found"
+        }
+      ],
+      "nominal_rod_m": 0.045,
+      "passes": 6,
+      "worst_mass_kg": 0.040033720932271956
+    },
+    {
+      "corners": [
+        {
+          "failures": [],
+          "mass_kg": 0.04877548093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.7368897269380135,
+            "evaluations": 3862,
+            "passed": true,
+            "peak_pa": 849906.8223258969,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case0",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04877548093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.736418902670079,
+            "evaluations": 3866,
+            "passed": true,
+            "peak_pa": 867045.6039209139,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case1",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04877548093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.7368897269335,
+            "evaluations": 3862,
+            "passed": true,
+            "peak_pa": 833076.9842600374,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case2",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04877548093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.736418832387074,
+            "evaluations": 3852,
+            "passed": true,
+            "peak_pa": 849876.3840412918,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case3",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04882572093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.737010248193289,
+            "evaluations": 3862,
+            "passed": true,
+            "peak_pa": 849830.205001633,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case4",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04882572093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.736537068344745,
+            "evaluations": 3861,
+            "passed": true,
+            "peak_pa": 866967.4202678145,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case5",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04882572093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.737010248193071,
+            "evaluations": 3863,
+            "passed": true,
+            "peak_pa": 833001.8841105115,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case6",
+          "status": "candidate_found"
+        },
+        {
+          "failures": [],
+          "mass_kg": 0.04882572093227196,
+          "passed": true,
+          "pressure": {
+            "angle_rad": 4.736537208923161,
+            "evaluations": 3854,
+            "passed": true,
+            "peak_pa": 849799.7485793428,
+            "polished": true,
+            "samples": 3840
+          },
+          "run": "design2-case7",
+          "status": "candidate_found"
+        }
+      ],
+      "nominal_rod_m": 0.08,
+      "passes": 8,
+      "worst_mass_kg": 0.04882572093227196
+    }
+  ],
+  "python": "3.13.14",
+  "schema_version": 1,
+  "scipy": "1.17.0",
+  "source_sha256": {
+    "ir_refine.py": "5242c6dda4a68c13d661312bdd9e9bc53c71a5eaebe7fa0df05d1dab48bae87a",
+    "run.py": "2fa431518e2c59637e6c3fda6f15d83e7e6ec1bdeed0865c059885078a9a8ba1"
+  },
+  "wall_s": 24.08432840000023,
+  "winner_rod_m": 0.08
+}
