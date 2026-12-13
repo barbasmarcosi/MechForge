@@ -63,3 +63,6 @@ See [physical screening contract](docs/PHYSICAL_SCREEN.md). `physical_screen` co
 
 ## E013 — Static shaft and support sizing
 See [shaft screen](docs/SHAFT_SCREEN.md). `shaft_screen` checks explicit static loads against nominal stress/deflection limits, computes minimum basic ball-bearing rating, and detects an illustrative gear bore mismatch. Independent load case, not assembled drivetrain verification.
+
+## E014 — Local gear/shaft compatibility search
+`stage_screen` couples gear geometry and isolated shaft screening through a common nominal bore. See [stage screen](docs/STAGE_SCREEN.md). No full assembly verification.

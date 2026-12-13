@@ -39,3 +39,6 @@ See docs/PHYSICAL_SCREEN.md for exact synthetic requirements, results and limita
 
 ## E013 — Shaft screen (local execution)
 From E012 factored gear mesh forces, independently screen an illustrative centered 30 mm span driven shaft at 180 rpm. 4 mm fails assumed stress and deflection limits; 5 mm selected (76.401004 MPa, 10.298099 µm); minimum basic ball-bearing C 267.480640 N for 10000 h nominal L10. E012 bore assumption incompatible. Four new tests passed and both E012/E013 manifests verified. See docs/SHAFT_SCREEN.md. No integrated assembly claim.
+
+## E014 — Local stage compatibility (local execution)
+36 gear/bore candidates, 15 passes; minimum center-distance winner 36/18 teeth, 0.5 mm module, 5 mm bore and shaft diameter. Driver/driven nominal stresses 95.960107/76.401004 MPa. Two tests passed after correcting erroneous initial expected diameter using closed-form stress verification. Run manifest verified. See docs/STAGE_SCREEN.md. No full assembly claim.

@@ -35,3 +35,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E013 extension
 `shaft_screen` accepts explicit static shaft specification (see mechforge.shaft_examples.example), returns diameter candidates, support reactions, nominal stress/deflection and basic rating requirement. Does not automatically validate the E012 drivetrain or emit CAD.
+
+## E014 extension
+`stage_screen` accepts stage load report, gear options, shaft support parameters for driver/driven, and nominal diameter options. Returns geometry and isolated shaft screens with common bore. No CAD or complete drivetrain verification.

@@ -21,7 +21,7 @@ def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -52,9 +52,12 @@ def execute(request, output):
         elif task=='physical_screen':
             from .physical import search
             sources+=['physical.py','drivetrain.py','actuation.py','forward.py','compiler.py','graph_search.py','planar.py']
-        else:
+        elif task=='shaft_screen':
             from .shaft import search
             sources+=['shaft.py','drivetrain.py']
+        else:
+            from .stage import search
+            sources+=['stage.py','shaft.py','drivetrain.py']
         result=search(request['spec'])
         if task in ('fourbar_integrated','compiled_chain') and result['winner'] is not None:
             step=export_winner(result,stage/'cad')
