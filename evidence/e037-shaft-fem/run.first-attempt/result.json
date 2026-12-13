@@ -1,0 +1,107 @@
+{
+  "backend": {
+    "cad": {
+      "cadquery": "2.8.0",
+      "python": "3.13.18"
+    }
+  },
+  "cases": [
+    {
+      "case": {
+        "analysis": "simply_supported_point_load",
+        "diameter_m": 0.005,
+        "force_n": 112.33482961740415,
+        "id": "e028_driven_shaft",
+        "length_m": 0.03,
+        "load_x_m": 0.015,
+        "measure_x_m": 0.0075,
+        "report_only": [
+          "load_point_deflection_m"
+        ],
+        "section": "circle"
+      },
+      "id": "e028_driven_shaft",
+      "levels": [
+        {
+          "divisions": 3,
+          "status": "error",
+          "worker_run": {
+            "exit_code": 1,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "error",
+            "stderr": "Traceback (most recent call last):\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 260, in <module>\n    main()\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 159, in main\n    nodes = sorted({n for t in region_tris(r) for n in t})\n                               ^^^^^^^^^^^^^^\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 149, in region_tris\n    raise RuntimeError('no boundary surface in plane %s=%g' % (region['plane'], v))\nRuntimeError: no boundary surface in plane x=0\n",
+            "timeout_s": 1800,
+            "wall_time_s": 0.24194839799974943,
+            "worker": "fem_solid.py",
+            "worker_sha256": "b8b9b7ed6a2860d165a00b5262fb8115f6e522b48078404193cf7f7d6a259c5c"
+          }
+        },
+        {
+          "divisions": 4,
+          "status": "error",
+          "worker_run": {
+            "exit_code": 1,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "error",
+            "stderr": "Traceback (most recent call last):\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 260, in <module>\n    main()\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 159, in main\n    nodes = sorted({n for t in region_tris(r) for n in t})\n                               ^^^^^^^^^^^^^^\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 149, in region_tris\n    raise RuntimeError('no boundary surface in plane %s=%g' % (region['plane'], v))\nRuntimeError: no boundary surface in plane x=0\n",
+            "timeout_s": 1800,
+            "wall_time_s": 0.20412560300019322,
+            "worker": "fem_solid.py",
+            "worker_sha256": "b8b9b7ed6a2860d165a00b5262fb8115f6e522b48078404193cf7f7d6a259c5c"
+          }
+        },
+        {
+          "divisions": 6,
+          "status": "error",
+          "worker_run": {
+            "exit_code": 1,
+            "interpreter": "/home/claude/mamba/envs/mf-structural/bin/python",
+            "profile": "structural",
+            "status": "error",
+            "stderr": "Traceback (most recent call last):\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 260, in <module>\n    main()\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 159, in main\n    nodes = sorted({n for t in region_tris(r) for n in t})\n                               ^^^^^^^^^^^^^^\n  File \"/home/claude/mechforge/mechforge/workers/fem_solid.py\", line 149, in region_tris\n    raise RuntimeError('no boundary surface in plane %s=%g' % (region['plane'], v))\nRuntimeError: no boundary surface in plane x=0\n",
+            "timeout_s": 1800,
+            "wall_time_s": 0.31388622300028146,
+            "worker": "fem_solid.py",
+            "worker_sha256": "b8b9b7ed6a2860d165a00b5262fb8115f6e522b48078404193cf7f7d6a259c5c"
+          }
+        }
+      ],
+      "reference": {
+        "load_point_deflection_euler_bernoulli_m": -1.029809860703753e-05,
+        "load_point_deflection_m": -1.092742685524538e-05,
+        "measure_bending_stress_pa": -34326995.35679178,
+        "measure_deflection_euler_bernoulli_m": -7.079942792338303e-06,
+        "measure_deflection_m": -7.394606916442228e-06,
+        "support_reaction_n": [
+          56.16741480870208,
+          56.16741480870208
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "e028_driven_shaft:all_meshes_solved",
+      "limit": 3,
+      "passed": false,
+      "value": 0
+    }
+  ],
+  "limitations": [
+    "Linear elastic, small strain, isotropic material with assumed constants; quadratic tetrahedra; clamped faces restrain Poisson contraction, so the 3D clamp is slightly stiffer than the beam models.",
+    "Closed forms are Euler-Bernoulli/Timoshenko beam and Saint-Venant circular torsion; stresses are compared at mid-span away from load and support regions only. No contact, fatigue, stress concentration at real fillets or keyways, plasticity or buckling."
+  ],
+  "material": {
+    "poisson": 0.3,
+    "young_pa": 200000000000.0
+  },
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [
+      "e028_driven_shaft:all_meshes_solved"
+    ],
+    "status": "checks_failed"
+  }
+}

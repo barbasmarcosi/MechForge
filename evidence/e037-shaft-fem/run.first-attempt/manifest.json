@@ -1,0 +1,33 @@
+{
+  "artifacts_sha256": {
+    "cad/e028_driven_shaft.step": "97b46c87de665c936ca82ec06a6cced691f7af7055174395b00d7e4f3b7a994a",
+    "fem/e028_driven_shaft/div3/mesh.msh": "e80db400918f3f5034a5a53454cd82b1728b0666181fa01b1db5fec9eb6c3938",
+    "fem/e028_driven_shaft/div4/mesh.msh": "490ae9a3f71cf928aad0d8f1f297a30dd90944545a20f01cf68210c80b06d342",
+    "fem/e028_driven_shaft/div6/mesh.msh": "62bffe1e161ef8afdfe4c24bed3f7bf890e3e2b0c6825324f8d55e688886961e",
+    "request.json": "6a225ce43590aa2d62d28f477ee1b9725899dbce1c477f804c3ef2d24d03b05c",
+    "result.json": "48a55e861642f7b7d0040f9dae94440a0aa3f66e06d080be8d3e4a16508e3318"
+  },
+  "backend": {
+    "cad": {
+      "cadquery": "2.8.0",
+      "python": "3.13.18"
+    }
+  },
+  "limitations": [
+    "Linear elastic, small strain, isotropic material with assumed constants; quadratic tetrahedra; clamped faces restrain Poisson contraction, so the 3D clamp is slightly stiffer than the beam models.",
+    "Closed forms are Euler-Bernoulli/Timoshenko beam and Saint-Venant circular torsion; stresses are compared at mid-span away from load and support regions only. No contact, fatigue, stress concentration at real fillets or keyways, plasticity or buckling."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "8ab2fb51531f66a4dc3487ca8599b53f748bc9ff7309b3fe99c9c8da3a7c3d81",
+    "beam_fem.py": "834494dac3a30eed5b933fb9e396316d3100b13854b7df1af7fa8126fc0628b3",
+    "fem_solid.py": "f4547f358ebbbed1d103a6538716a458a31c281276ad759c46d55c2fbee3210f",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "workers/cad_prismatic.py": "515ded542c5a1303ddc494e55ebf5ec1f1960c7bddf8742c760741baf32bbe2d",
+    "workers/fem_solid.py": "b8b9b7ed6a2860d165a00b5262fb8115f6e522b48078404193cf7f7d6a259c5c"
+  },
+  "status": "checks_failed",
+  "task": "fem_solid"
+}

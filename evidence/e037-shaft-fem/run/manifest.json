@@ -1,0 +1,62 @@
+{
+  "artifacts_sha256": {
+    "cad/e028_driven_shaft.step": "b0e3526e19a85a25b4d167c63e194da78524329266db0dc86a814d874f839132",
+    "fem/e028_driven_shaft/div3/ccx_stdout.txt": "aaa356f1a6034d0c4fb6bfd077b2541a6ce314cc2e652109dae335ceb905b568",
+    "fem/e028_driven_shaft/div3/job.12d": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fem/e028_driven_shaft/div3/job.cvg": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7",
+    "fem/e028_driven_shaft/div3/job.dat": "a423b0ae0df0532e010cf801a642cf9340196e46b3e82c70b8553f81db0ef98c",
+    "fem/e028_driven_shaft/div3/job.frd": "e4b08d367bfb0a420637f368f688644550985cdd2173bec0136d91a8bb9c5447",
+    "fem/e028_driven_shaft/div3/job.inp": "e61fb7d629dcdd9554690b0a98c651b5a35794042f830ff928bc861434c89fa8",
+    "fem/e028_driven_shaft/div3/job.sta": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d",
+    "fem/e028_driven_shaft/div3/mesh.msh": "e80db400918f3f5034a5a53454cd82b1728b0666181fa01b1db5fec9eb6c3938",
+    "fem/e028_driven_shaft/div3/spooles.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fem/e028_driven_shaft/div4/ccx_stdout.txt": "bb180bd3b51fbefc3a8fa97e3715ce088078cbde9ce94c32a11cd0f1ac38e3d5",
+    "fem/e028_driven_shaft/div4/job.12d": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fem/e028_driven_shaft/div4/job.cvg": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7",
+    "fem/e028_driven_shaft/div4/job.dat": "390301184a9a69f66becd8c6a090cdc5e42405d66b25418b566d114c9cd9ae1f",
+    "fem/e028_driven_shaft/div4/job.frd": "510b09faa69f56fc28669a677713d7c653e62f402c63b6f793b5cd13b40780c3",
+    "fem/e028_driven_shaft/div4/job.inp": "64c4d868a4730b3f0068e6281e7393ca409381162c97e7cb7eb3ebb7aea8ada3",
+    "fem/e028_driven_shaft/div4/job.sta": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d",
+    "fem/e028_driven_shaft/div4/mesh.msh": "490ae9a3f71cf928aad0d8f1f297a30dd90944545a20f01cf68210c80b06d342",
+    "fem/e028_driven_shaft/div4/spooles.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fem/e028_driven_shaft/div6/ccx_stdout.txt": "7abfd130194b7714477a8c5c67cb72547168d9d07808a4e76a81b5ea97a16d31",
+    "fem/e028_driven_shaft/div6/job.12d": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fem/e028_driven_shaft/div6/job.cvg": "65086dedb4572132b815ace04b294909c7f6f337111f9704fc310b02320f67f7",
+    "fem/e028_driven_shaft/div6/job.dat": "974031f41f8a3debd28ad77a91689d6482676d3412eadbd806a4985f5420f8bd",
+    "fem/e028_driven_shaft/div6/job.frd": "cbacc623d887a24a03a85a5d7f898847fad8ac69e5636aa10be3047bb15a5d26",
+    "fem/e028_driven_shaft/div6/job.inp": "04f3aa480710f5ac67fdc12a38fd9d06bea00415d78429030c60719cff659d59",
+    "fem/e028_driven_shaft/div6/job.sta": "01e324ec0ea28f4d1fd7f5e2da1277af53812b873e218be1604c17a4c8e4990d",
+    "fem/e028_driven_shaft/div6/mesh.msh": "62bffe1e161ef8afdfe4c24bed3f7bf890e3e2b0c6825324f8d55e688886961e",
+    "fem/e028_driven_shaft/div6/spooles.out": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "request.json": "6a225ce43590aa2d62d28f477ee1b9725899dbce1c477f804c3ef2d24d03b05c",
+    "result.json": "acd6e870eb638176feee013acc72779600f5be75e3072a0cf01de4484c0c352f"
+  },
+  "backend": {
+    "cad": {
+      "cadquery": "2.8.0",
+      "python": "3.13.18"
+    },
+    "structural": {
+      "ccx": "2.24",
+      "gmsh": "4.15.2",
+      "python": "3.12.16"
+    }
+  },
+  "limitations": [
+    "Linear elastic, small strain, isotropic material with assumed constants; quadratic tetrahedra; clamped faces restrain Poisson contraction, so the 3D clamp is slightly stiffer than the beam models.",
+    "Closed forms are Euler-Bernoulli/Timoshenko beam and Saint-Venant circular torsion; stresses are compared at mid-span away from load and support regions only. No contact, fatigue, stress concentration at real fillets or keyways, plasticity or buckling."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "8ab2fb51531f66a4dc3487ca8599b53f748bc9ff7309b3fe99c9c8da3a7c3d81",
+    "beam_fem.py": "834494dac3a30eed5b933fb9e396316d3100b13854b7df1af7fa8126fc0628b3",
+    "fem_solid.py": "f4547f358ebbbed1d103a6538716a458a31c281276ad759c46d55c2fbee3210f",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "workers/cad_prismatic.py": "515ded542c5a1303ddc494e55ebf5ec1f1960c7bddf8742c760741baf32bbe2d",
+    "workers/fem_solid.py": "a0b58d973a5787bda07ad4b042605080f2f0f8fec80a0b99dd5b3c1755ec9e27"
+  },
+  "status": "checks_passed",
+  "task": "fem_solid"
+}

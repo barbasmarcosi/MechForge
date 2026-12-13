@@ -1,0 +1,44 @@
+{
+ "source": "evidence/e028-transmission/run2/1_stage/result.json sha256 278e96fc3a4d1ab267c8f49f823c5182b9dcd3a480ff5af87e03ce152f9c0d44",
+ "load_n": 112.33482961740415,
+ "span_m": 0.03,
+ "diameter_m": 0.005,
+ "material": {
+  "young_pa": 200000000000.0,
+  "poisson": 0.3
+ },
+ "status": "checks_passed",
+ "failed_checks": [],
+ "comparisons": {
+  "load_point_deflection_m": {
+   "fem": -1.090136011235955e-05,
+   "gated": false,
+   "reference": -1.092742685524538e-05,
+   "relative_change_last_refinement": 0.00013876664466732218,
+   "relative_error": 0.002385441992074957
+  },
+  "measure_bending_stress_pa": {
+   "fem": -34453216.36799146,
+   "reference": -34326995.35679178,
+   "relative_change_last_refinement": 0.0024324756840818805,
+   "relative_error": 0.0036770189143486877
+  },
+  "measure_deflection_m": {
+   "fem": -7.377794363163019e-06,
+   "reference": -7.394606916442228e-06,
+   "relative_change_last_refinement": 0.0006337417501246638,
+   "relative_error": 0.0022736236650829143
+  }
+ },
+ "e028_shaft_screen": {
+  "peak_deflection_m": 1.0298098607037534e-05,
+  "peak_bending_nm": 0.8425112221305311,
+  "support_loads_n": [
+   56.16741480870208,
+   56.16741480870208
+  ],
+  "e028_recorded_peak_deflection_m": 1.0298098607037534e-05
+ },
+ "fem_load_point_deflection_m": -1.090136011235955e-05,
+ "screen_vs_fem_load_point_deflection_rel": -0.055338187079799414
+}

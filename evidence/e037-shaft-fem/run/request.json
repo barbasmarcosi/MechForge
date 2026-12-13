@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "cases": [
+      {
+        "analysis": "simply_supported_point_load",
+        "diameter_m": 0.005,
+        "force_n": 112.33482961740415,
+        "id": "e028_driven_shaft",
+        "length_m": 0.03,
+        "load_x_m": 0.015,
+        "measure_x_m": 0.0075,
+        "report_only": [
+          "load_point_deflection_m"
+        ],
+        "section": "circle"
+      }
+    ],
+    "material": {
+      "poisson": 0.3,
+      "young_pa": 200000000000.0
+    },
+    "mesh_divisions": [
+      3,
+      4,
+      6
+    ],
+    "timeout_s": 1800,
+    "tolerances": {
+      "convergence_rel": 0.005,
+      "displacement_rel": 0.02,
+      "equilibrium_rel": 1e-06,
+      "stress_rel": 0.02
+    }
+  },
+  "task": "fem_solid"
+}

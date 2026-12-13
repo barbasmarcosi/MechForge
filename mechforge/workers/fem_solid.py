@@ -136,6 +136,9 @@ def main():
             if st != 9:
                 raise RuntimeError('unexpected surface element type %d' % st)
             tris += [[int(nd[6 * i + j]) for j in range(6)] for i in range(len(nd) // 6)]
+        # plane membership is judged on the mesh nodes, not the OCC box, which a fragment pads by the shape tolerance
+        pts = [coords[n] for t in tris for n in t]
+        bb = tuple(min(p[k] for p in pts) for k in range(3)) + tuple(max(p[k] for p in pts) for k in range(3))
         surfaces.append({'tag': abs(tag), 'bbox': bb, 'tris': tris})
     gmsh.finalize()
     tol = 1e-9 + 1e-6 * max(b - a for a, b in zip(bmin, bmax))
