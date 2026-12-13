@@ -1,0 +1,18 @@
+{
+  "evidence/e047-refine/nominal": {
+    "peak_pa": 900002.3568591075,
+    "angle_rad": 4.7189339650796684,
+    "samples": 3840,
+    "evaluations": 3840,
+    "polished": false,
+    "passed": false
+  },
+  "evidence/e048-pressure/redesign": {
+    "peak_pa": 899999.950964504,
+    "angle_rad": 4.7189339650796684,
+    "samples": 3840,
+    "evaluations": 3840,
+    "polished": false,
+    "passed": true
+  }
+}
