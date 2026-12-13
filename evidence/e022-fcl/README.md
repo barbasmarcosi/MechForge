@@ -39,7 +39,9 @@ deflection, bearing play or manufacturing error.
 | Zero backlash, centre −20 µm | −8.2 µm | contact | 1 | — | 0 |
 | Zero backlash, centre +20 µm | 5.5 µm | clear | 720 | 2.53 µm | 5.12 µm |
 
-Each case sweeps one driver tooth pitch (20°). FCL mesh distances at the 72 E018 poses match the
+Each case sweeps one driver tooth pitch (20°). Cases whose formula gap lies within the 5 µm E018
+geometry tolerance of zero (−3.1 µm and −1.4 µm) are recorded and not gated; the contact found
+there agrees with the overlap OpenCASCADE measured at the zero-backlash poses. FCL mesh distances at the 72 E018 poses match the
 OpenCASCADE B-rep distances within the sum of deflections, and FCL collides at every pose where
 OpenCASCADE found common volume.
 
