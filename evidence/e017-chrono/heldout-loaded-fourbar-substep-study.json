@@ -1,0 +1,30 @@
+{
+ "50": {
+  "work_j": 4.568816493855099e-06,
+  "energy_residual_j": 9.714631462987011e-06,
+  "angle_rad": 1.0366380331916503e-05,
+  "final_work_j": 0.381040215711519,
+  "status": "comparison_failed"
+ },
+ "100": {
+  "work_j": 1.1416113184226084e-06,
+  "energy_residual_j": 2.428499027096187e-06,
+  "angle_rad": 2.6004993358696993e-06,
+  "final_work_j": 0.38103957385417403,
+  "status": "comparison_failed"
+ },
+ "200": {
+  "work_j": 2.8468791729574505e-07,
+  "energy_residual_j": 6.067226528960745e-07,
+  "angle_rad": 6.562137464527495e-07,
+  "final_work_j": 0.38103941440503525,
+  "status": "comparison_passed"
+ },
+ "400": {
+  "work_j": 7.04067814050191e-08,
+  "energy_residual_j": 1.5129840491567847e-07,
+  "angle_rad": 1.702525906921437e-07,
+  "final_work_j": 0.38103937457743153,
+  "status": "comparison_passed"
+ }
+}

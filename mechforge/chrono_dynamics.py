@@ -96,7 +96,7 @@ def search(spec):
         m, v0 = _initial_velocity(f['mechanism'], f['initial_omega_rad_s'])
         payload = {'mode': 'forward', 'mechanism': f['mechanism'], 'dt_s': f['dt_s'], 'steps': f['steps'],
                    'motor_torque_nm': f['motor_torque_nm'], 'motor_damping_nms': f['motor_damping_nms'],
-                   'omega_rad_s': f['initial_omega_rad_s'], 'initial_v': v0, 'step_control': False, 'initial_probe_step_s': 1e-6,
+                   'omega_rad_s': f['initial_omega_rad_s'], 'initial_v': v0, 'initial_a': ref_rows[0]['a'], 'step_control': False,
                    **spec['chrono']}
     else:
         from .planar import Mechanism
@@ -107,14 +107,14 @@ def search(spec):
         m, v0 = _initial_velocity(spec['mechanism'], omega)
         payload = {'mode': 'prescribed_speed', 'mechanism': spec['mechanism'], 'dt_s': 2 * math.pi / omega / samples,
                    'steps': samples, 'motor_torque_nm': 0.0, 'motor_damping_nms': 0.0, 'omega_rad_s': omega,
-                   'initial_v': v0, 'step_control': False, 'initial_probe_step_s': 1e-6, **spec['chrono']}
+                   'initial_v': v0, 'initial_a': ref_rows[0]['a'], 'step_control': False, **spec['chrono']}
 
     run = run_worker('dynamics', BACKENDS['chrono']['worker'], payload, spec['timeout_s'])
     base = {'schema_version': 1, 'mode': mode, 'backend_descriptor': BACKENDS['chrono'], 'worker_run': {k: v for k, v in run.items() if k != 'output'},
             'reference': reference, 'winner': None}
     limitations = [
         'Chrono receives the same idealized planar graph (rigid bodies, ideal bilateral joints, constant COM wrenches); agreement verifies the numerical/dynamic formulation, not physical hardware.',
-        'Initial generalized velocities come from the native kinematic solver; Chrono solves its own constraints, mass matrix and integration thereafter.',
+        'Initial generalized velocities and accelerations (consistent initial conditions) come from the native solver; Chrono 10 has no initial acceleration solve with velocity-dependent terms. Row 0 accelerations are therefore excluded from the gate; Chrono solves its own constraints, mass matrix and integration thereafter.',
         'Angular ratios use Chrono shafts with a small declared inertia (shaft_inertia_kg_m2) that the native model does not have.',
         'HHT accelerations are less accurate than positions/velocities; acceleration tolerances must reflect that. Sampled comparison only, no continuous error bound.']
     if run['status'] != 'executed':
@@ -135,17 +135,16 @@ def search(spec):
         k += {'revolute': 2, 'prismatic': 2, 'point_on_line': 1, 'angle_ratio': 1}[j['kind']]
     initial = {}
     if mode == 'prescribed_speed':
-        # Row 0 torque/reactions come from Chrono's acceleration-level assembly analysis
-        # (not a dynamic step); they are reported separately, not mixed into the gate.
-        initial['assembly_driver_torque_error_nm'] = abs(rows[0]['motor_torque_nm'] - ref_rows[0]['driver_torque_nm'])
-        initial['assembly_max_acceleration_error'] = float(np.max(abs(np.array(rows[0]['a']) - np.array(ref_rows[0]['a']))))
+        # Row 0 torque/reactions are read before any dynamic step (no Chrono solve yet);
+        # reported separately, not mixed into the gate.
+        initial['row0_driver_torque_error_nm'] = abs(rows[0]['motor_torque_nm'] - ref_rows[0]['driver_torque_nm'])
     for index, (ref, ch) in enumerate(zip(ref_rows, rows)):
         qx, qa = _split(m, np.array(ch['q']) - np.array(ref['q']))
         vx, va = _split(m, np.array(ch['v']) - np.array(ref['v']))
         ax, aa = _split(m, np.array(ch['a']) - np.array(ref['a']))
         vals = {'position_m': np.max(abs(qx)), 'angle_rad': np.max(abs(qa)), 'velocity_m_s': np.max(abs(vx)),
                 'omega_rad_s': np.max(abs(va)), 'constraint_violation': ch['constraint_violation_inf']}
-        if mode == 'forward' or index > 0:
+        if index > 0:  # row 0 accelerations are the shared initial condition
             vals.update(acceleration_m_s2=np.max(abs(ax)), alpha_rad_s2=np.max(abs(aa)))
         if mode == 'forward':
             vals['work_j'] = abs(ch['motor_net_work_j'] - ref['motor_net_work_j'])

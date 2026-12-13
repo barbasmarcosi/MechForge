@@ -1,0 +1,641 @@
+{
+ "forward_fourbar": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 17,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 1e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.0066281262976986,
+   "alpha_rad_s2": 0.5300736581375531,
+   "angle_rad": 1.9292840866547145e-08,
+   "constraint_violation": 4.109960030295546e-17,
+   "energy_residual_j": 9.230315491104424e-09,
+   "omega_rad_s": 1.6031907712488191e-06,
+   "position_m": 2.403527682871137e-10,
+   "velocity_m_s": 3.4789097172471806e-08,
+   "work_j": 9.292571281904749e-09
+  },
+  "result_sha256": "cd85a4b620a0bb76c4aacced1c51bc0b0b9fdbb82bb265a048181d23f670896a",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.08808989563041839,
+   "alpha_rad_s2": 7.04719165043347,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "forward_geared_yoke": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 19,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 5,
+   "shafts": 2,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 1e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.014496353577698073,
+   "alpha_rad_s2": 1.4479411496740795,
+   "angle_rad": 6.093042262400594e-08,
+   "constraint_violation": 1.3877787807814457e-17,
+   "energy_residual_j": 1.0816687965459204e-08,
+   "omega_rad_s": 9.790835054701574e-06,
+   "position_m": 6.061743897632643e-10,
+   "velocity_m_s": 9.747337420540347e-08,
+   "work_j": 1.1636492106698038e-08
+  },
+  "result_sha256": "dff9c00134cd9a32a51aecdf6af57acaf2c98e8502aaa82f4f859cee0ea24679",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.15464684210526317,
+   "alpha_rad_s2": 15.464684210526316,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "forward_pendulum": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 5,
+   "bodies": 1,
+   "hht_alpha": -0.1,
+   "links": 1,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 2e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 7.069891906064107e-05,
+   "alpha_rad_s2": 0.0001541067439987387,
+   "angle_rad": 6.138142771838773e-10,
+   "constraint_violation": 5.551115123125783e-17,
+   "energy_residual_j": 6.25460530589983e-10,
+   "omega_rad_s": 9.591820671062123e-09,
+   "position_m": 5.610222009178045e-11,
+   "velocity_m_s": 1.7658732531788957e-09,
+   "work_j": 7.76211143971306e-11
+  },
+  "result_sha256": "fb7ad0e559e9c3a2515db1f0edc5ac9b2fc74d2b2cb08270cda10026e43311aa",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.006827898959383345,
+   "alpha_rad_s2": 0.0634,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "forward_rotor": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 5,
+   "bodies": 1,
+   "hht_alpha": -0.1,
+   "links": 1,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 2e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.0,
+   "alpha_rad_s2": 1.4985142198220558e-06,
+   "angle_rad": 1.2192580278735932e-11,
+   "constraint_violation": 0.0,
+   "energy_residual_j": 1.4087550570529572e-12,
+   "omega_rad_s": 7.318123884658689e-11,
+   "position_m": 0.0,
+   "velocity_m_s": 0.0,
+   "work_j": 4.72634952008999e-13
+  },
+  "result_sha256": "88f104e51430f9ec90c15e10613d54710d5fde1b1de1f27a47c35a80892a4973",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.001,
+   "alpha_rad_s2": 0.003,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "forward_slider_crank": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 17,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 1e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.03471966396371329,
+   "alpha_rad_s2": 3.4705274435673346,
+   "angle_rad": 5.21257324422042e-08,
+   "constraint_violation": 2.7828999769206634e-17,
+   "energy_residual_j": 2.617407477562006e-08,
+   "omega_rad_s": 1.9804887962493467e-05,
+   "position_m": 5.211881638073068e-10,
+   "velocity_m_s": 1.9856878535895461e-07,
+   "work_j": 2.532527548781971e-08
+  },
+  "result_sha256": "afc7418fe4da56b7612965ca3a635fafedb64ce9f69b3547a5f5ba4819f3a9ff",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.20451576923076922,
+   "alpha_rad_s2": 20.45157692307692,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "heldout_forward_loaded_fourbar": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 17,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 1e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [
+   "work_j",
+   "energy_residual_j"
+  ],
+  "max_errors": {
+   "acceleration_m_s2": 0.28804342142267814,
+   "alpha_rad_s2": 19.869100457152854,
+   "angle_rad": 2.6004993358696993e-06,
+   "constraint_violation": 4.140069556202975e-17,
+   "energy_residual_j": 2.428499027096187e-06,
+   "omega_rad_s": 0.0004410585745802109,
+   "position_m": 4.903376099596457e-08,
+   "velocity_m_s": 6.826155447114957e-06,
+   "work_j": 1.1416113184226084e-06
+  },
+  "result_sha256": "303acb3186599c9dfa25f8d99564e7bc2135fb930f7f3e4c82506b5e812169d8",
+  "split": "held_out",
+  "status": "comparison_failed",
+  "tolerances": {
+   "acceleration_m_s2": 1.4935838869212426,
+   "alpha_rad_s2": 40.04091429041074,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "heldout_forward_slider_crank_braking": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 17,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 1e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {},
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.03006453736447412,
+   "alpha_rad_s2": 3.0064625468203303,
+   "angle_rad": 4.166122184148975e-08,
+   "constraint_violation": 2.774947561587152e-17,
+   "energy_residual_j": 1.7083578804843666e-08,
+   "omega_rad_s": 3.472979630525508e-05,
+   "position_m": 4.16611977758336e-10,
+   "velocity_m_s": 3.472967512220537e-07,
+   "work_j": 1.532752337855478e-08
+  },
+  "result_sha256": "0cfe4b952b3461e11aa60ad21e4695e4b5d44556ce5c580b35dfce844af8b819",
+  "split": "held_out",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.16471500000000003,
+   "alpha_rad_s2": 16.471500000000002,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "energy_residual_j": 1e-06,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "velocity_m_s": 0.0001,
+   "work_j": 1e-06
+  }
+ },
+ "heldout_prescribed_geared_yoke_300rpm": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 20,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 5,
+   "shafts": 2,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 5.555555555555556e-06,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {
+   "row0_driver_torque_error_nm": 0.005886000000000001
+  },
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.002763653695489917,
+   "alpha_rad_s2": 0.0005337060333944673,
+   "angle_rad": 5.052313056808089e-08,
+   "constraint_violation": 4.507412836375789e-16,
+   "driver_torque_nm": 1.1698055135678231e-07,
+   "omega_rad_s": 7.443090837000454e-07,
+   "position_m": 7.132646209773164e-10,
+   "reaction_force_n": 6.4132696913077325e-06,
+   "velocity_m_s": 6.349155426023794e-08
+  },
+  "result_sha256": "220c4a0d5d1e5ea896519a0557a49dbecfbdd3afbb169fb508fb7bdf05da3c3f",
+  "split": "held_out",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.15791367041742974,
+   "alpha_rad_s2": 0.001,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "driver_torque_nm": 1e-05,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "reaction_force_n": 0.001,
+   "velocity_m_s": 0.0001
+  }
+ },
+ "heldout_prescribed_loaded_fourbar_120rpm": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 18,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 1.3888888888888891e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {
+   "row0_driver_torque_error_nm": 0.012765916821968499
+  },
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.00014471474603228174,
+   "alpha_rad_s2": 0.004733126342486571,
+   "angle_rad": 7.387326306229625e-09,
+   "constraint_violation": 1.636416347797894e-16,
+   "driver_torque_nm": 7.270056150837645e-08,
+   "omega_rad_s": 7.016087710809416e-08,
+   "position_m": 1.2108375413433237e-10,
+   "reaction_force_n": 5.108200843650934e-06,
+   "velocity_m_s": 2.594465059457818e-09
+  },
+  "result_sha256": "445808071332ebc08aa7f064ae51262ba4312dcd2b1a00787e7384dafa5c3dbd",
+  "split": "held_out",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.011343467277727165,
+   "alpha_rad_s2": 0.2941474681302717,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "driver_torque_nm": 1e-05,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "reaction_force_n": 0.001,
+   "velocity_m_s": 0.0001
+  }
+ },
+ "prescribed_fourbar": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 18,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 2.7777777777777782e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {
+   "row0_driver_torque_error_nm": 0.01096912496117455
+  },
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 3.660402575678123e-05,
+   "alpha_rad_s2": 0.0013003416076777796,
+   "angle_rad": 7.387326306229625e-09,
+   "constraint_violation": 1.636416347797894e-16,
+   "driver_torque_nm": 2.4853007957181816e-08,
+   "omega_rad_s": 3.5338187487354844e-08,
+   "position_m": 1.2107842506381417e-10,
+   "reaction_force_n": 1.2770502691994423e-06,
+   "velocity_m_s": 1.2806566640488626e-09
+  },
+  "result_sha256": "fef8e4e21c8770e2541cb05d62d3e7655a015eb4d6ec14cfd7679865521bfd23",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.0028358668194317913,
+   "alpha_rad_s2": 0.07353686703256793,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "driver_torque_nm": 1e-05,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "reaction_force_n": 0.001,
+   "velocity_m_s": 0.0001
+  }
+ },
+ "prescribed_geared_yoke": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 20,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 5,
+   "shafts": 2,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 2.7777777777777782e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {
+   "row0_driver_torque_error_nm": 0.005886000000000001
+  },
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 0.00011043571535333106,
+   "alpha_rad_s2": 2.4931212527326713e-05,
+   "angle_rad": 7.387326306229625e-09,
+   "constraint_violation": 1.636416347797894e-16,
+   "driver_torque_nm": 4.557707766750241e-09,
+   "omega_rad_s": 2.8147548292167812e-08,
+   "position_m": 7.387177582112619e-11,
+   "reaction_force_n": 1.5903256311844416e-07,
+   "velocity_m_s": 2.8104987781496504e-09
+  },
+  "result_sha256": "cf4db35fcb801b362ca85dda5d5ca80c33a043289a27a7550c48e404ac9c6f3b",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.0063165468166971874,
+   "alpha_rad_s2": 0.001,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "driver_torque_nm": 1e-05,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "reaction_force_n": 0.001,
+   "velocity_m_s": 0.0001
+  }
+ },
+ "prescribed_scotch_yoke": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 12,
+   "bodies": 2,
+   "hht_alpha": -0.1,
+   "links": 3,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 2.7777777777777782e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {
+   "row0_driver_torque_error_nm": 0.0049050000000000005
+  },
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 1.4510699931104959e-05,
+   "alpha_rad_s2": 1.1103019838930207e-05,
+   "angle_rad": 5.099160205190856e-09,
+   "constraint_violation": 4.47533459857128e-16,
+   "driver_torque_nm": 2.712596230969311e-09,
+   "omega_rad_s": 1.9150879992935188e-08,
+   "position_m": 5.0989875002571707e-11,
+   "reaction_force_n": 1.804652249859373e-07,
+   "velocity_m_s": 6.43631461630537e-10
+  },
+  "result_sha256": "9e5a1481257cbac478ad1b19752d15756906f364ec8c06e0dd3f5dd1d4579f00",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.0015791367041742969,
+   "alpha_rad_s2": 0.001,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "driver_torque_nm": 1e-05,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "reaction_force_n": 0.001,
+   "velocity_m_s": 0.0001
+  }
+ },
+ "prescribed_slider_crank": {
+  "backend": {
+   "numpy": "2.5.5",
+   "pychrono": {
+    "build": "py312h98ab86c_1198",
+    "channel": "projectchrono",
+    "version": "10.0.0"
+   },
+   "python": "3.12.16"
+  },
+  "chrono_model": {
+   "bilateral_constraints": 18,
+   "bodies": 3,
+   "hht_alpha": -0.1,
+   "links": 4,
+   "shafts": 0,
+   "solver": "ChSolverSparseQR",
+   "substep_s": 2.7777777777777782e-05,
+   "timestepper": "HHT"
+  },
+  "excluded_from_gate": {
+   "row0_driver_torque_error_nm": 0.012753000000000002
+  },
+  "failed_metrics": [],
+  "max_errors": {
+   "acceleration_m_s2": 2.310265022884006e-05,
+   "alpha_rad_s2": 0.00020987356530000056,
+   "angle_rad": 7.387326306229625e-09,
+   "constraint_violation": 1.636416347797894e-16,
+   "driver_torque_nm": 1.1565072843833235e-08,
+   "omega_rad_s": 2.8147548292167812e-08,
+   "position_m": 7.727565809467762e-11,
+   "reaction_force_n": 7.260297554267936e-07,
+   "velocity_m_s": 1.2416135033209578e-09
+  },
+  "result_sha256": "ef88411dbd5e8e323f09558693493105f4d2a03673daa81a6cffc4fa0b4ccb66",
+  "split": "development",
+  "status": "comparison_passed",
+  "tolerances": {
+   "acceleration_m_s2": 0.002105515605565729,
+   "alpha_rad_s2": 0.027915456798555515,
+   "angle_rad": 1e-05,
+   "constraint_violation": 1e-09,
+   "driver_torque_nm": 1e-05,
+   "omega_rad_s": 0.001,
+   "position_m": 1e-06,
+   "reaction_force_n": 0.001,
+   "velocity_m_s": 0.0001
+  }
+ }
+}

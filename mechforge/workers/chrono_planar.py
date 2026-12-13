@@ -144,6 +144,18 @@ def reactions(mech, bodies, links, chrono):
     return out
 
 
+
+def _conda_version(name):
+    """PyChrono exposes no __version__; read the conda record of this interpreter's environment."""
+    import glob, os
+    meta = os.path.join(sys.prefix, 'conda-meta')
+    for f in sorted(glob.glob(os.path.join(meta, name + '-*.json'))):
+        with open(f) as fh:
+            rec = json.load(fh)
+        if rec.get('name') == name:
+            return {'version': rec.get('version'), 'build': rec.get('build'), 'channel': rec.get('channel')}
+    return None
+
 def main():
     started = time.perf_counter()
     spec = json.loads(sys.stdin.read())
@@ -180,26 +192,16 @@ def main():
             rsda.SetDampingCoefficient(spec['motor_damping_nms'])
             sysm.AddLink(rsda)
     # Ensure consistent accelerations/reactions at t=0 without moving positions.
-    # Consistent initial accelerations. Chrono's ACCELERATION assembly analysis omits
-    # velocity-dependent terms (verified on a pendulum: no centripetal acceleration) and
-    # perturbs velocities, so instead take one tiny implicit Euler probe step, keep the
-    # accelerations it produced and restore the declared initial positions/velocities.
-    def set_state():
-        for i, b in enumerate(mech['bodies']):
-            x, y, t = b['pose']; vx, vy, w = spec['initial_v'][3 * i:3 * i + 3]
-            body = bodies[b['id']]
-            body.SetPos(chrono.ChVector3d(x, y, 0)); body.SetRot(chrono.QuatFromAngleZ(t))
-            body.SetPosDt(chrono.ChVector3d(vx, vy, 0)); body.SetAngVelParent(chrono.ChVector3d(0, 0, w))
-        for name, shaft in shafts.items():
-            shaft.SetPos(_angle(bodies[name])); shaft.SetPosDt(bodies[name].GetAngVelParent().z)
-    probe = spec['initial_probe_step_s']
-    sysm.SetTimestepperType(chrono.ChTimestepper.Type_EULER_IMPLICIT_LINEARIZED)
-    sysm.DoStepDynamics(probe)
-    probe_acc = [(bodies[b['id']].GetPosDt2().x, bodies[b['id']].GetPosDt2().y, bodies[b['id']].GetAngAccParent().z)
-                 for b in mech['bodies']]
-    set_state()
-    for b, (ax, ay, al) in zip(mech['bodies'], probe_acc):
-        bodies[b['id']].SetPosDt2(chrono.ChVector3d(ax, ay, 0)); bodies[b['id']].SetAngAccParent(chrono.ChVector3d(0, 0, al))
+    # Consistent initial accelerations are an input, like the initial velocities.
+    # Chrono 10 offers no initial acceleration solve that includes velocity-dependent
+    # terms: DoAssembly(ACCELERATION) returns the pendulum acceleration without its
+    # centripetal part and perturbs velocities by a*1e-6, and a first linearized implicit
+    # step has the same defect (verified, see docs/EXTERNAL_DYNAMICS.md). HHT needs a
+    # consistent start, otherwise its early accelerations carry a decaying transient.
+    for i, b in enumerate(mech['bodies']):
+        ax, ay, al = spec['initial_a'][3 * i:3 * i + 3]
+        bodies[b['id']].SetPosDt2(chrono.ChVector3d(ax, ay, 0))
+        bodies[b['id']].SetAngAccParent(chrono.ChVector3d(0, 0, al))
     sysm.SetChTime(0.0)
     sysm.SetTimestepperType(chrono.ChTimestepper.Type_HHT)
     stepper = chrono.CastToChTimestepperHHT(sysm.GetTimestepper())
@@ -272,8 +274,7 @@ def main():
             work += .5 * (p0 + power()) * h
         record((k + 1) * dt)
     import numpy  # only for version reporting
-    print(json.dumps({'backend': {'pychrono': chrono.__version__ if hasattr(chrono, '__version__') else None,
-                                  'chrono_version_macro': getattr(chrono, 'CHRONO_VERSION', None),
+    print(json.dumps({'backend': {'pychrono': _conda_version('pychrono'),
                                   'numpy': numpy.__version__, 'python': sys.version.split()[0]},
                       'model': {'bodies': len(mech['bodies']), 'links': len(links), 'shafts': len(shafts),
                                 'bilateral_constraints': sysm.GetNumConstraintsBilateral(),
