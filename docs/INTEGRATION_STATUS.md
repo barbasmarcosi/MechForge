@@ -66,6 +66,14 @@ rotor reference) the second run (`run2`) passes all six steps. E036 feeds the CA
 the assembly screen: gear masses change by 1.3 % and 3.5 %, the decision does not. No fatigue, gear
 rating, fits, housing or material grades, and E037 gives the driven shaft's structural load case from the E028 stage (solid FEM).
 
+## Drawings (evidence/e042-drawings)
+
+`python -m mechforge.drawings OUT` writes a DXF profile and a dimensioned DXF drawing for each E028
+gear and measures them back with ezdxf: profile area within 2.4e-5 of the CAD, tip within 1.1e-6 mm,
+bore and dimensions exact. The first run showed dimension text 100 times too large while its checks
+passed; it is kept, and a check on the shown text was added. Tolerances, fits and material are marked
+NOT SPECIFIED; no shaft drawing, because the shaft was never modelled.
+
 ## Agent adapter (evidence/e040-agent-adapter)
 
 `mechforge.agent_mcp` is a local MCP server over stdio with an allowlist, a run budget and a full

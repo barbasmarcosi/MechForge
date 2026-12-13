@@ -1,0 +1,107 @@
+{
+ "tolerances": {
+  "area_rel": 0.0001,
+  "tip_mm": 0.001,
+  "bore_mm": 1e-06,
+  "dimension_mm": 1e-09
+ },
+ "gears": {
+  "driver_z36": {
+   "profile_entities": 145,
+   "closed_loops": 2,
+   "open_chains": 0,
+   "net_area_mm2": 231.8834968410793,
+   "cad_area_from_volume_mm2": 231.88249337555902,
+   "area_rel_error": 4.3274742550710194e-06,
+   "max_profile_radius_mm": 9.500000164925035,
+   "tip_error_mm": 3.2985007081265394e-07,
+   "bore_diameter_mm": 5.0,
+   "dimension_values_mm": [
+    4.0,
+    5.0,
+    19.0
+   ],
+   "dimension_text_shown": [
+    400.0,
+    500.0,
+    1900.0
+   ],
+   "expected_dimensions_mm": [
+    4.0,
+    5.0,
+    19.0
+   ],
+   "profile_copied_into_drawing": true,
+   "audit_errors": [
+    false,
+    false
+   ],
+   "insunits": [
+    4,
+    4
+   ],
+   "checks": {
+    "two_closed_loops": true,
+    "area": true,
+    "tip": true,
+    "bore": true,
+    "dimensions": true,
+    "dimension_text": false,
+    "profile_in_drawing": true,
+    "no_audit_errors": true,
+    "units_mm": true
+   }
+  },
+  "driven_z18": {
+   "profile_entities": 73,
+   "closed_loops": 2,
+   "open_chains": 0,
+   "net_area_mm2": 42.436894586132745,
+   "cad_area_from_volume_mm2": 42.43586612820117,
+   "area_rel_error": 2.4235582430864094e-05,
+   "max_profile_radius_mm": 5.000000537737746,
+   "tip_error_mm": 1.0754754917741138e-06,
+   "bore_diameter_mm": 5.0,
+   "dimension_values_mm": [
+    4.0,
+    5.0,
+    10.0
+   ],
+   "dimension_text_shown": [
+    400.0,
+    500.0,
+    1000.0
+   ],
+   "expected_dimensions_mm": [
+    4.0,
+    5.0,
+    10.0
+   ],
+   "profile_copied_into_drawing": true,
+   "audit_errors": [
+    false,
+    false
+   ],
+   "insunits": [
+    4,
+    4
+   ],
+   "checks": {
+    "two_closed_loops": true,
+    "area": true,
+    "tip": true,
+    "bore": true,
+    "dimensions": true,
+    "dimension_text": false,
+    "profile_in_drawing": true,
+    "no_audit_errors": true,
+    "units_mm": true
+   }
+  }
+ },
+ "failed_checks": [
+  "driver_z36:dimension_text",
+  "driven_z18:dimension_text"
+ ],
+ "status": "checks_failed"
+}

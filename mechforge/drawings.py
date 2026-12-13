@@ -51,7 +51,7 @@ def make(out):
             msp.add_line((x0, y), (x0 + w, y), dxfattribs={'layer': 'HIDDEN'})
         msp.add_line((-r - 2, 0), (r + 2, 0), dxfattribs={'layer': 'SIDE', 'linetype': 'CENTER'})
         msp.add_line((0, -r - 2), (0, r + 2), dxfattribs={'layer': 'SIDE', 'linetype': 'CENTER'})
-        da = {'layer': 'DIM'}; ov = {'dimtxt': .8, 'dimasz': .6, 'dimdec': 3}
+        da = {'layer': 'DIM'}; ov = {'dimtxt': .8, 'dimasz': .6, 'dimdec': 3, 'dimlfac': 1.}  # style EZDXF scales by 100 (m to cm) by default
         msp.add_linear_dim(base=(x0 + w + 3, 0), p1=(x0 + w, -r), p2=(x0 + w, r), angle=90, override=ov, dxfattribs=da).render()
         msp.add_linear_dim(base=(x0 - 3, 0), p1=(x0, -b), p2=(x0, b), angle=90, override=ov, dxfattribs=da).render()
         msp.add_linear_dim(base=(0, -r - 2.5), p1=(x0, -r), p2=(x0 + w, -r), override=ov, dxfattribs=da).render()
@@ -115,15 +115,18 @@ def verify(out):
         net = areas[0] - sum(areas[1:]) if areas else float('nan')
         dims = sorted(d.get_measurement() for d in draw.modelspace().query('DIMENSION'))
         want = sorted([p['tip_diameter_mm'], p['bore_mm'], p['face_mm']])
+        shown = sorted(float(t.text.replace(',', '.')) for dim in draw.modelspace().query('DIMENSION')
+                       for t in draw.blocks.get(dim.dxf.geometry) if t.dxftype() in ('MTEXT', 'TEXT'))
         copied = len([e for e in draw.modelspace() if e.dxftype() in ('SPLINE', 'CIRCLE')]) == len(ents)
         g = {'profile_entities': len(ents), 'closed_loops': len(loops), 'open_chains': open_count, 'net_area_mm2': net,
              'cad_area_from_volume_mm2': p['cad_area_from_volume_mm2'], 'area_rel_error': abs(net - p['cad_area_from_volume_mm2']) / p['cad_area_from_volume_mm2'],
              'max_profile_radius_mm': rmax, 'tip_error_mm': abs(2 * rmax - p['tip_diameter_mm']),
-             'bore_diameter_mm': 2 * bore[0].dxf.radius if len(bore) == 1 else None, 'dimension_values_mm': dims, 'expected_dimensions_mm': want,
+             'bore_diameter_mm': 2 * bore[0].dxf.radius if len(bore) == 1 else None, 'dimension_values_mm': dims, 'dimension_text_shown': shown, 'expected_dimensions_mm': want,
              'profile_copied_into_drawing': copied, 'audit_errors': [a.has_errors for a in audits], 'insunits': [d.header.get('$INSUNITS') for d in (prof, draw)]}
         g['checks'] = {'two_closed_loops': len(loops) == 2 and open_count == 0, 'area': g['area_rel_error'] <= TOL['area_rel'],
                        'tip': g['tip_error_mm'] <= TOL['tip_mm'], 'bore': g['bore_diameter_mm'] is not None and abs(g['bore_diameter_mm'] - p['bore_mm']) <= TOL['bore_mm'],
                        'dimensions': len(dims) == 3 and all(abs(a - b) <= TOL['dimension_mm'] for a, b in zip(dims, want)),
+                       'dimension_text': len(shown) == 3 and all(abs(a - b) <= 5e-4 for a, b in zip(shown, want)),
                        'profile_in_drawing': copied, 'no_audit_errors': not any(g['audit_errors']), 'units_mm': g['insunits'] == [4, 4]}
         res['gears'][name] = g
     res['failed_checks'] = [f'{n}:{k}' for n, g in res['gears'].items() for k, ok in g['checks'].items() if not ok]

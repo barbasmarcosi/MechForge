@@ -1,6 +1,6 @@
 # E042: DXF profiles and dimensioned drawings of the E028 gears (roadmap E025)
 
-Status: declared, not yet run.
+Status: run twice. The first run (`run.first-attempt`) passed all declared checks, yet its drawings showed every dimension 100 times too large. Fixed and rerun (`run`), with a seventh check added; all pass.
 
 ## What runs
 
@@ -31,6 +31,25 @@ A first run in a temporary folder failed criterion 2 for the 18-tooth gear (1.18
 the measurement, not the drawing: ezdxf turns a circle into four Bézier curves, which encloses about
 2.8e-4 more area than the true circle. Both gears were off by the same 0.0055 mm², which is that bore
 excess. The verifier now takes the bore's points from the circle itself. The tolerance was not changed.
+
+## First run (`run.first-attempt`)
+
+All six declared checks passed (`verify.json`), but the PNG preview showed the dimensions as 1900,
+500 and 400 instead of 19, 5 and 4. ezdxf's default dimension style assumes metres and shows
+centimetres (`dimlfac` 100). The measured value of each dimension was right; only the text shown
+was wrong, and no declared check read that text. `verify-added-text-check.json` is the same run
+checked with the added criterion 7, which fails for both gears.
+
+Added after that run: **7. The text each dimension shows equals the expected value within 5e-4 mm.**
+
+## Results (`run/verify.json`)
+
+| gear | profile entities | area vs CAD | tip | bore | dimensions shown | checks |
+|---|---|---|---|---|---|---|
+| driver_z36 | 145 | 4.3e-06 | 3.3e-07 mm | 5 mm | 4, 5, 19 | pass |
+| driven_z18 | 73 | 2.4e-05 | 1.1e-06 mm | 5 mm | 4, 5, 10 | pass |
+
+`run/*_drawing.png` are previews rendered by `preview.py` (for viewing, not a check).
 
 ## Not covered
 
