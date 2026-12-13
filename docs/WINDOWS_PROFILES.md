@@ -69,4 +69,87 @@ build/cad/Scripts/python.exe -m unittest discover -s tests -v
   of FCL continuous collision remains in force. These checks provide no material ratings,
   full assembly clearance guarantee or physical validation.
 - PyChrono, ROSS, CalculiX, Gmsh and the other evaluation environments are outside these
-  two recipes. Linux-specific Conda builds require a separate Linux setup.
+  two recipes. See the next section for the native Windows dynamics and structural profiles.
+
+## Native Windows dynamics and structural profiles
+
+Local installation on 2026-12-13, same machine, micromamba 2.10.0 (official `micromamba-win-64`
+release binary, unsigned) and uv 0.11.29. The root prefix is `%USERPROFILE%\mamba`, outside
+OneDrive, so several GB of environments are not synchronised. `environment-dynamics.yml` and
+`environment-structural.yml` are Linux recipes and cannot be used unchanged.
+
+```powershell
+$env:MAMBA_ROOT_PREFIX = "$env:USERPROFILE\mamba"
+micromamba create -y -n mf-dynamics -c projectchrono -c conda-forge python=3.12.16 pychrono=10.0.0 numpy=2.5.5 scipy=1.18.1
+micromamba create -y -n mf-structural -c conda-forge python=3.12.16 calculix=2.24 numpy=2.5.5 scipy=1.18.1 pip
+$env:USERPROFILE\mamba\envs\mf-structural\python.exe -m pip install gmsh==4.15.2 ross-rotordynamics==3.0.0
+$env:USERPROFILE\mamba\envs\mf-structural\python.exe -m pip install --no-deps --force-reinstall scipy==1.18.1 scikit-learn==1.9.1
+```
+
+Resolved versions that matter for the evidence:
+
+| env | package | Windows | Linux evidence | why it differs |
+|---|---|---|---|---|
+| mf-dynamics | pychrono 10.0.0 | `py312h418371c_1198` | `py312h98ab86c_1198` | the Linux build hash has no win-64 package; same version and build number |
+| mf-structural | calculix 2.24 | `pl5321h7abefab_0` | conda-forge linux-64 | platform build |
+| mf-structural | scipy 1.18.1 | PyPI wheel | conda-forge | conda-forge `_linalg_pythran` blocked by Application Control (below) |
+| mf-structural | scikit-learn | 1.9.1 (PyPI) | 1.10.0, unpinned dependency of ccp-performance 0.5.3 | 1.10.0 `_argkmin_classmode` blocked by Application Control |
+
+`micromamba list -n mf-structural` still shows the conda-forge scipy record; the files and
+`scipy-1.18.1.dist-info` on disk are the PyPI wheel (installer `pip`). scikit-learn 1.9.1 is the
+first version tried after 1.10.0; ROSS imports with it. It only enters through ccp's surrogate
+module, which no MechForge worker calls.
+
+Interpreter selection and PATH. `MECHFORGE_ENV_ROOT` does not work here: the lookup expects
+`envs/mf-<p>/bin/python` and Windows envs have `envs\mf-<p>\python.exe`. Set the interpreters
+explicitly. Workers get the parent's PATH plus the interpreter folder only, which is not a conda
+activation, so two Library folders must be on PATH:
+
+- `mf-structural\Library\mingw-w64\bin`: `ccx.exe` needs the gfortran runtime there. Without it ccx
+  exits with 0xC0000135 (DLL not found) and `fem_solid` reports `ccx_failed` on every mesh.
+- `mf-dynamics\Library\bin`: PyChrono's `SDL2.dll` (sdl2-compat 2.32.56) loads `SDL3.dll` by name.
+  Without it every Chrono worker opens a modal "Failed loading SDL3 library" dialog. The Chrono
+  results were unaffected in the run where it happened, but the dialog waits for a person.
+
+```powershell
+$envs = "$env:USERPROFILE\mamba\envs"
+$env:MECHFORGE_PYTHON_DYNAMICS   = "$envs\mf-dynamics\python.exe"
+$env:MECHFORGE_PYTHON_STRUCTURAL = "$envs\mf-structural\python.exe"
+$env:PATH = "$envs\mf-structural\Library\bin;$envs\mf-structural\Library\mingw-w64\bin;$envs\mf-dynamics\Library\bin;$env:PATH"
+```
+
+CoolProp output on Windows. ROSS imports ccp, which loads CoolProp; CoolProp prints a REFPROP
+notice from its own C runtime. The fd 1 redirect in `backends.PROBE` and `workers/ross_rotor.py`
+does not reach that runtime, which flushes the notice at process exit, after the JSON line. The
+probe reported `ross` as unavailable (`JSONDecodeError`) until `backends.parse_stdout` accepted
+one leading JSON object. Text after it is kept in the record as `stdout_trailing`; text before
+it, or a non-object, is still an error (`tests/test_backends_stdout.py`). REFPROP itself is not
+installed (NIST licence) and is not used: ccp switches to CoolProp's HEOS.
+
+Result with cad, optimization, dynamics and structural set: `python -m mechforge.backends`
+reports all seven backends available. `build/cad/Scripts/python.exe -m unittest discover -s tests`
+ran 144 tests in 218.1 s: OK, no skips, no failures. Before these two profiles it was 140 tests
+with 5 skips (Chrono, solid FEM, ROSS). The count includes the uncommitted
+`tests/test_axial_stage.py` present in the working tree at the time. The Chrono tests include the
+E030 substep policy case, and `test_rotor_modal.WithRoss` runs ROSS against its references.
+
+### Windows Application Control
+
+This machine enforces an Application Control policy (Smart App Control or WDAC). It refuses some
+unsigned native libraries with WinError 4551 ("Una directiva de Control de aplicaciones bloqueó
+este archivo"). Nothing was done to bypass it. Blocked or not reproducible here:
+
+| item | finding | status |
+|---|---|---|
+| conda-forge scipy 1.18.1 `_linalg_pythran` | blocked in both conda envs; PyPI wheel loads | replaced in mf-structural; mf-dynamics keeps it (the Chrono worker imports only pychrono and numpy) |
+| scikit-learn 1.10.0 (PyPI) | `_argkmin_classmode` blocked, so ROSS failed to import | 1.9.1 used |
+| MuJoCo 4.1.0 (`requirements-mujoco.txt`, uv venv) | bundled plugin DLL blocked at import | not usable |
+| build123d 0.14.0 / cadquery-ocp-novtk 8.0.1.1.0 (`requirements-cad-build123d.txt`) | OCP extension blocked | not usable |
+| FreeCAD 2026.09.16 (conda-forge, available for win-64) | `gdk-pixbuf` post-link script failed; transaction rolled back | not installed |
+| OpenModelica 1.27.2 | no win-64 package on conda-forge; no C compiler on PATH | not attempted |
+| FMPy 0.3.32 (`requirements-fmi.txt`) | imports | evaluation venv only |
+| bpy 5.3.1 (`requirements-blender.txt`) | imports | evaluation venv only, nothing rendered |
+
+The evaluation venvs are in `%USERPROFILE%\mamba\venvs\{mujoco,fmi,cad2,blender}`. Turning Smart
+App Control off would remove the blocks, but on Windows 11 it cannot be turned back on without
+reinstalling the system. That decision belongs to the machine owner.

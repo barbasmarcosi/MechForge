@@ -64,6 +64,20 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def parse_stdout(text):
+    """Return (object, trailing) for worker stdout that starts with one JSON object.
+
+    Text after the object is returned, never accepted silently: on Windows a native library with its
+    own C runtime (CoolProp, via ROSS) flushes a notice to the original stdout at process exit, past
+    the worker's fd 1 redirect. Anything before the object, or a non-object, raises JSONDecodeError.
+    """
+    stripped = text.lstrip()
+    obj, end = json.JSONDecoder().raw_decode(stripped)  # raises on empty or leading noise
+    if not isinstance(obj, dict):
+        raise json.JSONDecodeError('worker stdout must start with a JSON object', stripped, 0)
+    return obj, stripped[end:].strip()
+
+
 def run_worker(profile, worker, payload, timeout_s):
     """Execute one worker; never raises for backend failures, returns a typed status."""
     py = interpreter(profile)
@@ -94,7 +108,10 @@ def run_worker(profile, worker, payload, timeout_s):
         record.update(status='error')
         return record
     try:
-        record.update(status='executed', output=json.loads(proc.stdout))
+        output, trailing = parse_stdout(proc.stdout)
+        record.update(status='executed', output=output)
+        if trailing:
+            record['stdout_trailing'] = trailing[-2000:]
     except json.JSONDecodeError:
         record.update(status='error', reason='worker produced non-JSON stdout', stdout_tail=proc.stdout[-2000:])
     return record
@@ -184,9 +201,11 @@ def probe():
                 with tempfile.TemporaryDirectory(prefix='mf-probe-') as cwd:
                     proc = subprocess.run([str(py), '-I', '-c', PROBE, json.dumps([desc['module']]), json.dumps(exes)],
                                           capture_output=True, text=True, timeout=120, env=env, cwd=cwd)
-                info = json.loads(proc.stdout)
+                info, trailing = parse_stdout(proc.stdout)
                 ok = info[desc['module']]['importable'] and all(info[e]['path'] for e in exes)
                 entry.update(status='available' if ok else 'unavailable', detail=info)
+                if trailing:
+                    entry['stdout_trailing'] = trailing[-2000:]
             except (subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
                 entry.update(status='unavailable', reason=type(exc).__name__)
         result[name] = entry

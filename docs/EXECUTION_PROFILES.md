@@ -53,7 +53,9 @@ Tests for a profile that is not installed are skipped, not failed.
 - Nothing here calls a paid service or needs an API key; no CI was added.
 - ROSS 3.0.0 installs `ccp-performance`, which pulls CoolProp, ctREFPROP and `google-generativeai`.
   None is used and no key is configured. CoolProp prints to stdout at import, so workers run in an empty
-  temporary directory and the ROSS worker sends that output to stderr (evidence/e020-ross).
+  temporary directory and the ROSS worker sends that output to stderr (evidence/e020-ross). On Windows the
+  notice bypasses that redirect and arrives after the JSON; `backends.parse_stdout` keeps it as `stdout_trailing`
+  ([Windows profiles](WINDOWS_PROFILES.md#native-windows-dynamics-and-structural-profiles)).
 - python-fcl and pydy are installed with `--no-deps` after reading their metadata and sources
   (evidence/e022-fcl, evidence/e023-sympy-pydy). Hashes are in `requirements-cad-tools.txt`.
 - Gmsh and CalculiX are GPL. They run as separate processes and are not vendored; anyone who
