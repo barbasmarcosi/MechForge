@@ -1,0 +1,26 @@
+{
+ "blender": "5.3.1",
+ "render_engine": "CYCLES (CPU, 16 samples)",
+ "png": "evidence/e035-blender/gear_pair.png",
+ "gears": [
+  {
+   "name": "driver",
+   "triangles": 15632,
+   "non_manifold_edges": 0,
+   "mesh_volume_mm3": 927.4993766430287,
+   "brep_volume_mm3": 927.5299735022361,
+   "rel_diff": 3.298746140990481e-05,
+   "passed": true
+  },
+  {
+   "name": "driven",
+   "triangles": 17112,
+   "non_manifold_edges": 0,
+   "mesh_volume_mm3": 169.7407373672006,
+   "brep_volume_mm3": 169.74346451280468,
+   "rel_diff": 1.6066277496437387e-05,
+   "passed": true
+  }
+ ],
+ "all_passed": true
+}

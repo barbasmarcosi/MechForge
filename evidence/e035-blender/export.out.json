@@ -1,0 +1,22 @@
+{
+ "center_distance_mm": 13.5,
+ "driven_phase_rad": 2.9670597283903604,
+ "gears": [
+  {
+   "name": "driver",
+   "step": "evidence/e028-transmission/run2/2_gears/cad/driver_z36.step",
+   "step_sha256": "b3502f74fd24a68c0b0f777c87fafee6be6f4324d871ef1b6f661b418a57d30d",
+   "stl": "(outside the repo) driver_z36.stl",
+   "stl_sha256": "248e475cd0ad431758e671b477077fb26e984b947f00fda23292cfbb68083f30",
+   "brep_volume_mm3": 927.5299735022361
+  },
+  {
+   "name": "driven",
+   "step": "evidence/e028-transmission/run2/2_gears/cad/driven_z18.step",
+   "step_sha256": "0fa5edcfd044762b800d27e378b75c289b37cc5636c82958ddb9a80ea32d6c1e",
+   "stl": "(outside the repo) driven_z18.stl",
+   "stl_sha256": "e8eadc15cdf4ba4b919235f849391c8e6e1eaf595a7cf993cf06b4876d1d9f9e",
+   "brep_volume_mm3": 169.74346451280468
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# MechForge probe venv for Blender's bpy (E035), Python 3.13. Headless; rendering uses Cycles on the CPU
+# (Workbench/EEVEE need libEGL, absent here). bpy wheel SHA-256 for cp313 manylinux_2_28_x86_64:
+# 840909a6f9295f38a9316372300cf2c98aa27831e1a75bf9e94d41c786c01177
+attrs==26.1.0
+bpy==5.3.1
+cattrs==26.2.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+Cython==3.3.2
+idna==3.22
+numpy==2.5.5
+requests==2.34.2
+typing_extensions==4.16.0
+urllib3==2.8.0
+zstandard==0.26.0
