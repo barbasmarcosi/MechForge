@@ -43,3 +43,18 @@ mesh force or tooth contact; E043 rebuilds it outside. No friction, backlash in 
 clearance or compliance. The collision check covers the gear teeth only, because the crank, rod and
 slider have no CAD solids. Exit criteria of E019 not covered here: continuous collision with FCL stays
 rejected (E031), and no collision check of the linkage.
+
+## First run (`run/`, `run/summary-first.json`)
+
+- Chrono: all three cases pass the E017 rule (details below).
+- `gear_cad_delta80um`: checks pass; OpenCASCADE finds common volume at every reduced-centre pose.
+- `clearance_delta80um`: **checks_failed**. All method checks pass, and the sweep reports contact for
+  the reduced centre distance. The one failed check is `fcl_ccd_agrees_contact`: FCL continuous
+  collision was off (`ccd_steps` 0, as in E028, since E031 rejected it), so it had no answer, and the
+  check counted "no hits" as a failure. The same logic counted "no hits" as agreement on clear pairs,
+  so in E028 `fcl_ccd_agrees_clear` passed without CCD having run. Neither result says anything about
+  FCL CCD.
+
+Fix after this run (`mechforge/collision.py`): with `ccd_steps` 0 the CCD gates are not evaluated and
+each gear pair is marked `fcl_ccd_status: not_run`. This run stays recorded as failed; the clearance
+step is rerun once with the fixed code into `run/clearance_delta80um_run2`. No other check changed.

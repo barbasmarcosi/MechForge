@@ -1,0 +1,2018 @@
+{
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "numpy": "2.3.5",
+    "python": "3.13.18",
+    "python-fcl": "0.7.0.11"
+  },
+  "bodies": {
+    "fixed60": {
+      "deflection_m": 6.557824615558133e-07,
+      "max_vertex_radius_m": 0.005999873077954391,
+      "step_sha256": "35068b368bd95a69b1813a91083ffd808c326130ae99a69c445a06aa475f803b",
+      "triangles": 32204,
+      "vertices": 16230
+    },
+    "gear_cad_delta80um:driven": {
+      "deflection_m": 2.585921227171478e-07,
+      "max_vertex_radius_m": 0.005000000032653073,
+      "step_sha256": "db967469df1ba1b9d2e670e3d5bae4d436051de5e4e9a94a146f63f4e6f7d089",
+      "triangles": 17424,
+      "vertices": 17570
+    },
+    "gear_cad_delta80um:driver": {
+      "deflection_m": 2.560403199011514e-07,
+      "max_vertex_radius_m": 0.009500000000000498,
+      "step_sha256": "f42f177f404d2c5848c76a42bb9dd3204d563df8691e22c10ef1131d8cb1e7d1",
+      "triangles": 16128,
+      "vertices": 16418
+    },
+    "orbit": {
+      "deflection_m": 6.557824615557981e-07,
+      "max_vertex_radius_m": 0.006,
+      "step_sha256": "64ffd54975b7f50125e63f570fcf69e3994e64ad729d7cb66443065ec9745a78",
+      "triangles": 32204,
+      "vertices": 16230
+    }
+  },
+  "checks": [
+    {
+      "check": "orbit_validation:end_poses_clear",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": [
+        0.0030003046096870496,
+        0.0005881904510252572
+      ]
+    },
+    {
+      "check": "orbit_validation:sweep_stops",
+      "kind": "method",
+      "limit": "contact|below_floor",
+      "passed": true,
+      "value": "below_floor"
+    },
+    {
+      "check": "orbit_validation:exact_distance_at_stop_m",
+      "kind": "method",
+      "limit": [
+        0.0,
+        3.1231298462232227e-06
+      ],
+      "passed": true,
+      "value": 1.5594467759568777e-06
+    },
+    {
+      "check": "orbit_validation:fcl_ccd_exact_distance_at_contact_m",
+      "kind": "fcl_ccd",
+      "limit": 2.623129846223223e-06,
+      "passed": true,
+      "value": 2.3207259540556496e-07
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0000:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.996066888723392e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0145:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.059145814708515e-07
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0291:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.026486763514293e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0436:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.9469621293481546e-07
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0582:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.200525722880058e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0727:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.41442956930417e-07
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.0873:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.862378504298564e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.1018:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 8.796376835684959e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.1164:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 8.525410945791546e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.1309:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 6.234912880706542e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.1454:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 9.793101716625024e-08
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:pose_theta1_0.1600:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.6972829153307645e-07
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:sweep_certifies_clear",
+      "kind": "method",
+      "limit": "clear",
+      "passed": true,
+      "value": "clear"
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:certified_lower_bound_positive_m",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": 9.071804211017418e-06
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:min_distance_vs_gap_formula_m",
+      "kind": "method",
+      "limit": 5e-06,
+      "passed": true,
+      "value": 4.0148870652315444e-07
+    },
+    {
+      "check": "gear_cad_delta80um:nominal:fcl_ccd_agrees_clear",
+      "kind": "fcl_ccd",
+      "limit": 0,
+      "passed": true,
+      "value": 0
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0000:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0145:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0291:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0436:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0582:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0727:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.0873:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.1018:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.1164:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.1309:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.1454:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:pose_theta1_0.1600:fcl_collides_where_occ_overlaps",
+      "kind": "method",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:sweep_finds_contact",
+      "kind": "method",
+      "limit": "contact|below_floor",
+      "passed": true,
+      "value": "contact"
+    },
+    {
+      "check": "gear_cad_delta80um:reduced_center:fcl_ccd_agrees_contact",
+      "kind": "fcl_ccd",
+      "limit": ">0",
+      "passed": false,
+      "value": 0
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0000:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 8.24412866238909e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0145:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.3446764446529128e-07
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0291:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.272215469252694e-07
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0436:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 7.218127768864253e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0582:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 2.1039160638573962e-07
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0727:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 6.817407717955778e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.0873:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 7.995231526073792e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.1018:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.3729471107408269e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.1164:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.786741822691043e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.1309:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 7.150894634543541e-08
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.1454:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.223299915704493e-07
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:pose_theta1_0.1600:fcl_vs_occ_distance_m",
+      "kind": "method",
+      "limit": 5.147324426182992e-07,
+      "passed": true,
+      "value": 1.5586790329736764e-07
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:sweep_certifies_clear",
+      "kind": "method",
+      "limit": "clear",
+      "passed": true,
+      "value": "clear"
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:certified_lower_bound_positive_m",
+      "kind": "method",
+      "limit": 0.0,
+      "passed": true,
+      "value": 2.448335110367222e-05
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:min_distance_vs_gap_formula_m",
+      "kind": "method",
+      "limit": 5e-06,
+      "passed": true,
+      "value": 2.5626580480764044e-07
+    },
+    {
+      "check": "gear_cad_delta80um:increased_center:fcl_ccd_agrees_clear",
+      "kind": "fcl_ccd",
+      "limit": 0,
+      "passed": true,
+      "value": 0
+    }
+  ],
+  "limitations": [
+    "Rigid bodies on fixed parallel axes with an exact angle ratio; no shaft deflection, bearing play, tooth deflection or manufacturing error.",
+    "Certified for the tessellated solids plus the deflection OpenCASCADE reports for its own triangulation; that deflection is an estimate from the mesher, not a proven bound.",
+    "Gear solids are the E018 CQ Gears STEP files; the gap formula is the E018 one."
+  ],
+  "pairs": [
+    {
+      "fcl_ccd": [
+        {
+          "collide": true,
+          "theta_a_contact_rad": 0.6444343378812449,
+          "theta_a_from_rad": 0.0,
+          "theta_a_to_rad": 1.5707963267948966
+        }
+      ],
+      "id": "orbit_validation",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 0.0030003046096870496,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 0.0
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 0.0005881904510252572,
+          "theta_a_rad": 1.5707963267948966,
+          "theta_b_rad": 0.0
+        }
+      ],
+      "reference": {
+        "contact_theta_rad": 0.6444817096159361
+      },
+      "sweep": {
+        "certified_lower_bound_m": null,
+        "last_clear_theta_a_rad": 0.6439708254163813,
+        "min_mesh_distance_m": 1.650283495441465e-06,
+        "speed_bound_m_per_rad": 0.006000655782461556,
+        "status": "below_floor",
+        "steps": 8,
+        "stopped_at_theta_a_rad": 0.6441633837033695,
+        "tessellation_sum_m": 1.3115649231116114e-06,
+        "theta_a_at_min_rad": 0.6441633837033695,
+        "wall_time_s": 0.0036935806274414062
+      }
+    },
+    {
+      "fcl_ccd": [],
+      "id": "gear_cad_delta80um:nominal",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.9384085705825252e-05,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.8741332210302676e-05,
+          "theta_a_rad": 0.01454441043328608,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.796942129256773e-05,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 2.9088820866572163
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7570536570620315e-05,
+          "theta_a_rad": 0.04363323129985824,
+          "theta_b_rad": 2.879793265790644
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7163716361820566e-05,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 2.8507044449240717
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.713912975273009e-05,
+          "theta_a_rad": 0.07272205216643039,
+          "theta_b_rad": 2.8216156240574994
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7265063692728658e-05,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 2.7925268031909276
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7085650564155173e-05,
+          "theta_a_rad": 0.10181087303300256,
+          "theta_b_rad": 2.7634379823243553
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.715696521404783e-05,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.734349161457783
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.743818948649119e-05,
+          "theta_a_rad": 0.1308996938995747,
+          "theta_b_rad": 2.705260340591211
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.7977087442099647e-05,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.676171519724639
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 1.870514592036609e-05,
+          "theta_a_rad": 0.15998851476614687,
+          "theta_b_rad": 2.6470826988580667
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": 1.7410251762389468e-05,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": 9.071804211017418e-06,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 1.7008763055866313e-05,
+        "speed_bound_m_per_rad": 0.01950077328987198,
+        "status": "clear",
+        "steps": 221,
+        "stopped_at_theta_a_rad": 0.17453292519943295,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.10682434170596418,
+        "wall_time_s": 1.0611090660095215
+      }
+    },
+    {
+      "fcl_ccd": [],
+      "id": "gear_cad_delta80um:reduced_center",
+      "poses": [
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.01454441043328608,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 2.9088820866572163
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.04363323129985824,
+          "theta_b_rad": 2.879793265790644
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 2.8507044449240717
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.07272205216643039,
+          "theta_b_rad": 2.8216156240574994
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 2.7925268031909276
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.10181087303300256,
+          "theta_b_rad": 2.7634379823243553
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.734349161457783
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.1308996938995747,
+          "theta_b_rad": 2.705260340591211
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.676171519724639
+        },
+        {
+          "mesh_collide": true,
+          "mesh_distance_m": 0.0,
+          "theta_a_rad": 0.15998851476614687,
+          "theta_b_rad": 2.6470826988580667
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": -9.951359703664102e-06,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": null,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 0.0,
+        "speed_bound_m_per_rad": 0.01950077328987198,
+        "status": "contact",
+        "steps": 1,
+        "stopped_at_theta_a_rad": 0.0,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.0,
+        "wall_time_s": 0.00015115737915039062
+      }
+    },
+    {
+      "fcl_ccd": [],
+      "id": "gear_cad_delta80um:increased_center",
+      "poses": [
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.716211021996974e-05,
+          "theta_a_rad": 0.0,
+          "theta_b_rad": 2.9670597283903604
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.678307006605293e-05,
+          "theta_a_rad": 0.01454441043328608,
+          "theta_b_rad": 2.937970907523788
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.6003339230276275e-05,
+          "theta_a_rad": 0.02908882086657216,
+          "theta_b_rad": 2.9088820866572163
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.544057778825152e-05,
+          "theta_a_rad": 0.04363323129985824,
+          "theta_b_rad": 2.879793265790644
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.528252443384714e-05,
+          "theta_a_rad": 0.05817764173314432,
+          "theta_b_rad": 2.8507044449240717
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.508294003058245e-05,
+          "theta_a_rad": 0.07272205216643039,
+          "theta_b_rad": 2.8216156240574994
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.5281128149600485e-05,
+          "theta_a_rad": 0.08726646259971647,
+          "theta_b_rad": 2.7925268031909276
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.502849542450986e-05,
+          "theta_a_rad": 0.10181087303300256,
+          "theta_b_rad": 2.7634379823243553
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.5090000245686355e-05,
+          "theta_a_rad": 0.11635528346628864,
+          "theta_b_rad": 2.734349161457783
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.5439905456906565e-05,
+          "theta_a_rad": 0.1308996938995747,
+          "theta_b_rad": 2.705260340591211
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.5998447674922044e-05,
+          "theta_a_rad": 0.14544410433286079,
+          "theta_b_rad": 2.676171519724639
+        },
+        {
+          "mesh_collide": false,
+          "mesh_distance_m": 4.6704470324886884e-05,
+          "theta_a_rad": 0.15998851476614687,
+          "theta_b_rad": 2.6470826988580667
+        }
+      ],
+      "reference": {
+        "flank_gap_formula_m": 4.477186322844304e-05,
+        "geometry_tolerance_m": 5e-06
+      },
+      "sweep": {
+        "certified_lower_bound_m": 2.448335110367222e-05,
+        "last_clear_theta_a_rad": null,
+        "min_mesh_distance_m": 4.502812903325068e-05,
+        "speed_bound_m_per_rad": 0.01950077328987198,
+        "status": "clear",
+        "steps": 85,
+        "stopped_at_theta_a_rad": 0.17453292519943295,
+        "tessellation_sum_m": 5.146324426182992e-07,
+        "theta_a_at_min_rad": 0.1022449064072491,
+        "wall_time_s": 0.3438138961791992
+      }
+    }
+  ],
+  "raw_samples": {
+    "gear_cad_delta80um:increased_center": [
+      [
+        0.0,
+        4.716211021996974e-05
+      ],
+      [
+        0.002152875138619281,
+        4.706810329447416e-05
+      ],
+      [
+        0.004301411668113252,
+        4.706320518732894e-05
+      ],
+      [
+        0.00644972214008811,
+        4.71353086149291e-05
+      ],
+      [
+        0.008601360330603948,
+        4.711186644453812e-05
+      ],
+      [
+        0.010751916617697891,
+        4.6964055190555535e-05
+      ],
+      [
+        0.01289565111743977,
+        4.6848999066577e-05
+      ],
+      [
+        0.015034075545112126,
+        4.676734399832548e-05
+      ],
+      [
+        0.017168731426771767,
+        4.6635268481956797e-05
+      ],
+      [
+        0.019297291757092758,
+        4.64175721820977e-05
+      ],
+      [
+        0.021415804964309407,
+        4.625420509923944e-05
+      ],
+      [
+        0.023526778451311535,
+        4.614104015270398e-05
+      ],
+      [
+        0.025632529147895666,
+        4.606086509854635e-05
+      ],
+      [
+        0.027734579604101157,
+        4.601429034470494e-05
+      ],
+      [
+        0.02983448054152428,
+        4.600379535351093e-05
+      ],
+      [
+        0.031933897113946376,
+        4.6030245827848445e-05
+      ],
+      [
+        0.0340345344290821,
+        4.5894800549527905e-05
+      ],
+      [
+        0.03612892067157181,
+        4.579526355274313e-05
+      ],
+      [
+        0.038218713080997835,
+        4.573538713544043e-05
+      ],
+      [
+        0.04030574207305721,
+        4.566697443517e-05
+      ],
+      [
+        0.04238961368108221,
+        4.5512757862854924e-05
+      ],
+      [
+        0.044466367883401275,
+        4.540037180824018e-05
+      ],
+      [
+        0.04653793524273469,
+        4.5328216687272655e-05
+      ],
+      [
+        0.04860617249777401,
+        4.5285261544092445e-05
+      ],
+      [
+        0.05067242728635995,
+        4.527277899410814e-05
+      ],
+      [
+        0.052738105980099856,
+        4.5302547863204165e-05
+      ],
+      [
+        0.054805158567161234,
+        4.537551717964716e-05
+      ],
+      [
+        0.05687557883527928,
+        4.531179756437542e-05
+      ],
+      [
+        0.058943058314696685,
+        4.5273738167405204e-05
+      ],
+      [
+        0.0610087812762179,
+        4.528155928131883e-05
+      ],
+      [
+        0.06307486519791325,
+        4.526664403231331e-05
+      ],
+      [
+        0.06514026075079853,
+        4.51462921080471e-05
+      ],
+      [
+        0.0672001018197549,
+        4.50745648928758e-05
+      ],
+      [
+        0.06925663253313231,
+        4.50519575835401e-05
+      ],
+      [
+        0.07131211987360858,
+        4.506327917701269e-05
+      ],
+      [
+        0.07336812972844743,
+        4.509690950255883e-05
+      ],
+      [
+        0.07542569169060744,
+        4.5161687437861427e-05
+      ],
+      [
+        0.07748624328507103,
+        4.5256653131980847e-05
+      ],
+      [
+        0.07955117773776477,
+        4.5280882014902406e-05
+      ],
+      [
+        0.08161723040224965,
+        4.5280213068974e-05
+      ],
+      [
+        0.08368325219353137,
+        4.533256111910321e-05
+      ],
+      [
+        0.08575168995285785,
+        4.5320363827759295e-05
+      ],
+      [
+        0.08781956478259963,
+        4.5268229580550616e-05
+      ],
+      [
+        0.08988503351173245,
+        4.523695742052987e-05
+      ],
+      [
+        0.09194905896763705,
+        4.518713959578516e-05
+      ],
+      [
+        0.09401078523049923,
+        4.514731776232035e-05
+      ],
+      [
+        0.09607067363546799,
+        4.516026973111827e-05
+      ],
+      [
+        0.09813115979990736,
+        4.5117287344109907e-05
+      ],
+      [
+        0.10018966224053576,
+        4.504668860973923e-05
+      ],
+      [
+        0.1022449064072491,
+        4.502812903325068e-05
+      ],
+      [
+        0.10429929401209224,
+        4.503632513815515e-05
+      ],
+      [
+        0.1063540598836997,
+        4.507581548327228e-05
+      ],
+      [
+        0.10841064831434505,
+        4.507389954703385e-05
+      ],
+      [
+        0.11046714832067056,
+        4.509507395676853e-05
+      ],
+      [
+        0.11252462556869197,
+        4.5096373119958856e-05
+      ],
+      [
+        0.11458216277571368,
+        4.5073423278446324e-05
+      ],
+      [
+        0.11663864080128374,
+        4.50936203263503e-05
+      ],
+      [
+        0.11869605096133089,
+        4.513916132042779e-05
+      ],
+      [
+        0.12075556293006329,
+        4.5220837789983754e-05
+      ],
+      [
+        0.12281884443252175,
+        4.5275318885982815e-05
+      ],
+      [
+        0.12488464034739198,
+        4.5329089585335114e-05
+      ],
+      [
+        0.1269529178884366,
+        4.5402255491886616e-05
+      ],
+      [
+        0.12902457218356772,
+        4.5403310344098136e-05
+      ],
+      [
+        0.13109627516225494,
+        4.5445674635337404e-05
+      ],
+      [
+        0.13316993333838734,
+        4.548586161512287e-05
+      ],
+      [
+        0.13524544622465196,
+        4.554598023963638e-05
+      ],
+      [
+        0.13732373370663428,
+        4.5648624409713876e-05
+      ],
+      [
+        0.13940675842399167,
+        4.5733524479586244e-05
+      ],
+      [
+        0.14149370145072834,
+        4.5843227932168346e-05
+      ],
+      [
+        0.14358570751295885,
+        4.595863988453088e-05
+      ],
+      [
+        0.14568304006945615,
+        4.600568642622872e-05
+      ],
+      [
+        0.1477825439186965,
+        4.6089718894592075e-05
+      ],
+      [
+        0.14988592603575743,
+        4.614448243079053e-05
+      ],
+      [
+        0.15199183560041474,
+        4.6201950523116285e-05
+      ],
+      [
+        0.15410039743338594,
+        4.630892934301541e-05
+      ],
+      [
+        0.15621389655455992,
+        4.642487988671278e-05
+      ],
+      [
+        0.15833274702707656,
+        4.6568566681795556e-05
+      ],
+      [
+        0.16045822893485231,
+        4.672706121169678e-05
+      ],
+      [
+        0.16259102568470077,
+        4.679730227754816e-05
+      ],
+      [
+        0.16472706420134106,
+        4.6900060690666646e-05
+      ],
+      [
+        0.16686784522590306,
+        4.699243206238918e-05
+      ],
+      [
+        0.16901288937548656,
+        4.7067240684178224e-05
+      ],
+      [
+        0.1711613860937764,
+        4.709386081703692e-05
+      ],
+      [
+        0.17331111138486263,
+        4.7135004491838225e-05
+      ],
+      [
+        0.17453292519943295,
+        4.7162110219446824e-05
+      ]
+    ],
+    "gear_cad_delta80um:nominal": [
+      [
+        0.0,
+        1.9384085705825252e-05
+      ],
+      [
+        0.0008708633080569366,
+        1.943889814116563e-05
+      ],
+      [
+        0.0017442563205042091,
+        1.936550076033543e-05
+      ],
+      [
+        0.002614261895860385,
+        1.9273489680342644e-05
+      ],
+      [
+        0.00348002097438474,
+        1.9187364575143106e-05
+      ],
+      [
+        0.004341805205679839,
+        1.9115241891003205e-05
+      ],
+      [
+        0.00520026082970583,
+        1.9052333420823096e-05
+      ],
+      [
+        0.006055813101012393,
+        1.8998431352349442e-05
+      ],
+      [
+        0.006908877683194777,
+        1.8953347631329907e-05
+      ],
+      [
+        0.007759861560765377,
+        1.8916912910355804e-05
+      ],
+      [
+        0.008609163902512281,
+        1.8884151398373914e-05
+      ],
+      [
+        0.009456954234435502,
+        1.8849783866010436e-05
+      ],
+      [
+        0.010303158435456766,
+        1.88200193044924e-05
+      ],
+      [
+        0.01114798894195997,
+        1.8794888164806722e-05
+      ],
+      [
+        0.011991659595703443,
+        1.8774424866615634e-05
+      ],
+      [
+        0.01283438582698232,
+        1.875866797431517e-05
+      ],
+      [
+        0.013676384845916352,
+        1.8747660382077044e-05
+      ],
+      [
+        0.014517875842277789,
+        1.8741449508777174e-05
+      ],
+      [
+        0.015359080194315599,
+        1.8740087503816954e-05
+      ],
+      [
+        0.016200221687078756,
+        1.8708407472462385e-05
+      ],
+      [
+        0.017039901082529396,
+        1.8643952412261908e-05
+      ],
+      [
+        0.017876605747013313,
+        1.8584708628372307e-05
+      ],
+      [
+        0.01871057619143795,
+        1.8530667717590722e-05
+      ],
+      [
+        0.019542052538885996,
+        1.848182601993002e-05
+      ],
+      [
+        0.02037127474352436,
+        1.843818473102718e-05
+      ],
+      [
+        0.021198482814701002,
+        1.839975002298192e-05
+      ],
+      [
+        0.022023917046618734,
+        1.8366533174459535e-05
+      ],
+      [
+        0.0228478182540135,
+        1.833855071088172e-05
+      ],
+      [
+        0.023670428014302775,
+        1.8315824555603653e-05
+      ],
+      [
+        0.02449198891671107,
+        1.8253666862754094e-05
+      ],
+      [
+        0.025310681116287276,
+        1.81867975456239e-05
+      ],
+      [
+        0.02612628716207242,
+        1.812726408830811e-05
+      ],
+      [
+        0.026939145618785697,
+        1.8074897832450534e-05
+      ],
+      [
+        0.027749587267223156,
+        1.8029543666126447e-05
+      ],
+      [
+        0.02855793572945282,
+        1.7991059292490345e-05
+      ],
+      [
+        0.029364508060256433,
+        1.7959314558386512e-05
+      ],
+      [
+        0.03016961530758521,
+        1.793419083781223e-05
+      ],
+      [
+        0.030973563044561208,
+        1.7915580465644396e-05
+      ],
+      [
+        0.031776651875343995,
+        1.79013506934716e-05
+      ],
+      [
+        0.03257908397345444,
+        1.7866350583365765e-05
+      ],
+      [
+        0.03337990074592486,
+        1.7836611632300095e-05
+      ],
+      [
+        0.03417934500585123,
+        1.7812148120739823e-05
+      ],
+      [
+        0.03497766022540177,
+        1.779298012605757e-05
+      ],
+      [
+        0.03577509080335591,
+        1.7779133676543844e-05
+      ],
+      [
+        0.036571882339751186,
+        1.777064092001018e-05
+      ],
+      [
+        0.037368281918311416,
+        1.7767540308070337e-05
+      ],
+      [
+        0.03816453839737993,
+        1.7769876797202702e-05
+      ],
+      [
+        0.03896090271013216,
+        1.777770206786531e-05
+      ],
+      [
+        0.03975762817490086,
+        1.779107476297823e-05
+      ],
+      [
+        0.04055497081650777,
+        1.774120611697869e-05
+      ],
+      [
+        0.04135001191956887,
+        1.7688930760717947e-05
+      ],
+      [
+        0.0421426404095538,
+        1.764246371527376e-05
+      ],
+      [
+        0.042933124351716034,
+        1.7601791204965734e-05
+      ],
+      [
+        0.043721731175533615,
+        1.7566906426257183e-05
+      ],
+      [
+        0.04450872799648767,
+        1.7537809641325766e-05
+      ],
+      [
+        0.045294381942159345,
+        1.75145082890831e-05
+      ],
+      [
+        0.04607896048345055,
+        1.7497017114459547e-05
+      ],
+      [
+        0.04686273177177147,
+        1.7485358317072915e-05
+      ],
+      [
+        0.047645964983089394,
+        1.7476817732867094e-05
+      ],
+      [
+        0.048428804029228785,
+        1.742513577664327e-05
+      ],
+      [
+        0.04920925784889997,
+        1.7379044838777132e-05
+      ],
+      [
+        0.0499875844788714,
+        1.733842289188704e-05
+      ],
+      [
+        0.050764036324101855,
+        1.730315626681525e-05
+      ],
+      [
+        0.051538860543489336,
+        1.7273139205676695e-05
+      ],
+      [
+        0.05231229941499224,
+        1.7248273446261475e-05
+      ],
+      [
+        0.05308459068156989,
+        1.722846783519081e-05
+      ],
+      [
+        0.05385596787926942,
+        1.721363796750915e-05
+      ],
+      [
+        0.0546266606486791,
+        1.7203705850520503e-05
+      ],
+      [
+        0.055396895030867054,
+        1.7198599589891013e-05
+      ],
+      [
+        0.05616689374883297,
+        1.718757703332558e-05
+      ],
+      [
+        0.05693638375359242,
+        1.7173689397649278e-05
+      ],
+      [
+        0.057705232815968566,
+        1.716569376128594e-05
+      ],
+      [
+        0.0584737128636077,
+        1.7163621993200432e-05
+      ],
+      [
+        0.05924209729497311,
+        1.7167514182205138e-05
+      ],
+      [
+        0.06001066135870756,
+        1.717741885819706e-05
+      ],
+      [
+        0.060779682543206405,
+        1.7193393240107777e-05
+      ],
+      [
+        0.06154944097763406,
+        1.72155035123028e-05
+      ],
+      [
+        0.06232021984569682,
+        1.724382513128368e-05
+      ],
+      [
+        0.06309230581357064,
+        1.727844316477206e-05
+      ],
+      [
+        0.06386598947347834,
+        1.7249138626662894e-05
+      ],
+      [
+        0.06463832066987568,
+        1.722163871535807e-05
+      ],
+      [
+        0.06540938268992773,
+        1.7200566400561155e-05
+      ],
+      [
+        0.06617947218017108,
+        1.7185932329144804e-05
+      ],
+      [
+        0.06694888627851693,
+        1.7177756655900105e-05
+      ],
+      [
+        0.06771792305306076,
+        1.7176069218667056e-05
+      ],
+      [
+        0.0684868819489745,
+        1.718090974467768e-05
+      ],
+      [
+        0.0692560642449219,
+        1.7192328089772866e-05
+      ],
+      [
+        0.0700257735205143,
+        1.7210384512250185e-05
+      ],
+      [
+        0.07079631613640495,
+        1.721588079769618e-05
+      ],
+      [
+        0.07156711241694921,
+        1.718200687164076e-05
+      ],
+      [
+        0.07233634534751772,
+        1.715240772088143e-05
+      ],
+      [
+        0.07310421221760814,
+        1.71269943552293e-05
+      ],
+      [
+        0.07387090620964153,
+        1.710568273336137e-05
+      ],
+      [
+        0.07463661662736244,
+        1.7088393486273695e-05
+      ],
+      [
+        0.07540152911147592,
+        1.7075051656582313e-05
+      ],
+      [
+        0.07616582584325263,
+        1.7065586452348225e-05
+      ],
+      [
+        0.0769296857367725,
+        1.7059931014224706e-05
+      ],
+      [
+        0.07769328462042188,
+        1.705802219485985e-05
+      ],
+      [
+        0.07845679540820948,
+        1.7059690692551327e-05
+      ],
+      [
+        0.07922038320052914,
+        1.7061868753104856e-05
+      ],
+      [
+        0.07998407151473423,
+        1.707081595735713e-05
+      ],
+      [
+        0.08074817276045272,
+        1.7086588150871642e-05
+      ],
+      [
+        0.08151300192469793,
+        1.7116485630053627e-05
+      ],
+      [
+        0.08227921091787935,
+        1.715376987637017e-05
+      ],
+      [
+        0.08304714065419161,
+        1.7194869903742917e-05
+      ],
+      [
+        0.08381696723962291,
+        1.723976373765938e-05
+      ],
+      [
+        0.08458886576599339,
+        1.7288431875069298e-05
+      ],
+      [
+        0.0853630104250181,
+        1.728391142859421e-05
+      ],
+      [
+        0.08613694645632496,
+        1.7280552275009318e-05
+      ],
+      [
+        0.08691072745592197,
+        1.7280465163297746e-05
+      ],
+      [
+        0.08768450443513788,
+        1.724789699883357e-05
+      ],
+      [
+        0.08845677832790784,
+        1.721886361383412e-05
+      ],
+      [
+        0.08922771227143009,
+        1.7193398187687646e-05
+      ],
+      [
+        0.08999747093419853,
+        1.7171536208711068e-05
+      ],
+      [
+        0.09076622062256445,
+        1.7153315621930525e-05
+      ],
+      [
+        0.09153412939411858,
+        1.7138776981661984e-05
+      ],
+      [
+        0.09230136717811507,
+        1.7122138325955938e-05
+      ],
+      [
+        0.09306783705460796,
+        1.7104046463173757e-05
+      ],
+      [
+        0.09383347195516106,
+        1.7093114095966487e-05
+      ],
+      [
+        0.0945986023049284,
+        1.708927240752673e-05
+      ],
+      [
+        0.09536355535302958,
+        1.7092464929301748e-05
+      ],
+      [
+        0.09612865574244665,
+        1.7102647197353953e-05
+      ],
+      [
+        0.09689422606406133,
+        1.7119786454786426e-05
+      ],
+      [
+        0.09766058739695847,
+        1.7114202276827337e-05
+      ],
+      [
+        0.09842669100878536,
+        1.709397051019624e-05
+      ],
+      [
+        0.09919186088379589,
+        1.708057673963478e-05
+      ],
+      [
+        0.09995641260929378,
+        1.7073949370894237e-05
+      ],
+      [
+        0.10072065846836382,
+        1.707402813532813e-05
+      ],
+      [
+        0.10148490796257127,
+        1.7080763749692144e-05
+      ],
+      [
+        0.10224946831896031,
+        1.7075824383563426e-05
+      ],
+      [
+        0.10301380071364498,
+        1.7054237727225627e-05
+      ],
+      [
+        0.10377713684062194,
+        1.7036763510296335e-05
+      ],
+      [
+        0.10453966649726039,
+        1.702343936792898e-05
+      ],
+      [
+        0.10530158121786772,
+        1.7014306636022214e-05
+      ],
+      [
+        0.10606307444448637,
+        1.700941053048554e-05
+      ],
+      [
+        0.10682434170596418,
+        1.7008763055866313e-05
+      ],
+      [
+        0.10758557908518304,
+        1.70095207824219e-05
+      ],
+      [
+        0.10834685143500998,
+        1.7016696773070937e-05
+      ],
+      [
+        0.10910845497127185,
+        1.703025369065667e-05
+      ],
+      [
+        0.10987068418661042,
+        1.7050163909912852e-05
+      ],
+      [
+        0.11063383229870576,
+        1.7077200640506426e-05
+      ],
+      [
+        0.1113982282104228,
+        1.7109496216125622e-05
+      ],
+      [
+        0.1121641146280611,
+        1.7114601651610273e-05
+      ],
+      [
+        0.11293023667183934,
+        1.7108645141950827e-05
+      ],
+      [
+        0.11369608381068874,
+        1.7108869318587184e-05
+      ],
+      [
+        0.11446194129574185,
+        1.7115225467841735e-05
+      ],
+      [
+        0.11522809212989675,
+        1.7127673918310273e-05
+      ],
+      [
+        0.11599481748513629,
+        1.7146183798793556e-05
+      ],
+      [
+        0.11676239710867521,
+        1.716641993174961e-05
+      ],
+      [
+        0.11753091067054518,
+        1.715527238511974e-05
+      ],
+      [
+        0.11829890975066523,
+        1.714890888458035e-05
+      ],
+      [
+        0.11906661514240686,
+        1.714737755476684e-05
+      ],
+      [
+        0.1198342498601905,
+        1.7150731906175474e-05
+      ],
+      [
+        0.12060203938805387,
+        1.715903107212964e-05
+      ],
+      [
+        0.12137021193915677,
+        1.7172340061971862e-05
+      ],
+      [
+        0.1221389987269712,
+        1.7184551580116796e-05
+      ],
+      [
+        0.12290834910096589,
+        1.7202521051563453e-05
+      ],
+      [
+        0.12367852880229348,
+        1.7226365588895336e-05
+      ],
+      [
+        0.12444980897708843,
+        1.725606908130202e-05
+      ],
+      [
+        0.12522246002793885,
+        1.729162316509984e-05
+      ],
+      [
+        0.12599675197143195,
+        1.7333027082888193e-05
+      ],
+      [
+        0.1267729547891994,
+        1.736695414972699e-05
+      ],
+      [
+        0.12755072340949689,
+        1.736824487113499e-05
+      ],
+      [
+        0.12832855159918938,
+        1.737522555198349e-05
+      ],
+      [
+        0.12910670196137577,
+        1.7387854895075322e-05
+      ],
+      [
+        0.12988543519320603,
+        1.7406099013183248e-05
+      ],
+      [
+        0.1306650104278663,
+        1.7429931221992294e-05
+      ],
+      [
+        0.13144568556700775,
+        1.7459331853968167e-05
+      ],
+      [
+        0.1322277176045852,
+        1.7482681641487463e-05
+      ],
+      [
+        0.1330108272819288,
+        1.7492755723960554e-05
+      ],
+      [
+        0.13379440189848743,
+        1.7508517373945968e-05
+      ],
+      [
+        0.13457870394696764,
+        1.75300459190766e-05
+      ],
+      [
+        0.1353639995812062,
+        1.7557428817846373e-05
+      ],
+      [
+        0.13615055899142567,
+        1.7590762040844122e-05
+      ],
+      [
+        0.13693865679708475,
+        1.7630150482832574e-05
+      ],
+      [
+        0.1377285724587469,
+        1.765876301717944e-05
+      ],
+      [
+        0.13851980864655072,
+        1.7687100891807253e-05
+      ],
+      [
+        0.13931235268439648,
+        1.772093749677796e-05
+      ],
+      [
+        0.1401064583497747,
+        1.7760262509475667e-05
+      ],
+      [
+        0.14090237894376637,
+        1.7805071927192355e-05
+      ],
+      [
+        0.1417003675827194,
+        1.785536794010099e-05
+      ],
+      [
+        0.14250067748406264,
+        1.791115881876799e-05
+      ],
+      [
+        0.14330356224692825,
+        1.7930347454317375e-05
+      ],
+      [
+        0.14410733260400788,
+        1.7943546846673234e-05
+      ],
+      [
+        0.1449117121396541,
+        1.79620066704795e-05
+      ],
+      [
+        0.14571694363338314,
+        1.7985693764197926e-05
+      ],
+      [
+        0.1465232683342394,
+        1.801458082219245e-05
+      ],
+      [
+        0.1473309262310571,
+        1.8048646215719797e-05
+      ],
+      [
+        0.14814015631446037,
+        1.8087873828022522e-05
+      ],
+      [
+        0.1489511968312525,
+        1.8107778177511657e-05
+      ],
+      [
+        0.1497631559738998,
+        1.8124608798363357e-05
+      ],
+      [
+        0.1505758918836292,
+        1.8148404493365997e-05
+      ],
+      [
+        0.151389726012654,
+        1.8179266889067202e-05
+      ],
+      [
+        0.15220498450345757,
+        1.8217309475035986e-05
+      ],
+      [
+        0.15302199873629574,
+        1.826265815859438e-05
+      ],
+      [
+        0.15384110590230102,
+        1.8315451871643436e-05
+      ],
+      [
+        0.15466264960459322,
+        1.8364454932226655e-05
+      ],
+      [
+        0.15548645489691929,
+        1.8403636993855866e-05
+      ],
+      [
+        0.1563120685203788,
+        1.844795280148086e-05
+      ],
+      [
+        0.15713972740769885,
+        1.8497392954343533e-05
+      ],
+      [
+        0.15796966805774262,
+        1.855195295384165e-05
+      ],
+      [
+        0.15880212676175373,
+        1.8611633072718873e-05
+      ],
+      [
+        0.15963733982356343,
+        1.8676438233126303e-05
+      ],
+      [
+        0.16047554377417017,
+        1.872729403802466e-05
+      ],
+      [
+        0.16131609482269596,
+        1.874643595307963e-05
+      ],
+      [
+        0.16215752930919078,
+        1.87704235707477e-05
+      ],
+      [
+        0.1630000708725989,
+        1.8799219641568477e-05
+      ],
+      [
+        0.16384394143272699,
+        1.8832791411192906e-05
+      ],
+      [
+        0.1646893613977024,
+        1.8871110437267705e-05
+      ],
+      [
+        0.16553654986298058,
+        1.8914152415777067e-05
+      ],
+      [
+        0.16638572480233765,
+        1.895553592215806e-05
+      ],
+      [
+        0.16723680967394147,
+        1.8975445989876615e-05
+      ],
+      [
+        0.1680888134353083,
+        1.9003962279139066e-05
+      ],
+      [
+        0.16894213328091212,
+        1.9041210425991884e-05
+      ],
+      [
+        0.16979717220358378,
+        1.9087333270510414e-05
+      ],
+      [
+        0.17065433978851152,
+        1.9142491654835334e-05
+      ],
+      [
+        0.17151405304407266,
+        1.920686530780308e-05
+      ],
+      [
+        0.17237673727349262,
+        1.92678358098654e-05
+      ],
+      [
+        0.17324223541449651,
+        1.931112692989159e-05
+      ],
+      [
+        0.17410973152796252,
+        1.935906653587855e-05
+      ],
+      [
+        0.17453292519943295,
+        1.9384085705713694e-05
+      ]
+    ],
+    "gear_cad_delta80um:reduced_center": [
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "orbit_validation": [
+      [
+        0.0,
+        0.0030003046096870496
+      ],
+      [
+        0.4497997949118049,
+        0.0009427734484598358
+      ],
+      [
+        0.5910036442743275,
+        0.0002612432436845662
+      ],
+      [
+        0.6299891350883572,
+        7.122184676095617e-05
+      ],
+      [
+        0.6404745313408731,
+        1.9756452539452202e-05
+      ],
+      [
+        0.6432409621205264,
+        6.177852041642587e-06
+      ],
+      [
+        0.6439708254163813,
+        2.5954271434186414e-06
+      ],
+      [
+        0.6441633837033695,
+        1.650283495441465e-06
+      ]
+    ]
+  },
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [
+      "gear_cad_delta80um:reduced_center:fcl_ccd_agrees_contact"
+    ],
+    "fcl_ccd_failed_checks": [
+      "gear_cad_delta80um:reduced_center:fcl_ccd_agrees_contact"
+    ],
+    "method_failed_checks": [],
+    "status": "checks_failed"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/cad/bin/python",
+    "profile": "cad",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 1800,
+    "wall_time_s": 7.828687200000104,
+    "worker": "fcl_sweep.py",
+    "worker_sha256": "87a37bdf039fd0743e606f45e81726d60edd5b4ae2e91131967ba803c017856f"
+  }
+}

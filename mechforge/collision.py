@@ -130,12 +130,16 @@ def search(spec, artifacts=None):
                 gate(pid + ':certified_lower_bound_positive_m', lb, 0., lb is not None and lb > 0)
                 err = abs(sw['min_mesh_distance_m'] - g)
                 gate(pid + ':min_distance_vs_gap_formula_m', err, tol, err <= tol)
-                gate(pid + ':fcl_ccd_agrees_clear', len(ccd_hit), 0, not ccd_hit, 'fcl_ccd')
+                if spec['ccd_steps'] > 0:  # with CCD off there is no CCD answer to gate (E044)
+                    gate(pid + ':fcl_ccd_agrees_clear', len(ccd_hit), 0, not ccd_hit, 'fcl_ccd')
             elif g < -tol:
                 gate(pid + ':sweep_finds_contact', sw['status'], 'contact|below_floor', sw['status'] in ('contact', 'below_floor'))
-                gate(pid + ':fcl_ccd_agrees_contact', len(ccd_hit), '>0', bool(ccd_hit), 'fcl_ccd')
+                if spec['ccd_steps'] > 0:
+                    gate(pid + ':fcl_ccd_agrees_contact', len(ccd_hit), '>0', bool(ccd_hit), 'fcl_ccd')
             else:
                 rep['note'] = 'gap within the geometry tolerance of zero; recorded, not gated'
+            if spec['ccd_steps'] == 0:
+                rep['fcl_ccd_status'] = 'not_run (ccd_steps 0)'
         reports.append(rep)
     failed = [c['check'] for c in checks if not c['passed']]
     method_failed = [c['check'] for c in checks if not c['passed'] and c['kind'] == 'method']
