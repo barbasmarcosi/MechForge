@@ -1,7 +1,7 @@
 # E045: typed-port IR with branching, and a search on an unseen requirement (E021)
 
-Status: CRITERIA DECLARED, NOT YET RUN. This file and the unseen requirement were committed before the
-unseen requirement was ever run.
+Status: EXECUTED, checks pass. The unseen requirement was committed (eb5318f) before it was run. All
+54 candidates were evaluated; 2 are feasible and both pass the independent check.
 
 ## What was built (`mechforge/ir.py`, task `ir_search`)
 
@@ -46,3 +46,30 @@ before E045 could express.
   makes the run `verification_failed`.
 - Report the space size, evaluations, feasible count and wall time. The winner is the best of this
   finite grid, not a global optimum.
+
+## Results (`run_unseen/`, verifies valid)
+
+| quantity | value |
+|---|---|
+| space / evaluated / solved | 54 / 54 / 54 |
+| feasible / verified | 2 / 2 |
+| wall time | search 56.2 s, verification 2.9 s |
+| worst pose error vs closed form | 6.8e-13 |
+| worst torque error vs energy method | 5.1e-11 N·m |
+
+Winner: press on a −3 stage, 12.5 mm crank, axis 180°; feeder on the motor shaft, 20 mm crank;
+ejector on a −2 stage, 10 mm crank; all rods 60 mm. Strokes 25.0, 40.0 and 20.0 mm at 150, 50 and 100
+strokes/min, peak motor torque 0.597 N·m, moving mass 130.7 g. The other feasible candidate differs only
+in the press axis (0°) and needs 0.604 N·m.
+
+Every rejection is a stroke failure: each stroke range admits exactly one of the three radii, so the
+grid fixes the radii and the search mostly chooses the press axis. The torque gate (1.5 N·m) never
+binds. This shows that the IR expresses and solves a three-branch machine and that every returned
+candidate checks out independently; it is not a hard search problem.
+
+## What E021 still lacks
+
+- The IR library has only motor, gear stage, crank, rod and slider: no yoke, four-bar, rocker or
+  rotary output yet.
+- SciPy constrained continuous search is not evaluated; this search is a finite grid.
+- The pymoo seed 14 failure from E039 stays recorded.

@@ -1,0 +1,24 @@
+{
+  "artifacts_sha256": {
+    "request.json": "738715b99998816f87209facc1ec0ee7fc0cb537f55031a66f73e3b8b5ea21d2",
+    "result.json": "f124a0ee366e6a8310b9ccbb38d24f6d5237a1aab3caff0b1b9caaebf98728fc"
+  },
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Finite declared grid, enumerated exhaustively: the winner is the best in that grid, not a global optimum.",
+    "Outputs on the same stage ratio share one stage; separate stages for equal ratios are not enumerated. Crank phases fixed at 0.",
+    "Analytic mass proxies, ideal joints and gear ratios, constant speed, constant slider loads, no contact, strength or clearance check."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "ir.py": "1eb4423c3797c127a87af60a5cd95621c1fdfb283c85a07de964886b889f5d6b",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "739c574d619ee445ecec7666495d23c051db403a20b755b01fc0f896f3f3000c"
+  },
+  "status": "candidate_found",
+  "task": "ir_search"
+}

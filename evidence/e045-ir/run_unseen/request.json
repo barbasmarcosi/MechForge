@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "material": {
+      "density_kg_m3": 7850.0,
+      "link_thickness_m": 0.004,
+      "link_width_m": 0.008,
+      "rotor_radius_m": 0.01,
+      "rotor_thickness_m": 0.004,
+      "slider_height_m": 0.012,
+      "slider_thickness_m": 0.008,
+      "slider_width_m": 0.02
+    },
+    "max_candidates": 64,
+    "options": {
+      "radius_m": [
+        0.01,
+        0.0125,
+        0.02
+      ],
+      "rod_m": [
+        0.06
+      ],
+      "stage_ratios": [
+        -2,
+        -3
+      ],
+      "stage_spacing_m": 0.03
+    },
+    "requirement": {
+      "motor_rpm": 50.0,
+      "outputs": [
+        {
+          "axis_options_rad": [
+            0.0,
+            3.141592653589793
+          ],
+          "id": "press",
+          "load_n": 12.0,
+          "stroke_m": {
+            "max": 0.026,
+            "min": 0.024
+          },
+          "strokes_per_min": 150.0
+        },
+        {
+          "axis_options_rad": [
+            0.0
+          ],
+          "id": "feeder",
+          "load_n": 6.0,
+          "stroke_m": {
+            "max": 0.042,
+            "min": 0.038
+          },
+          "strokes_per_min": 50.0
+        },
+        {
+          "axis_options_rad": [
+            0.0
+          ],
+          "id": "ejector",
+          "load_n": 4.0,
+          "stroke_m": {
+            "max": 0.022,
+            "min": 0.018
+          },
+          "strokes_per_min": 100.0
+        }
+      ],
+      "peak_torque_nm_max": 1.5
+    },
+    "samples_per_output_cycle": 120,
+    "schema_version": 1,
+    "verify_tolerances": {
+      "pose": 1e-09,
+      "torque_nm": 1e-08
+    }
+  },
+  "task": "ir_search"
+}
