@@ -1,0 +1,34 @@
+true
+true
+true
+""
+record SimulationResult
+    resultFile = "/home/claude/omwork/Rotor_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 0.2, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'Rotor', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.0015181840000000001,
+    timeBackend = 0.007619009,
+    timeSimCode = 5.09963e-4,
+    timeTemplates = 0.013391746000000001,
+    timeCompile = 1.528126404,
+    timeSimulation = 0.013995180000000001,
+    timeTotal = 1.565261609
+end SimulationResult;
+""
+record SimulationResult
+    resultFile = "/home/claude/omwork/Pendulum_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 0.2, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'Pendulum', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.00154389,
+    timeBackend = 0.002635847,
+    timeSimCode = 7.512560000000001e-4,
+    timeTemplates = 0.002461387,
+    timeCompile = 0.529627324,
+    timeSimulation = 0.015726396,
+    timeTotal = 0.552856459
+end SimulationResult;
+""

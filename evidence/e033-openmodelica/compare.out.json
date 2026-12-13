@@ -1,0 +1,20 @@
+{
+ "rotor": {
+  "samples": 101,
+  "max_omega_error_vs_closed_form_rad_s": 6.033307187180981e-11,
+  "tolerance": 1e-06,
+  "passed": true
+ },
+ "pendulum": {
+  "samples": 101,
+  "max_angle_error_rad": 1.064110171505872e-10,
+  "max_omega_error_rad_s": 4.741558257137513e-10,
+  "max_work_error_j": 1.9660301511792433e-10,
+  "tolerances": {
+   "angle_rad": 1e-05,
+   "omega_rad_s": 0.001,
+   "work_j": 1e-06
+  },
+  "passed": true
+ }
+}

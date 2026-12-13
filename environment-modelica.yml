@@ -1,0 +1,12 @@
+# MechForge probe env for OpenModelica (E033). Create with:
+#   micromamba create -n mf-modelica -f environment-modelica.yml
+# omc compiles the generated model C code with a C compiler; E033 used the system gcc 13.3
+# (setCompiler("gcc") in run.mos) because this env does not include one.
+name: mf-modelica
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.16
+  - openmodelica=1.27.2=h215d8ca_2
+  - openmodelica-omc=1.27.2=h1ce797c_2
+  - ompython=4.1.0=pyhcf101f3_0

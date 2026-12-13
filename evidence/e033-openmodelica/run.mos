@@ -1,0 +1,6 @@
+// Declared before running: DASSL, tolerance 1e-10, output every 2 ms for 0.2 s (E017 grid).
+// The conda package expects a conda C compiler that is not installed; the system gcc 13.3 is used.
+setCompiler("gcc"); setCXXCompiler("g++");
+loadFile("Rotor.mo"); getErrorString();
+simulate(Rotor, stopTime=0.2, numberOfIntervals=100, tolerance=1e-10, outputFormat="csv"); getErrorString();
+simulate(Pendulum, stopTime=0.2, numberOfIntervals=100, tolerance=1e-10, outputFormat="csv"); getErrorString();

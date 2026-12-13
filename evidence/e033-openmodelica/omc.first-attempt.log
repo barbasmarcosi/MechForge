@@ -1,0 +1,42 @@
+true
+""
+record SimulationResult
+    resultFile = "",
+    simulationOptions = "startTime = 0.0, stopTime = 0.2, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'Rotor', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "Failed to build model: Rotor",
+    timeFrontend = 0.00212386,
+    timeBackend = 0.0026155880000000003,
+    timeSimCode = 0.006783621,
+    timeTemplates = 0.015205505000000001,
+    timeCompile = 0.021997366,
+    timeSimulation = 0.0,
+    timeTotal = 0.048757124000000006
+end SimulationResult;
+"Error: Error building simulator. Build log: x86_64-conda-linux-gnu-cc  -Os -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc/c\" -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=Rotor -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o Rotor.o Rotor.c
+x86_64-conda-linux-gnu-cc  -Os -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc/c\" -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=Rotor -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o Rotor_functions.o Rotor_functions.c
+/bin/sh: 1: x86_64-conda-linux-gnu-cc: not found
+/bin/sh: 1: x86_64-conda-linux-gnu-cc: not found
+make: *** [<builtin>: Rotor.o] Error 127
+make: *** Waiting for unfinished jobs....
+make: *** [<builtin>: Rotor_functions.o] Error 127
+"
+record SimulationResult
+    resultFile = "",
+    simulationOptions = "startTime = 0.0, stopTime = 0.2, numberOfIntervals = 100, tolerance = 1e-10, method = 'dassl', fileNamePrefix = 'Pendulum', options = '', outputFormat = 'csv', variableFilter = '.*', cflags = '', simflags = ''",
+    messages = "Failed to build model: Pendulum",
+    timeFrontend = 0.001648364,
+    timeBackend = 0.0022949330000000003,
+    timeSimCode = 7.94489e-4,
+    timeTemplates = 0.002823262,
+    timeCompile = 0.005262644,
+    timeSimulation = 0.0,
+    timeTotal = 0.012847492
+end SimulationResult;
+"Error: Error building simulator. Build log: x86_64-conda-linux-gnu-cc  -Os -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc/c\" -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=Pendulum -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o Pendulum.o Pendulum.c
+x86_64-conda-linux-gnu-cc  -Os -DOM_HAVE_PTHREADS -fPIC -DOM_HAVE_PTHREADS     -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc/c\" -I\"/home/claude/mamba/envs/mf-modelica/bin/../include/omc\" -I. -DOPENMODELICA_XML_FROM_FILE_AT_RUNTIME -DOMC_MODEL_PREFIX=Pendulum -DOMC_NUM_MIXED_SYSTEMS=0 -DOMC_NUM_LINEAR_SYSTEMS=0 -DOMC_NUM_NONLINEAR_SYSTEMS=0 -DOMC_NDELAY_EXPRESSIONS=0 -DOMC_NVAR_STRING=0  -c -o Pendulum_functions.o Pendulum_functions.c
+/bin/sh: 1: x86_64-conda-linux-gnu-cc: not found
+make: *** [<builtin>: Pendulum.o] Error 127
+make: *** Waiting for unfinished jobs....
+/bin/sh: 1: x86_64-conda-linux-gnu-cc: not found
+make: *** [<builtin>: Pendulum_functions.o] Error 127
+"
