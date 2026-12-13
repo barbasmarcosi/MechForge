@@ -69,3 +69,6 @@ See [shaft screen](docs/SHAFT_SCREEN.md). `shaft_screen` checks explicit static 
 
 ## E015/E016 — Coupled drivetrain feedback and beam FEM
 See [assembly and FEM](docs/ASSEMBLY_AND_FEM.md). Two new tasks, `assembly_screen` and `beam_fem`, update equivalent drivetrain masses and inertia, recalculate ideal loads and compare shaft deflection with independent beam FEM. Not a complete assembly validation.
+
+## E017 — External numerical dynamics cross-check (partial)
+See [external dynamics](docs/EXTERNAL_DYNAMICS.md). Optional SciPy DOP853 full-coordinate integration compares trajectories against the native reduced-coordinate RK4 solver. `external_dynamics` retains both trajectories and explicit comparison tolerances. Three local cases passed; PyChrono is still unavailable. Numerical agreement is not physical validation.
