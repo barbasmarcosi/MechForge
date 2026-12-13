@@ -1,0 +1,31 @@
+{
+  "artifacts_sha256": {
+    "request.json": "72035c819549aad4d4e48b808604bbfea4d92a60221c4cb69358883083dc34ef",
+    "result.json": "abca9c0eb38812f58f3d65d7eeced7f0068360757289c5986b19a127dfd03d6a"
+  },
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "One ideal external ratio, gear masses and polar inertias from the declared CAD properties (gear_properties) and uniform shafts, no teeth, bearings, contact or fits. Inertia and center distance feed back; shaft loads include only factored mesh envelope, not all linkage reactions or startup loads.",
+    "Single prescribed startup case, sampled peaks, assumed motor and material, beam FEM shares Euler-Bernoulli assumptions. No full assembly or manufacturing validation."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "actuation.py": "d070b4b8dc4f6aa5480b22be08f746fce7d406ef0645554c4c594ef030eef90e",
+    "assembly.py": "7b44daa8ce9edcc4bb45172993f493fc59216850c20f73a4e18b9b980fe881cb",
+    "beam_fem.py": "834494dac3a30eed5b933fb9e396316d3100b13854b7df1af7fa8126fc0628b3",
+    "compiler.py": "3ac4dceab28e1bad6c142ecb47506d12024490ec180568b38ea3edf91b63f1a5",
+    "drivetrain.py": "75c2e7b202d173e75c9327d9a9b952067ff756e7482d6be62b32ae3a85cc1d1a",
+    "forward.py": "1fd34fca800422d269e1f4cf0b625248f48d13dfb87ab967dcde08d7befb763a",
+    "graph_search.py": "f449178a67a536bdc4e1b0f39a747c56798d575e4e94ff53889214a4ff396528",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338",
+    "stage.py": "d4800b8c35c8717d6668fa5aa9a6b86e7fb85c1e4c3544b103d5f9f61e489341"
+  },
+  "status": "candidate_found",
+  "task": "assembly_screen"
+}

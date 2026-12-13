@@ -1,0 +1,138 @@
+{
+ "annulus": {
+  "status": "candidate_found",
+  "winner": true,
+  "failures": [],
+  "properties": [
+   {
+    "body": "drive_0",
+    "combined_inertia_kg_m2": 3.3613165273547986e-07,
+    "combined_mass_kg": 0.011997820883875762,
+    "gear_mass_kg": 0.0073737891968732846,
+    "gear_source": "equivalent pitch-radius annulus",
+    "shaft_mass_kg": 0.004624031687002477
+   },
+   {
+    "body": "crank",
+    "combined_inertia_kg_m2": 3.993400502653077e-07,
+    "combined_mass_kg": 0.008407120026413943,
+    "gear_mass_kg": 0.0013810441305180737,
+    "gear_source": "equivalent pitch-radius annulus",
+    "shaft_mass_kg": 0.004624031687002477
+   }
+  ],
+  "moving_mass_kg": 0.0318789851191831,
+  "startup": {
+   "case": "loaded",
+   "coarse": {
+    "failures": [],
+    "final_rpm": 73.52980710663749,
+    "revolutions": 0.14880486313647834,
+    "summary": {
+     "dt_s": 0.001,
+     "duration_s": 0.12,
+     "final_omega_rad_s": 7.700023394202897,
+     "final_theta_rad": 0.93496852969599,
+     "max_energy_balance_error_j": 0.0005892906207274895,
+     "max_scaled_jacobian_condition": 9.060198400611924,
+     "max_scaled_position_error": 8.838901832675106e-12,
+     "steps": 120
+    },
+    "tail_speed_error_fraction": 0.21688254717902783
+   },
+   "refined": {
+    "failures": [],
+    "final_rpm": 73.52916491354935,
+    "revolutions": 0.14880087627500993,
+    "summary": {
+     "dt_s": 0.0005,
+     "duration_s": 0.12,
+     "final_omega_rad_s": 7.699956143899967,
+     "final_theta_rad": 0.93494347950659,
+     "max_energy_balance_error_j": 2.6701540885187836e-05,
+     "max_scaled_jacobian_condition": 9.060224761565484,
+     "max_scaled_position_error": 9.978701892565667e-12,
+     "steps": 240
+    },
+    "tail_speed_error_fraction": 0.2168871775909798
+   },
+   "refinement_delta": {
+    "revolutions": 3.986861468407987e-06,
+    "rpm": 0.000642193088140175
+   }
+  },
+  "stage_gear": {
+   "factored_tangential_force_n": 105.56021044871699,
+   "factored_radial_force_n": 38.420774526209144,
+   "center_distance_m": 0.013500000000000002
+  }
+ },
+ "cad": {
+  "status": "candidate_found",
+  "winner": true,
+  "failures": [],
+  "properties": [
+   {
+    "body": "drive_0",
+    "combined_inertia_kg_m2": 3.319486849761252e-07,
+    "combined_mass_kg": 0.011905141978995098,
+    "gear_mass_kg": 0.00728111029199262,
+    "gear_source": "evidence/e028-transmission/run2/2_gears/result.json sha256 f75e9f71758dfb4c231833e34ce4b0dcb103427c2d5adf948d9be141c3f71cb8 gear driver",
+    "shaft_mass_kg": 0.004624031687002477
+   },
+   {
+    "body": "crank",
+    "combined_inertia_kg_m2": 3.9876961821630353e-07,
+    "combined_mass_kg": 0.008358562092321371,
+    "gear_mass_kg": 0.0013324861964255016,
+    "gear_source": "evidence/e028-transmission/run2/2_gears/result.json sha256 f75e9f71758dfb4c231833e34ce4b0dcb103427c2d5adf948d9be141c3f71cb8 gear driven",
+    "shaft_mass_kg": 0.004624031687002477
+   }
+  ],
+  "moving_mass_kg": 0.03173774828020986,
+  "startup": {
+   "case": "loaded",
+   "coarse": {
+    "failures": [],
+    "final_rpm": 73.52981197488104,
+    "revolutions": 0.148804878831904,
+    "summary": {
+     "dt_s": 0.001,
+     "duration_s": 0.12,
+     "final_omega_rad_s": 7.700023904004169,
+     "final_theta_rad": 0.9349686283132578,
+     "max_energy_balance_error_j": 0.0005893567374232189,
+     "max_scaled_jacobian_condition": 9.060194715115324,
+     "max_scaled_position_error": 8.838901832675106e-12,
+     "steps": 120
+    },
+    "tail_speed_error_fraction": 0.21688252311294826
+   },
+   "refined": {
+    "failures": [],
+    "final_rpm": 73.52917004960094,
+    "revolutions": 0.14880089395936372,
+    "summary": {
+     "dt_s": 0.0005,
+     "duration_s": 0.12,
+     "final_omega_rad_s": 7.699956681746031,
+     "final_theta_rad": 0.9349435906206618,
+     "max_energy_balance_error_j": 2.670305974872278e-05,
+     "max_scaled_jacobian_condition": 9.06022135002182,
+     "max_scaled_position_error": 9.978719239800427e-12,
+     "steps": 240
+    },
+    "tail_speed_error_fraction": 0.21688715223154525
+   },
+   "refinement_delta": {
+    "revolutions": 3.9848725402746865e-06,
+    "rpm": 0.0006419252801066477
+   }
+  },
+  "stage_gear": {
+   "factored_tangential_force_n": 105.56021044871699,
+   "factored_radial_force_n": 38.420774526209144,
+   "center_distance_m": 0.013500000000000002
+  }
+ }
+}

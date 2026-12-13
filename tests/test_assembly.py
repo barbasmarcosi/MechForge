@@ -25,5 +25,15 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(w['bore_m'],.005); self.assertIn('driver:nominal_stress',r['candidates'][0]['failures'])
         self.assertTrue(all(c['difference_m']<1e-9 for c in w['beam_crosscheck']))
         self.assertEqual(w['startup']['failures'],[])
+    def test_declared_cad_gear_properties(self):
+        s=request(); g,_,_=compile_chain(.02,.06,[-2],s['compiler']['geometry']); p=gear_pair(-2,18,.0005)
+        base=dict(bore_m=.005,module_m=.0005,width_m=.004,density_kg_m3=7850.)
+        props=[dict(base,teeth=36,mass_kg=.007,polar_inertia_kg_m2=3e-7,source='a'),dict(base,teeth=18,mass_kg=.0013,polar_inertia_kg_m2=1.8e-8,source='b')]
+        _,out=attach(g,p,.005,s['geometry'],props)
+        self.assertEqual([o['gear_mass_kg'] for o in out],[.007,.0013]); self.assertEqual([o['gear_source'] for o in out],['a','b'])
+        with self.assertRaises(ValueError):  # no silent fallback to the annulus
+            attach(g,p,.005,s['geometry'],props[:1])
+        with self.assertRaises(ValueError):  # CAD for another bore does not apply
+            attach(g,p,.004,s['geometry'],props)
     def test_infeasible(self):
         s=request(); s['diameters_m']=[.004]; self.assertIsNone(search(s)['winner'])

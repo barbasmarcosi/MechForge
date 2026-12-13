@@ -11,7 +11,17 @@ from .actuation import steady, startup
 from .beam_fem import solve as beam_solve
 
 
-def attach(graph, pair, bore, geometry):
+def _cad_gear(props, teeth, bore, module, width, rho):
+    """Mass and polar inertia of one gear from declared CAD properties (E036). No fallback: a gear
+    with no matching entry is an error, so the annulus estimate is never mixed in silently."""
+    hits = [p for p in props if p['teeth'] == teeth and abs(p['bore_m'] - bore) <= 1e-12 and abs(p['module_m'] - module) <= 1e-12
+            and abs(p['width_m'] - width) <= 1e-12 and abs(p['density_kg_m3'] - rho) <= 1e-9]
+    if len(hits) != 1:
+        raise ValueError('No unique CAD gear properties for %d teeth, bore %g m' % (teeth, bore))
+    return positive(hits[0]['mass_kg']), positive(hits[0]['polar_inertia_kg_m2']), hits[0]['source']
+
+
+def attach(graph, pair, bore, geometry, gear_properties=None):
     g=copy.deepcopy(graph); stages=[j for j in g['joints'] if j['kind']=='angle_ratio']
     if len(stages)!=1: raise ValueError('Exactly one stage required')
     stage=stages[0]; rho=positive(geometry['density_kg_m3']); width=positive(geometry['gear_width_m']); length=positive(geometry['shaft_length_m']); d=positive(bore)
@@ -23,7 +33,10 @@ def attach(graph, pair, bore, geometry):
             pivot['anchor_a_m']=[-pair['center_distance_m'],0.]; b['pose']=[-pair['center_distance_m'],0.,0.]
         R=pair['pitch_radius_m'][i]; r=d/2
         if r>=R: raise ValueError('Invalid annulus')
-        mg=rho*math.pi*(R*R-r*r)*width; Ig=.5*mg*(R*R+r*r)
+        if gear_properties is None:
+            mg=rho*math.pi*(R*R-r*r)*width; Ig=.5*mg*(R*R+r*r); source='equivalent pitch-radius annulus'
+        else:
+            mg,Ig,source=_cad_gear(gear_properties,pair['teeth'][i],d,pair['module_m'],width,rho)
         ms=rho*math.pi*r*r*length; Is=.5*ms*r*r
         old_m=0. if i==0 else b['mass_kg']; old_I=0. if i==0 else b['inertia_kg_m2']
         old=np.array(b['pose'][:2]); center=np.array(pivot['anchor_a_m']); total=old_m+mg+ms
@@ -33,7 +46,7 @@ def attach(graph, pair, bore, geometry):
             if j['kind']=='angle_ratio': continue
             for side in ('a','b'):
                 if j[side]==name: j['anchor_'+side+'_m']=(np.array(j['anchor_'+side+'_m'])-shift).tolist()
-        props.append({'body':name,'gear_mass_kg':mg,'shaft_mass_kg':ms,'combined_mass_kg':total,'combined_inertia_kg_m2':b['inertia_kg_m2']})
+        props.append({'body':name,'gear_source':source,'gear_mass_kg':mg,'shaft_mass_kg':ms,'combined_mass_kg':total,'combined_inertia_kg_m2':b['inertia_kg_m2']})
     return g,props
 
 
@@ -50,7 +63,7 @@ def search(spec):
     for module,z,d in itertools.product(*grid):
         row={'module_m':module,'driven_teeth':z,'bore_m':d}
         try:
-            pair=gear_pair(ratios[0],z,module); graph,props=attach(initial,pair,d,spec['geometry']); row['properties']=props
+            pair=gear_pair(ratios[0],z,module); graph,props=attach(initial,pair,d,spec['geometry'],spec.get('gear_properties')); row['properties']=props
             result=evaluate(graph,output,cases,samples); row['operating']=result
             if result['failures']: rows.append({**row,'failures':result['failures']}); continue
             stage=stage_loads(graph,cases,samples)[0]
@@ -76,5 +89,6 @@ def search(spec):
         row['beam_crosscheck']=checks
         if any(c['difference_m']>1e-9 for c in checks): row['failures']=['beam_crosscheck']; continue
         winner=row; break
+    gears='gear masses and polar inertias from the declared CAD properties (gear_properties)' if spec.get('gear_properties') is not None else 'equivalent pitch-radius annuli'
     return {'schema_version':1,'backend':{'numpy':np.__version__},'candidates':rows,'winner':winner,
-            'limitations':['One ideal external ratio, equivalent pitch-radius annuli and uniform shafts, no teeth, bearings, contact or fits. Inertia and center distance feed back; shaft loads include only factored mesh envelope, not all linkage reactions or startup loads.','Single prescribed startup case, sampled peaks, assumed motor and material, beam FEM shares Euler-Bernoulli assumptions. No full assembly or manufacturing validation.']}
+            'limitations':['One ideal external ratio, '+gears+' and uniform shafts, no teeth, bearings, contact or fits. Inertia and center distance feed back; shaft loads include only factored mesh envelope, not all linkage reactions or startup loads.','Single prescribed startup case, sampled peaks, assumed motor and material, beam FEM shares Euler-Bernoulli assumptions. No full assembly or manufacturing validation.']}
