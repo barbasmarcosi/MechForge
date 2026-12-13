@@ -60,3 +60,6 @@ See [forward dynamics and experiment](docs/FORWARD.md). Simulate a supplied plan
 
 ## E012 — Preliminary transmission and actuator gate
 See [physical screening contract](docs/PHYSICAL_SCREEN.md). `physical_screen` combines the compiler with ideal spur gear geometry, explicit mesh-force screening, motor envelope, and a short torque-driven startup/refinement gate. Not a manufacturing or component certification.
+
+## E013 — Static shaft and support sizing
+See [shaft screen](docs/SHAFT_SCREEN.md). `shaft_screen` checks explicit static loads against nominal stress/deflection limits, computes minimum basic ball-bearing rating, and detects an illustrative gear bore mismatch. Independent load case, not assembled drivetrain verification.

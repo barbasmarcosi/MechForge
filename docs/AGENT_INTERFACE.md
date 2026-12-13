@@ -32,3 +32,6 @@ A solved graph is not an accepted engineered design. No model or Codex calls wer
 
 ## E012 extension
 `physical_screen` uses mechforge.physical_examples.example; returns candidate_found/no_candidate, original compiler candidates, gear geometry/load screens, motor envelopes and refined startup trajectory. Does not emit STEP or certify physical components. See docs/PHYSICAL_SCREEN.md.
+
+## E013 extension
+`shaft_screen` accepts explicit static shaft specification (see mechforge.shaft_examples.example), returns diameter candidates, support reactions, nominal stress/deflection and basic rating requirement. Does not automatically validate the E012 drivetrain or emit CAD.

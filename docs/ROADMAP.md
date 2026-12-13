@@ -13,7 +13,7 @@
 - E007 uses CAD-derived plate mass and inertia and an external signed rocker torque in inverse dynamics. Next: pin/spacer mass, general joint graph, external Project Chrono comparison (not available in current runtime), forward dynamics and sampled peak convergence.
 
 ## E004 — Agent loop
-- Versioned local execution CLI implemented for seven tasks (including physical_screen); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
+- Versioned local execution CLI implemented for eight tasks (including physical_screen and shaft_screen); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
 - Next: actual Codex/MCP adapter, bounded iterative revisions, stderr retention and independent evaluation of agent decisions. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
 
 ## E005 — Structural and manufacturing checks
@@ -50,6 +50,10 @@
 - Opt-in integrated gate: geometric spur gear pair search and ideal stage force extraction, motor motoring/braking/RMS envelope, explicit rotor inertia, saturated speed controller and short startup checks with temporal refinement.
 - Synthetic example selected 36/18 teeth, 0.5 mm module; smaller motor rejected and larger model passed specified 120 ms startup screen. Four new tests and five forward regression tests passed.
 - Next: actual gear/shaft/bearing geometry and ratings, mass and layout feedback, catalog provenance, multi-phase longer startup and periodic speed verification, motor electrical/thermal model, structural/external validation.
+
+## E013 — Static shaft and support sizing
+- Uniform circular shaft solver with radial point loads, balanced torques, support reactions, nominal stress/deflection and minimum basic bearing dynamic rating. Four tests passed; E012 isolated driven shaft example selects 5 mm, incompatible with original assumed 4 mm bore.
+- Next: coupled gear/shaft/bearing search with complete loads, actual ratings, component geometry/mass feedback, fatigue, critical speed, FEM and external validation.
 
 ## Non-goals
 - Universal mechanical engineering automation claims without evidence.

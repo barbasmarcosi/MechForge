@@ -36,3 +36,6 @@ Torque-driven graph with CAD proxy properties from E010, 15 N signed output forc
 
 ## E012 — Preliminary physical screening (local execution)
 See docs/PHYSICAL_SCREEN.md for exact synthetic requirements, results and limitations. Selected 36/18 spur gear geometry, center distance 13.5 mm; small motor rejected; larger model passed 120 ms startup criteria with 73.52679650823194 rpm and max energy residual 2.601314870653848e-05 J at 0.5 ms. Four new tests and five previous forward tests passed. Early unstable runs are numerical rejects, not physical observations. No full historical regression, CI or paid services.
+
+## E013 — Shaft screen (local execution)
+From E012 factored gear mesh forces, independently screen an illustrative centered 30 mm span driven shaft at 180 rpm. 4 mm fails assumed stress and deflection limits; 5 mm selected (76.401004 MPa, 10.298099 µm); minimum basic ball-bearing C 267.480640 N for 10000 h nominal L10. E012 bore assumption incompatible. Four new tests passed and both E012/E013 manifests verified. See docs/SHAFT_SCREEN.md. No integrated assembly claim.

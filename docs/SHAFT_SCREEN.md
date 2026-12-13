@@ -1,0 +1,9 @@
+# E013 — Static shaft and support sizing
+
+New shaft_screen task evaluates uniform solid circular simply supported shafts under explicit radial point forces and balanced applied torques. Calculates static support reactions in two planes, exact nominal bending/torsion stress at piecewise load stations and sampled deflection via Euler–Bernoulli superposition with doubled resolution. Searches a finite diameter list against user-supplied nominal stress/deflection bounds. Calculates minimum basic dynamic rating C for ideal radial ball bearings, using L10=(C/P)^3 million revolutions; see https://evolution.skf.com/us/the-skf-formula/. Not a bearing selection, fatigue calculation, FEM or manufacturing certificate.
+
+The helper in shaft_examples.py takes the factored tangential/radial forces from E012's selected gear and constructs an illustrative isolated driven-shaft case: span 30 mm, centered load 112.33482961740415 N, torque = factored tangential force times driven pitch radius, 200 GPa assumed E, 100 MPa nominal stress limit and 20 µm deflection limit. Target nominal L10 10000 hours at 180 rpm.
+
+Results: 4 mm fails (149.220710 MPa, 25.141842 µm); 5 mm passes (76.401004 MPa, 10.298099 µm); 6 mm and 8 mm also pass. Required basic dynamic rating 267.480640 N per support. Selected minimum grid diameter 5 mm conflicts with assumed 4 mm gear bore in E012; no compatible assembled candidate is asserted. Next iterate gear bore, shafts, supports, geometry and mass feedback together. This is a separately evaluated simplified load case, not all reactions on a crank/gear assembly; no shaft shoulders, keys, fatigue, critical speed, weight, lubrication, axial loads or tolerances.
+
+Four local tests passed in 0.020 s, including center-load analytical deflection and stress, pure torsion, infeasible case and run manifest. Final E012 and E013 run manifests verified locally. No external validation, CI or paid services.
