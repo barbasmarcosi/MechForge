@@ -48,3 +48,14 @@ E017 is partially complete. Still open: external independently modeled PyChrono 
 
 ## PyChrono (2026-12-13)
 PyChrono 10.0.0 now runs in the `dynamics` profile through `mechforge/workers/chrono_planar.py` (task `chrono_dynamics`). 12 of 13 cases pass against the native solvers; the held-out loaded four-bar fails work and energy. Details, including the failed first run, in evidence/e017-chrono/README.md. A MuJoCo probe on the same cases fails its constraint gates (evidence/e026-mujoco).
+
+## Substep self-convergence policy (E030)
+
+Forward `chrono_dynamics` requests may add
+`"substep_policy": {"kind": "self_convergence", "safety": s, "max_substeps": n}`. Chrono then runs at
+the declared substeps k and at 2k; the Richardson estimate |x(2k) − x(k)|/3 of position, angle,
+velocity, angular velocity and motor work, and Chrono's own energy balance, must each be at most
+s × its tolerance, or the substeps double (up to n ≤ 500). The finer run of the last pair is compared
+with the native reference under the unchanged tolerances. The native reference never enters the
+choice. The estimate is not a bound: in E030 it underestimated one case 12x and the case still
+passed. `summary.substep_policy` records every pair. See evidence/e030-chrono-convergence.

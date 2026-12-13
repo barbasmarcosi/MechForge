@@ -19,3 +19,11 @@ Three beam tests and three assembly tests passed locally before final changes to
 
 ## External structural tools (2026-12-13)
 Solid FEM with Gmsh + CalculiX (task `fem_solid`, evidence/e019-gmsh-calculix) and rotor modal analysis with ROSS (task `rotor_modal`, evidence/e020-ross) now check these beam results from outside. See [integration status](INTEGRATION_STATUS.md).
+
+## CAD gear properties (E036)
+
+`assembly_screen` accepts an optional `gear_properties` list, one entry per gear with `teeth`,
+`bore_m`, `module_m`, `width_m`, `density_kg_m3`, `mass_kg`, `polar_inertia_kg_m2` and `source`. Each
+gear must match exactly one entry, or the candidate fails; the annulus estimate is not used as a
+fallback. Each candidate's `properties` records `gear_source`. With the E028 CQ Gears values the
+gear masses drop 1.3 % and 3.5 % and the result is unchanged (evidence/e036-cad-mass-feedback).

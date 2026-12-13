@@ -75,6 +75,8 @@ See [external dynamics](docs/EXTERNAL_DYNAMICS.md). Optional SciPy DOP853 full-c
 
 ## External tools (2026-12-13)
 Each external tool runs in its own interpreter as a process worker; see [execution profiles](docs/EXECUTION_PROFILES.md) for exact versions and installs, and [integration status](docs/INTEGRATION_STATUS.md) for what each tool was checked against and what failed. New run tasks: `chrono_dynamics` (PyChrono), `gear_cad` (CQ Gears), `components` (cq_warehouse), `fem_solid` (Gmsh + CalculiX), `rotor_modal` (ROSS), `collision_sweep` (python-fcl), `symbolic_crosscheck` (SymPy/PyDy), `complementary_checks` (pymoo, SALib, OpenMDAO, NetworkX, python-control). `python -m mechforge.units RUN_DIR...` audits units with Pint. Evidence for each is under `evidence/`.
+`chrono_dynamics` takes an optional `substep_policy` (E030) and `assembly_screen` an optional `gear_properties` list of CAD masses (E036).
+Probes outside the task list: MuJoCo in minimal coordinates (E032), OpenModelica (E033), FreeCAD (E034) and Blender's bpy (E035).
 
 ## E028 — Requirements to STEP, BOM and report
 ```sh

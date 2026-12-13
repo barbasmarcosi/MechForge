@@ -26,6 +26,14 @@ Evaluation venvs, not used by any run task:
 | cad2 | build123d 0.14.0, cadquery-ocp-novtk 8.0.1.1.0 | Apache-2.0 | `requirements-cad-build123d.txt` | 863 MB | E025 STEP interoperability check; needs a newer OCP than CadQuery 2.8.0, so it cannot share the cad venv |
 | mujoco | mujoco 4.1.0 | Apache-2.0 | `requirements-mujoco.txt` | 173 MB | E026 planar comparison |
 | fmi | FMPy 0.3.32 | BSD-2-Clause | `requirements-fmi.txt` | 210 MB | feasibility only; no FMU has been executed |
+| blender | bpy 5.3.1 (Python 3.13) | GPL-3.0 (wheel metadata) | `requirements-blender.txt` | 1.1 GB | E035 mesh check and headless render (Cycles on the CPU; Workbench and EEVEE need libEGL) |
+
+Probe micromamba envs (not MechForge task profiles):
+
+| env | tools | license | install | size | why it exists |
+|---|---|---|---|---|---|
+| mf-modelica | OpenModelica 1.27.2 (omc), OMPython 4.1.0 | OSMC-PL (GPL family) | `environment-modelica.yml`; omc needs a C compiler, E033 used the system gcc 13.3 | 2.6 GB | E033 rotor and pendulum |
+| mf-freecad | FreeCAD 26.3.0 (conda package 2026.09.16), OCCT 8.0.1 | LGPL-2.1-or-later | `environment-freecad.yml` | 3.3 GB | E034 STEP reread, headless |
 
 Running the evidence and tests with every profile (paths as on the machine that produced the evidence):
 
@@ -51,8 +59,5 @@ Tests for a profile that is not installed are skipped, not failed.
 
 | tool | version found | license | finding | status |
 |---|---|---|---|---|
-| FreeCAD | 26.3 (conda-forge) | LGPL-2.1+ | about 105 MB package plus Qt stack; no gap in the current CAD tasks needs it | FEASIBILITY_CHECKED |
-| OpenModelica / OMPython | 1.27.2 / 4.1.0 (conda-forge) | OSMC-PL | installable; no coupled electromechanical model defined yet | FEASIBILITY_CHECKED |
 | PartCAD | 0.10.43 (PyPI) | Apache-2.0 | depends on sentry-sdk telemetry (can be turned off with `PC_TELEMETRY_TYPE=none`), docker, mcp and pygit2, and fetches remote packages; not installed until a catalogue need is shown | FEASIBILITY_CHECKED |
-| Blender (bpy) | 5.3.1 (PyPI) | GPL-2.0-or-later | 408 MB wheel; rendering is product work for later | FEASIBILITY_CHECKED |
 | Modelica Reference-FMUs | git e101bb5 | BSD-type | building them from source with cmake was refused by this environment's automatic safety check; not retried | BLOCKED |

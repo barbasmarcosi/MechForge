@@ -4,7 +4,7 @@ Status: EXECUTED. Both gear meshes are closed (no non-manifold edges) and their 
 3.3e-5 of the B-rep volumes, inside the declared 1e-3 gate. Blender renders the pair headless.
 Probe only; not wired into a MechForge task.
 
-Tool: `bpy` 5.3.1 from PyPI (Blender as a Python module, GPL-3.0-or-later), Python 3.13 venv,
+Tool: `bpy` 5.3.1 from PyPI (Blender as a Python module; wheel metadata says GPL-3.0), Python 3.13 venv,
 1.1 GB, pinned in `requirements-blender.txt`. Blender cannot read STEP, so CadQuery first
 tessellates the E028 run2 gears to STL (linear 1e-3 mm, angular 0.05 rad; `export_stl.py`).
 
