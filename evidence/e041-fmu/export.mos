@@ -1,0 +1,5 @@
+// E041: export the E033 models as FMI 2.0 FMUs (model exchange + co-simulation), source-free static binary.
+setCompiler("gcc"); setCXXCompiler("g++");
+loadFile("Rotor.mo"); getErrorString();
+buildModelFMU(Rotor, version="2.0", fmuType="me_cs", platforms={"static"}); getErrorString();
+buildModelFMU(Pendulum, version="2.0", fmuType="me_cs", platforms={"static"}); getErrorString();
