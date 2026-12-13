@@ -63,7 +63,7 @@ floor plus two deflections. FCL's CCD puts the contact at 0.64443 rad, which is 
   12 segments on cases the sweep certifies clear by 2.5 to 12.9 µm. That result does not change
   with model scale (mm, m, µm) or with the time-of-contact tolerance.
 
-FCL's CCD is not used for any decision in MechForge. Only FCL's distance and discrete collision
+FCL's CCD is not used for any decision in MechForge. E031 (`evidence/e031-fcl-ccd`) traces the failure to FCL's CCD depending on where the scene sits in the world frame. Only FCL's distance and discrete collision
 queries are used, and both agree with OpenCASCADE on the E018 poses.
 
 ## Inputs

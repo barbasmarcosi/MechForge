@@ -1,0 +1,69 @@
+{
+ "python-fcl": "0.7.0.11",
+ "rows": [
+  {
+   "axis_x_mm": 0.0,
+   "fixed_sphere": "fixed_vertices_in_place_identity_transform",
+   "motion": "CCDM_SCREW",
+   "collide": true,
+   "contact_angle_rad": 0.6443697207883969,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "fixed_sphere": "fixed_vertices_in_place_identity_transform",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "fixed_sphere": "fixed_vertices_at_origin_translated_transform",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "fixed_sphere": "fixed_vertices_at_origin_translated_transform",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "fixed_sphere": "fixed_vertices_in_place_identity_transform",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "fixed_sphere": "fixed_vertices_in_place_identity_transform",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "fixed_sphere": "fixed_vertices_at_origin_translated_transform",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "fixed_sphere": "fixed_vertices_at_origin_translated_transform",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  }
+ ]
+}

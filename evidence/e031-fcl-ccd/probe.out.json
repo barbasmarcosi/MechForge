@@ -1,0 +1,412 @@
+{
+ "python-fcl": "0.7.0.11",
+ "offset_axis_spheres": [
+  {
+   "axis_x_mm": 0.0,
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_contact_angle_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_contact_angle_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_contact_angle_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_contact_angle_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 50.0,
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_contact_angle_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 50.0,
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_contact_angle_rad": 0.6444817096159361
+  }
+ ],
+ "gear_designed_backlash_nominal": {
+  "center_distance_mm": 13.5,
+  "deflection_mm": [
+   0.0002585921227171478,
+   0.00025604031990115143
+  ],
+  "segments": [
+   {
+    "theta_a_from_rad": 0.0,
+    "theta_a_to_rad": 0.02908882086657216,
+    "mesh_distance_start_mm": 0.017265063693018085,
+    "mesh_distance_end_mm": 0.017139129752958573,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08362563856101718,
+     "mesh_distance_at_toc_mm": 0.017280555803792823
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08362563856101718,
+     "mesh_distance_at_toc_mm": 0.017280555803792823
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.07822791773595056,
+     "mesh_distance_at_toc_mm": 0.017280548560810387
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.07822791773595056,
+     "mesh_distance_at_toc_mm": 0.017280548560810387
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.02908882086657216,
+    "theta_a_to_rad": 0.05817764173314432,
+    "mesh_distance_start_mm": 0.017139129752958573,
+    "mesh_distance_end_mm": 0.017163716362002618,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08419401366948165,
+     "mesh_distance_at_toc_mm": 0.01718489194444695
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08419401366948165,
+     "mesh_distance_at_toc_mm": 0.01718489194444695
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.07670611471351924,
+     "mesh_distance_at_toc_mm": 0.01718039351759664
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.07670611471351924,
+     "mesh_distance_at_toc_mm": 0.01718039351759664
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.05817764173314432,
+    "theta_a_to_rad": 0.08726646259971647,
+    "mesh_distance_start_mm": 0.017163716362002618,
+    "mesh_distance_end_mm": 0.01757053657098928,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.28246016985805084,
+     "mesh_distance_at_toc_mm": 0.01721040070003801
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.28246016985805084,
+     "mesh_distance_at_toc_mm": 0.01721040070003801
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.14243237300576095,
+     "mesh_distance_at_toc_mm": 0.017188925009755496
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.14243237300576095,
+     "mesh_distance_at_toc_mm": 0.017188925009755496
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.08726646259971647,
+    "theta_a_to_rad": 0.11635528346628864,
+    "mesh_distance_start_mm": 0.01757053657098928,
+    "mesh_distance_end_mm": 0.017969421292935363,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08777262893577861,
+     "mesh_distance_at_toc_mm": 0.01763089243715006
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08777262893577861,
+     "mesh_distance_at_toc_mm": 0.01763089243715006
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.8385358964766471,
+     "mesh_distance_at_toc_mm": 0.017907764441002793
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.8385358964766471,
+     "mesh_distance_at_toc_mm": 0.017907764441002793
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.11635528346628864,
+    "theta_a_to_rad": 0.14544410433286079,
+    "mesh_distance_start_mm": 0.017969421292935363,
+    "mesh_distance_end_mm": 0.018741332210700293,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.09039367141921148,
+     "mesh_distance_at_toc_mm": 0.018028277926879745
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.09039367141921148,
+     "mesh_distance_at_toc_mm": 0.018028277926879745
+    },
+    "CCDM_LINEAR_100": {
+     "collide": false,
+     "toc": 1.0
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": false,
+     "toc": 1.0
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.14544410433286079,
+    "theta_a_to_rad": 0.17453292519943295,
+    "mesh_distance_start_mm": 0.018741332210700293,
+    "mesh_distance_end_mm": 0.01938408570596232,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08963507865525502,
+     "mesh_distance_at_toc_mm": 0.018752761145995923
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08963507865525502,
+     "mesh_distance_at_toc_mm": 0.018752761145995923
+    },
+    "CCDM_LINEAR_100": {
+     "collide": false,
+     "toc": 1.0
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": false,
+     "toc": 1.0
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.17453292519943295,
+    "theta_a_to_rad": 0.2036217460660051,
+    "mesh_distance_start_mm": 0.01938408570596232,
+    "mesh_distance_end_mm": 0.01870514592072235,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08835188678995332,
+     "mesh_distance_at_toc_mm": 0.019311425220551678
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08835188678995332,
+     "mesh_distance_at_toc_mm": 0.019311425220551678
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.07241630660188947,
+     "mesh_distance_at_toc_mm": 0.01932379837401574
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.07241630660188947,
+     "mesh_distance_at_toc_mm": 0.01932379837401574
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.2036217460660051,
+    "theta_a_to_rad": 0.23271056693257727,
+    "mesh_distance_start_mm": 0.01870514592072235,
+    "mesh_distance_end_mm": 0.017977087442513938,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08983096546572002,
+     "mesh_distance_at_toc_mm": 0.01860271515699169
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08983096546572002,
+     "mesh_distance_at_toc_mm": 0.01860271515699169
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.7284449440264085,
+     "mesh_distance_at_toc_mm": 0.018116094555824577
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.7284449440264085,
+     "mesh_distance_at_toc_mm": 0.018116094555824577
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.23271056693257727,
+    "theta_a_to_rad": 0.2617993877991494,
+    "mesh_distance_start_mm": 0.017977087442513938,
+    "mesh_distance_end_mm": 0.017438189486969447,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08964779932540576,
+     "mesh_distance_at_toc_mm": 0.01794419915950276
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08964779932540576,
+     "mesh_distance_at_toc_mm": 0.01794419915950276
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.0681325913397819,
+     "mesh_distance_at_toc_mm": 0.017950842632171334
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.0681325913397819,
+     "mesh_distance_at_toc_mm": 0.017950842632171334
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.2617993877991494,
+    "theta_a_to_rad": 0.29088820866572157,
+    "mesh_distance_start_mm": 0.017438189486969447,
+    "mesh_distance_end_mm": 0.01715696521456788,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08753891978192879,
+     "mesh_distance_at_toc_mm": 0.0173994131851525
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08753891978192879,
+     "mesh_distance_at_toc_mm": 0.0173994131851525
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.044312265023720966,
+     "mesh_distance_at_toc_mm": 0.017416711318511174
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.044312265023720966,
+     "mesh_distance_at_toc_mm": 0.017416711318511174
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.29088820866572157,
+    "theta_a_to_rad": 0.31997702953229373,
+    "mesh_distance_start_mm": 0.01715696521456788,
+    "mesh_distance_end_mm": 0.017085650564698983,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.08538807416466948,
+     "mesh_distance_at_toc_mm": 0.017125423849364566
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.08538807416466948,
+     "mesh_distance_at_toc_mm": 0.017125423849364566
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.042786536901467775,
+     "mesh_distance_at_toc_mm": 0.01713918472158349
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.042786536901467775,
+     "mesh_distance_at_toc_mm": 0.01713918472158349
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   },
+   {
+    "theta_a_from_rad": 0.31997702953229373,
+    "theta_a_to_rad": 0.3490658503988659,
+    "mesh_distance_start_mm": 0.017085650564698983,
+    "mesh_distance_end_mm": 0.01726506369326918,
+    "CCDM_SCREW_100": {
+     "collide": true,
+     "toc": 0.15486738225066174,
+     "mesh_distance_at_toc_mm": 0.017076559419641302
+    },
+    "CCDM_SCREW_10000": {
+     "collide": true,
+     "toc": 0.15486738225066174,
+     "mesh_distance_at_toc_mm": 0.017076559419641302
+    },
+    "CCDM_LINEAR_100": {
+     "collide": true,
+     "toc": 0.0401827436527169,
+     "mesh_distance_at_toc_mm": 0.017077743604637402
+    },
+    "CCDM_LINEAR_10000": {
+     "collide": true,
+     "toc": 0.0401827436527169,
+     "mesh_distance_at_toc_mm": 0.017077743604637402
+    },
+    "CCDM_SCREW_b_axis_at_origin": {
+     "collide": false,
+     "toc": 1.0
+    }
+   }
+  ]
+ }
+}

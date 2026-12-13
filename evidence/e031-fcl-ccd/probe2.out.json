@@ -1,0 +1,121 @@
+{
+ "python-fcl": "0.7.0.11",
+ "contact_reference": {
+  "first_contact_theta_a_rad": 0.4604454447571492,
+  "bisection_tol_rad": 1e-09,
+  "distance_just_before_mm": 3.615624595656648e-12
+ },
+ "gear_shift": [
+  {
+   "shift_x_mm": -13.5,
+   "clear_segments_reported_colliding": 0,
+   "contact_segment": {
+    "collide": false,
+    "theta_a_at_toc_rad": null,
+    "error_rad": null
+   }
+  },
+  {
+   "shift_x_mm": -6.75,
+   "clear_segments_reported_colliding": 1,
+   "contact_segment": {
+    "collide": false,
+    "theta_a_at_toc_rad": null,
+    "error_rad": null
+   }
+  },
+  {
+   "shift_x_mm": 0.0,
+   "clear_segments_reported_colliding": 12,
+   "contact_segment": {
+    "collide": true,
+    "theta_a_at_toc_rad": 0.43143337666025766,
+    "error_rad": -0.029012068096891552
+   }
+  },
+  {
+   "shift_x_mm": 10.0,
+   "clear_segments_reported_colliding": 0,
+   "contact_segment": {
+    "collide": false,
+    "theta_a_at_toc_rad": null,
+    "error_rad": null
+   }
+  },
+  {
+   "shift_x_mm": 100.0,
+   "clear_segments_reported_colliding": 0,
+   "contact_segment": {
+    "collide": false,
+    "theta_a_at_toc_rad": null,
+    "error_rad": null
+   }
+  }
+ ],
+ "spheres": [
+  {
+   "axis_x_mm": 0.0,
+   "order": "moving_first",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "order": "moving_first",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "order": "moving_second",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 0.0,
+   "order": "moving_second",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "order": "moving_first",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "order": "moving_first",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "order": "moving_second",
+   "motion": "CCDM_SCREW",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  },
+  {
+   "axis_x_mm": 10.0,
+   "order": "moving_second",
+   "motion": "CCDM_LINEAR",
+   "collide": false,
+   "contact_angle_rad": null,
+   "exact_rad": 0.6444817096159361
+  }
+ ]
+}
