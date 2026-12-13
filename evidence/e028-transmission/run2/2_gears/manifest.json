@@ -1,0 +1,30 @@
+{
+  "artifacts_sha256": {
+    "cad/driven_z18.step": "0fa5edcfd044762b800d27e378b75c289b37cc5636c82958ddb9a80ea32d6c1e",
+    "cad/driver_z36.step": "b3502f74fd24a68c0b0f777c87fafee6be6f4324d871ef1b6f661b418a57d30d",
+    "request.json": "b8f3941aeab40cebc18ce3e6ef9b8ca4b75ec82f6161a63cf9e90bbd431d003b",
+    "result.json": "f75e9f71758dfb4c231833e34ce4b0dcb103427c2d5adf948d9be141c3f71cb8"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "cq_gears": "0.62",
+    "python": "3.13.18"
+  },
+  "limitations": [
+    "cq_gears 0.62 spur geometry: root fillet is a circular arc; flanks start at max(base, dedendum) circle; no undercut model; profile is a spline fit of sampled involute points.",
+    "Geometry checks are planar sections at mid-width plus volume and distance queries; sampling of the meshing cycle is not a proof of non-interference between samples.",
+    "Mass properties use a uniform assumed density; no material, strength, wear, accuracy grade or manufacturing validation. Not suitable for fabrication without independent review."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "8ab2fb51531f66a4dc3487ca8599b53f748bc9ff7309b3fe99c9c8da3a7c3d81",
+    "gear_cad.py": "1e14692f47d93a3257ed82a4436b21e41f84d0bc0a9b41c2c6140e59c7483836",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "workers/cq_gear_pair.py": "62f3cce7ac166e262015835e5e74a44250407b5750327273b2388b9f528fe127"
+  },
+  "status": "checks_passed",
+  "task": "gear_cad"
+}

@@ -93,7 +93,8 @@ def pipeline(req, out):
         hw = _run({'schema_version': 1, 'task': 'components', 'spec': {
             'items': [{'id': 'bearing_' + bearing['designation'], 'kind': 'bearing', 'class': bearing['class'],
                        'size': bearing['size'], 'type': bearing['type']}],
-            'density_kg_m3': req['density_kg_m3'], 'shaft_diameter_m': bore, 'timeout_s': 600}}, out / '3_hardware', log)
+            'density_kg_m3': req['density_kg_m3'], 'shaft_diameter_m': bore, 'bearing_solids': 'separate',
+            'timeout_s': 600}}, out / '3_hardware', log)
 
     # 4 rotor: driven shaft with the CAD driven gear at mid-span
     rotor = None
@@ -109,9 +110,10 @@ def pipeline(req, out):
             'bearings': [{'node': 0, 'stiffness_n_m': req['bearing_stiffness_n_m'], 'damping_n_s_m': 0.},
                          {'node': n, 'stiffness_n_m': req['bearing_stiffness_n_m'], 'damping_n_s_m': 0.}],
             'modes': 3, 'campbell_speeds_rad_s': [0., 500., 1000., 1500., 2000.], 'campbell_frequencies': 4, 'tolerances': {},
-            'checks': [{'kind': 'rest_frequency_vs_native_fe', 'mode': 1, 'tolerance_rel': .01},
-                       {'kind': 'rest_frequency_vs_native_fe', 'mode': 2, 'tolerance_rel': .02},
-                       {'kind': 'critical_speed_matches_rest_frequency', 'mode': 1, 'tolerance_rel': .005}],
+            # Timoshenko references (E029): the first run compared this L/d 6 shaft with Euler-Bernoulli and failed
+            'checks': [{'kind': 'rest_frequency_vs_native_timoshenko', 'mode': 1, 'tolerance_rel': .01},
+                       {'kind': 'rest_frequency_vs_native_timoshenko', 'mode': 2, 'tolerance_rel': .02},
+                       {'kind': 'forward_critical_vs_native_timoshenko', 'mode': 1, 'tolerance_rel': .005}],
             'timeout_s': 900}}, out / '4_rotor', log)
 
     # 5 clearance
@@ -202,6 +204,9 @@ def _report(req, log, notes, r, bom):
               f"{c['dimensions']['bore_d_m'] * 1e3:g} x {c['dimensions']['outer_D_m'] * 1e3:g} x {c['dimensions']['width_B_m'] * 1e3:g} mm, "
               f"table mass {c['table_mass_kg'] * 1e3:g} g. Required dynamic rating from step 1: "
               f"{max(x for s in w['shafts'] for x in s['required_ball_bearing_C_n']):.1f} N; no catalogue rating is compared."]
+        if c.get('bearing_solids') == 'separate':
+            L.append(f"Exported as {c['solids']} separate solids (rings with ball-radius grooves, balls); "
+                     'the grooves are a CAD proxy, not the real raceway profile.')
         if hw['summary']['failed_checks']:
             L.append(f"Failed: {', '.join(hw['summary']['failed_checks'])}. The STEP file for this part is not a usable solid; "
                      'use it for display only.')
@@ -215,6 +220,11 @@ def _report(req, log, notes, r, bom):
         if fr:
             rpm = max(c['peak_driven_rpm'] for c in req['load_cases'])
             L.append(f"First natural frequency {fr[0]:.0f} rad/s ({fr[0] * 60 / (2 * math.pi):.0f} rpm), against {rpm:g} rpm in service.")
+            refs = ro.get('references', {})
+            if refs.get('native_timoshenko_fe_rad_s'):
+                L.append(f"Native references, mode 1: Timoshenko {refs['native_timoshenko_fe_rad_s'][0]:.0f} rad/s, "
+                         f"Euler-Bernoulli {refs['native_eb_fe_rad_s'][0]:.0f} rad/s, Timoshenko forward critical "
+                         f"{refs['native_timoshenko_forward_critical_rad_s'][0]:.0f} rad/s.")
     cl = r['clearance']
     if cl and cl.get('pairs'):
         L += ['', '## Gear clearance (step 5)', '',

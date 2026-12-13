@@ -25,8 +25,10 @@ KINDS = {'bearing', 'screw', 'nut'}
 
 
 def _check(spec):
-    if set(spec) - {'items', 'density_kg_m3', 'shaft_diameter_m', 'timeout_s'} or 'items' not in spec:
-        raise ValueError('components spec: items, density_kg_m3, shaft_diameter_m, timeout_s')
+    if set(spec) - {'items', 'density_kg_m3', 'shaft_diameter_m', 'timeout_s', 'bearing_solids'} or 'items' not in spec:
+        raise ValueError('components spec: items, density_kg_m3, shaft_diameter_m, timeout_s, bearing_solids')
+    if spec.get('bearing_solids', 'fused') not in ('fused', 'separate'):
+        raise ValueError('bearing_solids is fused (cq_warehouse as built) or separate (rings and balls as distinct solids)')
     ids = set()
     for it in spec['items']:
         if it.get('kind') not in KINDS or not re.fullmatch(r'[a-z0-9_]{1,40}', str(it.get('id', ''))) or it['id'] in ids:
@@ -42,7 +44,7 @@ def _span(bb, axis):
 
 def search(spec, artifacts=None):
     _check(spec)
-    payload = {'items': spec['items']}
+    payload = {'items': spec['items'], 'bearing_solids': spec.get('bearing_solids', 'fused')}
     if artifacts is not None:
         (artifacts / 'cad').mkdir(parents=True, exist_ok=True)
         payload['step_dir'] = str((artifacts / 'cad').resolve())
@@ -96,7 +98,17 @@ def search(spec, artifacts=None):
         if 'step' in it:
             rel = abs(it['step']['reimported_volume_m3'] - meas['volume_m3']) / meas['volume_m3']
             gate(it['id'], 'step_reimport_volume_rel', rel, 1e-9, rel <= 1e-9)
+            if 'reimported_all_valid' in it['step']:
+                gate(it['id'], 'step_reimport_valid', it['step']['reimported_all_valid'], True, it['step']['reimported_all_valid'])
+                gate(it['id'], 'step_reimport_solid_count', it['step']['reimported_solids'], meas['solids'],
+                     it['step']['reimported_solids'] == meas['solids'])
             rec['step'] = 'cad/' + it['step']['file']
+        if 'fused_volume_m3' in it:
+            # separate rings and balls must add up to cq_warehouse's own fused bearing; 1e-6 relative was set
+            # after the first measurement (2.8e-8), as a boolean-cut tolerance
+            rel = abs(meas['volume_m3'] - it['fused_volume_m3']) / it['fused_volume_m3']
+            gate(it['id'], 'separate_vs_fused_volume_rel', rel, 1e-6, rel <= 1e-6)
+            rec['bearing_solids'] = 'separate'; rec['solids'] = meas['solids']
         rec['dimensions'] = dims
         rec['modelled_volume_m3'] = meas['volume_m3']
         rec['modelled_mass_kg'] = spec['density_kg_m3'] * meas['volume_m3']

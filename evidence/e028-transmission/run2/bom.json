@@ -1,0 +1,43 @@
+[
+ {
+  "item": "driver spur gear",
+  "mass_kg": 0.00728111029199262,
+  "material": "assumed density 7850 kg/m3, no grade specified",
+  "qty": 1,
+  "source": "2_gears/cad/driver_z36.step",
+  "spec": "module 0.5 mm, z=36, face 4 mm, bore 5 mm, 20 deg"
+ },
+ {
+  "item": "driven spur gear",
+  "mass_kg": 0.0013324861964255016,
+  "material": "assumed density 7850 kg/m3, no grade specified",
+  "qty": 1,
+  "source": "2_gears/cad/driven_z18.step",
+  "spec": "module 0.5 mm, z=18, face 4 mm, bore 5 mm, 20 deg"
+ },
+ {
+  "item": "driver shaft",
+  "mass_kg": null,
+  "material": "assumed E 200 GPa, no grade specified",
+  "qty": 1,
+  "source": "1_stage (no CAD)",
+  "spec": "solid, d 5 mm, bearing span 30 mm"
+ },
+ {
+  "item": "driven shaft",
+  "mass_kg": null,
+  "material": "assumed E 200 GPa, no grade specified",
+  "qty": 1,
+  "source": "1_stage (no CAD)",
+  "spec": "solid, d 5 mm, bearing span 30 mm"
+ },
+ {
+  "item": "deep-groove ball bearing 625",
+  "mass_kg": 0.005,
+  "note": "Required C is computed; no catalogue rating is compared (cq_warehouse withholds C).",
+  "qty": 4,
+  "required_dynamic_rating_n": 267.48064006100367,
+  "source": "3_hardware/cad/bearing_625.step (cq_warehouse 0.8.0 table SKT)",
+  "spec": "5 x 16 x 5 mm"
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "failed": [],
+ "name": "e015_reduction_stage",
+ "notes": [],
+ "steps": [
+  {
+   "failed_checks": [],
+   "manifest_sha256": "2d7b33d7e184fc0201ed8f19b2ef3f06c6c3890588fb8920d17a7081666e8cb8",
+   "status": "candidate_found",
+   "step": "1_stage",
+   "task": "stage_screen"
+  },
+  {
+   "failed_checks": [],
+   "manifest_sha256": "86bb6b18df7a2f31f2532f97f35baab2167a7365dd403da4fc562d99a107f71f",
+   "status": "checks_passed",
+   "step": "2_gears",
+   "task": "gear_cad"
+  },
+  {
+   "failed_checks": [],
+   "manifest_sha256": "d386223448253b82e693aa041b2d9d7a793dd39e3c192ea7b4f10493fc0c3e56",
+   "status": "checks_passed",
+   "step": "3_hardware",
+   "task": "components"
+  },
+  {
+   "failed_checks": [],
+   "manifest_sha256": "c6630a47372c2a6893d04bad81ed7853dc7acaa89e1ac16c190d23c0a1d0dbaf",
+   "status": "checks_passed",
+   "step": "4_rotor",
+   "task": "rotor_modal"
+  },
+  {
+   "failed_checks": [],
+   "manifest_sha256": "d24635f477f82e666080c22faa774af4a5b1a06d0eb5a3faef8ed45db4d70cc6",
+   "status": "checks_passed",
+   "step": "5_clearance",
+   "task": "collision_sweep"
+  },
+  {
+   "failed_checks": [],
+   "status": "checks_passed",
+   "step": "6_units",
+   "task": "units_audit"
+  }
+ ]
+}

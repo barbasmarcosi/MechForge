@@ -1,0 +1,264 @@
+[
+ {
+  "boundary_checks": [],
+  "boundary_checks_defined": false,
+  "failed_checks": [],
+  "key_audit": {
+   "request": {
+    "mismatches": [],
+    "unit_keys": 17,
+    "unitless_numeric_keys": 8,
+    "unparsed": []
+   },
+   "result": {
+    "mismatches": [],
+    "unit_keys": 783,
+    "unitless_numeric_keys": 11,
+    "unparsed": []
+   }
+  },
+  "pint": "0.26.2",
+  "run": "/home/claude/mechforge/evidence/e028-transmission/run2/1_stage",
+  "status": "checks_passed",
+  "task": "stage_screen"
+ },
+ {
+  "boundary_checks": [
+   {
+    "abs_error": 9.309021782588633e-11,
+    "check": "driver:tip_radius_step_mm_vs_module",
+    "limit": 5e-06,
+    "passed": true,
+    "reference": 0.0095,
+    "unit": "meter",
+    "value": 0.009500000093090218
+   },
+   {
+    "abs_error": 0.0,
+    "check": "driver:mass_eq_density_x_volume",
+    "limit": 7.28111029199262e-12,
+    "passed": true,
+    "reference": 0.00728111029199262,
+    "unit": "kilogram",
+    "value": 0.00728111029199262
+   },
+   {
+    "abs_error": 8.470329472543003e-21,
+    "check": "driver:step_reimport_volume",
+    "limit": 9.275299735022445e-13,
+    "passed": true,
+    "reference": 9.275299735022446e-07,
+    "unit": "meter ** 3",
+    "value": 9.275299735022361e-07
+   },
+   {
+    "abs_error": 6.934328718871674e-11,
+    "check": "driven:tip_radius_step_mm_vs_module",
+    "limit": 5e-06,
+    "passed": true,
+    "reference": 0.005,
+    "unit": "meter",
+    "value": 0.005000000069343287
+   },
+   {
+    "abs_error": 0.0,
+    "check": "driven:mass_eq_density_x_volume",
+    "limit": 1.3324861964255017e-12,
+    "passed": true,
+    "reference": 0.0013324861964255016,
+    "unit": "kilogram",
+    "value": 0.0013324861964255016
+   },
+   {
+    "abs_error": 1.9322939109238726e-21,
+    "check": "driven:step_reimport_volume",
+    "limit": 1.6974346451280273e-13,
+    "passed": true,
+    "reference": 1.6974346451280275e-07,
+    "unit": "meter ** 3",
+    "value": 1.6974346451280468e-07
+   },
+   {
+    "abs_error": 0.0,
+    "check": "mesh:nominal_center_distance",
+    "limit": 1.35e-11,
+    "passed": true,
+    "reference": 0.0135,
+    "unit": "meter",
+    "value": 0.0135
+   }
+  ],
+  "boundary_checks_defined": true,
+  "failed_checks": [],
+  "key_audit": {
+   "request": {
+    "mismatches": [],
+    "unit_keys": 8,
+    "unitless_numeric_keys": 4,
+    "unparsed": []
+   },
+   "result": {
+    "mismatches": [],
+    "unit_keys": 235,
+    "unitless_numeric_keys": 15,
+    "unparsed": []
+   }
+  },
+  "pint": "0.26.2",
+  "run": "/home/claude/mechforge/evidence/e028-transmission/run2/2_gears",
+  "status": "checks_passed",
+  "task": "gear_cad"
+ },
+ {
+  "boundary_checks": [
+   {
+    "abs_error": 0.0,
+    "check": "bearing_625:bore_d_m_vs_table_mm",
+    "limit": 5e-09,
+    "passed": true,
+    "reference": 5,
+    "unit": "millimeter",
+    "value": 5.0
+   },
+   {
+    "abs_error": 0.0,
+    "check": "bearing_625:outer_D_m_vs_table_mm",
+    "limit": 1.6e-08,
+    "passed": true,
+    "reference": 16,
+    "unit": "millimeter",
+    "value": 16.0
+   },
+   {
+    "abs_error": 0.0,
+    "check": "bearing_625:width_B_m_vs_table_mm",
+    "limit": 5e-09,
+    "passed": true,
+    "reference": 5,
+    "unit": "millimeter",
+    "value": 5.0
+   },
+   {
+    "abs_error": 0.0,
+    "check": "bearing_625:step_outer_D_vs_record",
+    "limit": 1e-06,
+    "passed": true,
+    "reference": 0.016,
+    "unit": "meter",
+    "value": 0.016
+   },
+   {
+    "abs_error": 0.0,
+    "check": "bearing_625:step_width_B_vs_record",
+    "limit": 1e-06,
+    "passed": true,
+    "reference": 0.005,
+    "unit": "meter",
+    "value": 0.005
+   }
+  ],
+  "boundary_checks_defined": true,
+  "failed_checks": [],
+  "key_audit": {
+   "request": {
+    "mismatches": [],
+    "unit_keys": 3,
+    "unitless_numeric_keys": 1,
+    "unparsed": []
+   },
+   "result": {
+    "mismatches": [],
+    "unit_keys": 12,
+    "unitless_numeric_keys": 27,
+    "unparsed": []
+   }
+  },
+  "pint": "0.26.2",
+  "run": "/home/claude/mechforge/evidence/e028-transmission/run2/3_hardware",
+  "status": "checks_passed",
+  "task": "components"
+ },
+ {
+  "boundary_checks": [
+   {
+    "abs_error": 0.0,
+    "check": "disk0:mass_vs_request",
+    "limit": 1.3324861964255017e-12,
+    "passed": true,
+    "reference": 0.0013324861964255016,
+    "unit": "kilogram",
+    "value": 0.0013324861964255016
+   },
+   {
+    "abs_error": 0.0,
+    "check": "disk0:Id_vs_request",
+    "limit": 1.0840198288030821e-17,
+    "passed": true,
+    "reference": 1.084019828803082e-08,
+    "unit": "kilogram * meter ** 2",
+    "value": 1.084019828803082e-08
+   },
+   {
+    "abs_error": 0.0,
+    "check": "disk0:Ip_vs_request",
+    "limit": 1.8127100052260306e-17,
+    "passed": true,
+    "reference": 1.8127100052260305e-08,
+    "unit": "kilogram * meter ** 2",
+    "value": 1.8127100052260305e-08
+   },
+   {
+    "abs_error": 1.734723475976807e-18,
+    "check": "rotor_mass_vs_geometry",
+    "limit": 5.956517883427978e-09,
+    "passed": true,
+    "reference": 0.005956517883427979,
+    "unit": "kilogram",
+    "value": 0.005956517883427981
+   }
+  ],
+  "boundary_checks_defined": true,
+  "failed_checks": [],
+  "key_audit": {
+   "request": {
+    "mismatches": [],
+    "unit_keys": 13,
+    "unitless_numeric_keys": 8,
+    "unparsed": []
+   },
+   "result": {
+    "mismatches": [],
+    "unit_keys": 17,
+    "unitless_numeric_keys": 5,
+    "unparsed": []
+   }
+  },
+  "pint": "0.26.2",
+  "run": "/home/claude/mechforge/evidence/e028-transmission/run2/4_rotor",
+  "status": "checks_passed",
+  "task": "rotor_modal"
+ },
+ {
+  "boundary_checks": [],
+  "boundary_checks_defined": false,
+  "failed_checks": [],
+  "key_audit": {
+   "request": {
+    "mismatches": [],
+    "unit_keys": 4,
+    "unitless_numeric_keys": 2,
+    "unparsed": []
+   },
+   "result": {
+    "mismatches": [],
+    "unit_keys": 166,
+    "unitless_numeric_keys": 11,
+    "unparsed": []
+   }
+  },
+  "pint": "0.26.2",
+  "run": "/home/claude/mechforge/evidence/e028-transmission/run2/5_clearance",
+  "status": "checks_passed",
+  "task": "collision_sweep"
+ }
+]

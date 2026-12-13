@@ -1,0 +1,187 @@
+{
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "cq_warehouse": "0.8.0",
+    "python": "3.13.18"
+  },
+  "checks": [
+    {
+      "check": "bearing_625:valid_solids",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "bearing_625:iso15_bore_code",
+      "limit": 5,
+      "passed": true,
+      "value": 5
+    },
+    {
+      "check": "bearing_625:bore_equals_shaft_m",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.005
+    },
+    {
+      "check": "bearing_625:bore_d_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "bearing_625:outer_D_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "bearing_625:outer_D_y_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 1.0000000116860974e-07
+    },
+    {
+      "check": "bearing_625:width_B_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "bearing_625:step_reimport_volume_rel",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 1.3561051542797075e-12
+    },
+    {
+      "check": "bearing_625:step_reimport_valid",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "bearing_625:step_reimport_solid_count",
+      "limit": 14,
+      "passed": true,
+      "value": 14
+    },
+    {
+      "check": "bearing_625:separate_vs_fused_volume_rel",
+      "limit": 1e-06,
+      "passed": true,
+      "value": 2.306429465229816e-08
+    }
+  ],
+  "components": [
+    {
+      "bearing_solids": "separate",
+      "class": "SingleRowDeepGrooveBallBearing",
+      "designation": "625",
+      "dimensions": {
+        "bore_d_m": 0.005,
+        "outer_D_m": 0.016,
+        "width_B_m": 0.005
+      },
+      "id": "bearing_625",
+      "kind": "bearing",
+      "modelled_mass_kg": 0.00534812827513409,
+      "modelled_volume_m3": 6.812902261317312e-07,
+      "size": "M5-16-5",
+      "solids": 14,
+      "source": "cq_warehouse 0.8.0",
+      "status": "recorded",
+      "step": "cad/bearing_625.step",
+      "table": "SKT",
+      "table_mass_kg": 0.005,
+      "withheld_table_columns": [
+        "C",
+        "C0",
+        "Pu",
+        "Speed-reference",
+        "Speed-limit",
+        "kr",
+        "f0"
+      ]
+    }
+  ],
+  "limitations": [
+    "Dimensions come from tables shipped with cq_warehouse 0.8.0 and are checked against the generated solids, not against the standards or manufacturer catalogues themselves.",
+    "Simplified geometry (no threads, idealised raceways and balls); modelled mass uses an assumed uniform density. No load rating, life, speed, fit, preload or lubrication data is used."
+  ],
+  "raw_items": [
+    {
+      "bearing_solids": "separate",
+      "class": "SingleRowDeepGrooveBallBearing",
+      "fused_volume_m3": 6.8129024184521e-07,
+      "id": "bearing_625",
+      "kind": "bearing",
+      "measured": {
+        "all_valid": true,
+        "axis_to_material_mm": 2.5,
+        "bbox_mm": {
+          "x": [
+            -8.0,
+            8.0
+          ],
+          "y": [
+            -8.0,
+            8.0000001
+          ],
+          "z": [
+            -1.6653345369377348e-16,
+            5.0
+          ]
+        },
+        "solids": 14,
+        "volume_m3": 6.812902261317312e-07
+      },
+      "size": "M5-16-5",
+      "standard_or_table": "SKT",
+      "status": "built",
+      "step": {
+        "file": "bearing_625.step",
+        "reimported_all_valid": true,
+        "reimported_solids": 14,
+        "reimported_volume_m3": 6.812902261308073e-07
+      },
+      "table_row": {
+        "B": 5,
+        "C": 1.14,
+        "C0": 0.38,
+        "D": 16,
+        "D1": 12,
+        "D2": 13.3,
+        "Da": 13.6,
+        "Designation": "* 625",
+        "Pu": 0.016,
+        "Speed-limit": 60000,
+        "Speed-reference": 95000,
+        "d": 5,
+        "d1": 8.4,
+        "da": 7.4,
+        "f0": 8.4,
+        "kr": 0.025,
+        "mass": 0.005,
+        "r12": 0.3,
+        "ra": 0.3
+      }
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [],
+    "status": "checks_passed"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/cad/bin/python",
+    "profile": "cad",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 600,
+    "wall_time_s": 4.357427586999961,
+    "worker": "cq_components.py",
+    "worker_sha256": "bf7c1ff6c5e35a4afc413c442914e512ad963e67a99320025ce5c2608f45b675"
+  }
+}

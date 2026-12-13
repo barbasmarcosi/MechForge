@@ -43,7 +43,25 @@ def _export(cq, shape, folder, name):
     vol = 0.0
     for s in back.vals():
         p = GProp_GProps(); BRepGProp.VolumeProperties_s(s.wrapped, p); vol += p.Mass()
-    return {'file': os.path.basename(path), 'reimported_volume_m3': vol * MM ** 3}
+    solids = [x for v in back.vals() for x in v.Solids()]
+    return {'file': os.path.basename(path), 'reimported_volume_m3': vol * MM ** 3,
+            'reimported_solids': len(solids), 'reimported_all_valid': all(x.isValid() for x in solids)}
+
+
+def _bearing_parts(cq, part):
+    """The bearing as separate valid solids: rings and balls from cq_warehouse's own sections and roller.
+
+    cq_warehouse fuses plain rectangular rings with balls that overlap them, giving one solid whose single
+    shell does not survive STEP export (E018). Here the balls are cut from the rings instead, so the parts
+    do not overlap and their union is cq_warehouse's fused shape. Only for open bearings with rollers.
+    """
+    from cadquery import Workplane, Location, Vector
+    outer = Workplane('XZ').add(part.outer_race_section().val()).toPending().revolve().val()
+    inner = Workplane('XZ').add(part.inner_race_section().val()).toPending().revolve().val()
+    locs = Workplane('XY').polarArray(part.race_center_radius, 0, 360, part.roller_count).vals()
+    rollers = [part.roller().located(l * Location(Vector(0, 0, part.bearing_dict['B'] / 2))) for l in locs]
+    cut = cq.Compound.makeCompound(rollers)
+    return [outer.cut(cut), inner.cut(cut)] + rollers
 
 
 def main():
@@ -68,6 +86,9 @@ def main():
                 part = cls(size=item['size'], fastener_type=item['type'], simple=True)
                 entry['table_row'] = dict(part.nut_data)
             solids = part.Solids() if hasattr(part, 'Solids') else [part]
+            if item['kind'] == 'bearing' and spec.get('bearing_solids') == 'separate' and not part.capped:
+                entry['fused_volume_m3'] = sum(x.Volume() for x in solids) * MM ** 3
+                solids = _bearing_parts(cq, part); entry['bearing_solids'] = 'separate'
             shape = cq.Compound.makeCompound(solids)
             bb = _bbox(shape)
             entry['measured'] = {'bbox_mm': bb, 'volume_m3': shape.Volume() * MM ** 3, 'solids': len(solids),

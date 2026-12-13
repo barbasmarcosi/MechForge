@@ -48,3 +48,9 @@ about 510,000 rpm against 180 rpm in service, with rigid bearings assumed (1e10 
 - No catalogue bearing rating is compared: cq_warehouse withholds C; only the required C (267.5 N) is given.
 - No fatigue, gear rating to ISO 6336 or AGMA 2001, fits, housing, lubrication or tolerances.
 - Densities and moduli are assumed constants, not material grades. Not a manufacturing-ready design.
+
+## Second run (`run2`, after E029)
+
+Same requirements, with the bearing exported as separate solids and the rotor checked against a native
+Timoshenko model instead of Euler-Bernoulli (evidence/e029-bearing-step). All six steps pass. The first
+run above stays as executed.

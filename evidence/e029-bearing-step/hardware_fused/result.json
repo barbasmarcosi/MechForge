@@ -1,0 +1,378 @@
+{
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "cq_warehouse": "0.8.0",
+    "python": "3.13.18"
+  },
+  "checks": [
+    {
+      "check": "bearing_625:valid_solids",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "bearing_625:iso15_bore_code",
+      "limit": 5,
+      "passed": true,
+      "value": 5
+    },
+    {
+      "check": "bearing_625:bore_equals_shaft_m",
+      "limit": 0.005,
+      "passed": true,
+      "value": 0.005
+    },
+    {
+      "check": "bearing_625:bore_d_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "bearing_625:outer_D_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "bearing_625:outer_D_y_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 1.0000000116860974e-07
+    },
+    {
+      "check": "bearing_625:width_B_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "bearing_625:step_reimport_volume_rel",
+      "limit": 1e-09,
+      "passed": false,
+      "value": 0.0772391615898597
+    },
+    {
+      "check": "bearing_625:step_reimport_valid",
+      "limit": true,
+      "passed": false,
+      "value": false
+    },
+    {
+      "check": "bearing_625:step_reimport_solid_count",
+      "limit": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "check": "screw_m5x16:valid_solids",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "screw_m5x16:head_dk_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 9.99999993922529e-08
+    },
+    {
+      "check": "screw_m5x16:head_k_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "screw_m5x16:length_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "screw_m5x16:step_reimport_volume_rel",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 7.82063916897516e-14
+    },
+    {
+      "check": "screw_m5x16:step_reimport_valid",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "screw_m5x16:step_reimport_solid_count",
+      "limit": 1,
+      "passed": true,
+      "value": 1
+    },
+    {
+      "check": "nut_m5:valid_solids",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "nut_m5:across_flats_s_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 1.7763568394002505e-15
+    },
+    {
+      "check": "nut_m5:height_m_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "nut_m5:hole_diameter_error_mm",
+      "limit": 0.0001,
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "nut_m5:step_reimport_volume_rel",
+      "limit": 1e-09,
+      "passed": true,
+      "value": 3.216792330943016e-13
+    },
+    {
+      "check": "nut_m5:step_reimport_valid",
+      "limit": true,
+      "passed": true,
+      "value": true
+    },
+    {
+      "check": "nut_m5:step_reimport_solid_count",
+      "limit": 1,
+      "passed": true,
+      "value": 1
+    }
+  ],
+  "components": [
+    {
+      "class": "SingleRowDeepGrooveBallBearing",
+      "designation": "625",
+      "dimensions": {
+        "bore_d_m": 0.005,
+        "outer_D_m": 0.016,
+        "width_B_m": 0.005
+      },
+      "id": "bearing_625",
+      "kind": "bearing",
+      "modelled_mass_kg": 0.0053481283984848985,
+      "modelled_volume_m3": 6.8129024184521e-07,
+      "size": "M5-16-5",
+      "source": "cq_warehouse 0.8.0",
+      "status": "recorded",
+      "step": "cad/bearing_625.step",
+      "table": "SKT",
+      "table_mass_kg": 0.005,
+      "withheld_table_columns": [
+        "C",
+        "C0",
+        "Pu",
+        "Speed-reference",
+        "Speed-limit",
+        "kr",
+        "f0"
+      ]
+    },
+    {
+      "class": "SocketHeadCapScrew",
+      "dimensions": {
+        "head_diameter_dk_m": 0.00872,
+        "head_height_k_m": 0.005,
+        "length_m": 0.016,
+        "socket_s_m": 0.004
+      },
+      "id": "screw_m5x16",
+      "kind": "screw",
+      "modelled_mass_kg": 0.0037515646064460503,
+      "modelled_volume_m3": 4.779063192924905e-07,
+      "size": "M5-0.8",
+      "source": "cq_warehouse 0.8.0",
+      "status": "recorded",
+      "step": "cad/screw_m5x16.step",
+      "table": "iso4762"
+    },
+    {
+      "class": "HexNut",
+      "dimensions": {
+        "across_flats_s_m": 0.008,
+        "height_m_m": 0.0047
+      },
+      "id": "nut_m5",
+      "kind": "nut",
+      "modelled_mass_kg": 0.0013164402032682192,
+      "modelled_volume_m3": 1.676993889513655e-07,
+      "size": "M5-0.8",
+      "source": "cq_warehouse 0.8.0",
+      "status": "recorded",
+      "step": "cad/nut_m5.step",
+      "table": "iso4032"
+    }
+  ],
+  "limitations": [
+    "Dimensions come from tables shipped with cq_warehouse 0.8.0 and are checked against the generated solids, not against the standards or manufacturer catalogues themselves.",
+    "Simplified geometry (no threads, idealised raceways and balls); modelled mass uses an assumed uniform density. No load rating, life, speed, fit, preload or lubrication data is used."
+  ],
+  "raw_items": [
+    {
+      "class": "SingleRowDeepGrooveBallBearing",
+      "id": "bearing_625",
+      "kind": "bearing",
+      "measured": {
+        "all_valid": true,
+        "axis_to_material_mm": 2.5,
+        "bbox_mm": {
+          "x": [
+            -8.0,
+            8.0
+          ],
+          "y": [
+            -8.0,
+            8.0000001
+          ],
+          "z": [
+            -1.6653345369377348e-16,
+            5.0
+          ]
+        },
+        "solids": 1,
+        "volume_m3": 6.8129024184521e-07
+      },
+      "size": "M5-16-5",
+      "standard_or_table": "SKT",
+      "status": "built",
+      "step": {
+        "file": "bearing_625.step",
+        "reimported_all_valid": false,
+        "reimported_solids": 1,
+        "reimported_volume_m3": 7.339125289246868e-07
+      },
+      "table_row": {
+        "B": 5,
+        "C": 1.14,
+        "C0": 0.38,
+        "D": 16,
+        "D1": 12,
+        "D2": 13.3,
+        "Da": 13.6,
+        "Designation": "* 625",
+        "Pu": 0.016,
+        "Speed-limit": 60000,
+        "Speed-reference": 95000,
+        "d": 5,
+        "d1": 8.4,
+        "da": 7.4,
+        "f0": 8.4,
+        "kr": 0.025,
+        "mass": 0.005,
+        "r12": 0.3,
+        "ra": 0.3
+      }
+    },
+    {
+      "class": "SocketHeadCapScrew",
+      "id": "screw_m5x16",
+      "kind": "screw",
+      "length_mm": 16,
+      "measured": {
+        "all_valid": true,
+        "bbox_mm": {
+          "x": [
+            -4.360000100000001,
+            4.36
+          ],
+          "y": [
+            -4.360000100000001,
+            4.360000100000001
+          ],
+          "z": [
+            -16.0,
+            5.0
+          ]
+        },
+        "solids": 1,
+        "volume_m3": 4.779063192924905e-07
+      },
+      "size": "M5-0.8",
+      "standard_or_table": "iso4762",
+      "status": "built",
+      "step": {
+        "file": "screw_m5x16.step",
+        "reimported_all_valid": true,
+        "reimported_solids": 1,
+        "reimported_volume_m3": 4.779063192925279e-07
+      },
+      "table_row": {
+        "dk": 8.72,
+        "k": 5,
+        "long": 50,
+        "s": 4,
+        "short": 8,
+        "t": 2.5
+      }
+    },
+    {
+      "class": "HexNut",
+      "id": "nut_m5",
+      "kind": "nut",
+      "measured": {
+        "all_valid": true,
+        "axis_to_material_mm": 2.5,
+        "bbox_mm": {
+          "x": [
+            -4.6178021535170055,
+            4.6178021535170055
+          ],
+          "y": [
+            -4.000000000000002,
+            4.0
+          ],
+          "z": [
+            -2.220446049250313e-16,
+            4.7
+          ]
+        },
+        "solids": 1,
+        "volume_m3": 1.676993889513655e-07
+      },
+      "size": "M5-0.8",
+      "standard_or_table": "iso4032",
+      "status": "built",
+      "step": {
+        "file": "nut_m5.step",
+        "reimported_all_valid": true,
+        "reimported_solids": 1,
+        "reimported_volume_m3": 1.6769938895131155e-07
+      },
+      "table_row": {
+        "m": 4.7,
+        "s": 8
+      }
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "failed_checks": [
+      "bearing_625:step_reimport_volume_rel",
+      "bearing_625:step_reimport_valid"
+    ],
+    "status": "checks_failed"
+  },
+  "worker_run": {
+    "exit_code": 0,
+    "interpreter": "/home/claude/venvs/cad/bin/python",
+    "profile": "cad",
+    "status": "executed",
+    "stderr": "",
+    "timeout_s": 600,
+    "wall_time_s": 3.777066270000006,
+    "worker": "cq_components.py",
+    "worker_sha256": "bf7c1ff6c5e35a4afc413c442914e512ad963e67a99320025ce5c2608f45b675"
+  }
+}

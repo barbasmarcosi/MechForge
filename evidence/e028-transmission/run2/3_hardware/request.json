@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "bearing_solids": "separate",
+    "density_kg_m3": 7850.0,
+    "items": [
+      {
+        "class": "SingleRowDeepGrooveBallBearing",
+        "id": "bearing_625",
+        "kind": "bearing",
+        "size": "M5-16-5",
+        "type": "SKT"
+      }
+    ],
+    "shaft_diameter_m": 0.005,
+    "timeout_s": 600
+  },
+  "task": "components"
+}

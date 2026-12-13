@@ -1,0 +1,30 @@
+{
+  "artifacts_sha256": {
+    "cad/bearing_625.step": "1edb13c8864a751d404a7283d4b3fa4fda9456d01072296f55eb72b01c090373",
+    "cad/nut_m5.step": "5e5280e16c81c147fbd5dcf91f59a250d65e36addb0e1e9479aaa24000559068",
+    "cad/screw_m5x16.step": "c947f5ef315896bc0e7de549f15787dca5a9f55f8a33cbd63a2dc5da4c33de3e",
+    "request.json": "2cbae2b56d07a878f241a69da08e35fc7202cd8e90262d4f2e2b1d9cc42a5e7f",
+    "result.json": "4d024f1a44a68153eb006a7f00399cf599eee50b66a615ca579346a21ae91b27"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "cadquery-ocp": "7.9.3.1.1",
+    "cq_warehouse": "0.8.0",
+    "python": "3.13.18"
+  },
+  "limitations": [
+    "Dimensions come from tables shipped with cq_warehouse 0.8.0 and are checked against the generated solids, not against the standards or manufacturer catalogues themselves.",
+    "Simplified geometry (no threads, idealised raceways and balls); modelled mass uses an assumed uniform density. No load rating, life, speed, fit, preload or lubrication data is used."
+  ],
+  "platform": "Linux",
+  "python": "3.13.18",
+  "schema_version": 1,
+  "source_sha256": {
+    "backends.py": "8ab2fb51531f66a4dc3487ca8599b53f748bc9ff7309b3fe99c9c8da3a7c3d81",
+    "components.py": "c02456e1c208622584523dabbd169edea0e446eefa73870263f31be5b5b33e25",
+    "run.py": "03e4a9ea34aa4288d71ca0ec29e226f153c6d61e5270d9d30397c47429e191df",
+    "workers/cq_components.py": "bf7c1ff6c5e35a4afc413c442914e512ad963e67a99320025ce5c2608f45b675"
+  },
+  "status": "checks_failed",
+  "task": "components"
+}
