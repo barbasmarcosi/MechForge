@@ -119,7 +119,7 @@ MechForge owns requirements, typed mechanical semantics, candidate generation, a
 - Exit: demonstrated incremental coverage or quality on held-out requirements; otherwise keep experimental or reject integration.
 
 ### E023 — Multiphysics and control
-- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): python-control PI loop checked against analytic poles (evidence/e024-optimization). FMPy installed, but no FMU executed: building reference FMUs was refused by this environment. OpenModelica 1.27.2 reproduces the rotor closed form and the native pendulum (evidence/e033-openmodelica); FMU export left for the owner to decide.
+- Status 2026-12-13 (see [integration status](INTEGRATION_STATUS.md)): python-control PI loop checked against analytic poles (evidence/e024-optimization). OpenModelica 1.27.2 reproduces the rotor closed form and the native pendulum (evidence/e033-openmodelica). Its FMI 2.0 FMUs of both models run in FMPy and pass the same tolerances in model exchange; co-simulation with the default solver does not and is reported only (evidence/e041-fmu).
 - Evaluate OpenModelica/OMPython and FMPy/FMI for electromechanical co-simulation; Python Control for controller/stability analysis. Model motor electrical/thermal limits and operating duty with sourced inputs. Define coupling, time step, units, stability and energy balance.
 - Add hydraulics, pneumatics, fluids or electronics only on evidence-driven demand; OpenFOAM/KiCad are domain-specific candidates, not core requirements.
 - Exit: one coupled system with independent reference and explicit limits; not merely successful file export.

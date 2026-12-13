@@ -1,0 +1,27 @@
+{
+ "tolerances": {
+  "rotor_omega": 1e-06,
+  "angle": 1e-05,
+  "omega": 0.001,
+  "work": 1e-06
+ },
+ "model_exchange_gated": {
+  "ran": true,
+  "samples": 101,
+  "rotor_max_omega_error_rad_s": 2.577553726013093e-10,
+  "pendulum_max_angle_error_rad": 1.7405255015034982e-10,
+  "pendulum_max_omega_error_rad_s": 6.110441930218258e-09,
+  "pendulum_max_work_error_j": 9.703553238704643e-11,
+  "passed": true
+ },
+ "co_simulation_reported": {
+  "ran": true,
+  "samples": 101,
+  "rotor_max_omega_error_rad_s": 0.00013581276675056486,
+  "pendulum_max_angle_error_rad": 0.005653528442284506,
+  "pendulum_max_omega_error_rad_s": 0.007921067006908977,
+  "pendulum_max_work_error_j": 0.0004407282514235014,
+  "passed": false
+ },
+ "status": "pass"
+}

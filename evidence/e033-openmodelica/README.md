@@ -31,7 +31,7 @@ checks OpenModelica's solver on the same equations, not a MechForge-to-Modelica 
 
 OpenModelica can export a model as an FMU (`buildModelFMU`), which FMPy could then run. I did not
 do it: building FMUs from source was refused once in this work, and I left the decision to the
-owner. FMU execution stays BLOCKED.
+owner. Update: the owner chose OpenModelica export; see evidence/e041-fmu.
 
 ## Files
 
