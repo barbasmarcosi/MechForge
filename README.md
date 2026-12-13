@@ -42,3 +42,6 @@ python -m mechforge.architectures examples/reciprocation.json --output build/rec
 python -m mechforge.architectures examples/reciprocation-asymmetric.json --output build/reciprocation-asymmetric.json
 ```
 Compares ideal Scotch yoke and centered slider-crank mechanisms for the same linear stroke, speed, force and endpoint acceleration constraints. Different requirements select different architectures. Quasi-static virtual work only: not comparable to full inverse dynamics of E003.
+
+## E004 — Versioned local agent interface
+See [agent execution contract](docs/AGENT_INTERFACE.md). Run both supported tasks through `python -m mechforge.run execute request.json --out build/run-001`; verify generated artifacts with `python -m mechforge.run verify build/run-001`. Provider-independent deterministic interface; no LLM invocation yet.

@@ -13,7 +13,8 @@
 - E007 uses CAD-derived plate mass and inertia and an external signed rocker torque in inverse dynamics. Next: pin/spacer mass, general joint graph, external Project Chrono comparison (not available in current runtime), forward dynamics and sampled peak convergence.
 
 ## E004 — Agent loop
-- Add a local CLI/tool interface for an agent such as Codex. Agent proposes specs and changes; deterministic tools accept or reject. Preserve raw execution output and bounded iterations. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
+- Versioned local execution CLI implemented for two tasks; preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md.
+- Next: actual Codex/MCP adapter, bounded iterative revisions, stderr retention and independent evaluation of agent decisions. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
 
 ## E005 — Structural and manufacturing checks
 - Evaluate CalculiX, material provenance, convergence, load cases, fatigue, tolerances and component sourcing. Validate against independent benchmarks. Physical review required before fabrication.

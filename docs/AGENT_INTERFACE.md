@@ -1,0 +1,16 @@
+# Agent execution contract v1
+
+An external agent may translate a human functional requirement into a JSON request, but must not invent unspecified loads, materials, constraints or evidence. Ask or clearly label assumptions. The agent may invoke only documented solver tasks; it must not label candidate_found as physical validation.
+
+Request envelope: {"schema_version":1,"task":"linear_reciprocation","spec":{...}}. Fill spec from examples/reciprocation.json or examples/reciprocation-asymmetric.json. For fourbar_integrated use examples/pipeline.json. Both are bounded deterministic searches; task selection is not automatic for arbitrary natural language.
+
+Create a request using Python:
+```sh
+python -c "import json; print(json.dumps(dict(schema_version=1,task='linear_reciprocation',spec=json.load(open('examples/reciprocation.json')))))" > request.json
+python -m mechforge.run execute request.json --out build/run-001
+python -m mechforge.run verify build/run-001
+```
+
+Output: request.json (canonicalized input), result.json (all candidate rejection reasons and winner), manifest.json (task, status, versions, source SHA-256, artifact SHA-256, limitations), and cad/assembly.step when applicable. Status candidate_found or no_candidate; no_candidate is a valid bounded search result, not proof of impossibility. CLI exit 0 for completed execution, 1 for failed artifact integrity verification, 2 for handled input/solver errors. Solver exceptions do not publish a run folder; agent should preserve stderr separately. Existing run folders are rejected in normal single-process use. Use distinct run IDs; concurrent writes to the same path are unsupported.
+
+Agent loop: propose a bounded request, execute, inspect failures, revise only permitted parameters, keep each request and manifest, stop on budget or candidate. Do not silently relax hard requirements. Verification checks artifact integrity against a local unsigned manifest; it does not authenticate the manifest or independently prove correctness. No agent runtime, Codex authentication, MCP server, or model calls are implemented by this interface. No paid services.

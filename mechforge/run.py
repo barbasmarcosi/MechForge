@@ -1,0 +1,79 @@
+"""Versioned, provider-independent execution contract with auditable run folders."""
+import argparse
+import hashlib
+import json
+import os
+import platform
+import sys
+import tempfile
+from pathlib import Path
+
+
+def canonical(value):
+    return (json.dumps(value,sort_keys=True,indent=2,allow_nan=False)+'\n').encode()
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def execute(request, output):
+    if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
+        raise ValueError('Expected schema_version=1, task, and spec object')
+    task=request['task']
+    if task not in ('fourbar_integrated','linear_reciprocation'): raise ValueError('Unknown task')
+    input_bytes=canonical(request)
+    output=Path(output)
+    if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
+    output.parent.mkdir(parents=True,exist_ok=True)
+    # Temporary run folder in the destination filesystem, then publish on success.
+    with tempfile.TemporaryDirectory(prefix='.mechforge-',dir=output.parent) as folder:
+        stage=Path(folder)/'run'; stage.mkdir()
+        (stage/'request.json').write_bytes(input_bytes)
+        sources=['run.py']
+        if task=='fourbar_integrated':
+            from .pipeline import search,export_winner
+            sources+=['pipeline.py','fourbar.py','verify.py','dynamics.py']
+        else:
+            from .architectures import search
+            sources+=['architectures.py']
+        result=search(request['spec'])
+        if task=='fourbar_integrated' and result['winner'] is not None:
+            step=export_winner(result,stage/'cad')
+            step['path']='cad/assembly.step'
+            result['step']=step
+        (stage/'result.json').write_bytes(canonical(result))
+        artifacts={str(p.relative_to(stage)):digest(p.read_bytes()) for p in sorted(stage.rglob('*')) if p.is_file()}
+        manifest={'schema_version':1,'task':task,'status':'candidate_found' if result['winner'] is not None else 'no_candidate',
+                  'python':platform.python_version(),'platform':platform.system(),'backend':result.get('backend',{}),
+                  'source_sha256':{name:digest(Path(__file__).with_name(name).read_bytes()) for name in sources},
+                  'artifacts_sha256':artifacts,'limitations':result['limitations']}
+        (stage/'manifest.json').write_bytes(canonical(manifest))
+        if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
+        os.rename(stage,output)
+    return manifest
+
+
+def verify(output):
+    output=Path(output)
+    manifest=json.loads((output/'manifest.json').read_text())
+    expected=manifest['artifacts_sha256']
+    actual={str(p.relative_to(output)):digest(p.read_bytes()) for p in sorted(output.rglob('*')) if p.is_file() and p!=output/'manifest.json'}
+    return {'valid':actual==expected,'missing':sorted(set(expected)-set(actual)),
+            'unexpected':sorted(set(actual)-set(expected)),'modified':sorted(k for k in set(actual)&set(expected) if actual[k]!=expected[k])}
+
+
+def main():
+    p=argparse.ArgumentParser(); sub=p.add_subparsers(dest='command',required=True)
+    run=sub.add_parser('execute'); run.add_argument('request',type=Path); run.add_argument('--out',type=Path,required=True)
+    check=sub.add_parser('verify'); check.add_argument('output',type=Path)
+    a=p.parse_args()
+    try:
+        result=execute(json.loads(a.request.read_text()),a.out) if a.command=='execute' else verify(a.output)
+    except (ValueError,TypeError,KeyError,OSError,ImportError,RuntimeError) as exc:
+        print(json.dumps({'error':type(exc).__name__,'message':str(exc)}),file=sys.stderr); return 2
+    print(canonical(result).decode(),end='')
+    return 1 if a.command=='verify' and not result['valid'] else 0
+
+
+if __name__=='__main__': sys.exit(main())
