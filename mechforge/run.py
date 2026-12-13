@@ -21,7 +21,7 @@ def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -34,9 +34,15 @@ def execute(request, output):
         if task=='fourbar_integrated':
             from .pipeline import search,export_winner
             sources+=['pipeline.py','fourbar.py','verify.py','dynamics.py']
-        else:
+        elif task=='linear_reciprocation':
             from .architectures import search
             sources+=['architectures.py']
+        elif task=='planar_graph':
+            from .planar import search
+            sources+=['planar.py']
+        else:
+            from .graph_search import search
+            sources+=['graph_search.py','planar.py']
         result=search(request['spec'])
         if task=='fourbar_integrated' and result['winner'] is not None:
             step=export_winner(result,stage/'cad')
@@ -44,7 +50,7 @@ def execute(request, output):
             result['step']=step
         (stage/'result.json').write_bytes(canonical(result))
         artifacts={str(p.relative_to(stage)):digest(p.read_bytes()) for p in sorted(stage.rglob('*')) if p.is_file()}
-        manifest={'schema_version':1,'task':task,'status':'candidate_found' if result['winner'] is not None else 'no_candidate',
+        manifest={'schema_version':1,'task':task,'status':'graph_solved' if task=='planar_graph' else ('candidate_found' if result['winner'] is not None else 'no_candidate'),
                   'python':platform.python_version(),'platform':platform.system(),'backend':result.get('backend',{}),
                   'source_sha256':{name:digest(Path(__file__).with_name(name).read_bytes()) for name in sources},
                   'artifacts_sha256':artifacts,'limitations':result['limitations']}

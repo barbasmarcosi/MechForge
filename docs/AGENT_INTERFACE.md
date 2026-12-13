@@ -14,3 +14,12 @@ python -m mechforge.run verify build/run-001
 Output: request.json (canonicalized input), result.json (all candidate rejection reasons and winner), manifest.json (task, status, versions, source SHA-256, artifact SHA-256, limitations), and cad/assembly.step when applicable. Status candidate_found or no_candidate; no_candidate is a valid bounded search result, not proof of impossibility. CLI exit 0 for completed execution, 1 for failed artifact integrity verification, 2 for handled input/solver errors. Solver exceptions do not publish a run folder; agent should preserve stderr separately. Existing run folders are rejected in normal single-process use. Use distinct run IDs; concurrent writes to the same path are unsupported.
 
 Agent loop: propose a bounded request, execute, inspect failures, revise only permitted parameters, keep each request and manifest, stop on budget or candidate. Do not silently relax hard requirements. Verification checks artifact integrity against a local unsigned manifest; it does not authenticate the manifest or independently prove correctness. No agent runtime, Codex authentication, MCP server, or model calls are implemented by this interface. No paid services.
+
+## E008/E009 extension
+Two additional tasks: planar_graph (spec from examples/planar-geared-yoke.json; status graph_solved, not design acceptance) and graph_search (spec generated from mechforge.graph_search_examples.requirements; status candidate_found or no_candidate). Both use NumPy. For planar_graph, result retains all sampled positions, velocities, accelerations and constraint multipliers; graph_search retains all candidate case summaries/rejection reasons and selected graph. Neither emits CAD. Source hashes include actual solver dependencies. The original two task routes remain unchanged. Example:
+```sh
+python -c "import json; from mechforge.graph_search_examples import requirements; print(json.dumps(dict(schema_version=1,task='graph_search',spec=requirements(True))))" > request.json
+python -m mechforge.run execute request.json --out build/graph-search-001
+python -m mechforge.run verify build/graph-search-001
+```
+A solved graph is not an accepted engineered design. No model or Codex calls were performed.

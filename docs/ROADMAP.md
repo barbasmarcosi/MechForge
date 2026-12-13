@@ -13,7 +13,7 @@
 - E007 uses CAD-derived plate mass and inertia and an external signed rocker torque in inverse dynamics. Next: pin/spacer mass, general joint graph, external Project Chrono comparison (not available in current runtime), forward dynamics and sampled peak convergence.
 
 ## E004 — Agent loop
-- Versioned local execution CLI implemented for two tasks; preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md.
+- Versioned local execution CLI implemented for four tasks (including planar_graph and graph_search); preserves request, complete candidate result, source/artifact SHA-256 manifest and STEP when applicable. Integrity verification and three local runs tested. See docs/AGENT_INTERFACE.md. E008/E009 tasks preserve solver source hashes and case evidence; four new run artifacts locally verified.
 - Next: actual Codex/MCP adapter, bounded iterative revisions, stderr retention and independent evaluation of agent decisions. No API or paid execution required for the deterministic kernel. MCP is an optional adapter, not a prerequisite.
 
 ## E005 — Structural and manufacturing checks
