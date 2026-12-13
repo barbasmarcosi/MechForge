@@ -10,7 +10,7 @@ tooth interference by both OpenCASCADE and the certified sweep.
 
 The assembly graph is the 5 mm bore stage from E036 (`evidence/e036-cad-mass-feedback/cad`): CQ Gears
 CAD masses and inertias, CAD centre distance and pivot anchors, plus the compiled crank, rod and
-slider (those three are planar bodies with no CAD solid). E043 regenerated the same CAD gears and got
+slider (those three carry only the compiler's CAD mass proxies, with no axial placement). E043 regenerated the same CAD gears and got
 the same masses.
 
 1. Chrono `prescribed_speed`, both E015 load cases: `nominal` (60 rpm, 10 N on the slider) and
@@ -45,7 +45,7 @@ the same masses.
 Both engines model the stage as an ideal ratio (Chrono: shafts plus an ideal gear), so neither has a
 mesh force or tooth contact; E043 rebuilds it outside. No friction, backlash in the dynamics, joint
 clearance or compliance. The collision check covers the gear teeth only, because the crank, rod and
-slider have no CAD solids. Exit criteria of E019 not covered here: continuous collision with FCL stays
+slider have no axial placement. Exit criteria of E019 not covered here: continuous collision with FCL stays
 rejected (E031), and no collision check of the linkage.
 
 ## First run (`run/`, `run/summary-first.json`)
@@ -89,6 +89,7 @@ All six run folders verify valid.
 
 ## What E019 still lacks
 
-The crank, rod and slider have no CAD solids, so nothing checks clearance between linkage parts or
-between the linkage and the gears. FCL continuous collision stays rejected (E031); the certified
+The crank, rod and slider only have the compiler's CAD mass proxies (link plates, slider box), with no
+axial placement relative to the gears, so nothing checks clearance between linkage parts or between
+the linkage and the gears. FCL continuous collision stays rejected (E031); the certified
 sweep is the clearance method.
