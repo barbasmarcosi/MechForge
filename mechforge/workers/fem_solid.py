@@ -14,6 +14,8 @@ Loads are consistent nodal forces on the quadratic surface triangles (6-point Ga
 isoparametric map), so the applied resultant force and moment are reported back for checking.
 Optional split_x_m: [a, ...] cuts the solid at planes x = a before meshing (conformal), so that a
 region {"plane": "x", "value_m": a} selects the internal cut face, e.g. to load a shaft section.
+Optional body_force_density: {origin_n_m3, gradient_n_m4}, an affine force per unit volume
+in the mesh frame. This uses straight-sided tetrahedra and consistent quadratic nodal forces.
 Everything inside is SI after the STEP scaling. Input, mesh, .inp, .dat, .frd and .sta files stay
 in work_dir as raw evidence.
 """
@@ -31,6 +33,7 @@ DUNAVANT = [(0.445948490915965, 0.445948490915965, 0.223381589678011),
             (0.816847572980459, 0.091576213509771, 0.109951743655322),
             (0.091576213509771, 0.816847572980459, 0.109951743655322)]
 GMSH_TET10_TO_ABAQUS = [0, 1, 2, 3, 4, 5, 6, 7, 9, 8]
+TET_EDGES = [(0, 1), (1, 2), (2, 0), (0, 3), (1, 3), (2, 3)]
 
 
 def tri6_shape(x, y):
@@ -52,6 +55,40 @@ def quad_points(tris, coords):
             b = [sum(dy[i] * P[i][k] for i in range(6)) for k in range(3)]
             c = (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
             yield tags, n, pt, .5 * w * math.sqrt(c[0] ** 2 + c[1] ** 2 + c[2] ** 2)
+
+
+def add_affine_body_load(tets, coords, field, loads, tol):
+    """Integrate the quadratic shape functions times a linear field on straight C3D10s."""
+    import numpy as np
+
+    directions = np.asarray(field['gradient_n_m4'], dtype=float)
+    origin = np.asarray(field['origin_n_m3'], dtype=float)
+    if directions.shape != (3, 3) or origin.shape != (3,) or not all(
+            np.isfinite(value).all() for value in (directions, origin)):
+        raise ValueError('Expected a finite affine body force density')
+    tags = np.asarray([nodes for _, nodes in tets], dtype=int)
+    points = np.array([[coords[node] for node in row] for row in tags])
+    corners = points[:, :4, :]
+    for index, (a, b) in enumerate(TET_EDGES, 4):
+        if np.max(np.abs(points[:, index, :] - (corners[:, a, :] + corners[:, b, :]) / 2)) > tol:
+            raise ValueError('Affine body loads require straight-sided tetrahedra')
+    volumes = np.abs(np.linalg.det(corners[:, 1:, :] - corners[:, :1, :])) / 6
+    if np.any(volumes <= 0):
+        raise ValueError('Degenerate tetrahedron in body load integration')
+    # The five-point tetrahedral rule integrates cubics exactly. Weights are per unit volume.
+    barycentric = np.full((5, 4), 1 / 6)
+    barycentric[0, :] = 1 / 4
+    barycentric[range(1, 5), range(4)] = 1 / 2
+    weights = np.array([-4 / 5, *([9 / 20] * 4)])
+    shape = np.column_stack([barycentric * (2 * barycentric - 1),
+                             *[4 * barycentric[:, a] * barycentric[:, b] for a, b in TET_EDGES]])
+    integrals = shape.T @ (weights[:, None] * barycentric)
+    nodal = volumes[:, None, None] * (integrals @ (corners @ directions.T + origin))
+    merged = np.zeros((max(coords) + 1, 3))
+    np.add.at(merged, tags.ravel(), nodal.reshape(-1, 3))
+    for node in np.unique(tags):
+        loads[int(node)] = merged[node].tolist()
+    return float(np.sum(volumes))
 
 
 def read_frd(path):
@@ -157,6 +194,8 @@ def main():
         r = c['region']
         if 'point_m' in r:
             p = r['point_m']; node = min(coords, key=lambda n: sum((coords[n][k] - p[k]) ** 2 for k in range(3)))
+            if 'max_distance_m' in r and math.dist(coords[node], p) > r['max_distance_m']:
+                raise ValueError('Constraint point has no coincident mesh node')
             nodes = [node]
         else:
             nodes = sorted({n for t in region_tris(r) for n in t})
@@ -164,6 +203,9 @@ def main():
 
     loads = {}
     applied = []
+    if 'body_force_density' in spec:
+        volume = add_affine_body_load(tets, coords, spec['body_force_density'], loads, tol)
+        applied.append({'kind': 'affine_body_force', 'volume_m3': volume})
     for tr in spec['tractions']:
         tris = region_tris(tr['region'])
         area = 0.; cy = cz = 0.
@@ -171,7 +213,6 @@ def main():
             area += dA; cy += p[1] * dA; cz += p[2] * dA
         cy /= area; cz /= area
         jp = sum(((p[1] - cy) ** 2 + (p[2] - cz) ** 2) * dA for _, _, p, dA in quad_points(tris, coords))
-        F = [0., 0., 0.]; M = [0., 0., 0.]
         for ntags, n, p, dA in quad_points(tris, coords):
             if tr['kind'] == 'uniform_force':
                 t = [f / area for f in tr['force_n']]
@@ -237,6 +278,9 @@ def main():
             reaction = [float(v) for v in lines[i + 2].split()[:3]] if not lines[i + 1].split() else [float(v) for v in lines[i + 1].split()[:3]]
     constrained = {(n, d - 1) for b in boundary for n in b['nodes'] for d in b['dofs']}
     on_constrained = [sum(f[k] for n, f in loads.items() if (n, k) in constrained) for k in range(3)]
+    gauge_reaction = None
+    if 'body_force_density' in spec:
+        gauge_reaction = max(abs(RF[n][d] - loads.get(n, (0., 0., 0.))[d]) for n, d in constrained)
     bands = []
     for band in spec.get('bands', []):
         rows = [{'node': n, 'x': coords[n], 'u': U[n][:3], 's': S[n][:6]} for n in coords
@@ -252,6 +296,7 @@ def main():
                                                    'bbox_m': [bmin, bmax]},
                       'applied_loads': applied, 'load_resultant_n': resultant, 'load_moment_origin_nm': moment,
                       'constraint_reaction_n': reaction, 'load_on_constrained_dofs_n': on_constrained, 'max_abs_displacement_m': max(max(abs(v) for v in u[:3]) for u in U.values()),
+                      'max_constraint_reaction_component_n': gauge_reaction,
                       'bands': bands, 'regions': regions,
                       'files': sorted(os.listdir(wd)),
                       'backend': {'gmsh': _g.__version__, 'ccx': proc.stdout.split('Version')[1].split()[0].rstrip(',') if 'Version' in proc.stdout else None,
