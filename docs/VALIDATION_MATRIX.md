@@ -63,6 +63,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V70](../evidence/e070-typed-machine/) | typed machine and structural load transfer | core, cad, dynamics | four simultaneous output forms, STEP checks against the dynamics mass model, Chrono force comparisons and sampled per-body force and moment closure | ideal loads and joints, without physical supports or strength validation |
 | [V71](../evidence/e071-link-fem/) | `link_fem` on two E070 rods | core, cad, structural | archived STEP and sampled dynamics to C3D10 solid FEM, below 0.014% normalized midsection stress error and 0.017% mesh change | ideal centered pin forces, rectangular proxy and sampled nominal stress |
 | [V72](../evidence/e072-structural-machine/) | machine with required `link_fem` | core, cad, dynamics, structural | demand, synthesis, STEP, Chrono, sampled loads and solid FEM are verified in one run | same idealized rod and midsection comparison scope as V71 |
+| [V73](../evidence/e073-stepped-shaft/) | `stepped_shaft` from E053 | core, cad, ezdxf | one shoulder with two removable spacers passes nominal CAD contacts and insertion, re-imports 62 solids and includes a stepped shaft screen and dimensioned DXF | rigid isolated-shaft travel, ideal bearings, no production fit or local stress verification |
 
 ## Reading the evidence
 

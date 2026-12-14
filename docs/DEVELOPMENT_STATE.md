@@ -39,6 +39,13 @@ Physical pin contact, real section details and fatigue remain open.
 The focused regression covered 14 tests across machine stage gating, the solid worker and
 the structural load integration.
 
+E073 models the E053 driven-side journals, reliefs, single shoulder and removable spacers with
+STEP and measured DXF artifacts. The two-shoulder variant traps the gear. The narrower spacers fail
+the retained contact-area limit. The accepted nominal profile is screened with its stepped diameters.
+The fit envelope still needs actual bore limits and an installation process, and hardware retention
+and real shoulder stresses remain open. Seven focused shaft, drawing and axial tests passed.
+[E073 evidence](../evidence/e073-stepped-shaft/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

@@ -1,0 +1,1697 @@
+{
+  "backend": {
+    "cadquery": "2.8.0"
+  },
+  "candidates": [
+    {
+      "assembly_roundtrip": {
+        "max_centroid_error_mm": 1.67699910800373e-13,
+        "relative_volume_error": 3.552713678800501e-14,
+        "restored_solids": 62,
+        "solids": 62,
+        "valid": true
+      },
+      "assembly_step": "narrow_spacers/assembly.step",
+      "contacts": [
+        {
+          "area_mm2": 5.56061899685394,
+          "parts": [
+            "lower",
+            "lower_spacer"
+          ],
+          "station_mm": -9.5
+        },
+        {
+          "area_mm2": 9.762499171030289,
+          "parts": [
+            "lower_spacer",
+            "gear"
+          ],
+          "station_mm": -2.0
+        },
+        {
+          "area_mm2": 8.639379797371888,
+          "parts": [
+            "gear",
+            "shaft"
+          ],
+          "station_mm": 2.0
+        },
+        {
+          "area_mm2": 7.846127652340499,
+          "parts": [
+            "shaft",
+            "upper_spacer"
+          ],
+          "station_mm": 3.0
+        },
+        {
+          "area_mm2": 5.56061899685395,
+          "parts": [
+            "upper_spacer",
+            "upper"
+          ],
+          "station_mm": 15.5
+        }
+      ],
+      "design": {
+        "id": "narrow_spacers",
+        "shoulder_mode": "upper",
+        "spacer_od_mm": 6.2
+      },
+      "drawing": {
+        "checks": {
+          "audit": true,
+          "dimensions": true,
+          "geometry": true,
+          "stations_and_fits": true,
+          "units_mm": true
+        },
+        "dimension_text_mm": [
+          30.0,
+          39.0
+        ],
+        "expected_dimensions_mm": [
+          30.0,
+          38.99999999999999
+        ],
+        "ezdxf": "1.4.5",
+        "valid": true
+      },
+      "drawing_file": "narrow_spacers/shaft.dxf",
+      "failures": [
+        "contact:lower/lower_spacer",
+        "contact:upper_spacer/upper"
+      ],
+      "id": "narrow_spacers",
+      "insertion": {
+        "gear": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "upper"
+          }
+        ],
+        "lower": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "upper"
+          }
+        ],
+        "lower_spacer": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.1,
+            "passable": true,
+            "side": "lower"
+          }
+        ],
+        "upper": [
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "upper"
+          }
+        ],
+        "upper_spacer": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.1,
+            "passable": true,
+            "side": "upper"
+          }
+        ]
+      },
+      "isolated_sequence": [
+        [
+          "gear",
+          "lower"
+        ],
+        [
+          "lower_spacer",
+          "lower"
+        ],
+        [
+          "lower",
+          "lower"
+        ],
+        [
+          "upper_spacer",
+          "upper"
+        ],
+        [
+          "upper",
+          "upper"
+        ]
+      ],
+      "minimum_diameter_comparison": {
+        "deflection_refinement_m": 0.0,
+        "diameter_m": 0.004900000000000001,
+        "failures": [],
+        "peak_bending_nm": 0.8088107732453098,
+        "peak_deflection_m": 1.0586882265435288e-05,
+        "peak_torsion_nm": 0.4750209470192265,
+        "peak_von_mises_pa": 78563269.6342566,
+        "required_ball_bearing_C_n": [
+          320.97676807320437,
+          213.984512048803
+        ],
+        "support_loads_n": [
+          67.40089777044248,
+          44.93393184696167
+        ],
+        "support_reactions_n": [
+          [
+            -63.336126269230185,
+            -23.052464715725485
+          ],
+          [
+            -42.2240841794868,
+            -15.368309810483659
+          ]
+        ]
+      },
+      "nominal_screen": {
+        "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+        "peak_deflection_m": 9.822799183523763e-06,
+        "peak_deflection_station_m": 0.013975832742646434,
+        "peak_nominal_stress": {
+          "bending_pa": 65907831.08504019,
+          "diameter_m": 0.005,
+          "station_m": 0.012,
+          "torsional_shear_pa": 19354094.53831762,
+          "von_mises_pa": 73943120.87360525,
+          "zone": "gear_seat"
+        }
+      },
+      "overlaps": {
+        "checked_pairs": 180,
+        "failures": [],
+        "max_common_mm3": 0.0
+      },
+      "parts": [
+        {
+          "center_mm": [
+            13.5,
+            -5.94520032882108e-17,
+            2.981423553375458
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "shaft",
+          "mass_kg": 0.00593257100066835,
+          "polar_inertia_kg_m2": 1.8404819385243743e-08,
+          "volume_mm3": 755.7415287475604
+        },
+        {
+          "center_mm": [
+            13.499999999999998,
+            1.7825539656787493e-16,
+            -5.749999999999998
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "lower_spacer",
+          "mass_kg": 0.0005747671386944083,
+          "polar_inertia_kg_m2": 4.630467761106881e-09,
+          "step": "narrow_spacers/lower_spacer.step",
+          "volume_mm3": 73.21874378272716
+        },
+        {
+          "center_mm": [
+            13.499999999999995,
+            7.857648301343646e-17,
+            9.25
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "upper_spacer",
+          "mass_kg": 0.0009579452311573475,
+          "polar_inertia_kg_m2": 7.717446268511544e-09,
+          "step": "narrow_spacers/upper_spacer.step",
+          "volume_mm3": 122.03123963787866
+        }
+      ],
+      "readback": {
+        "cylinders_mm": [
+          [
+            -16.5,
+            -14.5,
+            4.9
+          ],
+          [
+            -14.5,
+            -9.5,
+            5.0
+          ],
+          [
+            -9.5,
+            -2.0,
+            4.9
+          ],
+          [
+            -2.0,
+            2.0,
+            5.0
+          ],
+          [
+            2.0,
+            3.0,
+            6.0
+          ],
+          [
+            3.0,
+            15.5,
+            4.9
+          ],
+          [
+            15.5,
+            20.5,
+            5.0
+          ],
+          [
+            20.5,
+            22.5,
+            4.9
+          ]
+        ],
+        "passed": true,
+        "volume_mm3": 755.7415287475601
+      },
+      "shaft_step": "narrow_spacers/shaft.step",
+      "source_load_case": {
+        "diameters_m": [
+          0.005
+        ],
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "radial_loads": [
+          {
+            "force_n": [
+              105.56021044871699,
+              38.420774526209144
+            ],
+            "x_m": 0.012
+          }
+        ],
+        "rpm": 180.0,
+        "samples": 100,
+        "schema_version": 1,
+        "span_m": 0.03,
+        "torques": [
+          {
+            "torque_nm": 0.4750209470192265,
+            "x_m": 0.0
+          },
+          {
+            "torque_nm": -0.4750209470192265,
+            "x_m": 0.012
+          }
+        ],
+        "young_pa": 200000000000.0
+      },
+      "stations_mm": {
+        "gear": [
+          -2.0,
+          2.0
+        ],
+        "lower": [
+          -14.5,
+          -9.5
+        ],
+        "lower_spacer": [
+          -9.5,
+          -2.0
+        ],
+        "upper": [
+          15.5,
+          20.5
+        ],
+        "upper_spacer": [
+          3.0,
+          15.5
+        ]
+      },
+      "zones_mm": [
+        [
+          "lower_tip",
+          -16.499999999999996,
+          -14.5,
+          4.9
+        ],
+        [
+          "lower_journal",
+          -14.5,
+          -9.5,
+          5.0
+        ],
+        [
+          "lower_span",
+          -9.5,
+          -2.0,
+          4.9
+        ],
+        [
+          "gear_seat",
+          -2.0,
+          2.0,
+          5.0
+        ],
+        [
+          "gear_shoulder",
+          2.0,
+          3.0,
+          6.0
+        ],
+        [
+          "upper_span",
+          3.0,
+          15.5,
+          4.9
+        ],
+        [
+          "upper_journal",
+          15.5,
+          20.5,
+          5.0
+        ],
+        [
+          "upper_tip",
+          20.5,
+          22.499999999999996,
+          4.9
+        ]
+      ]
+    },
+    {
+      "assembly_roundtrip": {
+        "max_centroid_error_mm": 1.67699910800373e-13,
+        "relative_volume_error": 3.597122599785507e-14,
+        "restored_solids": 62,
+        "solids": 62,
+        "valid": true
+      },
+      "assembly_step": "both_shoulders/assembly.step",
+      "contacts": [
+        {
+          "area_mm2": 7.539822368615553,
+          "parts": [
+            "lower",
+            "lower_spacer"
+          ],
+          "station_mm": -9.5
+        },
+        {
+          "area_mm2": 7.846127652340499,
+          "parts": [
+            "lower_spacer",
+            "shaft"
+          ],
+          "station_mm": -3.0
+        },
+        {
+          "area_mm2": 8.639379797371888,
+          "parts": [
+            "gear",
+            "shaft"
+          ],
+          "station_mm": 2.0
+        },
+        {
+          "area_mm2": 7.846127652340499,
+          "parts": [
+            "shaft",
+            "upper_spacer"
+          ],
+          "station_mm": 3.0
+        },
+        {
+          "area_mm2": 7.539822368615532,
+          "parts": [
+            "upper_spacer",
+            "upper"
+          ],
+          "station_mm": 15.5
+        }
+      ],
+      "design": {
+        "id": "both_shoulders",
+        "shoulder_mode": "both",
+        "spacer_od_mm": 6.4
+      },
+      "drawing": {
+        "checks": {
+          "audit": true,
+          "dimensions": true,
+          "geometry": true,
+          "stations_and_fits": true,
+          "units_mm": true
+        },
+        "dimension_text_mm": [
+          30.0,
+          39.0
+        ],
+        "expected_dimensions_mm": [
+          30.0,
+          38.99999999999999
+        ],
+        "ezdxf": "1.4.5",
+        "valid": true
+      },
+      "drawing_file": "both_shoulders/shaft.dxf",
+      "failures": [
+        "insertion:gear"
+      ],
+      "id": "both_shoulders",
+      "insertion": {
+        "gear": [
+          {
+            "blocking_zones": [
+              "lower_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "upper"
+          }
+        ],
+        "lower": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [
+              "lower_shoulder",
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "upper"
+          }
+        ],
+        "lower_spacer": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.1,
+            "passable": true,
+            "side": "lower"
+          }
+        ],
+        "upper": [
+          {
+            "blocking_zones": [
+              "lower_shoulder",
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "upper"
+          }
+        ],
+        "upper_spacer": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.1,
+            "passable": true,
+            "side": "upper"
+          }
+        ]
+      },
+      "isolated_sequence": [
+        [
+          "gear",
+          "lower"
+        ],
+        [
+          "lower_spacer",
+          "lower"
+        ],
+        [
+          "lower",
+          "lower"
+        ],
+        [
+          "upper_spacer",
+          "upper"
+        ],
+        [
+          "upper",
+          "upper"
+        ]
+      ],
+      "minimum_diameter_comparison": {
+        "deflection_refinement_m": 0.0,
+        "diameter_m": 0.004900000000000001,
+        "failures": [],
+        "peak_bending_nm": 0.8088107732453098,
+        "peak_deflection_m": 1.0586882265435288e-05,
+        "peak_torsion_nm": 0.4750209470192265,
+        "peak_von_mises_pa": 78563269.6342566,
+        "required_ball_bearing_C_n": [
+          320.97676807320437,
+          213.984512048803
+        ],
+        "support_loads_n": [
+          67.40089777044248,
+          44.93393184696167
+        ],
+        "support_reactions_n": [
+          [
+            -63.336126269230185,
+            -23.052464715725485
+          ],
+          [
+            -42.2240841794868,
+            -15.368309810483659
+          ]
+        ]
+      },
+      "nominal_screen": {
+        "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+        "peak_deflection_m": 9.50681980186472e-06,
+        "peak_deflection_station_m": 0.014305093356520556,
+        "peak_nominal_stress": {
+          "bending_pa": 65907831.08504019,
+          "diameter_m": 0.005,
+          "station_m": 0.012,
+          "torsional_shear_pa": 19354094.53831762,
+          "von_mises_pa": 73943120.87360525,
+          "zone": "gear_seat"
+        }
+      },
+      "overlaps": {
+        "checked_pairs": 180,
+        "failures": [],
+        "max_common_mm3": 0.0
+      },
+      "parts": [
+        {
+          "center_mm": [
+            13.5,
+            -4.149905697367216e-17,
+            2.9139628219209013
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "shaft",
+          "mass_kg": 0.006006493853904563,
+          "polar_inertia_kg_m2": 1.895933318808155e-08,
+          "volume_mm3": 765.1584527266959
+        },
+        {
+          "center_mm": [
+            13.500000000000009,
+            -2.192526555716379e-16,
+            -6.250000000000002
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "lower_spacer",
+          "mass_kg": 0.0005991203722459546,
+          "polar_inertia_kg_m2": 5.015386416163887e-09,
+          "step": "both_shoulders/lower_spacer.step",
+          "volume_mm3": 76.32106652814709
+        },
+        {
+          "center_mm": [
+            13.499999999999996,
+            -2.697739441221129e-16,
+            9.249999999999993
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "upper_spacer",
+          "mass_kg": 0.0011521545620114522,
+          "polar_inertia_kg_m2": 9.644973877238611e-09,
+          "step": "both_shoulders/upper_spacer.step",
+          "volume_mm3": 146.77128178489838
+        }
+      ],
+      "readback": {
+        "cylinders_mm": [
+          [
+            -16.5,
+            -14.5,
+            4.9
+          ],
+          [
+            -14.5,
+            -9.5,
+            5.0
+          ],
+          [
+            -9.5,
+            -3.0,
+            4.9
+          ],
+          [
+            -3.0,
+            -2.0,
+            6.0
+          ],
+          [
+            -2.0,
+            2.0,
+            5.0
+          ],
+          [
+            2.0,
+            3.0,
+            6.0
+          ],
+          [
+            3.0,
+            15.5,
+            4.9
+          ],
+          [
+            15.5,
+            20.5,
+            5.0
+          ],
+          [
+            20.5,
+            22.5,
+            4.9
+          ]
+        ],
+        "passed": true,
+        "volume_mm3": 765.158452726695
+      },
+      "shaft_step": "both_shoulders/shaft.step",
+      "source_load_case": {
+        "diameters_m": [
+          0.005
+        ],
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "radial_loads": [
+          {
+            "force_n": [
+              105.56021044871699,
+              38.420774526209144
+            ],
+            "x_m": 0.012
+          }
+        ],
+        "rpm": 180.0,
+        "samples": 100,
+        "schema_version": 1,
+        "span_m": 0.03,
+        "torques": [
+          {
+            "torque_nm": 0.4750209470192265,
+            "x_m": 0.0
+          },
+          {
+            "torque_nm": -0.4750209470192265,
+            "x_m": 0.012
+          }
+        ],
+        "young_pa": 200000000000.0
+      },
+      "stations_mm": {
+        "gear": [
+          -2.0,
+          2.0
+        ],
+        "lower": [
+          -14.5,
+          -9.5
+        ],
+        "lower_spacer": [
+          -9.5,
+          -3.0
+        ],
+        "upper": [
+          15.5,
+          20.5
+        ],
+        "upper_spacer": [
+          3.0,
+          15.5
+        ]
+      },
+      "zones_mm": [
+        [
+          "lower_tip",
+          -16.499999999999996,
+          -14.5,
+          4.9
+        ],
+        [
+          "lower_journal",
+          -14.5,
+          -9.5,
+          5.0
+        ],
+        [
+          "lower_span",
+          -9.5,
+          -3.0,
+          4.9
+        ],
+        [
+          "lower_shoulder",
+          -3.0,
+          -2.0,
+          6.0
+        ],
+        [
+          "gear_seat",
+          -2.0,
+          2.0,
+          5.0
+        ],
+        [
+          "gear_shoulder",
+          2.0,
+          3.0,
+          6.0
+        ],
+        [
+          "upper_span",
+          3.0,
+          15.5,
+          4.9
+        ],
+        [
+          "upper_journal",
+          15.5,
+          20.5,
+          5.0
+        ],
+        [
+          "upper_tip",
+          20.5,
+          22.499999999999996,
+          4.9
+        ]
+      ]
+    },
+    {
+      "assembly_roundtrip": {
+        "max_centroid_error_mm": 1.67699910800373e-13,
+        "relative_volume_error": 3.597122599785507e-14,
+        "restored_solids": 62,
+        "solids": 62,
+        "valid": true
+      },
+      "assembly_step": "single_shoulder/assembly.step",
+      "contacts": [
+        {
+          "area_mm2": 7.539822368615553,
+          "parts": [
+            "lower",
+            "lower_spacer"
+          ],
+          "station_mm": -9.5
+        },
+        {
+          "area_mm2": 11.74170254279187,
+          "parts": [
+            "lower_spacer",
+            "gear"
+          ],
+          "station_mm": -2.0
+        },
+        {
+          "area_mm2": 8.639379797371888,
+          "parts": [
+            "gear",
+            "shaft"
+          ],
+          "station_mm": 2.0
+        },
+        {
+          "area_mm2": 7.846127652340499,
+          "parts": [
+            "shaft",
+            "upper_spacer"
+          ],
+          "station_mm": 3.0
+        },
+        {
+          "area_mm2": 7.539822368615532,
+          "parts": [
+            "upper_spacer",
+            "upper"
+          ],
+          "station_mm": 15.5
+        }
+      ],
+      "design": {
+        "id": "single_shoulder",
+        "shoulder_mode": "upper",
+        "spacer_od_mm": 6.4
+      },
+      "drawing": {
+        "checks": {
+          "audit": true,
+          "dimensions": true,
+          "geometry": true,
+          "stations_and_fits": true,
+          "units_mm": true
+        },
+        "dimension_text_mm": [
+          30.0,
+          39.0
+        ],
+        "expected_dimensions_mm": [
+          30.0,
+          38.99999999999999
+        ],
+        "ezdxf": "1.4.5",
+        "valid": true
+      },
+      "drawing_file": "single_shoulder/shaft.dxf",
+      "failures": [],
+      "id": "single_shoulder",
+      "insertion": {
+        "gear": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "upper"
+          }
+        ],
+        "lower": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "upper"
+          }
+        ],
+        "lower_spacer": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.1,
+            "passable": true,
+            "side": "lower"
+          }
+        ],
+        "upper": [
+          {
+            "blocking_zones": [
+              "gear_shoulder"
+            ],
+            "nominal_bore_mm": 5.0,
+            "passable": false,
+            "side": "lower"
+          },
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.0,
+            "passable": true,
+            "side": "upper"
+          }
+        ],
+        "upper_spacer": [
+          {
+            "blocking_zones": [],
+            "nominal_bore_mm": 5.1,
+            "passable": true,
+            "side": "upper"
+          }
+        ]
+      },
+      "isolated_sequence": [
+        [
+          "gear",
+          "lower"
+        ],
+        [
+          "lower_spacer",
+          "lower"
+        ],
+        [
+          "lower",
+          "lower"
+        ],
+        [
+          "upper_spacer",
+          "upper"
+        ],
+        [
+          "upper",
+          "upper"
+        ]
+      ],
+      "minimum_diameter_comparison": {
+        "deflection_refinement_m": 0.0,
+        "diameter_m": 0.004900000000000001,
+        "failures": [],
+        "peak_bending_nm": 0.8088107732453098,
+        "peak_deflection_m": 1.0586882265435288e-05,
+        "peak_torsion_nm": 0.4750209470192265,
+        "peak_von_mises_pa": 78563269.6342566,
+        "required_ball_bearing_C_n": [
+          320.97676807320437,
+          213.984512048803
+        ],
+        "support_loads_n": [
+          67.40089777044248,
+          44.93393184696167
+        ],
+        "support_reactions_n": [
+          [
+            -63.336126269230185,
+            -23.052464715725485
+          ],
+          [
+            -42.2240841794868,
+            -15.368309810483659
+          ]
+        ]
+      },
+      "nominal_screen": {
+        "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+        "peak_deflection_m": 9.822799183523763e-06,
+        "peak_deflection_station_m": 0.013975832742646434,
+        "peak_nominal_stress": {
+          "bending_pa": 65907831.08504019,
+          "diameter_m": 0.005,
+          "station_m": 0.012,
+          "torsional_shear_pa": 19354094.53831762,
+          "von_mises_pa": 73943120.87360525,
+          "zone": "gear_seat"
+        }
+      },
+      "overlaps": {
+        "checked_pairs": 180,
+        "failures": [],
+        "max_common_mm3": 0.0
+      },
+      "parts": [
+        {
+          "center_mm": [
+            13.5,
+            -5.94520032882108e-17,
+            2.981423553375458
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "shaft",
+          "mass_kg": 0.00593257100066835,
+          "polar_inertia_kg_m2": 1.8404819385243743e-08,
+          "volume_mm3": 755.7415287475604
+        },
+        {
+          "center_mm": [
+            13.499999999999996,
+            -3.5433407460415323e-16,
+            -5.749999999999997
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "lower_spacer",
+          "mass_kg": 0.000691292737206871,
+          "polar_inertia_kg_m2": 5.786984326343084e-09,
+          "step": "single_shoulder/lower_spacer.step",
+          "volume_mm3": 88.06276907093897
+        },
+        {
+          "center_mm": [
+            13.499999999999996,
+            -2.697739441221129e-16,
+            9.249999999999993
+          ],
+          "density_assumed_kg_m3": 7850,
+          "id": "upper_spacer",
+          "mass_kg": 0.0011521545620114522,
+          "polar_inertia_kg_m2": 9.644973877238611e-09,
+          "step": "single_shoulder/upper_spacer.step",
+          "volume_mm3": 146.77128178489838
+        }
+      ],
+      "readback": {
+        "cylinders_mm": [
+          [
+            -16.5,
+            -14.5,
+            4.9
+          ],
+          [
+            -14.5,
+            -9.5,
+            5.0
+          ],
+          [
+            -9.5,
+            -2.0,
+            4.9
+          ],
+          [
+            -2.0,
+            2.0,
+            5.0
+          ],
+          [
+            2.0,
+            3.0,
+            6.0
+          ],
+          [
+            3.0,
+            15.5,
+            4.9
+          ],
+          [
+            15.5,
+            20.5,
+            5.0
+          ],
+          [
+            20.5,
+            22.5,
+            4.9
+          ]
+        ],
+        "passed": true,
+        "volume_mm3": 755.7415287475601
+      },
+      "shaft_step": "single_shoulder/shaft.step",
+      "source_load_case": {
+        "diameters_m": [
+          0.005
+        ],
+        "life_hours": 10000.0,
+        "limits": {
+          "max_deflection_m": 2e-05,
+          "max_refinement_m": 1e-08,
+          "max_von_mises_pa": 100000000.0
+        },
+        "radial_loads": [
+          {
+            "force_n": [
+              105.56021044871699,
+              38.420774526209144
+            ],
+            "x_m": 0.012
+          }
+        ],
+        "rpm": 180.0,
+        "samples": 100,
+        "schema_version": 1,
+        "span_m": 0.03,
+        "torques": [
+          {
+            "torque_nm": 0.4750209470192265,
+            "x_m": 0.0
+          },
+          {
+            "torque_nm": -0.4750209470192265,
+            "x_m": 0.012
+          }
+        ],
+        "young_pa": 200000000000.0
+      },
+      "stations_mm": {
+        "gear": [
+          -2.0,
+          2.0
+        ],
+        "lower": [
+          -14.5,
+          -9.5
+        ],
+        "lower_spacer": [
+          -9.5,
+          -2.0
+        ],
+        "upper": [
+          15.5,
+          20.5
+        ],
+        "upper_spacer": [
+          3.0,
+          15.5
+        ]
+      },
+      "zones_mm": [
+        [
+          "lower_tip",
+          -16.499999999999996,
+          -14.5,
+          4.9
+        ],
+        [
+          "lower_journal",
+          -14.5,
+          -9.5,
+          5.0
+        ],
+        [
+          "lower_span",
+          -9.5,
+          -2.0,
+          4.9
+        ],
+        [
+          "gear_seat",
+          -2.0,
+          2.0,
+          5.0
+        ],
+        [
+          "gear_shoulder",
+          2.0,
+          3.0,
+          6.0
+        ],
+        [
+          "upper_span",
+          3.0,
+          15.5,
+          4.9
+        ],
+        [
+          "upper_journal",
+          15.5,
+          20.5,
+          5.0
+        ],
+        [
+          "upper_tip",
+          20.5,
+          22.499999999999996,
+          4.9
+        ]
+      ]
+    }
+  ],
+  "fit_callouts": {
+    "bearing_seat": {
+      "callout": "\u00d85 k6",
+      "class": "k6",
+      "deviations_um": [
+        1,
+        9
+      ],
+      "limits_mm": [
+        5.001,
+        5.009
+      ],
+      "reason": "rotating inner ring on a shaft, standard transition fit"
+    },
+    "gear_seat": {
+      "callout": "\u00d85 h6",
+      "class": "h6",
+      "deviations_um": [
+        -8,
+        0
+      ],
+      "limits_mm": [
+        4.992,
+        5.0
+      ],
+      "reason": "nominal line-to-line gear seat, as the stage model uses"
+    },
+    "standard": "ISO 286-1:2010 and ISO 286-2:2010, size band over 3 up to 6 mm; IT6 = 8 \u00b5m"
+  },
+  "gear_bore_check": {
+    "bearing_seat_upper_mm": 5.009,
+    "clearance_at_nominal_bore_mm": -0.009000000000000341,
+    "modeled_gear_bore_mm": 5.0,
+    "status": "insufficient_data"
+  },
+  "limitations": [
+    "Nominal axial placement and scoped insertion along the isolated shaft.",
+    "Bearing journals and gear seat are drawn at the common nominal diameter. Actual bore tolerances and the installation process remain unspecified.",
+    "The shaft calculation uses the stepped diameters and checks a minimum-span-diameter bound. Stress concentrations, fatigue, retention and torque transfer require further work."
+  ],
+  "manifest_sha256": "f6b68fa4abbe96becd87260f4cf7e1216ecda2cea882aa3f8be4b71407e33d19",
+  "schema_version": 1,
+  "source_step_sha256": "09afbe4d96bc0190c16738cadae3972b71deef691fcd94f1cedca6abf1908ab1",
+  "summary": {
+    "status": "nominal_layout_verified"
+  },
+  "winner": {
+    "assembly_roundtrip": {
+      "max_centroid_error_mm": 1.67699910800373e-13,
+      "relative_volume_error": 3.597122599785507e-14,
+      "restored_solids": 62,
+      "solids": 62,
+      "valid": true
+    },
+    "assembly_step": "single_shoulder/assembly.step",
+    "contacts": [
+      {
+        "area_mm2": 7.539822368615553,
+        "parts": [
+          "lower",
+          "lower_spacer"
+        ],
+        "station_mm": -9.5
+      },
+      {
+        "area_mm2": 11.74170254279187,
+        "parts": [
+          "lower_spacer",
+          "gear"
+        ],
+        "station_mm": -2.0
+      },
+      {
+        "area_mm2": 8.639379797371888,
+        "parts": [
+          "gear",
+          "shaft"
+        ],
+        "station_mm": 2.0
+      },
+      {
+        "area_mm2": 7.846127652340499,
+        "parts": [
+          "shaft",
+          "upper_spacer"
+        ],
+        "station_mm": 3.0
+      },
+      {
+        "area_mm2": 7.539822368615532,
+        "parts": [
+          "upper_spacer",
+          "upper"
+        ],
+        "station_mm": 15.5
+      }
+    ],
+    "design": {
+      "id": "single_shoulder",
+      "shoulder_mode": "upper",
+      "spacer_od_mm": 6.4
+    },
+    "drawing": {
+      "checks": {
+        "audit": true,
+        "dimensions": true,
+        "geometry": true,
+        "stations_and_fits": true,
+        "units_mm": true
+      },
+      "dimension_text_mm": [
+        30.0,
+        39.0
+      ],
+      "expected_dimensions_mm": [
+        30.0,
+        38.99999999999999
+      ],
+      "ezdxf": "1.4.5",
+      "valid": true
+    },
+    "drawing_file": "single_shoulder/shaft.dxf",
+    "failures": [],
+    "id": "single_shoulder",
+    "insertion": {
+      "gear": [
+        {
+          "blocking_zones": [],
+          "nominal_bore_mm": 5.0,
+          "passable": true,
+          "side": "lower"
+        },
+        {
+          "blocking_zones": [
+            "gear_shoulder"
+          ],
+          "nominal_bore_mm": 5.0,
+          "passable": false,
+          "side": "upper"
+        }
+      ],
+      "lower": [
+        {
+          "blocking_zones": [],
+          "nominal_bore_mm": 5.0,
+          "passable": true,
+          "side": "lower"
+        },
+        {
+          "blocking_zones": [
+            "gear_shoulder"
+          ],
+          "nominal_bore_mm": 5.0,
+          "passable": false,
+          "side": "upper"
+        }
+      ],
+      "lower_spacer": [
+        {
+          "blocking_zones": [],
+          "nominal_bore_mm": 5.1,
+          "passable": true,
+          "side": "lower"
+        }
+      ],
+      "upper": [
+        {
+          "blocking_zones": [
+            "gear_shoulder"
+          ],
+          "nominal_bore_mm": 5.0,
+          "passable": false,
+          "side": "lower"
+        },
+        {
+          "blocking_zones": [],
+          "nominal_bore_mm": 5.0,
+          "passable": true,
+          "side": "upper"
+        }
+      ],
+      "upper_spacer": [
+        {
+          "blocking_zones": [],
+          "nominal_bore_mm": 5.1,
+          "passable": true,
+          "side": "upper"
+        }
+      ]
+    },
+    "isolated_sequence": [
+      [
+        "gear",
+        "lower"
+      ],
+      [
+        "lower_spacer",
+        "lower"
+      ],
+      [
+        "lower",
+        "lower"
+      ],
+      [
+        "upper_spacer",
+        "upper"
+      ],
+      [
+        "upper",
+        "upper"
+      ]
+    ],
+    "minimum_diameter_comparison": {
+      "deflection_refinement_m": 0.0,
+      "diameter_m": 0.004900000000000001,
+      "failures": [],
+      "peak_bending_nm": 0.8088107732453098,
+      "peak_deflection_m": 1.0586882265435288e-05,
+      "peak_torsion_nm": 0.4750209470192265,
+      "peak_von_mises_pa": 78563269.6342566,
+      "required_ball_bearing_C_n": [
+        320.97676807320437,
+        213.984512048803
+      ],
+      "support_loads_n": [
+        67.40089777044248,
+        44.93393184696167
+      ],
+      "support_reactions_n": [
+        [
+          -63.336126269230185,
+          -23.052464715725485
+        ],
+        [
+          -42.2240841794868,
+          -15.368309810483659
+        ]
+      ]
+    },
+    "nominal_screen": {
+      "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+      "peak_deflection_m": 9.822799183523763e-06,
+      "peak_deflection_station_m": 0.013975832742646434,
+      "peak_nominal_stress": {
+        "bending_pa": 65907831.08504019,
+        "diameter_m": 0.005,
+        "station_m": 0.012,
+        "torsional_shear_pa": 19354094.53831762,
+        "von_mises_pa": 73943120.87360525,
+        "zone": "gear_seat"
+      }
+    },
+    "overlaps": {
+      "checked_pairs": 180,
+      "failures": [],
+      "max_common_mm3": 0.0
+    },
+    "parts": [
+      {
+        "center_mm": [
+          13.5,
+          -5.94520032882108e-17,
+          2.981423553375458
+        ],
+        "density_assumed_kg_m3": 7850,
+        "id": "shaft",
+        "mass_kg": 0.00593257100066835,
+        "polar_inertia_kg_m2": 1.8404819385243743e-08,
+        "volume_mm3": 755.7415287475604
+      },
+      {
+        "center_mm": [
+          13.499999999999996,
+          -3.5433407460415323e-16,
+          -5.749999999999997
+        ],
+        "density_assumed_kg_m3": 7850,
+        "id": "lower_spacer",
+        "mass_kg": 0.000691292737206871,
+        "polar_inertia_kg_m2": 5.786984326343084e-09,
+        "step": "single_shoulder/lower_spacer.step",
+        "volume_mm3": 88.06276907093897
+      },
+      {
+        "center_mm": [
+          13.499999999999996,
+          -2.697739441221129e-16,
+          9.249999999999993
+        ],
+        "density_assumed_kg_m3": 7850,
+        "id": "upper_spacer",
+        "mass_kg": 0.0011521545620114522,
+        "polar_inertia_kg_m2": 9.644973877238611e-09,
+        "step": "single_shoulder/upper_spacer.step",
+        "volume_mm3": 146.77128178489838
+      }
+    ],
+    "readback": {
+      "cylinders_mm": [
+        [
+          -16.5,
+          -14.5,
+          4.9
+        ],
+        [
+          -14.5,
+          -9.5,
+          5.0
+        ],
+        [
+          -9.5,
+          -2.0,
+          4.9
+        ],
+        [
+          -2.0,
+          2.0,
+          5.0
+        ],
+        [
+          2.0,
+          3.0,
+          6.0
+        ],
+        [
+          3.0,
+          15.5,
+          4.9
+        ],
+        [
+          15.5,
+          20.5,
+          5.0
+        ],
+        [
+          20.5,
+          22.5,
+          4.9
+        ]
+      ],
+      "passed": true,
+      "volume_mm3": 755.7415287475601
+    },
+    "shaft_step": "single_shoulder/shaft.step",
+    "source_load_case": {
+      "diameters_m": [
+        0.005
+      ],
+      "life_hours": 10000.0,
+      "limits": {
+        "max_deflection_m": 2e-05,
+        "max_refinement_m": 1e-08,
+        "max_von_mises_pa": 100000000.0
+      },
+      "radial_loads": [
+        {
+          "force_n": [
+            105.56021044871699,
+            38.420774526209144
+          ],
+          "x_m": 0.012
+        }
+      ],
+      "rpm": 180.0,
+      "samples": 100,
+      "schema_version": 1,
+      "span_m": 0.03,
+      "torques": [
+        {
+          "torque_nm": 0.4750209470192265,
+          "x_m": 0.0
+        },
+        {
+          "torque_nm": -0.4750209470192265,
+          "x_m": 0.012
+        }
+      ],
+      "young_pa": 200000000000.0
+    },
+    "stations_mm": {
+      "gear": [
+        -2.0,
+        2.0
+      ],
+      "lower": [
+        -14.5,
+        -9.5
+      ],
+      "lower_spacer": [
+        -9.5,
+        -2.0
+      ],
+      "upper": [
+        15.5,
+        20.5
+      ],
+      "upper_spacer": [
+        3.0,
+        15.5
+      ]
+    },
+    "zones_mm": [
+      [
+        "lower_tip",
+        -16.499999999999996,
+        -14.5,
+        4.9
+      ],
+      [
+        "lower_journal",
+        -14.5,
+        -9.5,
+        5.0
+      ],
+      [
+        "lower_span",
+        -9.5,
+        -2.0,
+        4.9
+      ],
+      [
+        "gear_seat",
+        -2.0,
+        2.0,
+        5.0
+      ],
+      [
+        "gear_shoulder",
+        2.0,
+        3.0,
+        6.0
+      ],
+      [
+        "upper_span",
+        3.0,
+        15.5,
+        4.9
+      ],
+      [
+        "upper_journal",
+        15.5,
+        20.5,
+        5.0
+      ],
+      [
+        "upper_tip",
+        20.5,
+        22.499999999999996,
+        4.9
+      ]
+    ]
+  }
+}
