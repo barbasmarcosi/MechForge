@@ -113,9 +113,14 @@ where the table lists missing obligations.
    `electromech.drive` accepts `rotor_inertia_mode: mechanism_only`, and
    examples/electromech-maxon-tuned.json holds the prepared request with three controller
    variants.
-    variants. The E023 residual list (controller hardware, longer settled runs, physical
-    measurements) still stands.
-5. **E022/E021 held-out comparison.** Once the owner names the E026 benchmark sources, the
+    variants. Executed result of the prepared modes: mechanism_only is not integrable (the
+    crank link alone carries 1.3e-7 kg*m2, so any gearhead-capped torque trips the
+    angular-step guard), and the reflected mode at dt 1.2 ms with proportional control
+    chatters - the discrete stability bound is gain x dt / J_reflected < 2, i.e. gain
+    <= 0.63 with the sourced 3.8e-4 kg*m2, while the 5 % speed band needs gain >= 0.67
+    (droop = peak load / gain). The declared resolution is a PI drive law; that controller
+    change is the next implementation step. The E023 residual list (controller hardware,
+    longer settled runs, physical measurements) still stands.
    grammar runs against them under the frozen protocol; until then it stays on declared
    development cases.
 6. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
