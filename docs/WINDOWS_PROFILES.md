@@ -144,8 +144,8 @@ Result with only `MECHFORGE_ENV_ROOT` plus the cad and optimization interpreter 
 inside `mf-structural\Library\bin` and no SDL3 dialog.
 `build/cad/Scripts/python.exe -m unittest discover -s tests` ran 148 tests in 247.1 s: OK, no
 skips, no failures. Before these two profiles it was 140 tests with 5 skips (Chrono, solid
-FEM, ROSS). The count includes the uncommitted `tests/test_axial_stage.py` present in the
-working tree at the time. The Chrono tests include the E030 substep policy case, and
+FEM, ROSS). The count includes `tests/test_axial_stage.py`, whose CAD case needs the cad
+profile. The Chrono tests include the E030 substep policy case, and
 `test_rotor_modal.WithRoss` runs ROSS against its references.
 
 ### Windows Application Control

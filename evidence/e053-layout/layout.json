@@ -1,0 +1,770 @@
+{
+  "cadquery": "2.8.0",
+  "input_manifests": {
+    "1_stage": "2d7b33d7e184fc0201ed8f19b2ef3f06c6c3890588fb8920d17a7081666e8cb8",
+    "2_gears": "86bb6b18df7a2f31f2532f97f35baab2167a7365dd403da4fc562d99a107f71f",
+    "3_hardware": "d386223448253b82e693aa041b2d9d7a793dd39e3c192ea7b4f10493fc0c3e56"
+  },
+  "layouts": [
+    {
+      "bom": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "face_width_m": 0.004,
+          "id": "driver_gear",
+          "modelled_mass_kg": 0.007281110291992554,
+          "rotation_deg": 0.0,
+          "source": "2_gears/cad/driver_z36.step",
+          "teeth": 36,
+          "volume_m3": 9.275299735022361e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            0
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850,
+          "id": "driver_shaft",
+          "length_m": 0.03899999999999999,
+          "modelled_mass_kg": 0.006011241193103219,
+          "rotation_deg": 0.0,
+          "source": "uniform cylinder",
+          "volume_m3": 7.65763209312512e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            -0.015
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driver_lower",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            0.015
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driver_upper",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            0.0
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "face_width_m": 0.004,
+          "id": "driven_gear",
+          "modelled_mass_kg": 0.0013324861964255164,
+          "rotation_deg": 170.0,
+          "source": "2_gears/cad/driven_z18.step",
+          "teeth": 18,
+          "volume_m3": 1.6974346451280463e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            0
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850,
+          "id": "driven_shaft",
+          "length_m": 0.03899999999999999,
+          "modelled_mass_kg": 0.006011241193103219,
+          "rotation_deg": 0.0,
+          "source": "uniform cylinder",
+          "volume_m3": 7.65763209312512e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            -0.015
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driven_lower",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            0.015
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driven_upper",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        }
+      ],
+      "common_volume_mm3": {
+        "driven_gear/driven_lower": 0.0,
+        "driven_gear/driven_shaft": 0.0,
+        "driven_gear/driven_upper": 0.0,
+        "driven_lower/driven_upper": 0.0,
+        "driven_shaft/driven_lower": 0.0,
+        "driven_shaft/driven_upper": 0.0,
+        "driver_gear/driven_gear": 0.0,
+        "driver_gear/driven_lower": 0.0,
+        "driver_gear/driven_shaft": 0.0,
+        "driver_gear/driven_upper": 0.0,
+        "driver_gear/driver_lower": 0.0,
+        "driver_gear/driver_shaft": 0.0,
+        "driver_gear/driver_upper": 0.0,
+        "driver_lower/driven_gear": 0.0,
+        "driver_lower/driven_lower": 62.24838792139751,
+        "driver_lower/driven_shaft": 0.0,
+        "driver_lower/driven_upper": 0.0,
+        "driver_lower/driver_upper": 0.0,
+        "driver_shaft/driven_gear": 0.0,
+        "driver_shaft/driven_lower": 0.0,
+        "driver_shaft/driven_shaft": 0.0,
+        "driver_shaft/driven_upper": 0.0,
+        "driver_shaft/driver_lower": 0.0,
+        "driver_shaft/driver_upper": 0.0,
+        "driver_upper/driven_gear": 0.0,
+        "driver_upper/driven_lower": 0.0,
+        "driver_upper/driven_shaft": 0.0,
+        "driver_upper/driven_upper": 62.24838877691439
+      },
+      "failures": [
+        "overlap:driver_lower/driven_lower",
+        "overlap:driver_upper/driven_upper"
+      ],
+      "file": "layout-0.step",
+      "roundtrip": {
+        "max_centroid_error_mm": 8.457946768342428e-12,
+        "relative_volume_error": 4.0190073491430667e-14,
+        "restored_solids": 60,
+        "solids": 60,
+        "valid": true
+      },
+      "sha256": "fbf0cc93b85c8b1613b7b11e62edaa0d87a5f80877c2108067c93a4eb88d7fa7",
+      "supports": {
+        "driven": {
+          "request": {
+            "diameters_m": [
+              0.005
+            ],
+            "life_hours": 10000.0,
+            "limits": {
+              "max_deflection_m": 2e-05,
+              "max_refinement_m": 1e-08,
+              "max_von_mises_pa": 100000000.0
+            },
+            "radial_loads": [
+              {
+                "force_n": [
+                  105.56021044871699,
+                  38.420774526209144
+                ],
+                "x_m": 0.015
+              }
+            ],
+            "rpm": 180.0,
+            "samples": 100,
+            "schema_version": 1,
+            "span_m": 0.03,
+            "torques": [
+              {
+                "torque_nm": 0.4750209470192265,
+                "x_m": 0.0
+              },
+              {
+                "torque_nm": -0.4750209470192265,
+                "x_m": 0.015
+              }
+            ],
+            "young_pa": 200000000000.0
+          },
+          "result": {
+            "deflection_refinement_m": 0.0,
+            "diameter_m": 0.005,
+            "failures": [],
+            "peak_bending_nm": 0.8425112221305311,
+            "peak_deflection_m": 1.0298098607037534e-05,
+            "peak_torsion_nm": 0.4750209470192265,
+            "peak_von_mises_pa": 76401003.70476307,
+            "required_ball_bearing_C_n": [
+              267.48064006100367,
+              267.48064006100367
+            ],
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ],
+            "support_reactions_n": [
+              [
+                -52.78010522435849,
+                -19.210387263104572
+              ],
+              [
+                -52.78010522435849,
+                -19.210387263104572
+              ]
+            ]
+          }
+        },
+        "driver": {
+          "request": {
+            "diameters_m": [
+              0.005
+            ],
+            "life_hours": 10000.0,
+            "limits": {
+              "max_deflection_m": 2e-05,
+              "max_refinement_m": 1e-08,
+              "max_von_mises_pa": 100000000.0
+            },
+            "radial_loads": [
+              {
+                "force_n": [
+                  105.56021044871699,
+                  38.420774526209144
+                ],
+                "x_m": 0.015
+              }
+            ],
+            "rpm": 90.0,
+            "samples": 100,
+            "schema_version": 1,
+            "span_m": 0.03,
+            "torques": [
+              {
+                "torque_nm": 0.950041894038453,
+                "x_m": 0.0
+              },
+              {
+                "torque_nm": -0.950041894038453,
+                "x_m": 0.015
+              }
+            ],
+            "young_pa": 200000000000.0
+          },
+          "result": {
+            "deflection_refinement_m": 0.0,
+            "diameter_m": 0.005,
+            "failures": [],
+            "peak_bending_nm": 0.8425112221305311,
+            "peak_deflection_m": 1.0298098607037534e-05,
+            "peak_torsion_nm": 0.950041894038453,
+            "peak_von_mises_pa": 95960107.05328774,
+            "required_ball_bearing_C_n": [
+              212.29952470698228,
+              212.29952470698228
+            ],
+            "support_loads_n": [
+              56.16741480870208,
+              56.16741480870208
+            ],
+            "support_reactions_n": [
+              [
+                -52.78010522435849,
+                -19.210387263104572
+              ],
+              [
+                -52.78010522435849,
+                -19.210387263104572
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "bom": [
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "face_width_m": 0.004,
+          "id": "driver_gear",
+          "modelled_mass_kg": 0.007281110291992554,
+          "rotation_deg": 0.0,
+          "source": "2_gears/cad/driver_z36.step",
+          "teeth": 36,
+          "volume_m3": 9.275299735022361e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            -0.003
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850,
+          "id": "driver_shaft",
+          "length_m": 0.03899999999999999,
+          "modelled_mass_kg": 0.006011241193103219,
+          "rotation_deg": 0.0,
+          "source": "uniform cylinder",
+          "volume_m3": 7.65763209312512e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            -0.018
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driver_lower",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.0,
+            0.0,
+            0.012
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driver_upper",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            0.0
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "face_width_m": 0.004,
+          "id": "driven_gear",
+          "modelled_mass_kg": 0.0013324861964255164,
+          "rotation_deg": 170.0,
+          "source": "2_gears/cad/driven_z18.step",
+          "teeth": 18,
+          "volume_m3": 1.6974346451280463e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            0.003
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850,
+          "id": "driven_shaft",
+          "length_m": 0.03899999999999999,
+          "modelled_mass_kg": 0.006011241193103219,
+          "rotation_deg": 0.0,
+          "source": "uniform cylinder",
+          "volume_m3": 7.65763209312512e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            -0.012
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driven_lower",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        },
+        {
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "axis_origin_m": [
+            0.013500000000000002,
+            0.0,
+            0.018
+          ],
+          "bore_or_shaft_m": 0.005,
+          "density_kg_m3": 7850.0,
+          "designation": "625",
+          "dimensions": {
+            "bore_d_m": 0.005,
+            "outer_D_m": 0.016,
+            "width_B_m": 0.005
+          },
+          "id": "driven_upper",
+          "modelled_mass_kg": 0.005348128275126836,
+          "rating_status": "withheld",
+          "rotation_deg": 0.0,
+          "source": "3_hardware/cad/bearing_625.step",
+          "table_mass_kg": 0.005,
+          "volume_m3": 6.812902261308071e-07
+        }
+      ],
+      "common_volume_mm3": {
+        "driven_gear/driven_lower": 0.0,
+        "driven_gear/driven_shaft": 0.0,
+        "driven_gear/driven_upper": 0.0,
+        "driven_lower/driven_upper": 0.0,
+        "driven_shaft/driven_lower": 0.0,
+        "driven_shaft/driven_upper": 0.0,
+        "driver_gear/driven_gear": 0.0,
+        "driver_gear/driven_lower": 0.0,
+        "driver_gear/driven_shaft": 0.0,
+        "driver_gear/driven_upper": 0.0,
+        "driver_gear/driver_lower": 0.0,
+        "driver_gear/driver_shaft": 0.0,
+        "driver_gear/driver_upper": 0.0,
+        "driver_lower/driven_gear": 0.0,
+        "driver_lower/driven_lower": 0.0,
+        "driver_lower/driven_shaft": 0.0,
+        "driver_lower/driven_upper": 0.0,
+        "driver_lower/driver_upper": 0.0,
+        "driver_shaft/driven_gear": 0.0,
+        "driver_shaft/driven_lower": 0.0,
+        "driver_shaft/driven_shaft": 0.0,
+        "driver_shaft/driven_upper": 0.0,
+        "driver_shaft/driver_lower": 0.0,
+        "driver_shaft/driver_upper": 0.0,
+        "driver_upper/driven_gear": 0.0,
+        "driver_upper/driven_lower": 0.0,
+        "driver_upper/driven_shaft": 0.0,
+        "driver_upper/driven_upper": 0.0
+      },
+      "failures": [],
+      "file": "layout-1.step",
+      "roundtrip": {
+        "max_centroid_error_mm": 8.457946954879638e-12,
+        "relative_volume_error": 4.04121180963557e-14,
+        "restored_solids": 60,
+        "solids": 60,
+        "valid": true
+      },
+      "sha256": "f2bc2454b4a56af82349d4822fa237771dbfacd43f7d78c4361a2d099c4d66f7",
+      "supports": {
+        "driven": {
+          "request": {
+            "diameters_m": [
+              0.005
+            ],
+            "life_hours": 10000.0,
+            "limits": {
+              "max_deflection_m": 2e-05,
+              "max_refinement_m": 1e-08,
+              "max_von_mises_pa": 100000000.0
+            },
+            "radial_loads": [
+              {
+                "force_n": [
+                  105.56021044871699,
+                  38.420774526209144
+                ],
+                "x_m": 0.012
+              }
+            ],
+            "rpm": 180.0,
+            "samples": 100,
+            "schema_version": 1,
+            "span_m": 0.03,
+            "torques": [
+              {
+                "torque_nm": 0.4750209470192265,
+                "x_m": 0.0
+              },
+              {
+                "torque_nm": -0.4750209470192265,
+                "x_m": 0.012
+              }
+            ],
+            "young_pa": 200000000000.0
+          },
+          "result": {
+            "deflection_refinement_m": 0.0,
+            "diameter_m": 0.005,
+            "failures": [],
+            "peak_bending_nm": 0.8088107732453098,
+            "peak_deflection_m": 9.765003115306184e-06,
+            "peak_torsion_nm": 0.4750209470192265,
+            "peak_von_mises_pa": 73943120.87360525,
+            "required_ball_bearing_C_n": [
+              320.97676807320437,
+              213.984512048803
+            ],
+            "support_loads_n": [
+              67.40089777044248,
+              44.93393184696167
+            ],
+            "support_reactions_n": [
+              [
+                -63.336126269230185,
+                -23.052464715725485
+              ],
+              [
+                -42.2240841794868,
+                -15.368309810483659
+              ]
+            ]
+          }
+        },
+        "driver": {
+          "request": {
+            "diameters_m": [
+              0.005
+            ],
+            "life_hours": 10000.0,
+            "limits": {
+              "max_deflection_m": 2e-05,
+              "max_refinement_m": 1e-08,
+              "max_von_mises_pa": 100000000.0
+            },
+            "radial_loads": [
+              {
+                "force_n": [
+                  105.56021044871699,
+                  38.420774526209144
+                ],
+                "x_m": 0.018
+              }
+            ],
+            "rpm": 90.0,
+            "samples": 100,
+            "schema_version": 1,
+            "span_m": 0.03,
+            "torques": [
+              {
+                "torque_nm": 0.950041894038453,
+                "x_m": 0.0
+              },
+              {
+                "torque_nm": -0.950041894038453,
+                "x_m": 0.018
+              }
+            ],
+            "young_pa": 200000000000.0
+          },
+          "result": {
+            "deflection_refinement_m": 0.0,
+            "diameter_m": 0.005,
+            "failures": [],
+            "peak_bending_nm": 0.8088107732453098,
+            "peak_deflection_m": 9.765003115306184e-06,
+            "peak_torsion_nm": 0.950041894038453,
+            "peak_von_mises_pa": 94014966.37829436,
+            "required_ball_bearing_C_n": [
+              169.83961976558584,
+              254.75942964837878
+            ],
+            "support_loads_n": [
+              44.93393184696166,
+              67.4008977704425
+            ],
+            "support_reactions_n": [
+              [
+                -42.224084179486795,
+                -15.368309810483659
+              ],
+              [
+                -63.33612626923019,
+                -23.052464715725485
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Static compound, nominal line-to-line shaft seats, mesh-only shaft loads.",
+    "No linkage, key, retainers, housing, bearing ratings, fatigue or fit verification."
+  ],
+  "ocp": "7.9.3.1.1",
+  "schema_version": 1,
+  "source_sha256": {
+    "axial_stage.py": "f67098d2e383cb2b8b0ec18c8d5195a4969a7750b5669a1ce5d4dee1321c8965",
+    "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338"
+  },
+  "spec": {
+    "bearing_offsets_m": [
+      [
+        0,
+        0
+      ],
+      [
+        -0.003,
+        0.003
+      ]
+    ],
+    "common_volume_mm3_max": 1e-06,
+    "roundtrip_position_mm_max": 1e-05,
+    "roundtrip_volume_rel_max": 1e-06,
+    "schema_version": 1,
+    "shaft_density_kg_m3": 7850,
+    "shaft_extension_m": 0.002
+  },
+  "wall_s": 14.875056899996707
+}

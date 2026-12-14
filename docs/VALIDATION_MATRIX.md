@@ -44,6 +44,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V50](../evidence/e050-prefilter/) | ir / ir | core | two dynamic solves and 52 exact rejections, same V45 decision | no skipped loads |
 | [V51](../evidence/e051-ir-chrono/) | ir_chrono, chrono_dynamics / ir_chrono, chrono | PyChrono 10.0.0 | V46 and V48 archived nominal winners passed nine comparisons each | shared analytical masses and joints |
 | [V52](../evidence/e052-mixed/) | ir, ir_chrono / ir, ir_chrono | core, PyChrono | one verified mixed design of four, two slot geometry rejections, 240 reaction comparisons per branch | point-on-line constraint, no contact dynamics |
+| [V53](../evidence/e053-layout/) | axial_stage / axial_stage | cad | staggered bearing layout passes 28 pairwise checks and 60/60 STEP solids; coplanar layout rejected at 62.25 mm³ per pair | one static pose, nominal fits, no retainers or housing |
 
 ## Reading the evidence
 

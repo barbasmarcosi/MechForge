@@ -35,3 +35,6 @@ does not guarantee identical bytes.
 - The audit checks unsigned artifacts against their local manifest. It does not
   authenticate the manifest, match historical source hashes to current code,
   inspect unmanifested experiments, run a solver or establish physical validity.
+- STEP bytes are not reproducible across runs: OCCT writes export metadata into the file.
+  A recorded SHA-256 identifies the committed artifact; the numeric checks in the report are
+  what a rerun reproduces. E053 records both facts explicitly.

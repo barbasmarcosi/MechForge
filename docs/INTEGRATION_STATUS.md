@@ -70,6 +70,15 @@ rotor reference) the second run (`run2`) passes all six steps. E036 feeds the CA
 the assembly screen: gear masses change by 1.3 % and 3.5 %, the decision does not. E043 (task `load_feedback`) puts the real mesh force and the rod pin, weight and inertia loads on both shafts: the crank shaft carries 14.5 % more than the mesh-only screen assumes, and 5 mm still passes (4 mm and 6 mm rejected). Loads are applied at mid-span because the axial layout is not defined. E044 runs that 5 mm assembly in Chrono (prescribed speed in both load cases and forward with the motor, all within the E017 rule) and rejects a centre distance 80 µm short for tooth interference with the certified sweep. In that run, the collision task's CCD gates were found to judge FCL CCD while it was off (E028's CCD 'agrees clear' had passed without CCD running); they are now skipped when `ccd_steps` is 0. No fatigue, gear
 rating, fits, housing or material grades, and E037 gives the driven shaft's structural load case from the E028 stage (solid FEM).
 
+E053 (task `axial_stage`, evidence/e053-layout) defines the axial layout that E043 was missing: the
+gear midplane at z=0, the two bearing pairs at ±3 mm, and one STEP compound of the eight placed
+parts. The coplanar layout is rejected on measured common volume (62.25 mm³ in each bearing pair,
+limit 1e-6 mm³) and kept as evidence; the staggered layout passes all 28 pairwise checks and
+re-imports 60 of 60 solids with relative volume error 4.04e-14. The gear is no longer at mid-span,
+so both shaft screens are re-evaluated at the new stations with the original limits: 94.015 MPa and
+9.765 µm (driver, 18 mm) and 73.943 MPa and 9.765 µm (driven, 12 mm), no failures. Fits are nominal
+line-to-line, and no retainer, housing or rated catalogue part is modelled.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
