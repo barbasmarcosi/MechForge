@@ -1,0 +1,270 @@
+{
+  "manifest_sha256": "f4bbd955d0a04e95e0f1a273f1de46656a99bea8b1bfc07d909a9fc18d46829c",
+  "stages": [
+    {
+      "evidence": "request.json",
+      "reason": "Recognized schema and SI fields. Original request retained.",
+      "stage": "input",
+      "status": "verified"
+    },
+    {
+      "evidence": "01-synthesis/result.json",
+      "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+      "stage": "synthesis",
+      "status": "verified"
+    },
+    {
+      "evidence": "bom.json",
+      "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+      "stage": "package",
+      "status": "verified"
+    },
+    {
+      "evidence": "02-chrono/result.json",
+      "reason": "comparison_passed",
+      "stage": "chrono_case_1",
+      "status": "verified"
+    },
+    {
+      "evidence": "load-transfer.json",
+      "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+      "stage": "load_transfer",
+      "status": "verified"
+    },
+    {
+      "evidence": "link-fem/result.json",
+      "reason": "checks_passed",
+      "stage": "link_fem",
+      "status": "verified"
+    }
+  ],
+  "step_and_load_provenance_verified": true,
+  "structure": {
+    "backend": {
+      "cadquery": "2.8.0",
+      "structural": {
+        "ccx": "2.24",
+        "gmsh": "4.15.2",
+        "python": "3.12.16"
+      }
+    },
+    "checks": [
+      {
+        "id": "div2_load_force",
+        "limit": 1e-07,
+        "passed": true,
+        "value": 4.532341214462739e-16
+      },
+      {
+        "id": "div2_load_moment",
+        "limit": 1e-08,
+        "passed": true,
+        "value": 2.935041538018283e-18
+      },
+      {
+        "id": "div2_gauge_reaction",
+        "limit": 1e-06,
+        "passed": true,
+        "value": 4.487917552540579e-12
+      },
+      {
+        "id": "div3_load_force",
+        "limit": 1e-07,
+        "passed": true,
+        "value": 5.134766827085935e-15
+      },
+      {
+        "id": "div3_load_moment",
+        "limit": 1e-08,
+        "passed": true,
+        "value": 7.690215414350509e-18
+      },
+      {
+        "id": "div3_gauge_reaction",
+        "limit": 1e-06,
+        "passed": true,
+        "value": 6.993369656092746e-13
+      },
+      {
+        "id": "midsection_stress_error",
+        "limit": 0.05,
+        "passed": true,
+        "value": 0.00013239333020256244
+      },
+      {
+        "id": "midsection_stress_refinement",
+        "limit": 0.02,
+        "passed": true,
+        "value": 0.0001609613169721139
+      }
+    ],
+    "levels": [
+      {
+        "divisions": 2,
+        "files": "div-2",
+        "mesh": {
+          "bbox_m": [
+            [
+              -0.04,
+              -0.006,
+              -0.0015
+            ],
+            [
+              0.04,
+              0.006,
+              0.0015
+            ]
+          ],
+          "mesh_size_m": 0.0015,
+          "nodes": 9539,
+          "tets": 5077
+        },
+        "stress": {
+          "edge_stress_pa": [
+            53681.76563201353,
+            32253.51764794154
+          ],
+          "fit_rms_pa": 27.293939812421023,
+          "node_count": 97
+        },
+        "worker": {
+          "exit_code": 0,
+          "interpreter": "C:\\Users\\marco\\mamba\\envs\\mf-structural\\python.exe",
+          "profile": "structural",
+          "status": "executed",
+          "stderr": "",
+          "timeout_s": 240,
+          "wall_time_s": 1.7363263000152074,
+          "worker": "fem_solid.py",
+          "worker_sha256": "047bba2624eb3acee528c1b31abf8e5c3b4fc97d96e86e950d41af8dff34f9bd"
+        }
+      },
+      {
+        "divisions": 3,
+        "files": "div-3",
+        "mesh": {
+          "bbox_m": [
+            [
+              -0.04,
+              -0.006,
+              -0.0015
+            ],
+            [
+              0.04,
+              0.006,
+              0.0015
+            ]
+          ],
+          "mesh_size_m": 0.001,
+          "nodes": 27546,
+          "tets": 16137
+        },
+        "stress": {
+          "edge_stress_pa": [
+            53673.15161036588,
+            32262.155956429186
+          ],
+          "fit_rms_pa": 26.205817963228437,
+          "node_count": 227
+        },
+        "worker": {
+          "exit_code": 0,
+          "interpreter": "C:\\Users\\marco\\mamba\\envs\\mf-structural\\python.exe",
+          "profile": "structural",
+          "status": "executed",
+          "stderr": "",
+          "timeout_s": 240,
+          "wall_time_s": 5.789494700002251,
+          "worker": "fem_solid.py",
+          "worker_sha256": "047bba2624eb3acee528c1b31abf8e5c3b4fc97d96e86e950d41af8dff34f9bd"
+        }
+      }
+    ],
+    "limitations": [
+      "One homogeneous rectangular rod with two centered ideal pin reactions and zero external COM wrench.",
+      "The end reactions are face tractions and the rigid-body inertia is distributed over the volume.",
+      "A 3-2-1 gauge suppresses rigid motion. The verified quantity is nominal midsection axial stress at the selected sample. Physical pin contact, holes, local peak stress, buckling and fatigue remain open."
+    ],
+    "material": {
+      "density_kg_m3": 2700,
+      "label": "6061-T6 nominal continuum for the development case",
+      "poisson": 0.33,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7795324/",
+      "young_pa": 68900000000
+    },
+    "schema_version": 1,
+    "selected_load": {
+      "angle_rad": 0.0,
+      "center_mm": [
+        60.0,
+        4.440892098500627e-17,
+        28.5
+      ],
+      "dimensions_m": [
+        0.08,
+        0.012,
+        0.003
+      ],
+      "dynamics_reference_sha256": "d287d890c42128cba140297e62ceee7e7d56491f012961d8bfcbbcd41d0e43cc",
+      "load_transfer_sha256": "4cdfdf596228c3841b5faeca308314a5407d02a5cbdd5caa6cd8fa18601e88f5",
+      "samples_screened": 145,
+      "selected": {
+        "body_force_density": {
+          "gradient_n_m4": [
+            [
+              331.85741268847994,
+              -26744.10411303828,
+              0.0
+            ],
+            [
+              26744.10411303828,
+              331.85741268847994,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "origin_n_m3": [
+            -6512.046649154672,
+            -26747.154121424326,
+            0.0
+          ]
+        },
+        "end_forces_n": [
+          [
+            -1.5374655145400318,
+            0.039040942186798135,
+            0.0
+          ],
+          [
+            1.5562202088895971,
+            0.03799086168290392,
+            0.0
+          ]
+        ],
+        "input_angle_rad": 4.930555136883981,
+        "midsection_axial_force_n": 1.5468524192083,
+        "midsection_bending_moment_nm": 0.0007703180386970181,
+        "nominal_edge_stress_pa": [
+          53666.984404355804,
+          32269.261107216407
+        ],
+        "sample_index": 113
+      },
+      "step_path": "cad/part-007.step",
+      "step_sha256": "c904d5251f6684ec6441a4e43abc0ccc9139303bf61a5c696d6e22c8ae283b83"
+    },
+    "summary": {
+      "failed_checks": [],
+      "status": "checks_passed"
+    }
+  },
+  "summary": {
+    "candidates": 81,
+    "design_proposed": true,
+    "status": "verified"
+  }
+}

@@ -31,6 +31,7 @@ See the [development example](../examples/requirements-to-machine.json) for a co
 | `chrono` | HHT settings, timeout in seconds and explicit absolute comparison tolerances for each metric |
 | `max_independent_candidates` | Maximum number of ranked native finalists submitted to Chrono, from 1 to 8. The default is 1 |
 | `load_balance` | Positive `force_n` and `moment_nm` residual tolerances for requests with the `load_transfer` check |
+| `link_structure` | A rod body ID and load-case index, sourced elastic constants, two mesh levels, comparison tolerances and solver timeout. Requires `typed_planar`, `load_transfer` and `link_fem` |
 
 Case bounds may constrain stroke, peak slider speed and acceleration, peak absolute input torque,
 and moving mass. Torque and acceleration limits use sampled extrema. The native search ranks
@@ -69,6 +70,20 @@ package share the same body IDs and poses. To move a world point to the body fra
 the sampled COM and then rotate by the negative body angle. Force components use that same rotation.
 Structural boundary conditions, physical load distribution, material strength and FE results
 remain outside this artifact's scope.
+
+### Optional solid comparison
+
+Add `link_fem` to `required_checks` to require a Gmsh and CalculiX comparison for one rectangular
+rod on the verified typed design. The [structural request](../examples/requirements-to-machine-structural.json)
+declares the body and case, material properties, mesh divisions and gates. The runner uses the
+selected CAD STEP and verified dynamics from the same run and publishes the raw solver files
+under `link-fem/`. A failed comparison, unavailable backend or pending load transfer prevents
+machine acceptance. This verifies nominal axial stress at the center of the rectilinear proxy
+for the governing sampled pose. Pin contact, local stress concentrations and fatigue remain open.
+
+Use [the standalone request](../examples/typed-rod-fem.json) to reproduce the same analysis on
+an archived verified machine. The ZIP must contain the original manifest at the root and all
+of its hashed artifacts. The standalone request pins the SHA-256 of the complete archive.
 
 | Status | Meaning |
 |---|---|

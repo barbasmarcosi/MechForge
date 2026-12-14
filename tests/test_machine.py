@@ -14,6 +14,28 @@ TYPED = json.loads((ROOT / 'examples/requirements-to-machine-typed.json').read_b
 
 
 class Machine(unittest.TestCase):
+    def test_required_link_fem_cannot_skip_unverified_load_transfer(self):
+        from mechforge.machine import _link_fem
+
+        with patch('mechforge.link_fem.analyze_machine') as analyze:
+            stage = _link_fem(Path('.'), {}, {}, {'status': 'failed'})
+        self.assertEqual(stage['status'], 'verification_pending')
+        analyze.assert_not_called()
+
+    def test_failed_link_fem_blocks_machine_acceptance(self):
+        from mechforge.machine import _link_fem
+
+        spec = {'link_structure': {'body': 'rod_a'}}
+        result = {}
+        structural = {'backend': {'ccx': 'test'}, 'summary': {'status': 'checks_failed'}}
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            (out / 'link-fem').mkdir()
+            with patch('mechforge.link_fem.analyze_machine', return_value=structural):
+                stage = _link_fem(out, spec, result, {'status': 'verified'})
+            self.assertEqual(stage['status'], 'failed')
+            self.assertEqual(json.loads((out / stage['evidence']).read_bytes()), structural)
+
     def test_typed_family_rejects_unconsumed_requirements(self):
         from copy import deepcopy
         from mechforge.machine import search

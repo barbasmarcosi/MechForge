@@ -42,6 +42,8 @@ def execute(request, output):
                 sources+=['typed_cad.py','compiler.py']
             if 'load_balance' in request['spec']:
                 sources+=['planar_loads.py','planar.py']
+            if 'link_structure' in request['spec']:
+                sources+=['link_fem.py','backends.py','workers/fem_solid.py']
         elif task=='typed_synthesis':
             from .synthesis import search
             sources+=['synthesis.py','ir.py','planar.py']

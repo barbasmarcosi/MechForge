@@ -31,6 +31,14 @@ application surfaces, physical supports, sourced materials and converged FE. [E0
 The focused E070 checks passed 35 tests across machine packaging, the legacy compiler, typed
 synthesis, Chrono, benchmark scoring and load transfer.
 
+E071 added Gmsh and CalculiX verification downstream of E070. The two rectangular rods passed
+nominal midsection stress and mesh refinement checks under equilibrated loads derived from their
+sampled dynamics. E072 makes the same solver comparison a required gate in a single machine run.
+Physical pin contact, real section details and fatigue remain open.
+[E071 evidence](../evidence/e071-link-fem/) · [E072 evidence](../evidence/e072-structural-machine/)
+The focused regression covered 14 tests across machine stage gating, the solid worker and
+the structural load integration.
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

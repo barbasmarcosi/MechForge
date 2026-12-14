@@ -83,7 +83,7 @@ def _solve(spec, out, result):
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
-    extras = {'chrono', 'max_independent_candidates', 'load_balance'}
+    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
@@ -126,6 +126,22 @@ def _solve(spec, out, result):
             return 'failed'
     elif 'load_balance' in spec:
         stages.append(_stage('input', 'unsupported', 'load_balance requires the load_transfer check'))
+        return 'unsupported'
+    if 'link_fem' in checks:
+        from .link_fem import validate_config
+        if not typed:
+            stages.append(_stage('input', 'unsupported', 'link_fem requires a typed rectangular rod'))
+            return 'unsupported'
+        if 'link_structure' not in spec or 'load_transfer' not in checks:
+            stages.append(_stage('input', 'insufficient_data', 'link_fem requires link_structure and load_transfer'))
+            return 'insufficient_data'
+        try:
+            validate_config(spec['link_structure'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'link_structure' in spec:
+        stages.append(_stage('input', 'unsupported', 'link_structure requires the link_fem check'))
         return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
@@ -196,12 +212,14 @@ def _solve(spec, out, result):
     stages.extend(comparisons)
     if 'load_transfer' in checks:
         stages.append(_load_transfer(out, winner, comparisons, spec['load_balance']))
+        if 'link_fem' in checks:
+            stages.append(_link_fem(out, spec, result, stages[-1]))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
-    for check in sorted(set(checks) - {'chrono', 'load_transfer'}):
+    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem'}):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
         stages.append(_stage('physical_check', 'unsupported', reason))
@@ -211,6 +229,26 @@ def _solve(spec, out, result):
         if status in outcomes:
             return status
     return 'verified' if outcomes == {'verified'} else 'verification_pending'
+
+
+def _link_fem(out, spec, result, transfer_stage):
+    from .link_fem import analyze_machine
+
+    if transfer_stage['status'] != 'verified':
+        return _stage('link_fem', 'verification_pending', 'Required load transfer has not passed.')
+    try:
+        structural = analyze_machine(spec['link_structure'], out, spec, result)
+    except (ValueError, KeyError, TypeError) as exc:
+        return _stage('link_fem', 'failed', str(exc))
+    path = 'link-fem/result.json'
+    (out / path).write_bytes(canonical(structural))
+    result['link_fem'] = {'body': spec['link_structure']['body'], 'result': path,
+                          'backend': structural['backend']}
+    raw = structural['summary']['status']
+    status = {'checks_passed': 'verified', 'checks_failed': 'failed', 'backend_unavailable': 'backend_unavailable',
+              'backend_cad_unavailable': 'backend_unavailable', 'backend_timeout': 'budget_exhausted'}.get(
+                  raw, 'numerical_failure')
+    return _stage('link_fem', status, raw, path)
 
 
 def _load_transfer(out, winner, comparisons, limits):

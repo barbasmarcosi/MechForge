@@ -20,15 +20,21 @@ LIMITATIONS = [
 
 
 def _input(spec):
-    keys = {'machine_archive', 'archive_sha256', 'body', 'case_index', 'material',
-            'mesh_divisions', 'limits', 'timeout_s'}
-    if spec.keys() != keys:
-        raise ValueError('Expected ' + ', '.join(sorted(keys)))
     path = (ROOT / spec['machine_archive']).resolve()
     if ROOT not in path.parents or path.suffix != '.zip':
         raise ValueError('Expected a machine evidence ZIP inside the repository')
     if digest(path.read_bytes()) != spec['archive_sha256']:
         raise ValueError('Source archive SHA-256 mismatch')
+    validate_config({k: v for k, v in spec.items() if k not in ('machine_archive', 'archive_sha256')})
+    return path
+
+
+def validate_config(spec):
+    keys = {'body', 'case_index', 'material', 'mesh_divisions', 'limits', 'timeout_s'}
+    if not isinstance(spec, dict) or spec.keys() != keys:
+        raise ValueError('Expected ' + ', '.join(sorted(keys)))
+    if not isinstance(spec['body'], str) or not spec['body']:
+        raise ValueError('Expected a rod body ID')
     material, limits, divisions = spec['material'], spec['limits'], spec['mesh_divisions']
     if (not isinstance(material, dict)
             or material.keys() != {'label', 'source', 'young_pa', 'poisson', 'density_kg_m3'}
@@ -48,7 +54,6 @@ def _input(spec):
     index = spec['case_index']
     if type(index) is not int or index < 0:
         raise ValueError('Invalid case index')
-    return path
 
 
 def _positive(v):
@@ -65,9 +70,13 @@ def _source(archive, spec):
     for name, hashed in hashes.items():
         if digest(archive.read(name)) != hashed:
             raise ValueError('Source artifact hash mismatch: ' + name)
-    machine = json.loads(archive.read('result.json'))
-    request = json.loads(archive.read('request.json'))['spec']
-    loads = json.loads(archive.read('load-transfer.json'))['cases']
+    return _select(archive.read, json.loads(archive.read('result.json')),
+                   json.loads(archive.read('request.json'))['spec'], spec)
+
+
+def _select(read, machine, request, spec):
+    load_bytes = read('load-transfer.json')
+    loads = json.loads(load_bytes)['cases']
     if request['family'] != 'typed_planar' or spec['case_index'] >= len(loads):
         raise ValueError('Expected a typed planar load case')
     loads = loads[spec['case_index']]
@@ -85,7 +94,8 @@ def _source(archive, spec):
     members = [i for i, j in enumerate(graph['joints']) if name in (j['a'], j['b'])]
     if len(members) != 2 or any(graph['joints'][i]['kind'] != 'revolute' for i in members):
         raise ValueError('Rod must connect through exactly two ideal pins')
-    reference = json.loads(archive.read(loads['source']))['reference']
+    reference_bytes = read(loads['source'])
+    reference = json.loads(reference_bytes)['reference']
     index = 3 * reference['body_order'].index(name)
     if len(loads['samples']) != len(reference['rows']):
         raise ValueError('Load snapshots do not cover the full reference cycle')
@@ -97,11 +107,13 @@ def _source(archive, spec):
                            graph['gravity_m_s2'], dims, members)
         snapshots.append({**record, 'sample_index': i, 'input_angle_rad': row['theta_rad']})
     snapshot = max(snapshots, key=lambda record: max(map(abs, record['nominal_edge_stress_pa'])))
-    bom = next(part for part in json.loads(archive.read('bom.json')) if part['id'] == name)
+    bom = next(part for part in json.loads(read('bom.json')) if part['id'] == name)
     step = machine['package']['mass_properties'][name]
+    step_bytes = read(bom['step'])
     return {'dimensions_m': dims, 'selected': snapshot, 'samples_screened': len(snapshots),
-            'step_path': bom['step'], 'step_sha256': hashes[bom['step']],
-            'center_mm': step['center_mm'], 'angle_rad': body['pose'][2]}, archive.read(bom['step'])
+            'step_path': bom['step'], 'step_sha256': digest(step_bytes),
+            'load_transfer_sha256': digest(load_bytes), 'dynamics_reference_sha256': digest(reference_bytes),
+            'center_mm': step['center_mm'], 'angle_rad': body['pose'][2]}, step_bytes
 
 
 def _snapshot(record, row, offset, mass, gravity, dims, members):
@@ -201,6 +213,19 @@ def search(spec, out):
     path = _input(spec)
     with ZipFile(path) as archive:
         source, step_bytes = _source(archive, spec)
+    return _solve(spec, out, source, step_bytes)
+
+
+def analyze_machine(spec, folder, request, machine):
+    """Analyze a link from the current machine package before it is published."""
+    source, step_bytes = _select(lambda name: (folder / name).read_bytes(), machine, request, spec)
+    out = folder / 'link-fem'
+    out.mkdir()
+    (out / 'request.json').write_bytes(canonical(spec))
+    return _solve(spec, out, source, step_bytes)
+
+
+def _solve(spec, out, source, step_bytes):
     (out / 'selected_load.json').write_bytes(canonical(source))
     levels, checks = [], []
     result = {'schema_version': 1, 'material': spec['material'], 'selected_load': source,
