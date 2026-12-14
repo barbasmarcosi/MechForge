@@ -27,7 +27,12 @@
     "source": "https://www.maxongroup.com/maxon/view/product/gear/planetary/GPX/GPX22/GPX22-3-Stufig-UP/GPX22UPKLSL0111CPLW",
     "retrieved": "2026-12-14",
     "ratio": 111.0,
-    "efficiency": 0.9
+    "efficiency": 0.9,
+    "max_continuous_torque_nm": 4.3,
+    "max_intermittent_torque_nm": 5.3,
+    "max_continuous_power_w": 20.0,
+    "max_intermittent_power_w": 25.0,
+    "max_continuous_input_speed_rpm": 10000.0
   },
   "stated_max_power_tolerance": 0.05,
   "cases": [
