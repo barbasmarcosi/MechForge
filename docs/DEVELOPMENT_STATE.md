@@ -84,32 +84,44 @@ where the table lists missing obligations.
    the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
    clearance check of the linkage against the shaft and supports it now sits beside, plus
    assembly-derived dynamics with the placed linkage masses.
-2. **E055-E059: sourced motor, coupled, corrected, and the controller question settled.** E023's
-   data block is cleared: the Pololu #4742 gearmotor nameplate is cited and modelled
-   (`mechforge/electromech.py`), with two independent identities. E056/E057 couple it dynamically
-   with whole-revolution accounting (agreement 0.19 %); E059 runs three controller variants and
-   settles the verdict: a stiff controller meets the speed band but saturates at stall and fails
-   the energy gate, and a current-limited drive proves the 25 % guideline failure is structural
-   (38 rpm against a 90 rpm target). The motor/load decision now needs the owner and sourced
-   thermal data (evidence/e055-electromech, e056-electrodrive, e057-electrodrive-rev,
+2. **E055-E059: sourced motor, coupled, corrected, and the controller question settled.** The
+   Pololu #4742 gearmotor nameplate is cited and modelled (`mechforge/electromech.py`), with two
+   independent identities. E056/E057 couple it dynamically with whole-revolution accounting
+   (agreement 0.19 %); E059 runs three controller variants and settles the verdict: a stiff
+   controller meets the speed band but saturates at stall and fails the energy gate, and a
+   current-limited drive proves the 25 % guideline failure is structural (38 rpm against a
+   90 rpm target). The motor/load decision now has the owner's mandate and a concrete lead, see
+   next actions (evidence/e055-electromech, e056-electrodrive, e057-electrodrive-rev,
    e059-electrodrive-controller).
-3. **E058: the shaft gets drawn.** E025's recorded gap ("no shaft drawing") is closed for the
-   placed shaft: `mechforge/shaft_drawing.py` draws the driven shaft from the accepted E053
-   layout with its seat positions and the full dimension chain, measured back with ezdxf
-   (evidence/e058-shaft-drawing). Seat fits are sourced from ISO 286 (Ø5 k6 / Ø5 h6); the
-   stepped seat geometry those fits require is still unmodelled, and material stays unsourced.
-4. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
+3. **E058: the shaft gets drawn, with sourced fits.** E025's recorded gap ("no shaft drawing")
+   is closed for the placed shaft: `mechforge/shaft_drawing.py` draws the driven shaft from the
+   accepted E053 layout with its seat positions and the full dimension chain, measured back
+   with ezdxf (evidence/e058-shaft-drawing). Seat fits are sourced from ISO 286 (Ø5 k6 / Ø5 h6);
+   the stepped seat geometry those fits require is still unmodelled, and material stays
+   unsourced.
+4. **E023 motor substitution - the live lead.** The owner authorised motor replacement. The
+   sizing requirement is fixed and quantitative: peak 0.3164 N·m at 90 rpm on the crank
+   (2.98 W peak, ~1.9 W mean over the sinusoidal load), armature current within the
+   manufacturer's thermal guideline. maxon publishes the data Pololu lacks - rotor inertia,
+   torque constant, thermal data. A first pass found maxon DCX motor data with rotor inertia
+   ~0.85 g·cm² and torque constant 1.31 mNm/A (maxongroup.com "Motor Data and Operating Ranges"
+   PDF) and the GPX 22 gearhead tables (4 stages: max continuous torque 1.5 N·m but only 1.6 W
+   continuous power, below the ~2 W mean demand - a GPX 42 class gearhead is the candidate).
+   Next: pick a concrete motor+gearhead pair from the maxon catalog with published rotor
+   inertia and thermal data, model the thermal check (Rth, max winding temperature) as a
+   sourced gate, and re-run the E059 variant machinery.
+5. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
    a typed graph grammar over the existing port vocabulary, with validity, mobility and
    duplicate filtering before any simulation, measured against the E045/E052 search baseline
    on held-out requirements. Keep proposal generation separate from acceptance.
-5. **E026 benchmark sources.** The frozen protocol reserves source selection for the owner
+6. **E026 benchmark sources.** The frozen protocol reserves source selection for the owner
    (section 6: the code-writing agent must not choose its own exam). The storage layout and
    the selection request now exist so the owner only has to point at sources.
-6. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
+7. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
    seat fits are now sourced from ISO 286 (Ø5 k6 / Ø5 h6); the modelled geometry is still one
    uniform cylinder, so the stepped seats the fits require, the assembly instructions and the
    machine package remain.
-7. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
+8. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
    uncertainty.
 
 `benchmarks/SELECTION_REQUEST.md` is the E026 intake: the frozen protocol reserves source
