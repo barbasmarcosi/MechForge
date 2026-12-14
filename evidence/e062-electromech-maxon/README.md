@@ -1,3 +1,14 @@
+# E062 - sourced maxon drive audit: the 111:1 combination rejected, 2026-12-14
+
+Superseded by evidence/e063-electromech-redimensioned after the gearhead-limit audit. This
+folder is kept as the recorded rejection: with the gearhead's sourced mechanical limits
+declared, electromech.reflect rejects the DCX 22 L 18 V + GPX 22 UP 111:1 combination
+fail-closed - the motor no-loads at 11700 rpm while the gearhead's continuous input limit is
+10000 rpm - and the audit also showed the previous transient had applied 9.5 N-m to the crank
+against the gearhead's 5.3 N-m intermittent limit without any gate noticing. The original
+(pre-audit) result below was therefore not evidence of a working drive; see E063 for the
+re-dimensioned replacement.
+
 # E062 — sourced maxon drive substitutes the Pololu gearmotor (E023), 2026-12-14
 
 With the owner's mandate to substitute the motor, the sizing requirement was fixed first: peak

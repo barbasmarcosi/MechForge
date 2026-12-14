@@ -12,7 +12,7 @@ Milestone obligations live in [ROADMAP](ROADMAP.md); per-requirement status, evi
 |---|---|
 | Working branch | `external-tools-integration`, ahead of `main` |
 | `main` | fast-forwarded to the Windows conda backend commit |
-| Windows suite | 170 tests, all passed, no skips, 327.8 s (cad, dynamics, structural, optimization profiles installed) |
+| Windows suite | 171 tests, all passed, no skips, 319.2 s (cad, dynamics, structural, optimization profiles installed) |
 | Linux suite | 124 tests, all passed, 165.9 s, at the revision of [integration status](INTEGRATION_STATUS.md) |
 | Backends available | 7 of 7 with only `MECHFORGE_ENV_ROOT` and the cad/optimization interpreter variables |
 | Highest experiment recorded | E053 (axial packaging), integrated |

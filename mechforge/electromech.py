@@ -66,23 +66,48 @@ def winding_temperature(motor, current_a):
 def reflect(motor, gear):
     """Refer a motor nameplate through a sourced gearhead: torque x ratio x efficiency,
     speed / ratio, rotor inertia x ratio squared (ideal inertia transformation - efficiency
-    changes torque, not inertia), and the motor-side no-load current stays."""
+    changes torque, not inertia), and the motor-side no-load current stays.
+
+    The reflected torque limits are capped at the gearhead's own mechanical limits when the
+    request declares them: the motor's stall torque multiplied by the ratio can exceed what
+    the gearhead may transmit, and the drive must never be credited with that.
+    """
     if type(gear.get('ratio')) not in (int, float) or not math.isfinite(gear['ratio']) or gear['ratio'] <= 0:
         raise ValueError('Gear ratio must be positive finite')
     if type(gear.get('efficiency')) not in (int, float) or not math.isfinite(gear['efficiency']) or not 0 < gear['efficiency'] <= 1:
         raise ValueError('Gear efficiency must be in (0, 1]')
     if not all(k in gear for k in ('manufacturer', 'item', 'source')):
         raise ValueError('Gearhead needs a citation: manufacturer, item and source')
+    for key in ('max_continuous_torque_nm', 'max_intermittent_torque_nm', 'max_continuous_power_w',
+                'max_intermittent_power_w', 'max_continuous_input_speed_rpm', 'max_motor_speed_rpm'):
+        if key in gear and (type(gear[key]) not in (int, float) or not math.isfinite(gear[key]) or gear[key] <= 0):
+            raise ValueError('Invalid sourced gearhead field ' + key)
     out = dict(motor)
     k = gear['ratio'] * gear['efficiency']
-    out.update(stall_torque_nm=motor['stall_torque_nm'] * k,
-               continuous_torque_nm=motor['continuous_torque_nm'] * k,
-               instantaneous_torque_nm=motor['instantaneous_torque_nm'] * k,
-               no_load_speed_rpm=motor['no_load_speed_rpm'] / gear['ratio'],
-               torque_per_ampere_nm=motor['torque_per_ampere_nm'] * k)
+    caps = {'stall_torque_nm': None, 'continuous_torque_nm': None, 'instantaneous_torque_nm': None}
+    if 'max_intermittent_torque_nm' in gear:
+        caps['stall_torque_nm'] = caps['instantaneous_torque_nm'] = gear['max_intermittent_torque_nm']
+    if 'max_continuous_torque_nm' in gear:
+        caps['continuous_torque_nm'] = gear['max_continuous_torque_nm']
+    binding = {}
+    for key, cap in caps.items():
+        reflected = motor[key] * k
+        if cap is not None and reflected > cap:
+            binding[key] = cap
+        out[key] = cap if cap is not None and reflected > cap else reflected
+    out['no_load_speed_rpm'] = motor['no_load_speed_rpm'] / gear['ratio']
+    out['torque_per_ampere_nm'] = motor['torque_per_ampere_nm'] * k
     if 'rotor_inertia_kg_m2' in motor:
         out['rotor_inertia_kg_m2'] = motor['rotor_inertia_kg_m2'] * gear['ratio'] ** 2
     out['gear'] = dict(gear)
+    out['gear_limits_binding'] = binding
+    # Input-speed gate: the motor's no-load speed is what the gearhead input sees unloaded.
+    if 'max_continuous_input_speed_rpm' in gear and motor['no_load_speed_rpm'] > gear['max_continuous_input_speed_rpm']:
+        raise ValueError('Gearhead input speed exceeded at no load: %.0f rpm > %.0f rpm'
+                         % (motor['no_load_speed_rpm'], gear['max_continuous_input_speed_rpm']))
+    if 'max_motor_speed_rpm' in gear and motor['no_load_speed_rpm'] > gear['max_motor_speed_rpm']:
+        raise ValueError('Motor overspeeds at no load: %.0f rpm > %.0f rpm'
+                         % (motor['no_load_speed_rpm'], gear['max_motor_speed_rpm']))
     return out
 
 
@@ -96,13 +121,19 @@ def envelope(motor, voltage_v=None):
     if not math.isfinite(v) or v <= 0:
         raise ValueError('Supply voltage must be positive')
     stall_current = v / motor['resistance_ohm']
-    stall_torque = max(0., motor['torque_per_ampere_nm'] * (stall_current - motor['no_load_current_a']))
+    line_stall = max(0., motor['torque_per_ampere_nm'] * (stall_current - motor['no_load_current_a']))
+    # The working record's stall torque is already capped by any declared gearhead limit
+    # (reflect()), so the envelope must not credit the drive with more than the record holds.
+    stall_torque = min(line_stall, motor['stall_torque_nm'])
     no_load_speed = motor['no_load_speed_rpm'] * v / motor['nominal_voltage_v']
 
     def available(speed_rpm):
         if not math.isfinite(speed_rpm) or speed_rpm < 0:
             raise ValueError('Speed must be non-negative')
-        return max(0., stall_torque * (1. - speed_rpm / no_load_speed)) if stall_torque else 0.
+        if not stall_torque or not no_load_speed:
+            return 0.
+        line = line_stall * (1. - speed_rpm / no_load_speed)
+        return max(0., min(line, stall_torque))
 
     return {'voltage_v': v, 'stall_torque_nm': stall_torque, 'stall_current_a': stall_current,
             'no_load_speed_rpm': no_load_speed, 'available': available}
@@ -148,6 +179,19 @@ def screen(motor, cases):
         limit = motor['continuous_torque_nm'] if duty == 'continuous' else motor['instantaneous_torque_nm']
         if case['load_torque_nm'] > limit:
             failures.append('above_' + duty + '_limit')
+        # Gearhead mechanical limits, when the request declares them: transmitted power and
+        # input speed at the operating point. Torque limits are already capped in reflect().
+        gear = motor.get('gear', {})
+        load_power_w = case['load_torque_nm'] * case['speed_rpm'] * SPEED
+        power_limit = gear.get('max_continuous_power_w' if duty == 'continuous' else 'max_intermittent_power_w')
+        if power_limit is not None and load_power_w > power_limit:
+            failures.append('power_above_gearhead_limit')
+        input_speed = gear.get('max_continuous_input_speed_rpm')
+        motor_input = case['speed_rpm'] * gear.get('ratio', 1.)
+        speed_limit = min([s for s in (input_speed, gear.get('max_motor_speed_rpm')) if s is not None],
+                          default=None)
+        if speed_limit is not None and motor_input > speed_limit:
+            failures.append('input_speed_above_limit')
         theta = winding_temperature(motor, point['current_a'])
         thermal = None
         if theta is not None:
@@ -306,8 +350,20 @@ def startup(motor, graph, case, spec, assumptions):
 def build(request, out):
     start = time.perf_counter()
     motor = gearmotor(request['motor'])
-    if 'gear' in request:
-        motor = reflect(motor, request['gear'])
+    try:
+        if 'gear' in request:
+            motor = reflect(motor, request['gear'])
+    except ValueError as exc:
+        report = dict(schema_version=1, rejected={'reason': str(exc), 'gear': request.get('gear')},
+                      source_sha256=digest(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
+                      wall_s=time.perf_counter() - start,
+                      limitations=['The declared motor/gearhead combination is rejected fail-closed '
+                                   'before any simulation: a gate that cannot be met is not evidence.'])
+        if out is not None:
+            out = Path(out)
+            out.mkdir(parents=True, exist_ok=False)
+            (out / 'screen.json').write_bytes(canonical(report))
+        return report
     line = envelope(motor)
     # Independent identity checks on the sourced numbers themselves.
     # The line maximum T*omega/4 is the standard DC-machine peak; the source also states a
@@ -323,12 +379,14 @@ def build(request, out):
         if not identity['within_tolerance']:
             raise ValueError('Derived line maximum disagrees with the stated maximum power')
     # Voltage scaling must land back on the working record at the rated voltage (the record
-    # may already be reflected through a declared gearhead).
+    # may already be reflected through a declared gearhead). Published nameplates are rounded,
+    # so the identity holds at the declared rounding tolerance, not machine precision.
+    rounding = request.get('nameplate_rounding_tolerance', 1e-3)
     rated = envelope(motor, motor['nominal_voltage_v'])
     for key in ('stall_torque_nm', 'no_load_speed_rpm'):
-        if not math.isclose(rated[key], motor[key], rel_tol=1e-12):
+        if not math.isclose(rated[key], motor[key], rel_tol=rounding):
             raise ValueError('Rated-voltage envelope does not reproduce the nameplate ' + key)
-    if not math.isclose(rated['stall_current_a'], motor['stall_current_a'], rel_tol=1e-12):
+    if not math.isclose(rated['stall_current_a'], motor['stall_current_a'], rel_tol=rounding):
         raise ValueError('Rated-voltage stall current does not reproduce the nameplate')
     # Implied drivetrain efficiency: motor-shaft electrical constants (SI torque equals
     # back-emf) referred through the gearbox against the nameplate stall torque. Diagnostic;

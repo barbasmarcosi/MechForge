@@ -205,5 +205,5 @@ Full suite with every profile installed (core, cad, dynamics, structural, optimi
 suite is larger: the native dynamics and structural profiles add the Windows backend environment,
 the E053 axial stage, the E054 linkage layout, the E055-E057 sourced motor experiments, the
 E058 placed-shaft drawing, the E059 controller variants, the E060/E061 architecture grammar
-and four-bar family, and the E062 substituted maxon drive: 170 tests, all passed, no skips,
-327.8 s on 2026-12-14.
+and four-bar family, the E062 gearhead-limit rejection and the E063 re-dimensioned drive:
+171 tests, all passed, no skips, 319.2 s on 2026-12-14.

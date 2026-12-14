@@ -58,21 +58,29 @@ class NameplateModel(unittest.TestCase):
     def test_maxon_pair_meets_everything_with_sourced_inertia_and_thermal_data(self):
         request = json.loads((ROOT/'examples/electromech-maxon.json').read_text())
         report = build(request, None)
-        motor = report['motor']
-        self.assertAlmostEqual(motor['rotor_inertia_kg_m2'], 9.82e-8 * 111 ** 2, places=12)
-        self.assertEqual(motor['gear']['ratio'], 111.0)
-        for case in report['cases']:
-            self.assertEqual(case['failures'], [])
-            self.assertLess(case['thermal']['winding_temperature_c'],
-                            request['motor']['max_winding_temperature_c'])
-        run = report['transient']
-        self.assertEqual(run['failures'], [])
-        self.assertLessEqual(run['final_rpm'], 90 * 1.05)
-        self.assertLess(run['transient_winding_temperature_c'], request['motor']['max_winding_temperature_c'])
+        # The 111:1 combination is rejected fail-closed: the 18 V winding no-loads at 11700 rpm
+        # while the sourced gearhead input limit is 10000 rpm. The rejection is the evidence.
+        self.assertIn('Gearhead input speed exceeded at no load', report['rejected']['reason'])
         committed = json.loads((ROOT/'evidence/e062-electromech-maxon/screen.json').read_text())
+        self.assertIn('Gearhead input speed exceeded', committed['rejected']['reason'])
+
+    def test_redimensioned_pair_passes_the_static_requirement(self):
+        request = json.loads((ROOT/'examples/electromech-maxon-62.json').read_text())
+        report = build(request, None)
+        self.assertNotIn('rejected', report)
+        static = {c['id']: c for c in report['cases']}
+        self.assertEqual(static['e043_crank']['failures'], [])
+        self.assertLess(static['e043_crank']['thermal']['winding_temperature_c'],
+                        request['motor']['max_winding_temperature_c'])
+        # Twice the demand exceeds the gearhead-capped envelope: a real rejection, kept.
+        self.assertEqual(static['twice_the_e043_demand']['failures'], ['torque_exceeds_envelope_at_required_speed'])
+        run = report['transient']
+        self.assertEqual(sorted(run['failures']), ['startup_speed', 'time_refinement'])
+        self.assertLess(abs(run['final_rpm'] - 90.), 90 * 0.05)
+        self.assertLess(run['transient_winding_temperature_c'], request['motor']['max_winding_temperature_c'])
+        committed = json.loads((ROOT/'evidence/e063-electromech-redimensioned/screen.json').read_text())
         self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
                          committed['source_sha256'])
-        self.assertEqual(committed['transient']['failures'], [])
 
     def test_invalid_nameplates_are_rejected(self):
         with self.assertRaises(ValueError):
