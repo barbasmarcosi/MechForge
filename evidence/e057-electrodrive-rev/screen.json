@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "available_torque_nm": 0.9984952727272727,
+      "current_a": 0.8112497081552534,
+      "current_fraction_of_stall": 0.1474999469373188,
+      "duty": "continuous",
+      "efficiency": 0.497255389880148,
+      "failures": [],
+      "id": "e028_driver_shaft",
+      "load_torque_nm": 0.1583403156730755,
+      "margin_nm": 0.8401549570541972,
+      "speed_rpm": 90.0,
+      "steady_speed_rpm": 291.9410559073144
+    },
+    {
+      "available_torque_nm": 0.9984952727272727,
+      "current_a": 1.4224994163105067,
+      "current_fraction_of_stall": 0.2586362575110012,
+      "duty": "continuous",
+      "efficiency": 0.4932293131890194,
+      "failures": [
+        "current_above_stall_fraction"
+      ],
+      "id": "doubled_load",
+      "load_torque_nm": 0.316680631346151,
+      "margin_nm": 0.6818146413811217,
+      "speed_rpm": 90.0,
+      "steady_speed_rpm": 253.88211181462881
+    }
+  ],
+  "identity_check": {
+    "line_maximum_power_w": 11.861272344585641,
+    "relative_difference": 0.01156063795119655,
+    "stated_max_power_w": 12.0,
+    "tolerance": 0.05,
+    "within_tolerance": true
+  },
+  "implied_drivetrain_efficiency": 0.7741426117861756,
+  "limitations": [
+    "Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.",
+    "Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.",
+    "The current guideline is the manufacturer recommendation, not a measured thermal limit.",
+    "Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.",
+    "The transient rotor inertia and controller gain are declared assumptions; the source publishes neither. The proportional drive saturates at the envelope, so spin-up draws up to the stall current briefly."
+  ],
+  "motor": {
+    "continuous_torque_nm": 0.980665,
+    "datasheet": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+    "description": "30:1 Metal Gearmotor 37Dx52L mm 12V (Helical Pinion)",
+    "gear_ratio": 30,
+    "instantaneous_torque_nm": 2.4516625,
+    "item": "4742",
+    "manufacturer": "Pololu Corporation",
+    "no_load_current_a": 0.2,
+    "no_load_speed_rpm": 330.0,
+    "nominal_voltage_v": 12.0,
+    "resistance_ohm": 2.1818181818181817,
+    "retrieved": "2026-12-13",
+    "source": "https://www.pololu.com/product/4742",
+    "stall_current_a": 5.5,
+    "stall_current_fraction": 0.25,
+    "stall_torque_nm": 1.372931,
+    "stated_max_power_w": 12.0,
+    "torque_per_ampere_nm": 0.2590435849056604
+  },
+  "schema_version": 1,
+  "source_sha256": "85d0c19c6cae8e9ec95ce6e65921de6b7f6606ce45d7407e9b33df77183aff9f",
+  "transient": {
+    "case": "e043_direct_drive",
+    "failures": [
+      "startup_speed",
+      "steady_current_above_guideline"
+    ],
+    "final_rpm": 99.6025986329476,
+    "peak_current_fraction": 0.697872391151455,
+    "peak_torque_nm": 0.9424777960769379,
+    "quasi_static_agreement_fraction": 0.001923192174947082,
+    "quasi_static_current_fraction": 0.25843931214918364,
+    "quasi_static_peak_nm": 0.3164000354670943,
+    "revolutions": 1.5948086621173339,
+    "settled_revolutions": 1,
+    "steady_current_fraction": 0.25801221794726675,
+    "steady_torque_nm": 0.315791537394731,
+    "summary": {
+      "dt_s": 0.0006,
+      "duration_s": 1.2,
+      "final_omega_rad_s": 10.430359738124032,
+      "final_theta_rad": 10.020478353578365,
+      "max_energy_balance_error_j": 1.2895153500558365e-08,
+      "max_scaled_jacobian_condition": 6.903630546904506,
+      "max_scaled_position_error": 9.959420441130185e-12,
+      "steps": 2000
+    }
+  },
+  "voltage_scale_check": "nameplate reproduced at rated voltage",
+  "wall_s": 10.37604669999564
+}

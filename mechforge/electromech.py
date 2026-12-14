@@ -154,24 +154,51 @@ def startup(motor, graph, case, spec, assumptions):
     run = actuation_startup(graph, case, drive(motor, assumptions), spec)
     rows = run['trajectory']
     currents = current_history(motor, rows)
-    tail = currents[math.ceil(0.8 * (len(currents) - 1)):]
-    tail_fraction = max(tail) / motor['stall_current_a']
     peak_fraction = max(currents) / motor['stall_current_a']
     peak_torque = max(abs(row['applied_torque_nm']) for row in rows)
     failures = set(run['failures'])
-    if tail_fraction > motor['stall_current_fraction']:
-        failures.add('steady_current_above_guideline')
     if peak_torque > motor['instantaneous_torque_nm']:
         failures.add('above_instantaneous_limit')
+    # Whole-revolution steady accounting. E056's last-20 % window was not a whole number of
+    # revolutions and misreported the steady load; steady state is instead measured over every
+    # complete revolution after the speed first reaches the target. A mechanism whose speed
+    # never reaches the target has no steady state to account for.
+    target = case['rpm'] * SPEED
+    settled = next((i for i, row in enumerate(rows) if row['omega_rad_s'] >= target), None)
+    steady_peak = steady_fraction = agreement = None
+    revolution_currents = []
+    if settled is None:
+        failures.add('never_reached_target_speed')
+    else:
+        settled_rows = rows[settled:]
+        settled_currents = currents[settled:]
+        theta0 = settled_rows[0]['theta_rad']
+        complete = int((settled_rows[-1]['theta_rad'] - theta0) / (2 * math.pi))
+        if complete < 1:
+            failures.add('no_complete_revolutions_after_settling')
+        else:
+            for k in range(complete):
+                low, high = theta0 + 2 * math.pi * k, theta0 + 2 * math.pi * (k + 1)
+                peak_torque_k = max(abs(row['applied_torque_nm']) for row in settled_rows
+                                    if low <= row['theta_rad'] < high)
+                revolution_currents.append(
+                    (motor['no_load_current_a'] + peak_torque_k / motor['torque_per_ampere_nm'])
+                    / motor['stall_current_a'])
+            steady_peak = max(abs(row['applied_torque_nm']) for row in settled_rows
+                              if row['theta_rad'] < theta0 + 2 * math.pi * complete)
+            steady_fraction = max(revolution_currents)
     quasi = Mechanism({**graph, 'loads': case['loads']}).simulate(case['rpm'], int(spec['quasi_samples']))
     quasi_peak = max(0., max(row['driver_torque_nm'] for row in quasi['rows'][:-1]))
-    tail_peak = max(abs(row['applied_torque_nm']) for row in rows[math.ceil(0.8 * (len(rows) - 1)):])
-    agreement = abs(tail_peak - quasi_peak) / max(quasi_peak, 1e-12)
-    if agreement > spec['quasi_static_tolerance']:
-        failures.add('quasi_static_disagreement')
+    if revolution_currents:
+        agreement = abs(steady_peak - quasi_peak) / max(quasi_peak, 1e-12)
+        if agreement > spec['quasi_static_tolerance']:
+            failures.add('quasi_static_disagreement')
+        if steady_fraction > motor['stall_current_fraction']:
+            failures.add('steady_current_above_guideline')
     return dict(case=case['id'], failures=sorted(failures), revolutions=run['refined']['revolutions'],
                 final_rpm=run['refined']['final_rpm'], peak_current_fraction=peak_fraction,
-                steady_current_fraction=tail_fraction, peak_torque_nm=peak_torque,
+                steady_current_fraction=steady_fraction, steady_torque_nm=steady_peak,
+                settled_revolutions=len(revolution_currents), peak_torque_nm=peak_torque,
                 quasi_static_peak_nm=quasi_peak, quasi_static_current_fraction=
                 (motor['no_load_current_a'] + quasi_peak / motor['torque_per_ampere_nm']) / motor['stall_current_a'],
                 quasi_static_agreement_fraction=agreement, summary=run['refined']['summary'])

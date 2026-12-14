@@ -1,5 +1,9 @@
 # E056 — coupled transient: the sourced gearmotor driving the E043 mechanism, 2026-12-13
 
+Superseded by [E057](../e057-electrodrive-rev/README.md), which corrects the steady-accounting
+window and keeps every conclusion of this run as the first attempt. This folder is retained
+unedited as the preserved predecessor.
+
 E055 screened the sourced Pololu #4742 statically. This experiment couples it dynamically:
 the same cited nameplate drives the compiled E043 mechanism (direct drive, crank 20 mm,
 rod 60 mm, slider load 15 N) through the verified startup solver, and the electrical side is

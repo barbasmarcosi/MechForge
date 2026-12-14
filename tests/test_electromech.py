@@ -82,15 +82,20 @@ class Drive(unittest.TestCase):
         self.assertAlmostEqual(currents[1], 5.5, places=12)
 
     @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'optional CAD required')
-    def test_coupled_startup_preserves_the_controller_ripple_failure(self):
+    def test_coupled_startup_whole_revolution_accounting(self):
         request = json.loads((ROOT/'examples/electrodrive.json').read_bytes())
         report = build(request, None)
         run = report['transient']
-        self.assertEqual(run['failures'], ['startup_speed'])
-        self.assertLessEqual(run['quasi_static_agreement_fraction'], request['transient']['spec']['quasi_static_tolerance'])
-        self.assertLessEqual(run['steady_current_fraction'], MOTOR['stall_current_fraction'])
+        # The declared 5 % speed band fails at 9.6 % ripple, and the whole-revolution steady
+        # current exceeds the manufacturer's 25 % guideline: both stay in the record.
+        self.assertEqual(run['failures'], ['startup_speed', 'steady_current_above_guideline'])
+        self.assertGreater(run['steady_current_fraction'], MOTOR['stall_current_fraction'])
+        self.assertLessEqual(run['quasi_static_agreement_fraction'],
+                             request['transient']['spec']['quasi_static_tolerance'])
+        self.assertLess(abs(run['steady_torque_nm'] - run['quasi_static_peak_nm']) /
+                        run['quasi_static_peak_nm'], 0.01)
         self.assertGreater(run['peak_current_fraction'], run['steady_current_fraction'])
-        committed = json.loads((ROOT/'evidence/e056-electrodrive/screen.json').read_bytes())
+        committed = json.loads((ROOT/'evidence/e057-electrodrive-rev/screen.json').read_bytes())
         self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes()).hexdigest(),
                          committed['source_sha256'])
         self.assertEqual(committed['transient']['failures'], run['failures'])

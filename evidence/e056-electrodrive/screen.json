@@ -65,20 +65,23 @@
     "torque_per_ampere_nm": 0.2590435849056604
   },
   "schema_version": 1,
-  "source_sha256": "d50943b4a8a36bcfddb311d22e428099df5bfc644de14e437c80ad007b70f40c",
+  "source_sha256": "85d0c19c6cae8e9ec95ce6e65921de6b7f6606ce45d7407e9b33df77183aff9f",
   "transient": {
     "case": "e043_direct_drive",
     "failures": [
-      "startup_speed"
+      "startup_speed",
+      "steady_current_above_guideline"
     ],
     "final_rpm": 99.6025986329476,
     "peak_current_fraction": 0.697872391151455,
     "peak_torque_nm": 0.9424777960769379,
-    "quasi_static_agreement_fraction": 0.09636242432117476,
+    "quasi_static_agreement_fraction": 0.001923192174947082,
     "quasi_static_current_fraction": 0.25843931214918364,
     "quasi_static_peak_nm": 0.3164000354670943,
     "revolutions": 1.5948086621173339,
-    "steady_current_fraction": 0.2370395616477251,
+    "settled_revolutions": 1,
+    "steady_current_fraction": 0.25801221794726675,
+    "steady_torque_nm": 0.315791537394731,
     "summary": {
       "dt_s": 0.0006,
       "duration_s": 1.2,
@@ -91,5 +94,5 @@
     }
   },
   "voltage_scale_check": "nameplate reproduced at rated voltage",
-  "wall_s": 10.277243899996392
+  "wall_s": 11.439497200000915
 }

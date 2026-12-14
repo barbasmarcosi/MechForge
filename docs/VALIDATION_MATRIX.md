@@ -48,6 +48,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V54](../evidence/e054-linkage-layout/) | linkage_layout / linkage_layout | cad | coplanar linkage rejected at 889.646 mm³; stacked layout passes with 0 common volume and a cycle-continuous 0.6 mm axial bound | no pin or guide hardware |
 | [V55](../evidence/e055-electromech/) | electromech / electromech | core | sourced Pololu #4742 nameplate: stage demand passes at 14.75 % stall current; doubled load rejected at 25.86 %; line maximum 11.861 W vs stated 12 W | static screening, no thermal or controller dynamics |
 | [V56](../evidence/e056-electrodrive/) | electromech / electromech | core, cad | coupled startup of the E043 mechanism: speed ripple 9.6 % fails the 5 % band (kept), steady current 23.7 % passes, quasi-static agreement 9.6 % inside 10 % | rotor inertia and gain assumed, window not whole revolutions |
+| [V57](../evidence/e057-electrodrive-rev/) | electromech / electromech | core, cad | whole-revolution steady current 25.80 % exceeds the 25 % guideline (kept); quasi-static agreement 0.19 %; speed band still fails at 9.6 % | one settled revolution, inertia and gain assumed |
 
 ## Reading the evidence
 

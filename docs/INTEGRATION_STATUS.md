@@ -109,6 +109,14 @@ fails at 9.6 % ripple - the P-controlled load reverses each revolution - and tha
 kept: it is a finding about the naive controller, with the whole-revolution steady accounting
 and a sourced rotor inertia recorded as the next methodological steps.
 
+E057 (evidence/e057-electrodrive-rev) applies that declared methodological revision: steady
+state over complete revolutions after the speed first reaches the target. The forward transient
+and the quasi-static prediction now agree to 0.19 %, and the honest answer is that this motor
+cannot hold the mechanism at 90 rpm inside its own 25 % current guideline (measured 25.80 %,
+kept as a failure) nor inside a 5 % speed band (9.6 % ripple, kept). E056 is retained unedited
+as the preserved first attempt. What remains for E023's exit is sourcing the rotor inertia,
+a controller that meets the band, the thermal model and longer settled runs.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -142,5 +150,6 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13:
 124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine the same
 suite is larger: the native dynamics and structural profiles add the Windows backend environment,
-the E053 axial stage, the E054 linkage layout and the E055 sourced motor screening and E056 coupled startup cases:
-158 tests, all passed, no skips, 220.5 s on 2026-12-13.
+the E053 axial stage, the E054 linkage layout and the E055 sourced motor screening, the E056
+coupled startup and the E057 whole-revolution revision: 158 tests, all passed, no skips,
+207.8 s on 2026-12-13.
