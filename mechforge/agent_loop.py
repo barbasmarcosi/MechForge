@@ -31,12 +31,12 @@ CHECK_REL = 1e-6  # beam_fem vs stage screen deflection (both Euler-Bernoulli, s
 
 
 class Client:
-    def __init__(self, workspace, tasks, max_runs):
+    def __init__(self, workspace, tasks, max_runs, *, client_name='mechforge-scripted'):
         root = Path(__file__).resolve().parents[1]
         self.proc = subprocess.Popen([sys.executable, '-m', 'mechforge.agent_mcp', str(workspace), '--tasks', ','.join(tasks),
                                       '--max-runs', str(max_runs)], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, cwd=root, bufsize=1)
         self.n = 0
-        self.rpc('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': 'mechforge-scripted', 'version': '0.1'}})
+        self.rpc('initialize', {'protocolVersion': '2025-06-18', 'capabilities': {}, 'clientInfo': {'name': client_name, 'version': '0.1'}})
         self.proc.stdin.write(json.dumps({'jsonrpc': '2.0', 'method': 'notifications/initialized'}) + '\n')
 
     def rpc(self, method, params):

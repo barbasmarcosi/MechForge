@@ -156,19 +156,15 @@ and torque 1.3e-11 N·m, and the closed-form stroke (0.5895 rad) matches `mechfo
 independently sampled estimate of the same linkage (0.590 rad). The grammar generates it as
 production P7, so four-bar architectures are now inside the search space of E022.
 
-E062 (task `electromech` on `examples/electromech-maxon.json`, evidence/e062-electromech-maxon)
-resolves the motor/load decision the owner mandated: the substituted drive - maxon DCX 22 L
-(18 V) with a GPX 22 UP 3-stage 111:1 gearhead, both with published data including rotor
-inertia 9.82 g·cm² and thermal data 18.17 K/W / +125 °C max winding - meets every declared gate
-on the unchanged E043 functional requirement. `electromech.reflect` refers the nameplate
-through the gearhead (torque × ratio × efficiency, speed / ratio, rotor inertia × ratio²), so
-E055-E059's screening and transient machinery run unchanged. The static screen passes at
-0.307 A and 26.2 °C winding for the peak demand, and the coupled transient with the SOURCED
-rotor inertia runs with no failures: 93.0 rpm, quasi-static agreement 0.07 %, adiabatic
-transient winding 25.0 °C. The thermal model is a sourced steady-state plus adiabatic-transient
-pair, and the energy gate now applies to the delivered (refined) trajectory - a declared
-methodological revision recorded with its numbers. The Pololu record stays in evidence as the
-documented structural incompatibility.
+E062's 111:1 drive was rejected for exceeding the gearhead input speed at no load.
+E063's 62:1 drive passes the nominal static requirement, rejects the doubled requirement,
+and has two recorded transient failures. V65 supersedes the inconsistent envelope in both
+modules and compares integration methods for the distinct 35:1 setup with declared efficiency
+0.81. Two implicit integrations agree on the short coupled startup.
+
+The [Requirements-to-Machine task](REQUIREMENTS_TO_MACHINE.md) demonstrates the V66 chain from
+declarative requirements to proxy STEP and BOM, with retained candidates and two independent
+Chrono comparisons. Strength, physical assembly, rated components and multiphysics remain open.
 
 ## Typed-port IR and search (evidence/e045-ir)
 
@@ -177,7 +173,7 @@ shafts, compiled to the planar graph. An exhaustive grid search over stage ratio
 axes, with every feasible candidate checked by closed-form kinematics and an energy-method torque
 that does not use the constraint solver. Unseen three-output requirement: 54 evaluated, 2 feasible,
 both verified (pose 6.8e-13, torque 5.1e-11 N·m). The grid fixes the radii, so this tests the IR and
-the verification, not a hard search. No yoke, four-bar or rotary outputs in the IR yet.
+the verification, not a hard search. Subsequent V52, V61 and V67 cover yoke, rocker and signed rotary outputs.
 
 ## Drawings (evidence/e042-drawings)
 
@@ -192,11 +188,11 @@ NOT SPECIFIED; no shaft drawing, because the shaft was never modelled.
 `mechforge.agent_mcp` is a local MCP server over stdio with an allowlist, a run budget and a full
 protocol log. A scripted client (not a language model) found the E014 stage at 5 mm, checked the
 driven shaft with `beam_fem` (difference 8e-12), and under ten times the load stopped on budget
-with no candidate. A run with a language-model agent is BLOCKED: nothing local is authorized.
+with no candidate. V68 uses the existing Codex session to direct local MCP calls interactively, verify a redesign and demonstrate the run budget.
 
 ## Benchmarks
 
-Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source chosen, nothing run.
+Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). The runner is available. Independent sources and evaluations remain pending.
 
 ## Tests
 

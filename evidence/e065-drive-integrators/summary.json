@@ -1,0 +1,446 @@
+{
+  "cases": [
+    {
+      "available_torque_nm": 2.5090957410562176,
+      "current_a": 0.7974712688255445,
+      "current_fraction_of_stall": 0.06087566937599577,
+      "duty": "continuous",
+      "efficiency": 0.7290030226747305,
+      "failures": [],
+      "id": "e043_crank",
+      "load_torque_nm": 0.3164,
+      "margin_nm": 2.192695741056218,
+      "speed_rpm": 90.0,
+      "status": "verification_pending",
+      "steady_speed_rpm": 157.91442052873117,
+      "thermal": {
+        "max_winding_temperature_c": 100.0,
+        "winding_temperature_c": 32.93882505612227
+      },
+      "unverified_checks": [
+        "controller_ratings",
+        "radial_axial_load_ratings",
+        "braking_capacity"
+      ]
+    },
+    {
+      "available_torque_nm": 2.5090957410562176,
+      "current_a": 1.560942537651089,
+      "current_fraction_of_stall": 0.11915591890466329,
+      "duty": "continuous",
+      "efficiency": 0.6986560147851415,
+      "failures": [
+        "above_continuous_limit"
+      ],
+      "id": "twice_the_e043_demand",
+      "load_torque_nm": 0.6328,
+      "margin_nm": 1.8762957410562175,
+      "speed_rpm": 90.0,
+      "status": "failed",
+      "steady_speed_rpm": 148.11455534317665,
+      "thermal": {
+        "max_winding_temperature_c": 100.0,
+        "winding_temperature_c": 55.41585105377291
+      },
+      "unverified_checks": [
+        "controller_ratings",
+        "radial_axial_load_ratings",
+        "braking_capacity"
+      ]
+    }
+  ],
+  "identity_check": null,
+  "implied_drivetrain_efficiency": null,
+  "limitations": [
+    "Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.",
+    "Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.",
+    "The current guideline is the manufacturer recommendation, not a measured thermal limit.",
+    "Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.",
+    "Proportional speed control with quasi-static current and a symmetric braking assumption. The controller hardware, braking energy sink and admissible overload durations lack limits.",
+    "The output-referred transient uses ideal inertia reflection and a constant motoring efficiency. Transmitted torque subtracts reflected rotor acceleration from the output-referred motor torque."
+  ],
+  "motor": {
+    "ambient_temperature_c": 25.0,
+    "continuous_torque_nm": 0.60669,
+    "description": "Brushed DC motor, 22 mm, ironless winding",
+    "gear": {
+      "efficiency": 0.81,
+      "gear_efficiency_note": "Declared scenario at 0.81 from the GPX 22 two-stage worked example. Efficiency of this specific UP variant remains unconfirmed.",
+      "item": "GPX 22 UP, 2-stage, 35:1, ball bearing output (GPX22UPKLSL35D0CPLW)",
+      "manufacturer": "maxon group",
+      "max_continuous_input_speed_rpm": 10000.0,
+      "max_continuous_power_w": 20.0,
+      "max_continuous_torque_nm": 2.9,
+      "max_intermittent_power_w": 25.0,
+      "max_intermittent_torque_nm": 5.3,
+      "ratio": 35.0,
+      "retrieved": "2026-12-14",
+      "source": "https://www.maxongroup.com/maxon/view/product/gear/planetary/GPX/GPX22/GPX22-2-Stufig-UP/GPX22UPKLSL35D0CPLW"
+    },
+    "gear_limits_binding": {
+      "instantaneous_torque_nm": 5.3,
+      "stall_torque_nm": 5.3
+    },
+    "instantaneous_torque_nm": 5.3,
+    "item": "DCX 22 L, 9 V, precious metal brushes CLL, ball bearings (DCX22L01EBKL524)",
+    "manufacturer": "maxon group",
+    "max_winding_temperature_c": 100.0,
+    "no_load_current_a": 0.034,
+    "no_load_speed_rpm": 167.71428571428572,
+    "nominal_voltage_v": 9.0,
+    "resistance_ohm": 0.6870229007633588,
+    "retrieved": "2026-12-14",
+    "rotor_inertia_kg_m2": 0.00012029500000000001,
+    "source": "https://www.maxongroup.com/maxon/view/product/motor/dcmotor/DCX/DCX22/DCX22L01EBKL524",
+    "stall_current_a": 13.1,
+    "stall_current_fraction": 1.0,
+    "stall_torque_nm": 5.3,
+    "thermal_resistance_k_per_w": 18.17,
+    "thermal_resistance_winding_housing_k_per_w": 4.57,
+    "torque_per_ampere_nm": 0.4144229297413134,
+    "winding_time_constant_s": 23.4
+  },
+  "raw_sha256": "02785b685e65ab00a668b6252bc9864fb3cc646ee0e643d2b7002b588b4e7429",
+  "schema_version": 1,
+  "source_sha256": "49bffacf993fa236e308d8b90dc3c970a85fedf44d68b99e2e4732d18b34a8d3",
+  "sources_sha256": {
+    "actuation.py": "9f64cbbe0214f0d7f0fbec7c95494f672760003b6371d6ab2df2d5c09de94c21",
+    "compiler.py": "bcb0eae1c0e33a5d99a05d5519a89b68c88f69be4b5b661d5fb72b511aa71cc1",
+    "drive_limits.py": "a899180131610a2a6970da4d62b78014be7ccf63fa9e3bf986f3ecf824e398e6",
+    "electromech.py": "49bffacf993fa236e308d8b90dc3c970a85fedf44d68b99e2e4732d18b34a8d3",
+    "forward.py": "190f605b89def9b3df6dbd81c04b368f8a27d82a6cc5ea28b655e6680d5c5098",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26"
+  },
+  "transient": {
+    "case": "e043_direct_drive",
+    "coarse": {
+      "failures": [],
+      "final_rpm": 90.75466551928174,
+      "revolutions": 1.7988616635262267,
+      "summary": {
+        "dt_s": 0.0012,
+        "duration_s": 1.2,
+        "final_omega_rad_s": 9.503806349145814,
+        "final_theta_rad": 11.302581173916616,
+        "integrator": "Radau",
+        "max_energy_balance_error_j": 1.0294726182635827e-10,
+        "max_scaled_jacobian_condition": 6.903630550558544,
+        "max_scaled_position_error": 9.97840698957475e-12,
+        "rhs_evaluations": 7853,
+        "scipy": "1.17.0",
+        "steps": 1000
+      },
+      "tail_speed_error_fraction": 0.008386235462437447
+    },
+    "failures": [
+      "rotor_inertia_omission_unverified"
+    ],
+    "final_rpm": 90.75466551940404,
+    "peak_current_fraction": 0.9788448588547172,
+    "peak_input_speed_rpm": 3176.4167024460603,
+    "peak_torque_nm": 5.3,
+    "peak_transmitted_power_w": 3.0046729966950525,
+    "peak_transmitted_torque_nm": 5.3,
+    "peak_winding_temperature_c": 32.95082505596345,
+    "quasi_static_agreement_fraction": 0.0007890265076671792,
+    "quasi_static_current_fraction": 0.06087567590896385,
+    "quasi_static_peak_nm": 0.3164000354670943,
+    "refinement_delta": {
+      "revolutions": 1.2434497875801753e-14,
+      "rpm": 1.2229861567902844e-10
+    },
+    "reflected_rotor_inertia_kg_m2": 0.0,
+    "revolutions": 1.798861663526239,
+    "settled_revolutions": 1,
+    "status": "failed",
+    "steady_current_fraction": 0.06092166057587012,
+    "steady_torque_nm": 0.31664968348210465,
+    "summary": {
+      "dt_s": 0.0006,
+      "duration_s": 1.2,
+      "final_omega_rad_s": 9.503806349158621,
+      "final_theta_rad": 11.302581173916694,
+      "integrator": "Radau",
+      "max_energy_balance_error_j": 1.3822942790397974e-11,
+      "max_scaled_jacobian_condition": 6.903630550539222,
+      "max_scaled_position_error": 4.6648102047797124e-12,
+      "rhs_evaluations": 15205,
+      "scipy": "1.17.0",
+      "steps": 2000
+    },
+    "transient_winding_temperature_c": 25.061490235598782,
+    "unverified_checks": [
+      "controller_ratings",
+      "braking_capacity",
+      "overload_duration",
+      "radial_axial_load_ratings"
+    ],
+    "variant": "zero_rotor_radau"
+  },
+  "transients": [
+    {
+      "case": "e043_direct_drive",
+      "coarse": {
+        "failures": [
+          "startup_rotation",
+          "startup_speed",
+          "energy_residual"
+        ],
+        "final_rpm": -29.72333947407195,
+        "revolutions": 0.005630604204579295,
+        "summary": {
+          "dt_s": 0.0012,
+          "duration_s": 1.2,
+          "final_omega_rad_s": -3.112620831063331,
+          "final_theta_rad": 0.03537812960875623,
+          "max_energy_balance_error_j": 166.13264050556853,
+          "max_scaled_jacobian_condition": 6.351873666372337,
+          "max_scaled_position_error": 7.1002925761121105e-12,
+          "steps": 1000
+        },
+        "tail_speed_error_fraction": 2.5472369106175914
+      },
+      "failures": [
+        "energy_residual",
+        "never_reached_target_speed",
+        "startup_rotation",
+        "startup_speed",
+        "time_refinement"
+      ],
+      "final_rpm": 61.62628030920127,
+      "peak_current_fraction": 0.9788448588547172,
+      "peak_input_speed_rpm": 2156.919810822045,
+      "peak_torque_nm": 5.3,
+      "peak_transmitted_power_w": 2.469285001336309,
+      "peak_transmitted_torque_nm": 0.5294354229953377,
+      "peak_winding_temperature_c": 2077.5628333605414,
+      "quasi_static_agreement_fraction": null,
+      "quasi_static_current_fraction": 0.06087567590896385,
+      "quasi_static_peak_nm": 0.3164000354670943,
+      "refinement_delta": {
+        "revolutions": 0.7736974551054253,
+        "rpm": 91.34961978327323
+      },
+      "reflected_rotor_inertia_kg_m2": 0.00012029500000000001,
+      "revolutions": 0.7793280593100046,
+      "settled_revolutions": 0,
+      "status": "failed",
+      "steady_current_fraction": null,
+      "steady_torque_nm": null,
+      "summary": {
+        "dt_s": 0.0006,
+        "duration_s": 1.2,
+        "final_omega_rad_s": 6.453488982915069,
+        "final_theta_rad": 4.896662611729402,
+        "max_energy_balance_error_j": 76.90979745549426,
+        "max_scaled_jacobian_condition": 6.903630522681568,
+        "max_scaled_position_error": 5.331568520006158e-12,
+        "steps": 2000
+      },
+      "transient_winding_temperature_c": 49.329150691118585,
+      "unverified_checks": [
+        "controller_ratings",
+        "braking_capacity",
+        "overload_duration",
+        "radial_axial_load_ratings"
+      ],
+      "variant": "coupled_rk4"
+    },
+    {
+      "case": "e043_direct_drive",
+      "coarse": {
+        "failures": [],
+        "final_rpm": 90.75468597515327,
+        "revolutions": 1.7986613442270771,
+        "summary": {
+          "dt_s": 0.0012,
+          "duration_s": 1.2,
+          "final_omega_rad_s": 9.50380849127967,
+          "final_theta_rad": 11.301322530639455,
+          "integrator": "Radau",
+          "max_energy_balance_error_j": 3.5090645666979725e-11,
+          "max_scaled_jacobian_condition": 6.9036300012119485,
+          "max_scaled_position_error": 9.98517241113106e-12,
+          "rhs_evaluations": 7753,
+          "scipy": "1.17.0",
+          "steps": 1000
+        },
+        "tail_speed_error_fraction": 0.008386269134159784
+      },
+      "failures": [],
+      "final_rpm": 90.75468597515182,
+      "peak_current_fraction": 0.9788448588547172,
+      "peak_input_speed_rpm": 3176.4167477718192,
+      "peak_torque_nm": 5.3,
+      "peak_transmitted_power_w": 3.004676796091681,
+      "peak_transmitted_torque_nm": 0.31665025758142507,
+      "peak_winding_temperature_c": 32.95085394859776,
+      "quasi_static_agreement_fraction": 0.0007909258132041745,
+      "quasi_static_current_fraction": 0.06087567590896385,
+      "quasi_static_peak_nm": 0.3164000354670943,
+      "refinement_delta": {
+        "revolutions": 1.6009416015094757e-13,
+        "rpm": 1.4495071809506044e-12
+      },
+      "reflected_rotor_inertia_kg_m2": 0.00012029500000000001,
+      "revolutions": 1.798661344226917,
+      "settled_revolutions": 1,
+      "status": "verification_pending",
+      "steady_current_fraction": 0.06092177126788315,
+      "steady_torque_nm": 0.3166502844224439,
+      "summary": {
+        "dt_s": 0.0006,
+        "duration_s": 1.2,
+        "final_omega_rad_s": 9.50380849127952,
+        "final_theta_rad": 11.30132253063845,
+        "integrator": "Radau",
+        "max_energy_balance_error_j": 1.5530021713061615e-11,
+        "max_scaled_jacobian_condition": 6.903630567462903,
+        "max_scaled_position_error": 4.6648104758302555e-12,
+        "rhs_evaluations": 15217,
+        "scipy": "1.17.0",
+        "steps": 2000
+      },
+      "transient_winding_temperature_c": 25.06147642167574,
+      "unverified_checks": [
+        "controller_ratings",
+        "braking_capacity",
+        "overload_duration",
+        "radial_axial_load_ratings"
+      ],
+      "variant": "coupled_radau"
+    },
+    {
+      "case": "e043_direct_drive",
+      "coarse": {
+        "failures": [],
+        "final_rpm": 90.75468597514286,
+        "revolutions": 1.7986613442816393,
+        "summary": {
+          "dt_s": 0.0012,
+          "duration_s": 1.2,
+          "final_omega_rad_s": 9.503808491278582,
+          "final_theta_rad": 11.30132253098228,
+          "integrator": "BDF",
+          "max_energy_balance_error_j": 8.883513339004445e-09,
+          "max_scaled_jacobian_condition": 6.903630001212355,
+          "max_scaled_position_error": 9.98520710560058e-12,
+          "rhs_evaluations": 2346,
+          "scipy": "1.17.0",
+          "steps": 1000
+        },
+        "tail_speed_error_fraction": 0.008386269134120581
+      },
+      "failures": [],
+      "final_rpm": 90.75468597515041,
+      "peak_current_fraction": 0.9788448588547172,
+      "peak_input_speed_rpm": 3176.4167477717265,
+      "peak_torque_nm": 5.3,
+      "peak_transmitted_power_w": 3.0046767960908065,
+      "peak_transmitted_torque_nm": 0.316650257581372,
+      "peak_winding_temperature_c": 32.9508539485513,
+      "quasi_static_agreement_fraction": 0.0007909258101500089,
+      "quasi_static_current_fraction": 0.06087567590896385,
+      "quasi_static_peak_nm": 0.3164000354670943,
+      "refinement_delta": {
+        "revolutions": 4.549405296927489e-11,
+        "rpm": 7.545963853772264e-12
+      },
+      "reflected_rotor_inertia_kg_m2": 0.00012029500000000001,
+      "revolutions": 1.7986613442361452,
+      "settled_revolutions": 1,
+      "status": "verification_pending",
+      "steady_current_fraction": 0.060921771267705156,
+      "steady_torque_nm": 0.3166502844214776,
+      "summary": {
+        "dt_s": 0.0006,
+        "duration_s": 1.2,
+        "final_omega_rad_s": 9.50380849127937,
+        "final_theta_rad": 11.301322530696432,
+        "integrator": "BDF",
+        "max_energy_balance_error_j": 1.1053545067099546e-09,
+        "max_scaled_jacobian_condition": 6.903630567462914,
+        "max_scaled_position_error": 4.664780389219969e-12,
+        "rhs_evaluations": 4424,
+        "scipy": "1.17.0",
+        "steps": 2000
+      },
+      "transient_winding_temperature_c": 25.061476421679384,
+      "unverified_checks": [
+        "controller_ratings",
+        "braking_capacity",
+        "overload_duration",
+        "radial_axial_load_ratings"
+      ],
+      "variant": "coupled_bdf"
+    },
+    {
+      "case": "e043_direct_drive",
+      "coarse": {
+        "failures": [],
+        "final_rpm": 90.75466551928174,
+        "revolutions": 1.7988616635262267,
+        "summary": {
+          "dt_s": 0.0012,
+          "duration_s": 1.2,
+          "final_omega_rad_s": 9.503806349145814,
+          "final_theta_rad": 11.302581173916616,
+          "integrator": "Radau",
+          "max_energy_balance_error_j": 1.0294726182635827e-10,
+          "max_scaled_jacobian_condition": 6.903630550558544,
+          "max_scaled_position_error": 9.97840698957475e-12,
+          "rhs_evaluations": 7853,
+          "scipy": "1.17.0",
+          "steps": 1000
+        },
+        "tail_speed_error_fraction": 0.008386235462437447
+      },
+      "failures": [
+        "rotor_inertia_omission_unverified"
+      ],
+      "final_rpm": 90.75466551940404,
+      "peak_current_fraction": 0.9788448588547172,
+      "peak_input_speed_rpm": 3176.4167024460603,
+      "peak_torque_nm": 5.3,
+      "peak_transmitted_power_w": 3.0046729966950525,
+      "peak_transmitted_torque_nm": 5.3,
+      "peak_winding_temperature_c": 32.95082505596345,
+      "quasi_static_agreement_fraction": 0.0007890265076671792,
+      "quasi_static_current_fraction": 0.06087567590896385,
+      "quasi_static_peak_nm": 0.3164000354670943,
+      "refinement_delta": {
+        "revolutions": 1.2434497875801753e-14,
+        "rpm": 1.2229861567902844e-10
+      },
+      "reflected_rotor_inertia_kg_m2": 0.0,
+      "revolutions": 1.798861663526239,
+      "settled_revolutions": 1,
+      "status": "failed",
+      "steady_current_fraction": 0.06092166057587012,
+      "steady_torque_nm": 0.31664968348210465,
+      "summary": {
+        "dt_s": 0.0006,
+        "duration_s": 1.2,
+        "final_omega_rad_s": 9.503806349158621,
+        "final_theta_rad": 11.302581173916694,
+        "integrator": "Radau",
+        "max_energy_balance_error_j": 1.3822942790397974e-11,
+        "max_scaled_jacobian_condition": 6.903630550539222,
+        "max_scaled_position_error": 4.6648102047797124e-12,
+        "rhs_evaluations": 15205,
+        "scipy": "1.17.0",
+        "steps": 2000
+      },
+      "transient_winding_temperature_c": 25.061490235598782,
+      "unverified_checks": [
+        "controller_ratings",
+        "braking_capacity",
+        "overload_duration",
+        "radial_axial_load_ratings"
+      ],
+      "variant": "zero_rotor_radau"
+    }
+  ],
+  "voltage_scale_check": "nameplate reproduced at rated voltage",
+  "wall_s": 97.01429150000331
+}

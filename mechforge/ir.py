@@ -9,6 +9,7 @@ A design is a list of components and a list of connections between their ports. 
 Components (params in SI):
   motor        out rotary 'shaft'                       position_m [x, y]
   gear_stage   in rotary 'in', out rotary 'out'        ratio (non-zero integer, out/in speed), position_m
+  rotary_output in rotary 'in'                        exposes an existing shaft and its signed speed
   crank        in rotary 'shaft', out pin 'pin'        radius_m, phase_rad
   rod          in pin 'a', out pin 'b'                 length_m
   slider       in pin 'pin', out linear 'out'          axis_rad (line through the crank pivot upstream)
@@ -24,6 +25,7 @@ from .planar import Mechanism
 PORTS = {
     'motor': ({}, {'shaft': 'rotary'}),
     'gear_stage': ({'in': 'rotary'}, {'out': 'rotary'}),
+    'rotary_output': ({'in': 'rotary'}, {}),
     'crank': ({'shaft': 'rotary'}, {'pin': 'pin'}),
     'rod': ({'a': 'pin'}, {'b': 'pin'}),
     'slider': ({'pin': 'pin'}, {'out': 'linear'}),
@@ -32,7 +34,7 @@ PORTS = {
 }
 PARAMS = {'motor': {'position_m'}, 'gear_stage': {'ratio', 'position_m'}, 'crank': {'radius_m', 'phase_rad'},
           'rod': {'length_m'}, 'slider': {'axis_rad'}, 'yoke': {'axis_rad', 'slot_length_m', 'pin_diameter_m'},
-          'rocker': {'pivot_m', 'length_m', 'branch'}}
+          'rocker': {'pivot_m', 'length_m', 'branch'}, 'rotary_output': set()}
 
 
 def _num(x, positive=False):
@@ -115,6 +117,9 @@ def compile_design(design, material):
             joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[0., 0.]))
             joints.append(dict(kind='angle_ratio', a=up, b=cid, ratio=ratio, offset_rad=0.))
             shafts[cid] = (cid, xy, uk * ratio, 0.)
+        elif k == 'rotary_output':
+            shaft, _, ratio, _ = shaft_of(cid)
+            outputs.append(dict(id=cid, body=shaft, kind='rotary_output', cycles_per_motor_rev=ratio))
         elif k == 'crank':
             r = _num(P['radius_m'], True); ph = _num(P['phase_rad']); up, xy, uk, _ = shaft_of(cid)
             m = rho * w * t * r; I = m * (r * r + w * w) / 12
@@ -250,6 +255,12 @@ def measure(graph, outputs, case, samples, *, screen_pins=False):
     report = {'peak_torque_nm': res['summary']['peak_abs_driver_torque_nm'], 'moving_mass_kg': float(sum(m.mass[::3])),
               'summary': res['summary'], 'outputs': {}}
     for o in outputs:
+        if o.get('kind') == 'rotary_output':
+            index = m.index[o['body']] + 2
+            rpm = [row['v'][index] * 60 / (2 * math.pi) for row in rows]
+            report['outputs'][o['id']] = {'speed_rpm': rpm[0], 'speed_range_rpm': [min(rpm), max(rpm)],
+                                          'cycles_per_motor_rev': o['cycles_per_motor_rev']}
+            continue
         if o.get('kind') == 'rocker':
             i = m.index[o['body']]
             ang = np.unwrap([r['q'][i + 2] for r in rows])
@@ -285,9 +296,11 @@ def _poses(design_graph, outputs, theta):
             shaft_ratio[j['b']] = shaft_ratio[j['a']] * j['ratio']
     pivots = {j['b']: j['anchor_a_m'] for j in design_graph['joints'] if j['kind'] == 'revolute' and j['a'] == 'ground'}
     for b in design_graph['bodies']:
-        if b['id'] in shaft_ratio and not any(o['crank'] == b['id'] for o in outputs):
+        if b['id'] in shaft_ratio and not any(o.get('crank') == b['id'] for o in outputs):
             poses[b['id']] = (pivots[b['id']][0], pivots[b['id']][1], shaft_ratio[b['id']] * theta)
     for o in outputs:
+        if o.get('kind') == 'rotary_output':
+            continue
         if o.get('kind') == 'rocker':
             k = o['cycles_per_motor_rev']; psi = k * theta + o['phase_rad']; r = o['radius_m']
             pc = np.array(o['crank_pivot_m']); rp = np.array(o['rocker_pivot_m'])
@@ -325,7 +338,8 @@ def _d(f, theta, h=1e-4):
 def verify(graph, outputs, case, rows):
     """Compare each solved row with closed-form kinematics and an energy-method torque."""
     mass = {b['id']: (b['mass_kg'], b['inertia_kg_m2']) for b in graph['bodies']}; ids = [b['id'] for b in graph['bodies']]
-    loads = {l['body']: np.array(l['wrench_com'], dtype=float) for l in case['loads']}; g = np.array(graph['gravity_m_s2'])
+    loads = [(l['body'], np.array(l['wrench_com'], dtype=float)) for l in case['loads']]
+    g = np.array(graph['gravity_m_s2'])
     omega = case['rpm'] * 2 * math.pi / 60
 
     def vec(theta):
@@ -354,11 +368,15 @@ def verify(graph, outputs, case, rows):
         th = r['theta_rad']; q = np.array(r['q']); ref = vec(th)
         d = q - ref; d[2::3] = (d[2::3] + math.pi) % (2 * math.pi) - math.pi
         pos_err = max(pos_err, float(np.max(np.abs(d))))
-        v = dq(th); power = sum(loads[b] @ v[idx[b]:idx[b] + 3] for b in loads)
+        v = dq(th); power = sum(load @ v[idx[b]:idx[b] + 3] for b, load in loads)
         tau = .5 * omega ** 2 * float(_d(lambda t: np.array([kin(t)]), th)[0]) + float(_d(lambda t: np.array([pot(t)]), th)[0]) - float(power)
         tq_err = max(tq_err, abs(tau - r['driver_torque_nm'])); peak = max(peak, abs(tau))
     out = {}
     for o in outputs:  # exact stroke and densely sampled peak speed (not limited to the solver samples)
+        if o.get('kind') == 'rotary_output':
+            ratio = o['cycles_per_motor_rev']
+            out[o['id']] = {'speed_rpm': ratio * case['rpm'], 'cycles_per_motor_rev': ratio}
+            continue
         if o.get('kind') == 'rocker':
             k = abs(o['cycles_per_motor_rev']); r = o['radius_m']
             pc = np.array(o['crank_pivot_m']); rp = np.array(o['rocker_pivot_m'])

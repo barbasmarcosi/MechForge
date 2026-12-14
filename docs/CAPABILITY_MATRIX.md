@@ -5,7 +5,7 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Function | Tool and archived version | Adoption | Evidence and boundary |
 |---|---|---|---|
 | Reference mechanics and enumeration | Python 3.13.18, NumPy 2.3.5 | INTEGRATED | H01–H16, V45, ideal planar models |
-| Adaptive full-coordinate dynamics | SciPy 1.17.0 | INTEGRATED | V17S, separate numerical formulation |
+| Adaptive dynamics | SciPy 1.17.0 | INTEGRATED | V17S full coordinates and V65 coupled Radau/BDF on reduced coordinates |
 | Unit audit | Pint 0.26.2 | INTEGRATED | V21, suffixes and boundaries |
 | Symbolic dynamics | SymPy 1.14.0, PyDy 0.9.4 | INTEGRATED | V23, formulation-specific singularity |
 | Rigid-body solver | PyChrono 10.0.0 | INTEGRATED | V17, V30, V44, convergence required |
@@ -30,7 +30,8 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Gear DXF | ezdxf | INTEGRATED | V42, version provenance limited to available CAD evidence |
 | Headless mesh inspection | Blender bpy 5.3.1 | EXECUTED | V35 CPU probe |
 | Component exchange | PartCAD 0.10.43 | REFERENCE_REVIEWED | telemetry, remote fetching and Docker dependencies deferred pending need |
-| Agent transport | local MCP server | EXECUTED | V40 scripted only |
+| Agent transport | local MCP server | EXECUTED | V40 scripted and V68 interactive Codex |
+| Requirements-to-Machine | local runner, CadQuery and Chrono | INTEGRATED | V66 single-output planar reciprocation and traceable proxy package |
 
 ## Advisory resources and unresolved candidates
 

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "cases": [
+      {
+        "id": "nominal",
+        "limits": {
+          "peak_speed_m_s": {
+            "min": 0.4
+          },
+          "peak_torque_nm": {
+            "max": 2.0
+          },
+          "stroke_m": {
+            "max": 0.041,
+            "min": 0.039
+          }
+        },
+        "loads": [
+          {
+            "body": "slider",
+            "wrench_com": [
+              10,
+              0,
+              0
+            ]
+          }
+        ],
+        "rpm": 60
+      },
+      {
+        "id": "loaded",
+        "limits": {
+          "peak_speed_m_s": {
+            "min": 0.4
+          },
+          "peak_torque_nm": {
+            "max": 2.0
+          },
+          "stroke_m": {
+            "max": 0.041,
+            "min": 0.039
+          }
+        },
+        "loads": [
+          {
+            "body": "slider",
+            "wrench_com": [
+              15,
+              0,
+              0
+            ]
+          }
+        ],
+        "rpm": 90
+      }
+    ],
+    "converters": [
+      "yoke",
+      "slider_crank"
+    ],
+    "geometry": {
+      "density_kg_m3": 2700.0,
+      "hole_m": 0.006,
+      "link_thickness_m": 0.003,
+      "link_width_m": 0.012,
+      "rotor_radius_m": 0.02,
+      "rotor_thickness_m": 0.004,
+      "shaft_spacing_m": 0.05,
+      "slider_height_m": 0.02,
+      "slider_thickness_m": 0.004,
+      "slider_width_m": 0.024,
+      "slot_margin_m": 0.005,
+      "slot_width_m": 0.006
+    },
+    "max_stages": 2,
+    "radius_options_m": [
+      0.015,
+      0.02
+    ],
+    "rod_options_m": [
+      0.06
+    ],
+    "samples": 72,
+    "schema_version": 1,
+    "stage_ratios": [
+      -2
+    ]
+  },
+  "task": "compiled_chain"
+}

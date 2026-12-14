@@ -18,8 +18,7 @@ from pathlib import Path
 import time
 
 from .run import canonical, digest
-
-SPEED = 2 * math.pi / 60  # rpm -> rad/s
+from .drive_limits import RAD_S_PER_RPM as SPEED, motoring_torque
 
 
 def gearmotor(record):
@@ -130,12 +129,11 @@ def envelope(motor, voltage_v=None):
     def available(speed_rpm):
         if not math.isfinite(speed_rpm) or speed_rpm < 0:
             raise ValueError('Speed must be non-negative')
-        if not stall_torque or not no_load_speed:
-            return 0.
-        line = line_stall * (1. - speed_rpm / no_load_speed)
-        return max(0., min(line, stall_torque))
+        return motoring_torque(speed_rpm * SPEED, line_stall, no_load_speed * SPEED,
+                               stall_torque, motor.get('gear', {}).get('max_intermittent_power_w'))
 
     return {'voltage_v': v, 'stall_torque_nm': stall_torque, 'stall_current_a': stall_current,
+            'intrinsic_stall_torque_nm': line_stall,
             'no_load_speed_rpm': no_load_speed, 'available': available}
 
 
@@ -144,9 +142,11 @@ def operating_point(motor, load_torque_nm, voltage_v=None):
     line = envelope(motor, voltage_v)
     if not math.isfinite(load_torque_nm) or load_torque_nm < 0:
         raise ValueError('Load torque must be non-negative')
-    if load_torque_nm > line['stall_torque_nm']:
+    if line['intrinsic_stall_torque_nm'] == 0 or load_torque_nm >= line['intrinsic_stall_torque_nm']:
         return {'status': 'stalled', 'load_torque_nm': load_torque_nm, **line}
-    speed_rpm = line['no_load_speed_rpm'] * (1. - load_torque_nm / line['stall_torque_nm'])
+    if load_torque_nm > line['stall_torque_nm']:
+        return {'status': 'over_torque_limit', 'load_torque_nm': load_torque_nm, **line}
+    speed_rpm = line['no_load_speed_rpm'] * (1. - load_torque_nm / line['intrinsic_stall_torque_nm'])
     current_a = motor['no_load_current_a'] + load_torque_nm / motor['torque_per_ampere_nm']
     omega = speed_rpm * SPEED
     electrical_w = line['voltage_v'] * current_a
@@ -163,6 +163,8 @@ def screen(motor, cases):
         duty = case.get('duty', 'continuous')
         if duty not in ('continuous', 'instantaneous'):
             raise ValueError('Duty must be continuous or instantaneous')
+        if not math.isfinite(case['speed_rpm']) or case['speed_rpm'] < 0:
+            raise ValueError('Speed must be non-negative')
         point = operating_point(motor, case['load_torque_nm'])
         failures = []
         if point['status'] == 'stalled':
@@ -170,9 +172,15 @@ def screen(motor, cases):
             reports.append(dict(id=case['id'], duty=duty, load_torque_nm=case['load_torque_nm'],
                                 failures=failures))
             continue
+        if point['status'] == 'over_torque_limit':
+            reports.append(dict(id=case['id'], duty=duty, load_torque_nm=case['load_torque_nm'],
+                                failures=['above_instantaneous_limit']))
+            continue
         cap = point['available'](case['speed_rpm'])
         if case['load_torque_nm'] > cap:
             failures.append('torque_exceeds_envelope_at_required_speed')
+        if case['speed_rpm'] > point['no_load_speed_rpm']:
+            failures.append('required_speed_above_no_load_speed')
         current_fraction = point['current_a'] / motor['stall_current_a']
         if current_fraction > motor['stall_current_fraction']:
             failures.append('current_above_stall_fraction')
@@ -194,16 +202,27 @@ def screen(motor, cases):
             failures.append('input_speed_above_limit')
         theta = winding_temperature(motor, point['current_a'])
         thermal = None
+        unverified = ['controller_ratings', 'radial_axial_load_ratings', 'braking_capacity']
+        if duty == 'instantaneous':
+            unverified.append('overload_duration')
+        if power_limit is None:
+            unverified.append('gearhead_power_rating')
+        if speed_limit is None:
+            unverified.append('input_speed_rating')
+        max_temperature = motor.get('max_winding_temperature_c')
+        if theta is None or max_temperature is None:
+            unverified.append('winding_temperature_limit')
         if theta is not None:
-            thermal = {'winding_temperature_c': theta, 'max_winding_temperature_c': motor['max_winding_temperature_c']}
-            if theta > motor['max_winding_temperature_c']:
+            thermal = {'winding_temperature_c': theta, 'max_winding_temperature_c': max_temperature}
+            if max_temperature is not None and theta > max_temperature:
                 failures.append('winding_temperature_above_limit')
         reports.append(dict(id=case['id'], duty=duty, speed_rpm=case['speed_rpm'],
                             load_torque_nm=case['load_torque_nm'], steady_speed_rpm=point['speed_rpm'],
                             current_a=point['current_a'], current_fraction_of_stall=current_fraction,
                             thermal=thermal,
                             available_torque_nm=cap, margin_nm=cap - case['load_torque_nm'],
-                            efficiency=point['efficiency'], failures=failures))
+                            efficiency=point['efficiency'], failures=failures, unverified_checks=unverified,
+                            status='failed' if failures else 'verification_pending'))
     return reports
 
 
@@ -222,28 +241,28 @@ def drive(motor, assumptions):
         if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError('Invalid drive assumption ' + key)
     inertia = assumptions.get('rotor_inertia_kg_m2', motor.get('rotor_inertia_kg_m2'))
-    if assumptions.get('rotor_inertia_mode') == 'mechanism_only':
-        # Timescale separation: the motor/gearhead loop (sourced mechanical time constant
-        # ~3 ms) is orders faster than the mechanism transient, so the mechanism run uses
-        # its own inertia and the motor spin-up is verified analytically in the report.
+    mode = assumptions.get('rotor_inertia_mode', 'coupled')
+    if mode not in ('coupled', 'mechanism_only'):
+        raise ValueError('Unsupported rotor_inertia_mode')
+    if mode == 'mechanism_only':
         inertia = 0.
     if type(inertia) not in (int, float) or not math.isfinite(inertia) or inertia < 0:
         raise ValueError('No sourced or declared rotor inertia')
     record = dict(stall_torque_nm=motor['stall_torque_nm'], no_load_rpm=motor['no_load_speed_rpm'],
+                  intrinsic_stall_torque_nm=envelope(motor)['intrinsic_stall_torque_nm'],
+                  max_output_power_w=motor.get('gear', {}).get('max_intermittent_power_w'),
                   continuous_torque_nm=motor['continuous_torque_nm'], brake_torque_nm=motor['stall_torque_nm'],
                   gain_nms=assumptions['controller_gain_nms'], rotor_inertia_kg_m2=inertia)
     fraction = assumptions.get('spinup_current_fraction')
     if fraction is not None:
         if type(fraction) not in (int, float) or not math.isfinite(fraction) or not 0 < fraction <= 1:
             raise ValueError('spinup_current_fraction must be in (0, 1]')
-        # A current-limited drive, without touching the solver: capping the stall torque of the
-        # record at the guideline-equivalent torque keeps armature current at or below
-        # fraction * I_stall at every speed, because current is torque-proportional above the
-        # no-load draw. The solver's envelope cap then enforces the manufacturer guideline.
+        # Apply the current ceiling independently of the intrinsic line and gear limits.
         limited = max(0., motor['torque_per_ampere_nm'] * (fraction * motor['stall_current_a'] - motor['no_load_current_a']))
         if limited <= 0:
             raise ValueError('The declared current fraction cannot even cover the no-load draw')
-        record['stall_torque_nm'] = record['brake_torque_nm'] = limited
+        record['stall_torque_nm'] = min(record['stall_torque_nm'], limited)
+        record['brake_torque_nm'] = min(record['brake_torque_nm'], limited)
         # The published continuous limit (10 kg·cm) is a gearbox load limit - it draws about
         # 72 % of stall current. Under a current-limited drive the effective continuous
         # capability is the smaller of the two, which is derived here, not invented.
@@ -273,12 +292,28 @@ def startup(motor, graph, case, spec, assumptions):
     for key in ('quasi_samples', 'quasi_static_tolerance'):
         if type(spec.get(key)) not in (int, float) or not math.isfinite(spec[key]) or spec[key] <= 0:
             raise ValueError('Invalid startup spec field ' + key)
-    run = actuation_startup(graph, case, drive(motor, assumptions), spec)
+    model = drive(motor, assumptions)
+    run = actuation_startup(graph, case, model, spec)
     rows = run['trajectory']
     currents = current_history(motor, rows)
     peak_fraction = max(currents) / motor['stall_current_a']
     peak_torque = max(abs(row['applied_torque_nm']) for row in rows)
     failures = set(f for f in run['failures'] if f != 'energy_residual')
+    if assumptions.get('rotor_inertia_mode') == 'mechanism_only':
+        failures.add('rotor_inertia_omission_unverified')
+    gear = motor.get('gear', {})
+    peak_input_rpm = max(abs(row['omega_rad_s']) for row in rows) / SPEED * gear.get('ratio', 1.)
+    if any(peak_input_rpm > gear[k] for k in ('max_continuous_input_speed_rpm', 'max_motor_speed_rpm')
+           if k in gear):
+        failures.add('input_speed_above_limit')
+    transmitted = [row['applied_torque_nm'] - model['rotor_inertia_kg_m2'] * row['alpha_rad_s2']
+                   for row in rows]
+    output_peak = max(map(abs, transmitted))
+    if output_peak > gear.get('max_intermittent_torque_nm', math.inf):
+        failures.add('transmitted_torque_above_gearhead_limit')
+    output_power_peak = max(abs(torque * row['omega_rad_s']) for torque, row in zip(transmitted, rows))
+    if output_power_peak > gear.get('max_intermittent_power_w', math.inf):
+        failures.add('transmitted_power_above_gearhead_limit')
     # The energy gate applies to the delivered (refined) trajectory; the coarse run is a
     # convergence preview whose residual scales with its step, and the refinement-delta gate
     # already covers convergence.
@@ -316,6 +351,7 @@ def startup(motor, graph, case, spec, assumptions):
             steady_fraction = max(revolution_currents)
     quasi = Mechanism({**graph, 'loads': case['loads']}).simulate(case['rpm'], int(spec['quasi_samples']))
     quasi_peak = max(0., max(row['driver_torque_nm'] for row in quasi['rows'][:-1]))
+    max_temperature = motor.get('max_winding_temperature_c')
     if revolution_currents:
         agreement = abs(steady_peak - quasi_peak) / max(quasi_peak, 1e-12)
         if agreement > spec['quasi_static_tolerance']:
@@ -327,7 +363,7 @@ def startup(motor, graph, case, spec, assumptions):
         # The steady winding gate applies to the whole-revolution steady current; the spin-up
         # peak is covered by the adiabatic bound, exactly as the current guideline is.
         peak_temperature = winding_temperature(motor, max(revolution_currents) * motor['stall_current_a'])
-        if peak_temperature is not None and peak_temperature > motor['max_winding_temperature_c']:
+        if peak_temperature is not None and max_temperature is not None and peak_temperature > max_temperature:
             failures.add('steady_winding_temperature_above_limit')
     # Transient winding temperature, adiabatic bound: the run is seconds against a sourced
     # winding time constant of tens of seconds, so the steady-state gate does not describe it.
@@ -339,9 +375,12 @@ def startup(motor, graph, case, spec, assumptions):
         energy = sum(c * c * motor['resistance_ohm'] * dt for c in currents)
         capacitance = motor['winding_time_constant_s'] / motor['thermal_resistance_winding_housing_k_per_w']
         adiabatic_temperature = motor.get('ambient_temperature_c', 25.) + energy / capacitance
-        if adiabatic_temperature > motor['max_winding_temperature_c']:
+        if max_temperature is not None and adiabatic_temperature > max_temperature:
             failures.add('transient_winding_temperature_above_limit')
-    return dict(case=case['id'], failures=sorted(failures), revolutions=run['refined']['revolutions'],
+    result = dict(case=case['id'], failures=sorted(failures), revolutions=run['refined']['revolutions'],
+                status='failed' if failures else 'verification_pending',
+                unverified_checks=['controller_ratings', 'braking_capacity', 'overload_duration',
+                                   'radial_axial_load_ratings'],
                 final_rpm=run['refined']['final_rpm'], peak_current_fraction=peak_fraction,
                 steady_current_fraction=steady_fraction, steady_torque_nm=steady_peak,
                 settled_revolutions=len(revolution_currents), peak_torque_nm=peak_torque,
@@ -349,7 +388,16 @@ def startup(motor, graph, case, spec, assumptions):
                 transient_winding_temperature_c=adiabatic_temperature,
                 quasi_static_peak_nm=quasi_peak, quasi_static_current_fraction=
                 (motor['no_load_current_a'] + quasi_peak / motor['torque_per_ampere_nm']) / motor['stall_current_a'],
-                quasi_static_agreement_fraction=agreement, summary=run['refined']['summary'])
+                quasi_static_agreement_fraction=agreement, summary=run['refined']['summary'],
+                peak_transmitted_torque_nm=output_peak, peak_transmitted_power_w=output_power_peak,
+                peak_input_speed_rpm=peak_input_rpm, reflected_rotor_inertia_kg_m2=model['rotor_inertia_kg_m2'],
+                coarse=run['coarse'], refinement_delta=run['refinement_delta'])
+    if spec.get('record_trajectory'):
+        result['trajectory'] = [
+            {**row, 'current_a': current, 'transmitted_torque_nm': torque,
+             'rotor_acceleration_torque_nm': model['rotor_inertia_kg_m2'] * row['alpha_rad_s2']}
+            for row, torque, current in zip(rows, transmitted, currents)]
+    return result
 
 
 def build(request, out):
@@ -411,24 +459,36 @@ def build(request, out):
                                     transient['graph']['ratios'], transient['graph']['geometry'])
         variants = transient.get('variants') or [{'id': 'declared', 'assumptions': transient['assumptions']}]
         for variant in variants:
-            result = startup(motor, graph, transient['case'], transient['spec'], variant['assumptions'])
+            spec = {**transient['spec'], **variant.get('integration', {})}
+            try:
+                result = startup(motor, graph, transient['case'], spec, variant['assumptions'])
+            except (ValueError, ArithmeticError, RuntimeError) as exc:
+                result = {'status': 'numerical_failure', 'failures': ['transient_not_solved'],
+                          'error': str(exc), 'integrator': spec.get('integrator', 'RK4')}
             result['variant'] = variant['id']
             transients.append(result)
         run = transients[-1]
+    sources = ('actuation.py', 'compiler.py', 'drive_limits.py', 'electromech.py', 'forward.py', 'planar.py')
+    source_hashes = {name: digest(Path(__file__).with_name(name).read_bytes().replace(b'\r\n', b'\n'))
+                     for name in sources}
     report = dict(schema_version=1, motor=motor, voltage_scale_check='nameplate reproduced at rated voltage',
                   identity_check=identity, implied_drivetrain_efficiency=implied,
                   cases=screen(motor, request['cases']), transient=run, transients=transients,
-                  source_sha256=digest(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
+                  source_sha256=source_hashes['electromech.py'], sources_sha256=source_hashes,
                   wall_s=time.perf_counter() - start,
                   limitations=['Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.',
                                'Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.',
                                'The current guideline is the manufacturer recommendation, not a measured thermal limit.',
                                'Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.']
-                  + (['The transient rotor inertia and controller gain are declared assumptions; the source publishes neither. The proportional drive saturates at the envelope, so spin-up draws up to the stall current briefly.']
+                  + (['Proportional speed control with quasi-static current and a symmetric braking assumption. '
+                      'The controller hardware, braking energy sink and admissible overload durations lack limits.',
+                      'The output-referred transient uses ideal inertia reflection and a constant motoring efficiency. '
+                      'Transmitted torque subtracts reflected rotor acceleration from the output-referred motor torque.']
                      if run else []))
     if out is not None:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=False)
+        (out / 'request.json').write_bytes(canonical(request))
         (out / 'screen.json').write_bytes(canonical(report))
     return report
 
@@ -439,5 +499,7 @@ if __name__ == '__main__':
     parser.add_argument('out', type=Path)
     args = parser.parse_args()
     result = build(json.loads(args.request.read_bytes()), args.out)
-    for case in result['cases']:
+    for case in result.get('cases', []):
         print(case['id'], case['failures'])
+    if 'rejected' in result:
+        print(result['rejected']['reason'])

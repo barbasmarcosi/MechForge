@@ -3,9 +3,12 @@ import itertools
 import math
 from functools import lru_cache
 from pathlib import Path
-import cadquery as cq
 import numpy as np
 from .graph_search import evaluate, METRICS
+
+GEOMETRY_FIELDS = frozenset({'density_kg_m3', 'link_width_m', 'link_thickness_m', 'hole_m',
+                            'slider_width_m', 'slider_height_m', 'slider_thickness_m', 'slot_width_m',
+                            'slot_margin_m', 'rotor_radius_m', 'rotor_thickness_m', 'shaft_spacing_m'})
 
 
 def positive(x):
@@ -16,6 +19,7 @@ def positive(x):
 
 @lru_cache(maxsize=256)
 def part(kind,length,width,height,thickness,opening,density):
+    import cadquery as cq
     L,W,H,T,D=(1000*x for x in (length,width,height,thickness,opening))
     if kind=='link':
         if D>=min(L,W): raise ValueError('Invalid link holes')
@@ -37,8 +41,7 @@ def part(kind,length,width,height,thickness,opening,density):
 
 def compile_chain(radius,rod,ratios,geometry):
     r=positive(radius); g=geometry; bodies=[]; joints=[]; shapes={}; properties={}
-    keys=('density_kg_m3','link_width_m','link_thickness_m','hole_m','slider_width_m','slider_height_m','slider_thickness_m','slot_width_m','slot_margin_m','rotor_radius_m','rotor_thickness_m','shaft_spacing_m')
-    for k in keys: positive(g[k])
+    for k in sorted(GEOMETRY_FIELDS): positive(g[k])
     if len(ratios)>2 or any(type(k) is not int or not 2<=abs(k)<=4 for k in ratios): raise ValueError('Unsupported stage ratio')
     density=g['density_kg_m3']; lw=g['link_width_m']; lt=g['link_thickness_m']; hole=g['hole_m']; sw=g['slider_width_m']; sh=g['slider_height_m']; st=g['slider_thickness_m']; slot=g['slot_width_m']
     def add(name,pose,kind,L,W,H,T,D):
@@ -67,6 +70,7 @@ def compile_chain(radius,rod,ratios,geometry):
 
 
 def search(spec):
+    import cadquery as cq
     if type(spec['schema_version']) is not int or spec['schema_version']!=1: raise ValueError('Unsupported compiler schema')
     n=spec['samples']; cases=spec['cases']; stages=spec['max_stages']; ratios=spec['stage_ratios']; radii=spec['radius_options_m']; rods=spec['rod_options_m']; kinds=spec['converters']
     if type(n) is not int or not 72<=n<=360 or not 1<=len(cases)<=4 or type(stages) is not int or not 0<=stages<=2: raise ValueError('Invalid budget')
@@ -106,6 +110,7 @@ def search(spec):
 
 
 def export_winner(result,folder):
+    import cadquery as cq
     w=result['winner']; folder=Path(folder); folder.mkdir(parents=True,exist_ok=True)
     graph,props,shapes=compile_chain(w['radius_m'],w['rod_m'],w['stage_ratios'],result['spec']['geometry'])
     solids=[]; z=0.; parts=[]

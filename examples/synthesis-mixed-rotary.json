@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "requirement": {
+    "motor_rpm": 60.0,
+    "outputs": [
+      {
+        "id": "shaft",
+        "kind": "rotary_output",
+        "speed_rpm": -120.0,
+        "load_torque_nm": 0.05
+      },
+      {
+        "id": "a",
+        "kind": "slider",
+        "radius_m": [
+          0.02
+        ],
+        "rod_m": [
+          0.08
+        ],
+        "axis_options_rad": [
+          0.0
+        ],
+        "stroke_m": {
+          "min": 0.039,
+          "max": 0.041
+        },
+        "strokes_per_min": 60.0,
+        "load_n": 1.5
+      }
+    ],
+    "peak_torque_nm_max": 0.5
+  },
+  "grammar": {
+    "depth_max": 1,
+    "stage_ratios": [
+      -2,
+      -3
+    ],
+    "stage_spacing_m": 0.03
+  },
+  "material": {
+    "density_kg_m3": 2700.0,
+    "link_width_m": 0.012,
+    "link_thickness_m": 0.003,
+    "rotor_radius_m": 0.02,
+    "rotor_thickness_m": 0.004,
+    "slider_width_m": 0.024,
+    "slider_height_m": 0.02,
+    "slider_thickness_m": 0.004,
+    "slot_width_m": 0.006,
+    "slot_margin_m": 0.005
+  },
+  "samples_per_output_cycle": 72,
+  "verify_tolerances": {
+    "pose": 1e-09,
+    "torque_nm": 1e-08
+  }
+}

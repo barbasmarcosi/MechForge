@@ -8,6 +8,8 @@ Productions over the IR port vocabulary (ir.PORTS), the same one ir.search evalu
   P4  bare crank pin -> rod -> pin                            (at most one rod per pin)
   P5  bare crank pin -> yoke
   P6  pin carrying a rod -> slider
+  P7  crank pin via coupler -> rocker
+  P8  shaft -> functional rotary output
 
 An architecture is one chain of stage ratios per functional output (length 0..depth_max) plus
 the converter kind the requirement declares. Chains are shared by identical prefix, so two
@@ -64,6 +66,10 @@ def assemble(req, combo, grammar):
                 conns.append({'from': src, 'to': [node, 'in']})
             src = [node, 'out']
         name = output['id']
+        if output['kind'] == 'rotary_output':
+            comps.append({'id': name, 'kind': 'rotary_output', 'params': {}})
+            conns.append({'from': src, 'to': [name, 'in']})
+            continue
         crank = {'id': 'crank_' + name, 'kind': 'crank',
                  'params': {'radius_m': output['radius_m'][0], 'phase_rad': 0.}}
         comps.append(crank)
@@ -112,11 +118,13 @@ def topologies(req, grammar):
 def _grids(req):
     per_output = []
     for o in req['outputs']:
-        rods = [None] if o['kind'] == 'yoke' else o['rod_m']
-        if o['kind'] == 'rocker':
+        if o['kind'] == 'rotary_output':
+            per_output.append([{}])
+        elif o['kind'] == 'rocker':
             per_output.append([{'radius_m': r, 'rod_m': L, 'pivot_m': p}
-                               for r in o['radius_m'] for L in rods for p in o['pivot_options_m']])
+                               for r in o['radius_m'] for L in o['rod_m'] for p in o['pivot_options_m']])
         else:
+            rods = [None] if o['kind'] == 'yoke' else o['rod_m']
             per_output.append([{'radius_m': r, 'rod_m': L, 'axis_rad': ax}
                                for r in o['radius_m'] for L in rods for ax in o['axis_options_rad']])
     return per_output
@@ -129,6 +137,8 @@ def evaluate(design, material, req, samples):
         patched = json.loads(json.dumps(design))
         axis = {}
         for output, patch in zip(req['outputs'], dims):
+            if output['kind'] == 'rotary_output':
+                continue
             name = output['id']
             axis[name] = patch.get('axis_rad', 0.)
             for comp in patched['components']:
@@ -150,17 +160,24 @@ def evaluate(design, material, req, samples):
                 raise ValueError('Sample budget exceeded')
             loads = []
             for o in req['outputs']:
-                if 'load_wrench_com' in o:
+                if o['kind'] == 'rotary_output':
+                    shaft = next(item['body'] for item in outputs if item['id'] == o['id'])
+                    loads.append({'body': shaft, 'wrench_com': [0., 0., o['load_torque_nm']]})
+                elif 'load_wrench_com' in o:
                     loads.append({'body': o['id'], 'wrench_com': list(o['load_wrench_com'])})
                 else:
                     loads.append({'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(axis[o['id']]),
                                                                   o['load_n'] * math.sin(axis[o['id']]), 0.]})
             case = {'id': 'requirement', 'rpm': case_rpm, 'loads': loads}
-            sim = Mechanism({**graph, 'loads': loads}).simulate(case_rpm, samples * cyc)
             rep = ir.measure(graph, outputs, case, samples * cyc)
             failures = []
             for o in req['outputs']:
                 m = dict(rep['outputs'][o['id']])
+                if o['kind'] == 'rotary_output':
+                    if not all(math.isclose(speed, o['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9)
+                               for speed in m['speed_range_rpm']):
+                        failures.append(o['id'] + ':speed')
+                    continue
                 if o['kind'] == 'rocker':
                     if m['cycles_per_motor_rev'] != o['cycles_per_motor_rev']:
                         failures.append(o['id'] + ':frequency')
@@ -200,9 +217,20 @@ def build(request, out):
         raise ValueError('depth_max in 1..3')
     if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in grammar['stage_ratios']):
         raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
-    for o in req['outputs']:
+    outputs = req['outputs']
+    rpm = ir._num(req['motor_rpm'], positive=True)
+    if not outputs or len({o['id'] for o in outputs}) != len(outputs):
+        raise ValueError('Expected distinct functional outputs')
+    for o in outputs:
+        if o['kind'] == 'rotary_output':
+            if set(o) != {'kind', 'id', 'speed_rpm', 'load_torque_nm'}:
+                raise ValueError('Rotary output requires signed speed_rpm and signed load_torque_nm')
+            if not ir._num(o['speed_rpm']):
+                raise ValueError('Rotary speed must be nonzero')
+            ir._num(o['load_torque_nm'])
+            continue
         if o['kind'] not in ('slider', 'yoke', 'rocker'):
-            raise ValueError('Converter kind must be slider, yoke or rocker')
+            raise ValueError('Unsupported converter kind')
         if o['kind'] == 'rocker':
             if o['branch'] not in (-1, 1):
                 raise ValueError('Rocker branch must be -1 or 1')
@@ -211,6 +239,21 @@ def build(request, out):
             continue
         if o['strokes_per_min'] % req['motor_rpm']:
             raise ValueError('strokes_per_min must be an integer multiple of motor_rpm in this IR')
+    # Limit both the topology product and its dimensional expansion before materializing either.
+    budget = spec.get('max_candidates', 10000)
+    if type(budget) is not int or not 1 <= budget <= 10000:
+        raise ValueError('max_candidates must be in 1..10000')
+    topology_count = len(chains(grammar['depth_max'], grammar['stage_ratios'])) ** len(outputs)
+    dimensions = 1
+    for o in outputs:
+        if o['kind'] != 'rotary_output':
+            axes = o['pivot_options_m'] if o['kind'] == 'rocker' else o['axis_options_rad']
+            rods = 1 if o['kind'] == 'yoke' else len(o['rod_m'])
+            dimensions *= len(axes) * rods * len(o['radius_m'])
+    if not dimensions:
+        raise ValueError('Each output requires a nonempty dimensional grid')
+    if topology_count * dimensions > budget:
+        raise ValueError('Candidate budget exceeded')
     designs = topologies(req, grammar)
     rows = []
     t0 = time.perf_counter()
@@ -220,6 +263,8 @@ def build(request, out):
         # output cycles |chain product| times per motor rev; a linear one |chain product| * rpm
         # strokes per minute.
         def _cycles(o, chain):
+            if o['kind'] == 'rotary_output':
+                return math.isclose(_product(chain) * rpm, o['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9)
             if o['kind'] == 'rocker':
                 return abs(_product(chain)) == o['cycles_per_motor_rev']
             return abs(_product(chain)) * req['motor_rpm'] == o['strokes_per_min']
@@ -227,7 +272,7 @@ def build(request, out):
         if not ok:
             for dims in itertools.product(*_grids(req)):
                 rows.append({'chains': [list(c) for c in chains_i],
-                             'dims': [dict(zip(('radius_m', 'rod_m', 'axis_rad'), d)) for d in dims],
+                             'dims': list(dims),
                              'failures': ['frequency']})
             continue
         rows += [dict(r, chains=[list(c) for c in chains_i]) for r in evaluate(design, spec['material'], req, samples)]
@@ -243,6 +288,10 @@ def build(request, out):
             fails.append('torque')
         for o in req['outputs']:
             co = v['outputs'][o['id']]
+            if o['kind'] == 'rotary_output':
+                if not math.isclose(co['speed_rpm'], o['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9):
+                    fails.append(o['id'] + ':closed_form_speed')
+                continue
             if o['kind'] == 'rocker':
                 if not o['stroke_rad']['min'] <= co['stroke_rad'] <= o['stroke_rad']['max']:
                     fails.append(o['id'] + ':closed_form_stroke')
@@ -284,7 +333,8 @@ def _chains_of(design, req):
     _, source, _, _ = ir.check(design)
     out = []
     for o in req['outputs']:
-        node = source[('crank_' + o['id'], 'shaft')][0]
+        terminal = (o['id'], 'in') if o['kind'] == 'rotary_output' else ('crank_' + o['id'], 'shaft')
+        node = source[terminal][0]
         chain = []
         while node != 'motor':
             ratio = next(c['params']['ratio'] for c in design['components'] if c['id'] == node)

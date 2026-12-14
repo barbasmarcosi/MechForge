@@ -48,6 +48,21 @@ class Grammar(unittest.TestCase):
 
 
 class Coverage(unittest.TestCase):
+    def test_rotary_endpoints_share_a_shaft_and_sum_signed_torques(self):
+        req = {**SPEC['requirement'], 'outputs': [
+            {'id': 'a', 'kind': 'rotary_output', 'speed_rpm': -120., 'load_torque_nm': .1},
+            {'id': 'b', 'kind': 'rotary_output', 'speed_rpm': -120., 'load_torque_nm': .05},
+        ], 'motor_rpm': 60., 'peak_torque_nm_max': .31}
+        result = synthesis.build({**SPEC, 'requirement': req}, None)
+        winner = result['winner']
+        self.assertIsNotNone(winner)
+        self.assertEqual(winner['chains'], [[-2], [-2]])
+        self.assertAlmostEqual(winner['metrics']['peak_torque_nm'], .3)
+        self.assertEqual(winner['verification']['outputs']['b']['speed_rpm'], -120.)
+        self.assertLess(winner['verification']['max_torque_error_nm'], 1e-8)
+        with self.assertRaisesRegex(ValueError, 'Candidate budget exceeded'):
+            synthesis.build({**SPEC, 'requirement': req, 'max_candidates': 1}, None)
+
     def test_grammar_verifies_what_the_baseline_cannot_express(self):
         result = synthesis.build(SPEC, None)
         self.assertEqual(result['summary']['topologies'], 49)

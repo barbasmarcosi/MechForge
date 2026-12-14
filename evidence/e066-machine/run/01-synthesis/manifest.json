@@ -1,0 +1,32 @@
+{
+  "artifacts_sha256": {
+    "cad/assembly.step": "e708de3dce57f594c464c517896c6f8e1ecf6cc0927f1f1000959f92828a6cb4",
+    "cad/crank.step": "3191ef7bb3022b0ef86e8c9d514815fa8ac11018ed0384b73eb9b67c5bc69849",
+    "cad/drive_0.step": "9901408362f564b13422812b3513642ff5a8de5db59e2ca70461fba6e78c2dc7",
+    "cad/drive_1.step": "b5389db77e1805d9222e726ff1d4e22ef16815645a66576cf07f147c2497f28f",
+    "cad/rod.step": "78cc6eeb1f0ccb8dd8b68215beadd90527cffdb3b2fca422fa3a00533d95cfce",
+    "cad/slider.step": "0d4e6845ca9363fcb62517a0b335af4eeedf7ba40f42a6f8f10f97de7e46c7bf",
+    "request.json": "452435a8931d825f1543308bc5f16db1d664148ff7d0f2f7f7957650f352a9d3",
+    "result.json": "22d60fb555b7c3b5eb8e77529c8f718a1533ec10294d48969a8185cc62ed38ad"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "Bounded grammar: up to two ideal integer-ratio stages followed by a yoke or centered slider-crank. No arbitrary topology discovery.",
+    "CAD mass proxies for links, slider and stage rotors only; gear teeth, driven gears, pins, bearings, shafts, housing and guides omitted. Shaft spacing illustrative.",
+    "Ideal constraints, constant COM loads and speed, sampled limits and finite search. No contact, strength, tolerance, external validation or fabrication certification."
+  ],
+  "platform": "Windows",
+  "python": "3.13.14",
+  "schema_version": 1,
+  "source_sha256": {
+    "compiler.py": "bcb0eae1c0e33a5d99a05d5519a89b68c88f69be4b5b661d5fb72b511aa71cc1",
+    "graph_search.py": "f449178a67a536bdc4e1b0f39a747c56798d575e4e94ff53889214a4ff396528",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26",
+    "run.py": "ce946841e7d95e8e27ed109acb546f69d5861ed1c5175b57b2ddb368794c6ef5"
+  },
+  "status": "candidate_found",
+  "task": "compiled_chain"
+}

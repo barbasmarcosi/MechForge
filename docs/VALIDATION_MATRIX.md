@@ -53,7 +53,12 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V59](../evidence/e059-electrodrive-controller/) | electromech / electromech | core, cad | stiff controller meets the speed band (90.99 rpm) but saturates at stall and fails the energy gate; current-limited drive settles at 38 rpm against 90 - the guideline failure is structural | inertia and gains assumed, no thermal model |
 | [V60](../evidence/e060-synthesis/) | synthesis / synthesis | core | typed-graph grammar: 49 type-valid architectures, 2 verified two-stage designs (chains [-2,-3] and [-3,-2]) where the E045/E052 baseline space is empty | development case, slider converters only, no pin gates |
 | [V61](../evidence/e061-synthesis-rocker/) | synthesis / synthesis | core | four-bar rocker family in the IR and grammar: solver vs closed form at pose 7.5e-13 and torque 1.3e-11 N·m, stroke 0.5895 rad | development case, one pivot option, branch declared |
-| [V62](../evidence/e062-electromech-maxon/) | electromech / electromech | core, cad | substituted maxon DCX 22 L + GPX 22 UP 111:1 meets every declared gate with sourced rotor inertia and thermal data: static screen and coupled transient with no failures | controller hardware unmodelled, one settled revolution |
+| [V62](../evidence/e062-electromech-maxon/) | electromech / electromech | core, cad | 111:1 pairing rejected on gearhead input speed, 11,700 rpm at no load against 10,000 rpm allowed | original success claim superseded by the preserved rejection |
+| [V63](../evidence/e063-electromech-redimensioned/) | electromech | core, cad | 62:1 pairing passes nominal static demand and rejects double demand | recorded transient fails the speed and refinement gates |
+| [V65](../evidence/e065-drive-integrators/) | coupled electromechanical startup | core, cad | Radau and BDF agree with reflected rotor inertia. RK4 fails at the declared grid. The zero-rotor variant changes the transmitted torque substantially. | assumed efficiency, short run, braking and controller ratings pending |
+| [V66](../evidence/e066-machine/) | requirements_to_machine | core, cad, dynamics | finite planar search, two Chrono passes, STEP round trips, BOM and verified manifest | CAD mass proxies, sampled checks and ideal joints |
+| [V67](../evidence/e067-mixed-rotary/) | typed synthesis | core | signed rotary output and simultaneous linear constraint verified against closed form | ideal ratios and prescribed speed |
+| [V68](../evidence/e068-codex/) | interactive Codex via local MCP | core | initial bore rejected, bounded redesign, separate beam FEM, all manifests verified, budget stop | single development case with a shared idealized beam model |
 
 ## Reading the evidence
 

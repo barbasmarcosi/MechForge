@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "motor": {
+    "manufacturer": "maxon group",
+    "item": "DCX 22 L, 9 V, precious metal brushes CLL, ball bearings (DCX22L01EBKL524)",
+    "description": "Brushed DC motor, 22 mm, ironless winding",
+    "source": "https://www.maxongroup.com/maxon/view/product/motor/dcmotor/DCX/DCX22/DCX22L01EBKL524",
+    "retrieved": "2026-12-14",
+    "nominal_voltage_v": 9.0,
+    "no_load_speed_rpm": 5870.0,
+    "no_load_current_a": 0.034,
+    "stall_torque_nm": 0.191,
+    "stall_current_a": 13.1,
+    "continuous_torque_nm": 0.0214,
+    "instantaneous_torque_nm": 0.191,
+    "stall_current_fraction": 1.0,
+    "rotor_inertia_kg_m2": 9.82e-08,
+    "thermal_resistance_k_per_w": 18.17,
+    "thermal_resistance_winding_housing_k_per_w": 4.57,
+    "winding_time_constant_s": 23.4,
+    "max_winding_temperature_c": 100.0,
+    "ambient_temperature_c": 25.0
+  },
+  "gear": {
+    "manufacturer": "maxon group",
+    "item": "GPX 22 UP, 2-stage, 35:1, ball bearing output (GPX22UPKLSL35D0CPLW)",
+    "source": "https://www.maxongroup.com/maxon/view/product/gear/planetary/GPX/GPX22/GPX22-2-Stufig-UP/GPX22UPKLSL35D0CPLW",
+    "retrieved": "2026-12-14",
+    "ratio": 35.0,
+    "efficiency": 0.81,
+    "max_continuous_torque_nm": 2.9,
+    "max_intermittent_torque_nm": 5.3,
+    "max_continuous_power_w": 20.0,
+    "max_intermittent_power_w": 25.0,
+    "max_continuous_input_speed_rpm": 10000.0,
+    "gear_efficiency_note": "Declared scenario at 0.81 from the GPX 22 two-stage worked example. Efficiency of this specific UP variant remains unconfirmed."
+  },
+  "stated_max_power_tolerance": 0.05,
+  "cases": [
+    {
+      "id": "e043_crank",
+      "load_torque_nm": 0.3164,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    },
+    {
+      "id": "twice_the_e043_demand",
+      "load_torque_nm": 0.6328,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    }
+  ],
+  "transient": {
+    "graph": {
+      "radius_m": 0.02,
+      "rod_m": 0.06,
+      "ratios": [],
+      "geometry": {
+        "density_kg_m3": 2700.0,
+        "hole_m": 0.006,
+        "link_thickness_m": 0.003,
+        "link_width_m": 0.012,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "shaft_spacing_m": 0.05,
+        "slider_height_m": 0.02,
+        "slider_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slot_margin_m": 0.005,
+        "slot_width_m": 0.006
+      }
+    },
+    "case": {
+      "id": "e043_direct_drive",
+      "rpm": 90.0,
+      "loads": [
+        {
+          "body": "slider",
+          "wrench_com": [
+            15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "spec": {
+      "dt_s": 0.0012,
+      "duration_s": 1.2,
+      "min_revolutions": 1.0,
+      "speed_tolerance_fraction": 0.05,
+      "max_energy_error_j": 0.001,
+      "max_refinement_rpm": 0.05,
+      "max_refinement_revolutions": 0.002,
+      "quasi_samples": 72,
+      "quasi_static_tolerance": 0.1,
+      "record_trajectory": true
+    },
+    "variants": [
+      {
+        "id": "coupled_rk4",
+        "assumptions": {
+          "controller_gain_nms": 4.0
+        }
+      },
+      {
+        "id": "coupled_radau",
+        "assumptions": {
+          "controller_gain_nms": 4.0
+        },
+        "integration": {
+          "integrator": "Radau"
+        }
+      },
+      {
+        "id": "coupled_bdf",
+        "assumptions": {
+          "controller_gain_nms": 4.0
+        },
+        "integration": {
+          "integrator": "BDF"
+        }
+      },
+      {
+        "id": "zero_rotor_radau",
+        "assumptions": {
+          "controller_gain_nms": 4.0,
+          "rotor_inertia_mode": "mechanism_only"
+        },
+        "integration": {
+          "integrator": "Radau"
+        }
+      }
+    ]
+  }
+}

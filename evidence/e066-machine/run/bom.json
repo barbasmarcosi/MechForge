@@ -1,0 +1,77 @@
+[
+  {
+    "geometry": "rotor",
+    "id": "drive_0",
+    "inertia_kg_m2": 2.7143360527015965e-06,
+    "mass_kg": 0.013571680263507906,
+    "material_grade": null,
+    "pose_planar_si": [
+      -0.1,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "step": "01-synthesis/cad/drive_0.step",
+    "volume_mm3": 5026.548245743668
+  },
+  {
+    "geometry": "rotor",
+    "id": "drive_1",
+    "inertia_kg_m2": 2.7143360527015965e-06,
+    "mass_kg": 0.013571680263507906,
+    "material_grade": null,
+    "pose_planar_si": [
+      -0.05,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "step": "01-synthesis/cad/drive_1.step",
+    "volume_mm3": 5026.548245743668
+  },
+  {
+    "geometry": "link",
+    "id": "crank",
+    "inertia_kg_m2": 1.95016813469481e-07,
+    "mass_kg": 0.002402044208893392,
+    "material_grade": null,
+    "pose_planar_si": [
+      0.01,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "step": "01-synthesis/cad/crank.step",
+    "volume_mm3": 889.6460032938488
+  },
+  {
+    "geometry": "link",
+    "id": "rod",
+    "inertia_kg_m2": 2.386220180584195e-06,
+    "mass_kg": 0.006290044208893394,
+    "material_grade": null,
+    "pose_planar_si": [
+      0.05,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "step": "01-synthesis/cad/rod.step",
+    "volume_mm3": 2329.6460032938494
+  },
+  {
+    "geometry": "slider",
+    "id": "slider",
+    "inertia_kg_m2": 4.2163200000000005e-07,
+    "mass_kg": 0.005184,
+    "material_grade": null,
+    "pose_planar_si": [
+      0.08,
+      0,
+      0
+    ],
+    "quantity": 1,
+    "step": "01-synthesis/cad/slider.step",
+    "volume_mm3": 1920.0
+  }
+]

@@ -6,7 +6,22 @@ Milestone obligations live in [ROADMAP](ROADMAP.md); per-requirement status, evi
 (V) and limitations (L) live in [ROADMAP_TRACEABILITY](ROADMAP_TRACEABILITY.md),
 [VALIDATION_MATRIX](VALIDATION_MATRIX.md) and [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md).
 
-## Current state, 2026-12-13
+## Consolidation on 2026-12-14
+
+Started from `db26c2b` on `external-tools-integration`. All seven local backends were available
+with the documented Windows profiles. Evidence and source hashes for the changes are in V65–V68.
+The consolidation suite passed 175 tests in 342.860 s with no skips. Two benchmark scoring tests
+added during the run passed separately.
+
+| Work | Evidence | Open obligation |
+|---|---|---|
+| Shared drive characteristic and reduced-coordinate adaptive startup | V65 retains the unstable RK4 run, two agreeing implicit runs, and the zero-rotor comparison | Sourced controller, braking and duty limits, longer loaded runs and independent coupled validation |
+| Requirements-to-Machine v1 | V66 connects one planar family to CAD, a proxy assembly and BOM, and two matched Chrono comparisons | Typed synthesis to physical assemblies, translation to structural and drive verifiers, bounded redesign after independent failure |
+| Continuous rotary output in typed synthesis | V67 combines a signed rotary requirement and a linear output in one graph | More output families, robust synthesis and physical constraints |
+| Interactive Codex on the local MCP | V68 records a failed proposal, a bounded revision, a beam FEM comparison and budget exhaustion | Matched assisted and unassisted evaluation on unseen cases |
+| Independent benchmark intake | Protocol-v1 runner and per-case scoring are present | Owner or independent evaluator selects five distinct sources, including at least three held out. Process-tree peak memory remains uninstrumented |
+
+## Historical checkpoint, 2026-12-13
 
 | Item | Value |
 |---|---|
@@ -53,12 +68,12 @@ the interpreter folder plus the existing `Library\bin` and `Library\mingw-w64\bi
 | E018 assemblies | OPEN | Retainers, spacers, supports and housings not placed; fits are nominal; no sourced ratings |
 | E019 dynamics, contact | OPEN | Clearance is sampled, not a continuous guarantee; pin, key, guide and retainer hardware absent; FCL CCD stays rejected |
 | E020 structural | OPEN | Sourced material grades, fatigue, bearing and gear ratings (`R20c` BLOCKED) |
-| E021 IR and search | OPEN, narrowed | Four-bar rocker family done (E061); continuous-rotation outputs, robust synthesis with sourced limits, independent generalization |
+| E021 IR and search | OPEN, narrowed | Four-bar rocker family done (E061); V67 adds continuous rotary outputs. Robust synthesis and independent generalization remain open |
 | E022 architecture discovery | OPEN, UNBLOCKED | Grammar implemented and verified on development cases (E060, E061); more productions, and the held-out comparison remain |
-| E023 multiphysics | OPEN, narrowed to sourced-data residuals | Substituted maxon drive meets every declared gate with sourced inertia and thermal data (E062); remaining: controller hardware, longer settled runs |
-| E024 agent | OPEN | The loop runs with a scripted client; a language-model run is not authorized and not executed |
+| E023 multiphysics | OPEN, narrowed to sourced-data residuals | See V62, V63 and V65. Controller ratings, overload duration and longer settled runs remain open |
+| E024 agent | OPEN | Scripted MCP (V40) and an interactive Codex demonstration (V68). Matched evaluation remains open |
 | E025 deliverables | OPEN | Shaft model and drawing, fits and tolerances, assembly instructions, machine package |
-| E026+ benchmarks | OPEN | No source selected; only the frozen protocol exists |
+| E026+ benchmarks | OPEN | Protocol and runner exist. Independent source selection remains open |
 
 Every strategic milestone is still open. Do not read "exit met" as a closed milestone
 where the table lists missing obligations.
@@ -84,53 +99,31 @@ where the table lists missing obligations.
    the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
    clearance check of the linkage against the shaft and supports it now sits beside, plus
    assembly-derived dynamics with the placed linkage masses.
-2. **E060/E061/E062: architecture grammar, four-bar family, and the sourced motor substitution.**
-   `mechforge/synthesis.py` implements the typed-graph grammar with series stage chains, prefix
-   sharing and evaluation through the IR's own measure/verify path; E061 adds the four-bar
-   rocker converter to the IR and the grammar (solver-vs-closed-form pose 7.5e-13). E062
-   resolves the E023 motor/load decision the owner mandated: the substituted maxon DCX 22 L +
-   GPX 22 UP drive, with sourced rotor inertia and thermal data, meets every declared gate on
-   the unchanged E043 requirement - static screen at 0.307 A / 26.2 °C winding, coupled
-   transient with no failures (93.0 rpm, agreement 0.07 %, adiabatic winding 25.0 °C)
-   (evidence/e060-synthesis, e061-synthesis-rocker, e062-electromech-maxon). The Pololu record
-   stays as the documented incompatibility.
+2. **E060–E063.** The typed grammar adds series stage chains and a four-bar rocker.
+   The 111:1 E062 drive was rejected at 11,700 rpm against a 10,000 rpm gearhead limit.
+   The 62:1 E063 run passes nominal static demand, rejects double demand, and still fails
+   the coupled startup speed and refinement gates. See the preserved V62 and V63 records.
+
 3. **E058: the shaft gets drawn, with sourced fits.** E025's recorded gap ("no shaft drawing")
    is closed for the placed shaft: `mechforge/shaft_drawing.py` draws the driven shaft from the
    accepted E053 layout with its seat positions and the full dimension chain, measured back
    with ezdxf (evidence/e058-shaft-drawing). Seat fits are sourced from ISO 286 (Ø5 k6 / Ø5 h6);
    the stepped seat geometry those fits require is still unmodelled, and material stays
    unsourced.
-4. **E064 controller tuning - partially blocked on solver stiffness, precise state recorded.**
-   The re-dimensioned maxon drive passes the static screen completely (E063: the E043 crank
-   demand and its double). The coupled mechanism-level transient is blocked at the declared
-   step budget: with the SOURCED reflected rotor inertia (9.82e-8 x 62^2 = 3.8e-4 kg·m²) and
-   the gearhead-capped torque, the motor spin-up lasts ~0.2 ms while the solver's step is
-   1.2-2.4 ms - the RK4 angular-step guard trips ('Angular step too large'). Declared paths
-   forward: (a) timescale separation - run the mechanism transient at prescribed speed and
-   verify the motor spin-up analytically with the sourced mechanical time constant (3.17 ms,
-   ~380x faster than the 1.2 s mechanism run); (b) motor-side simulation at motor dt.
-   `actuation.motor_model` now accepts zero rotor inertia for the timescale-separated mode,
-   `electromech.drive` accepts `rotor_inertia_mode: mechanism_only`, and
-   examples/electromech-maxon-tuned.json holds the prepared request with three controller
-   variants.
-    variants. Executed result of the prepared modes: mechanism_only is not integrable (the
-    crank link alone carries 1.3e-7 kg*m2, so any gearhead-capped torque trips the
-    angular-step guard), and the reflected mode at dt 1.2 ms with proportional control
-    chatters - the discrete stability bound is gain x dt / J_reflected < 2, i.e. gain
-    <= 0.63 with the sourced 3.8e-4 kg*m2, while the 5 % speed band needs gain >= 0.67
-    (droop = peak load / gain). The declared resolution is a PI drive law; that controller
-    change is the next implementation step. The E023 residual list (controller hardware,
-    longer settled runs, physical measurements) still stands.
-   grammar runs against them under the frozen protocol; until then it stays on declared
-   development cases.
+4. **E064 and V65.** The E064 prepared request specifies a 35:1 gearhead with a declared 0.90
+   efficiency. The note now matches that configuration. V65 declares a separate 35:1 run at
+   0.81 and compares RK4, Radau and BDF using the same loads, controller and time budget.
+   Radau and BDF resolved the short coupled transient with reflected rotor inertia.
+5. **E026.** The owner or independent reviewer must preregister the benchmark sources and
+   splits using the frozen protocol.
+
 6. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
    seat fits are now sourced from ISO 286 (Ø5 k6 / Ø5 h6); the modelled geometry is still one
    uniform cylinder, so the stepped seats the fits require, the assembly instructions and the
    machine package remain.
 7. **E019 assembled linkage hardware.** Pins, keys, guides and retainers over the placed
    layout, plus assembly-derived dynamics with the placed linkage masses.
-7. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
-   uncertainty.
+8. **E021 families.** Extend verified typed graphs into the packaging path and add robust synthesis with declared uncertainty.
 
 `benchmarks/SELECTION_REQUEST.md` is the E026 intake: the frozen protocol reserves source
 selection for the owner, and the request states exactly what a proposal must contain so a
@@ -156,8 +149,6 @@ is not a pass.
 ## Continuation checkpoint
 
 Start from `external-tools-integration`. Verify `git status` is clean apart from intentional
-work, confirm `python -m mechforge.backends` reports seven available backends, and run the
-suite before changing behaviour. Then take the first item of the next-actions list that is
-not blocked. Record every new experiment as a numbered `evidence/eNNN-*` folder with a
+work, confirm `python -m mechforge.backends` reports seven available backends, and run focused tests before changing behaviour. Reserve the full suite for consolidation. Record every new experiment as a numbered `evidence/eNNN-*` folder with a
 declaration README written before the run, and update this file, the roadmap state lines and
 the traceability rows in the same commit as the evidence.

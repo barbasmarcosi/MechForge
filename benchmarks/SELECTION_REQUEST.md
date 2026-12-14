@@ -37,3 +37,31 @@ judge a result, or when its licence forbids the use.
 
 The agent must not select, edit, soften or complete a requirement. Anything found missing is
 declared missing and blocks only the evaluations that depend on it.
+
+## Protocol v1 runner
+
+After the owner or independent evaluator registers a source, commit `SOURCE.md`, `request.json`
+and `criteria.json` in the case directory. The current runner accepts the
+[`requirements_to_machine` contract](../docs/REQUIREMENTS_TO_MACHINE.md). List other parts explicitly
+as unsupported in the criteria so the coverage denominator includes them.
+
+`criteria.json` contains `protocol_version: 1`, `split` (`development` or `held_out`),
+`architecture`, `selected_by`, `human_interventions` and a `criteria` array. Each criterion has
+an `id`, a boolean `hard` and one of these definitions.
+
+| Kind | Fields |
+|---|---|
+| `metric` | `case`, `metric`, and `bounds` with `min` and/or `max` in the metric's declared units |
+| `stage` | `stage` matching a stage ID in the versioned run |
+| `unsupported`, `insufficient_data` | `reason` with the missing capability or source information |
+
+```text
+python -m mechforge.benchmark run benchmarks/<id>
+python -m mechforge.benchmark compare benchmarks/<id1> benchmarks/<id2> benchmarks/<id3> benchmarks/<id4> benchmarks/<id5>
+```
+
+The runner requires committed inputs and engine code. It reserves one attempt per case, records
+source and request hashes, verifies the package, and retains run artifacts, status, coverage,
+violations, candidate rejections, declared human interventions and wall time. Process-tree peak
+memory is currently uninstrumented and recorded as missing. The comparison checks the number of
+distinct architectures and the held-out split. The owner or evaluator attests source independence.

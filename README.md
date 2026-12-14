@@ -3,6 +3,10 @@
 Requirements-to-Machine: experimental deterministic mechanical synthesis and verification under an AI engineering agent. Not a production engineering or safety certification system.
 
 ## Run
+
+The [Requirements-to-Machine v1 task](docs/REQUIREMENTS_TO_MACHINE.md) takes a declarative planar
+reciprocation request through bounded synthesis, CAD-derived mass, independent Chrono comparisons
+and a hashed STEP, BOM and report package. See [the development request](examples/requirements-to-machine.json).
 Python 3.10+ for the deterministic core:
 ```sh
 python -m unittest discover -s tests -v

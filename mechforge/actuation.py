@@ -4,6 +4,7 @@ import numpy as np
 from .forward import simulate
 from .planar import Mechanism
 from .drivetrain import positive
+from .drive_limits import RAD_S_PER_RPM, motoring_torque
 
 
 def motor_model(motor):
@@ -19,7 +20,15 @@ def motor_model(motor):
 
 def capacity(motor, omega):
     """Positive-speed motoring and independent bounded regenerative braking assumption."""
-    return motor['stall_torque_nm']*max(0.,1.-abs(omega)/(motor['no_load_rpm']*2*math.pi/60))
+    return motoring_torque(omega, motor.get('intrinsic_stall_torque_nm', motor['stall_torque_nm']),
+                           motor['no_load_rpm'] * RAD_S_PER_RPM, motor['stall_torque_nm'],
+                           motor.get('max_output_power_w'))
+
+
+def _command(motor, target, rate):
+    command = motor['gain_nms'] * (target - rate)
+    limit = capacity(motor, rate) if command * rate >= 0 else motor['brake_torque_nm']
+    return max(-limit, min(limit, command))
 
 
 def steady(graph, cases, samples, motor):
@@ -43,15 +52,13 @@ def startup(graph, case, motor, spec):
     dt=spec['dt_s']; steps=round(spec['duration_s']/dt)
     if not 1<=steps<=1000 or abs(steps*dt-spec['duration_s'])>1e-10: raise ValueError('Invalid startup step budget')
     def drive(rate):
-        command=motor['gain_nms']*(target-rate)
-        # Symmetric drive model: cap applies when torque assists rotation; otherwise braking.
-        motoring=command*rate>=0
-        limit=capacity(motor,rate) if motoring else motor['brake_torque_nm']
-        return max(-limit,min(limit,command))
+        return _command(motor, target, rate)
     bodies=[{**b,'inertia_kg_m2':b['inertia_kg_m2']+(motor['rotor_inertia_kg_m2'] if b['id']==graph['driver_body'] else 0.)} for b in graph['bodies']]
     request=dict(mechanism={**graph,'bodies':bodies,'loads':case['loads']},dt_s=dt,steps=steps,motor_torque_nm=0.,motor_damping_nms=0.,initial_omega_rad_s=0.)
+    if 'integrator' in spec:
+        request['integrator'] = spec['integrator']
     result=simulate(request,drive=drive)
-    refined=simulate({**request,'dt_s':dt/2,'steps':2*steps},drive=drive)
+    refined=simulate({**request,'dt_s':dt/2,'steps':2*steps,'rtol':1e-8,'atol':1e-10},drive=drive)
     def metrics(r):
         rows=r['rows']; rev=(rows[-1]['theta_rad']-rows[0]['theta_rad'])/(2*math.pi)
         tail=rows[math.ceil(.8*(len(rows)-1)):]; error=max(abs(x['omega_rad_s']-target)/target for x in tail)
@@ -118,9 +125,7 @@ def periodic(graph, case, motor, spec):
         raise ValueError('phases_deg: 1..8 distinct angles in [0, 360)')
     target=case['rpm']*2*math.pi/60
     def drive(rate):
-        command=motor['gain_nms']*(target-rate); motoring=command*rate>=0
-        limit=capacity(motor,rate) if motoring else motor['brake_torque_nm']
-        return max(-limit,min(limit,command))
+        return _command(motor, target, rate)
     bodies=[{**b,'inertia_kg_m2':b['inertia_kg_m2']+(motor['rotor_inertia_kg_m2'] if b['id']==graph['driver_body'] else 0.)} for b in graph['bodies']]
     base=dict(mechanism={**graph,'bodies':bodies,'loads':case['loads']},motor_torque_nm=0.,motor_damping_nms=0.,initial_omega_rad_s=0.)
     mech=Mechanism(base['mechanism']); theta_init=float(mech.initial[mech.index[graph['driver_body']]+2])

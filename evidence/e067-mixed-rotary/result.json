@@ -1,0 +1,651 @@
+{
+  "candidates": [
+    {
+      "chains": [
+        [],
+        []
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "stage_-2",
+            "wrench_com": [
+              0.0,
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "body": "a",
+            "wrench_com": [
+              1.5,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "chains": [
+        [
+          -2
+        ],
+        []
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "stage_-2",
+            "kind": "gear_stage",
+            "params": {
+              "position_m": [
+                0.0,
+                -0.03
+              ],
+              "ratio": -2
+            }
+          },
+          {
+            "id": "shaft",
+            "kind": "rotary_output",
+            "params": {}
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.02
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "stage_-2",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "stage_-2",
+              "out"
+            ],
+            "to": [
+              "shaft",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [],
+      "metrics": {
+        "moving_mass_kg": 0.04204736052701582,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_speed_m_s": 0.12953047791110028,
+            "stroke_m": 0.039999999999999994,
+            "strokes_per_min": 60.0
+          },
+          "shaft": {
+            "cycles_per_motor_rev": -2,
+            "speed_range_rpm": [
+              -119.99999999999999,
+              -119.99999999999999
+            ],
+            "speed_rpm": -119.99999999999999
+          }
+        },
+        "peak_torque_nm": 0.13116752602706586
+      },
+      "outputs": [
+        {
+          "body": "stage_-2",
+          "cycles_per_motor_rev": -2,
+          "id": "shaft",
+          "kind": "rotary_output"
+        },
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            0.0
+          ],
+          "radius_m": 0.02,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 144,
+      "verification": {
+        "failures": [],
+        "max_pose_error": 1.6845136396881344e-12,
+        "max_torque_error_nm": 2.331605741812126e-11,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_speed_m_s": 0.12954454049011913,
+            "stroke_m": 0.04
+          },
+          "shaft": {
+            "cycles_per_motor_rev": -2,
+            "speed_rpm": -120.0
+          }
+        }
+      }
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        []
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    }
+  ],
+  "grammar": {
+    "depth_max": 1,
+    "stage_ratios": [
+      -2,
+      -3
+    ],
+    "stage_spacing_m": 0.03
+  },
+  "limitations": [
+    "Chains are shared by identical prefix; cranks sit at their feeding shaft with phase 0, as in the baseline. Analytic mass proxies, ideal joints, constant speed, sampled peaks.",
+    "No contact, strength, clearance or bearing checks here; E060 covers architecture search only.",
+    "The finite declared space is enumerated exhaustively: the winner is the best in that space."
+  ],
+  "schema_version": 1,
+  "source_sha256": "56335fa2cc6da5f70cdc5af2531520be6ace61a0e722bb81c44fd4a5fc524122",
+  "summary": {
+    "candidates": 9,
+    "evaluation_wall_s": 0.5392191999999341,
+    "feasible": 1,
+    "topologies": 9,
+    "verified": 1,
+    "wall_s": 0.5396220999828074
+  },
+  "verified": [
+    {
+      "chains": [
+        [
+          -2
+        ],
+        []
+      ],
+      "dims": [
+        {},
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.04204736052701582,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_speed_m_s": 0.12953047791110028,
+            "stroke_m": 0.039999999999999994,
+            "strokes_per_min": 60.0
+          },
+          "shaft": {
+            "cycles_per_motor_rev": -2,
+            "speed_range_rpm": [
+              -119.99999999999999,
+              -119.99999999999999
+            ],
+            "speed_rpm": -119.99999999999999
+          }
+        },
+        "peak_torque_nm": 0.13116752602706586
+      },
+      "verification": {
+        "failures": [],
+        "max_pose_error": 1.6845136396881344e-12,
+        "max_torque_error_nm": 2.331605741812126e-11,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_speed_m_s": 0.12954454049011913,
+            "stroke_m": 0.04
+          },
+          "shaft": {
+            "cycles_per_motor_rev": -2,
+            "speed_rpm": -120.0
+          }
+        }
+      }
+    }
+  ],
+  "winner": {
+    "case": {
+      "id": "requirement",
+      "loads": [
+        {
+          "body": "stage_-2",
+          "wrench_com": [
+            0.0,
+            0.0,
+            0.05
+          ]
+        },
+        {
+          "body": "a",
+          "wrench_com": [
+            1.5,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "rpm": 60.0
+    },
+    "chains": [
+      [
+        -2
+      ],
+      []
+    ],
+    "design": {
+      "components": [
+        {
+          "id": "motor",
+          "kind": "motor",
+          "params": {
+            "position_m": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "stage_-2",
+          "kind": "gear_stage",
+          "params": {
+            "position_m": [
+              0.0,
+              -0.03
+            ],
+            "ratio": -2
+          }
+        },
+        {
+          "id": "shaft",
+          "kind": "rotary_output",
+          "params": {}
+        },
+        {
+          "id": "crank_a",
+          "kind": "crank",
+          "params": {
+            "phase_rad": 0.0,
+            "radius_m": 0.02
+          }
+        },
+        {
+          "id": "rod_a",
+          "kind": "rod",
+          "params": {
+            "length_m": 0.08
+          }
+        },
+        {
+          "id": "a",
+          "kind": "slider",
+          "params": {
+            "axis_rad": 0.0
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": [
+            "motor",
+            "shaft"
+          ],
+          "to": [
+            "stage_-2",
+            "in"
+          ]
+        },
+        {
+          "from": [
+            "stage_-2",
+            "out"
+          ],
+          "to": [
+            "shaft",
+            "in"
+          ]
+        },
+        {
+          "from": [
+            "motor",
+            "shaft"
+          ],
+          "to": [
+            "crank_a",
+            "shaft"
+          ]
+        },
+        {
+          "from": [
+            "crank_a",
+            "pin"
+          ],
+          "to": [
+            "rod_a",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rod_a",
+            "b"
+          ],
+          "to": [
+            "a",
+            "pin"
+          ]
+        }
+      ]
+    },
+    "dims": [
+      {},
+      {
+        "axis_rad": 0.0,
+        "radius_m": 0.02,
+        "rod_m": 0.08
+      }
+    ],
+    "failures": [],
+    "metrics": {
+      "moving_mass_kg": 0.04204736052701582,
+      "outputs": {
+        "a": {
+          "cycles_per_motor_rev": 1,
+          "peak_speed_m_s": 0.12953047791110028,
+          "stroke_m": 0.039999999999999994,
+          "strokes_per_min": 60.0
+        },
+        "shaft": {
+          "cycles_per_motor_rev": -2,
+          "speed_range_rpm": [
+            -119.99999999999999,
+            -119.99999999999999
+          ],
+          "speed_rpm": -119.99999999999999
+        }
+      },
+      "peak_torque_nm": 0.13116752602706586
+    },
+    "outputs": [
+      {
+        "body": "stage_-2",
+        "cycles_per_motor_rev": -2,
+        "id": "shaft",
+        "kind": "rotary_output"
+      },
+      {
+        "axis_world": [
+          1.0,
+          0.0
+        ],
+        "body": "a",
+        "crank": "crank_a",
+        "cycles_per_motor_rev": 1,
+        "id": "a",
+        "phase_rad": 0.0,
+        "pivot_m": [
+          0.0,
+          0.0
+        ],
+        "radius_m": 0.02,
+        "rod": "rod_a",
+        "rod_m": 0.08
+      }
+    ],
+    "samples": 144,
+    "verification": {
+      "failures": [],
+      "max_pose_error": 1.6845136396881344e-12,
+      "max_torque_error_nm": 2.331605741812126e-11,
+      "outputs": {
+        "a": {
+          "cycles_per_motor_rev": 1,
+          "peak_speed_m_s": 0.12954454049011913,
+          "stroke_m": 0.04
+        },
+        "shaft": {
+          "cycles_per_motor_rev": -2,
+          "speed_rpm": -120.0
+        }
+      }
+    }
+  }
+}

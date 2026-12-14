@@ -1,0 +1,24 @@
+{
+  "artifacts_sha256": {
+    "request.json": "82798905403b80c00597f7036fe6ea31b26ab462939f5fa063dbf250e048ca2b",
+    "result.json": "a4de65dc3958fcf3846589c1a2cec51a5c030fb8bca9bb9ed20b78ce49de4b66"
+  },
+  "backend": {
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "One external spur pair, common nominal bore/shaft diameter, separate uniform centered-load simply supported shafts, factored mesh force and torque only. No fit/tolerances, actual teeth, hub/key, actual bearing selection, additional mechanism loads, fatigue, critical speed or coupled inertia/layout feedback.",
+    "Finite geometry grid and ideal sampled load envelope. This is a local component compatibility screen, not validation of the full drivetrain or certification."
+  ],
+  "platform": "Windows",
+  "python": "3.13.14",
+  "schema_version": 1,
+  "source_sha256": {
+    "drivetrain.py": "75c2e7b202d173e75c9327d9a9b952067ff756e7482d6be62b32ae3a85cc1d1a",
+    "run.py": "e21cc6e3ae1aa0e7628d60214937c3c1f076862d32cb2f9a25ae825178012e28",
+    "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338",
+    "stage.py": "d4800b8c35c8717d6668fa5aa9a6b86e7fb85c1e4c3544b103d5f9f61e489341"
+  },
+  "status": "no_candidate",
+  "task": "stage_screen"
+}

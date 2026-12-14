@@ -1,0 +1,1504 @@
+{
+  "backend": {
+    "cadquery": "2.8.0",
+    "numpy": "2.3.5"
+  },
+  "candidates": [
+    {
+      "cases": [
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.011506444208893393,
+            "peak_acceleration_m_s2": 0.5921762640653613,
+            "peak_speed_m_s": 0.09424777960769377,
+            "peak_torque_nm": 0.15,
+            "stroke_m": 0.03
+          },
+          "summary": {
+            "closure_scaled": 1.837002704357764e-17,
+            "max_power_error_w": 2.220446049250313e-16,
+            "max_scaled_acceleration_error_per_s2": 2.7755575615628914e-16,
+            "max_scaled_jacobian_condition": 2.666862536011277,
+            "max_scaled_position_error": 1.734723475976807e-17,
+            "max_scaled_velocity_error_per_s": 1.3877787807814457e-16,
+            "peak_abs_driver_torque_nm": 0.15,
+            "samples": 72
+          }
+        },
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.011506444208893393,
+            "peak_acceleration_m_s2": 1.3323965941470632,
+            "peak_speed_m_s": 0.1413716694115407,
+            "peak_torque_nm": 0.225,
+            "stroke_m": 0.03
+          },
+          "summary": {
+            "closure_scaled": 1.837002704357764e-17,
+            "max_power_error_w": 4.440892098500626e-16,
+            "max_scaled_acceleration_error_per_s2": 5.551115123125783e-16,
+            "max_scaled_jacobian_condition": 2.666862536011277,
+            "max_scaled_position_error": 1.734723475976807e-17,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.225,
+            "samples": 72
+          }
+        }
+      ],
+      "converter": "yoke",
+      "failures": [
+        "nominal:stroke_m",
+        "nominal:peak_speed_m_s",
+        "loaded:stroke_m",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.011506444208893393,
+      "output_cycles": 1,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.2001887933039512e-07,
+          "mass_kg": 0.001916044208893392,
+          "volume_mm3": 709.6460032938488
+        },
+        "slider": {
+          "geometry": "yoke",
+          "inertia_kg_m2": 2.4158303999999995e-06,
+          "mass_kg": 0.0095904,
+          "volume_mm3": 3552.0
+        }
+      },
+      "radius_m": 0.015,
+      "rod_m": null,
+      "stage_ratios": [],
+      "worst_peak_torque_nm": 0.225
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.0250781244724013,
+            "peak_acceleration_m_s2": 2.368705056261445,
+            "peak_speed_m_s": 0.18849555921538755,
+            "peak_torque_nm": 0.3,
+            "stroke_m": 0.03
+          },
+          "summary": {
+            "closure_scaled": 3.674005408715528e-17,
+            "max_power_error_w": 4.440892098500626e-16,
+            "max_scaled_acceleration_error_per_s2": 1.1102230246251565e-15,
+            "max_scaled_jacobian_condition": 5.951403757339653,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.3,
+            "samples": 144
+          }
+        },
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.0250781244724013,
+            "peak_acceleration_m_s2": 5.329586376588253,
+            "peak_speed_m_s": 0.2827433388230814,
+            "peak_torque_nm": 0.44999999999999996,
+            "stroke_m": 0.03
+          },
+          "summary": {
+            "closure_scaled": 3.674005408715528e-17,
+            "max_power_error_w": 1.7763568394002505e-15,
+            "max_scaled_acceleration_error_per_s2": 2.220446049250313e-15,
+            "max_scaled_jacobian_condition": 5.951403757339653,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 5.551115123125783e-16,
+            "peak_abs_driver_torque_nm": 0.44999999999999996,
+            "samples": 144
+          }
+        }
+      ],
+      "converter": "yoke",
+      "failures": [
+        "nominal:stroke_m",
+        "nominal:peak_speed_m_s",
+        "loaded:stroke_m",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.0250781244724013,
+      "output_cycles": 2,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.2001887933039512e-07,
+          "mass_kg": 0.001916044208893392,
+          "volume_mm3": 709.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "slider": {
+          "geometry": "yoke",
+          "inertia_kg_m2": 2.4158303999999995e-06,
+          "mass_kg": 0.0095904,
+          "volume_mm3": 3552.0
+        }
+      },
+      "radius_m": 0.015,
+      "rod_m": null,
+      "stage_ratios": [
+        -2
+      ],
+      "worst_peak_torque_nm": 0.44999999999999996
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.038649804735909205,
+            "peak_acceleration_m_s2": 9.47482022504578,
+            "peak_speed_m_s": 0.3769911184307751,
+            "peak_torque_nm": 0.6,
+            "stroke_m": 0.03
+          },
+          "summary": {
+            "closure_scaled": 7.347799059194242e-17,
+            "max_power_error_w": 8.881784197001252e-16,
+            "max_scaled_acceleration_error_per_s2": 4.440892098500626e-15,
+            "max_scaled_jacobian_condition": 14.140779053789856,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 5.551115123125783e-16,
+            "peak_abs_driver_torque_nm": 0.6,
+            "samples": 288
+          }
+        },
+        {
+          "failures": [
+            "stroke_m"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.038649804735909205,
+            "peak_acceleration_m_s2": 21.318345506353012,
+            "peak_speed_m_s": 0.5654866776461628,
+            "peak_torque_nm": 0.9,
+            "stroke_m": 0.03
+          },
+          "summary": {
+            "closure_scaled": 7.347799059194242e-17,
+            "max_power_error_w": 3.552713678800501e-15,
+            "max_scaled_acceleration_error_per_s2": 8.881784197001252e-15,
+            "max_scaled_jacobian_condition": 14.140779053789856,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 1.1102230246251565e-15,
+            "peak_abs_driver_torque_nm": 0.9,
+            "samples": 288
+          }
+        }
+      ],
+      "converter": "yoke",
+      "failures": [
+        "nominal:stroke_m",
+        "nominal:peak_speed_m_s",
+        "loaded:stroke_m"
+      ],
+      "moving_mass_kg": 0.038649804735909205,
+      "output_cycles": 4,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.2001887933039512e-07,
+          "mass_kg": 0.001916044208893392,
+          "volume_mm3": 709.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "drive_1": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "slider": {
+          "geometry": "yoke",
+          "inertia_kg_m2": 2.4158303999999995e-06,
+          "mass_kg": 0.0095904,
+          "volume_mm3": 3552.0
+        }
+      },
+      "radius_m": 0.015,
+      "rod_m": null,
+      "stage_ratios": [
+        -2,
+        -2
+      ],
+      "worst_peak_torque_nm": 0.9
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.013390088417786786,
+            "peak_acceleration_m_s2": 0.7402203300817016,
+            "peak_speed_m_s": 0.09710649345472537,
+            "peak_torque_nm": 0.15471098892281052,
+            "stroke_m": 0.030000000000000013
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 3.3306690738754696e-16,
+            "max_scaled_acceleration_error_per_s2": 1.1102230246251565e-15,
+            "max_scaled_jacobian_condition": 6.634977571755296,
+            "max_scaled_position_error": 2.2898349882893854e-15,
+            "max_scaled_velocity_error_per_s": 1.3877787807814457e-16,
+            "peak_abs_driver_torque_nm": 0.15471098892281052,
+            "samples": 72
+          }
+        },
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.013390088417786786,
+            "peak_acceleration_m_s2": 1.665495742683829,
+            "peak_speed_m_s": 0.14565974018208808,
+            "peak_torque_nm": 0.23199205508955997,
+            "stroke_m": 0.030000000000000013
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 6.661338147750939e-16,
+            "max_scaled_acceleration_error_per_s2": 4.440892098500626e-15,
+            "max_scaled_jacobian_condition": 6.634977571755296,
+            "max_scaled_position_error": 2.2898349882893854e-15,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.23199205508955997,
+            "samples": 72
+          }
+        }
+      ],
+      "converter": "slider_crank",
+      "failures": [
+        "nominal:stroke_m",
+        "nominal:peak_speed_m_s",
+        "loaded:stroke_m",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.013390088417786786,
+      "output_cycles": 1,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.2001887933039512e-07,
+          "mass_kg": 0.001916044208893392,
+          "volume_mm3": 709.6460032938488
+        },
+        "rod": {
+          "geometry": "link",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "volume_mm3": 2329.6460032938494
+        },
+        "slider": {
+          "geometry": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "volume_mm3": 1920.0
+        }
+      },
+      "radius_m": 0.015,
+      "rod_m": 0.06,
+      "stage_ratios": [],
+      "worst_peak_torque_nm": 0.23199205508955997
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.02696176868129469,
+            "peak_acceleration_m_s2": 2.9608813203268065,
+            "peak_speed_m_s": 0.19421298690945074,
+            "peak_torque_nm": 0.3094516128946506,
+            "stroke_m": 0.030000000000000013
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 6.661338147750939e-16,
+            "max_scaled_acceleration_error_per_s2": 6.661338147750939e-15,
+            "max_scaled_jacobian_condition": 8.686784334005893,
+            "max_scaled_position_error": 2.2898349882893854e-15,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.3094516128946506,
+            "samples": 144
+          }
+        },
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.02696176868129469,
+            "peak_acceleration_m_s2": 6.661982970735316,
+            "peak_speed_m_s": 0.29131948036417615,
+            "peak_torque_nm": 0.4640507890394364,
+            "stroke_m": 0.030000000000000013
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 1.7763568394002505e-15,
+            "max_scaled_acceleration_error_per_s2": 1.7763568394002505e-14,
+            "max_scaled_jacobian_condition": 8.686784334005893,
+            "max_scaled_position_error": 2.2898349882893854e-15,
+            "max_scaled_velocity_error_per_s": 1.1102230246251565e-15,
+            "peak_abs_driver_torque_nm": 0.4640507890394364,
+            "samples": 144
+          }
+        }
+      ],
+      "converter": "slider_crank",
+      "failures": [
+        "nominal:stroke_m",
+        "nominal:peak_speed_m_s",
+        "loaded:stroke_m",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.02696176868129469,
+      "output_cycles": 2,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.2001887933039512e-07,
+          "mass_kg": 0.001916044208893392,
+          "volume_mm3": 709.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "rod": {
+          "geometry": "link",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "volume_mm3": 2329.6460032938494
+        },
+        "slider": {
+          "geometry": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "volume_mm3": 1920.0
+        }
+      },
+      "radius_m": 0.015,
+      "rod_m": 0.06,
+      "stage_ratios": [
+        -2
+      ],
+      "worst_peak_torque_nm": 0.4640507890394364
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "stroke_m",
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.0405334489448026,
+            "peak_acceleration_m_s2": 11.843525281307226,
+            "peak_speed_m_s": 0.3884259738189015,
+            "peak_torque_nm": 0.6191403061815376,
+            "stroke_m": 0.030000000000000013
+          },
+          "summary": {
+            "closure_scaled": 4.440892098500626e-16,
+            "max_power_error_w": 1.3322676295501878e-15,
+            "max_scaled_acceleration_error_per_s2": 2.6645352591003757e-14,
+            "max_scaled_jacobian_condition": 14.605009857674588,
+            "max_scaled_position_error": 2.2898349882893854e-15,
+            "max_scaled_velocity_error_per_s": 5.551115123125783e-16,
+            "peak_abs_driver_torque_nm": 0.6191403061815376,
+            "samples": 288
+          }
+        },
+        {
+          "failures": [
+            "stroke_m"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.0405334489448026,
+            "peak_acceleration_m_s2": 26.647931882941265,
+            "peak_speed_m_s": 0.5826389607283523,
+            "peak_torque_nm": 0.9286350089614046,
+            "stroke_m": 0.030000000000000013
+          },
+          "summary": {
+            "closure_scaled": 4.440892098500626e-16,
+            "max_power_error_w": 3.552713678800501e-15,
+            "max_scaled_acceleration_error_per_s2": 7.105427357601002e-14,
+            "max_scaled_jacobian_condition": 14.605009857674588,
+            "max_scaled_position_error": 2.2898349882893854e-15,
+            "max_scaled_velocity_error_per_s": 2.220446049250313e-15,
+            "peak_abs_driver_torque_nm": 0.9286350089614046,
+            "samples": 288
+          }
+        }
+      ],
+      "converter": "slider_crank",
+      "failures": [
+        "nominal:stroke_m",
+        "nominal:peak_speed_m_s",
+        "loaded:stroke_m"
+      ],
+      "moving_mass_kg": 0.0405334489448026,
+      "output_cycles": 4,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.2001887933039512e-07,
+          "mass_kg": 0.001916044208893392,
+          "volume_mm3": 709.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "drive_1": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "rod": {
+          "geometry": "link",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "volume_mm3": 2329.6460032938494
+        },
+        "slider": {
+          "geometry": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "volume_mm3": 1920.0
+        }
+      },
+      "radius_m": 0.015,
+      "rod_m": 0.06,
+      "stage_ratios": [
+        -2,
+        -2
+      ],
+      "worst_peak_torque_nm": 0.9286350089614046
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.013936444208893391,
+            "peak_acceleration_m_s2": 0.7895683520871484,
+            "peak_speed_m_s": 0.1256637061435917,
+            "peak_torque_nm": 0.2,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 3.469446951953614e-17,
+            "max_power_error_w": 2.220446049250313e-16,
+            "max_scaled_acceleration_error_per_s2": 2.7755575615628914e-16,
+            "max_scaled_jacobian_condition": 2.7041323183094845,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.2,
+            "samples": 72
+          }
+        },
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.013936444208893391,
+            "peak_acceleration_m_s2": 1.7765287921960846,
+            "peak_speed_m_s": 0.18849555921538758,
+            "peak_torque_nm": 0.3,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 3.469446951953614e-17,
+            "max_power_error_w": 8.881784197001252e-16,
+            "max_scaled_acceleration_error_per_s2": 1.1102230246251565e-15,
+            "max_scaled_jacobian_condition": 2.7041323183094845,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.3,
+            "samples": 72
+          }
+        }
+      ],
+      "converter": "yoke",
+      "failures": [
+        "nominal:peak_speed_m_s",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.013936444208893391,
+      "output_cycles": 1,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "volume_mm3": 889.6460032938488
+        },
+        "slider": {
+          "geometry": "yoke",
+          "inertia_kg_m2": 3.955478399999999e-06,
+          "mass_kg": 0.0115344,
+          "volume_mm3": 4272.0
+        }
+      },
+      "radius_m": 0.02,
+      "rod_m": null,
+      "stage_ratios": [],
+      "worst_peak_torque_nm": 0.3
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.027508124472401297,
+            "peak_acceleration_m_s2": 3.1582734083485935,
+            "peak_speed_m_s": 0.2513274122871834,
+            "peak_torque_nm": 0.4,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 4.898391533971619e-17,
+            "max_power_error_w": 4.440892098500626e-16,
+            "max_scaled_acceleration_error_per_s2": 1.1102230246251565e-15,
+            "max_scaled_jacobian_condition": 6.041677215845259,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 5.551115123125783e-16,
+            "peak_abs_driver_torque_nm": 0.4,
+            "samples": 144
+          }
+        },
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.027508124472401297,
+            "peak_acceleration_m_s2": 7.1061151687843385,
+            "peak_speed_m_s": 0.37699111843077515,
+            "peak_torque_nm": 0.6,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 4.898391533971619e-17,
+            "max_power_error_w": 1.7763568394002505e-15,
+            "max_scaled_acceleration_error_per_s2": 4.440892098500626e-15,
+            "max_scaled_jacobian_condition": 6.041677215845259,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 5.551115123125783e-16,
+            "peak_abs_driver_torque_nm": 0.6,
+            "samples": 144
+          }
+        }
+      ],
+      "converter": "yoke",
+      "failures": [
+        "nominal:peak_speed_m_s",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.027508124472401297,
+      "output_cycles": 2,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "volume_mm3": 889.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "slider": {
+          "geometry": "yoke",
+          "inertia_kg_m2": 3.955478399999999e-06,
+          "mass_kg": 0.0115344,
+          "volume_mm3": 4272.0
+        }
+      },
+      "radius_m": 0.02,
+      "rod_m": null,
+      "stage_ratios": [
+        -2
+      ],
+      "worst_peak_torque_nm": 0.6
+    },
+    {
+      "cases": [
+        {
+          "failures": [],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.041079804735909206,
+            "peak_acceleration_m_s2": 12.633093633394374,
+            "peak_speed_m_s": 0.5026548245743668,
+            "peak_torque_nm": 0.8,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 9.797206584416865e-17,
+            "max_power_error_w": 1.7763568394002505e-15,
+            "max_scaled_acceleration_error_per_s2": 4.440892098500626e-15,
+            "max_scaled_jacobian_condition": 14.271898282714478,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 1.1102230246251565e-15,
+            "peak_abs_driver_torque_nm": 0.8,
+            "samples": 288
+          }
+        },
+        {
+          "failures": [],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.041079804735909206,
+            "peak_acceleration_m_s2": 28.424460675137354,
+            "peak_speed_m_s": 0.7539822368615503,
+            "peak_torque_nm": 1.2,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 9.797206584416865e-17,
+            "max_power_error_w": 3.552713678800501e-15,
+            "max_scaled_acceleration_error_per_s2": 1.7763568394002505e-14,
+            "max_scaled_jacobian_condition": 14.271898282714478,
+            "max_scaled_position_error": 3.469446951953614e-17,
+            "max_scaled_velocity_error_per_s": 1.1102230246251565e-15,
+            "peak_abs_driver_torque_nm": 1.2,
+            "samples": 288
+          }
+        }
+      ],
+      "converter": "yoke",
+      "failures": [],
+      "moving_mass_kg": 0.041079804735909206,
+      "output_cycles": 4,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "volume_mm3": 889.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "drive_1": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "slider": {
+          "geometry": "yoke",
+          "inertia_kg_m2": 3.955478399999999e-06,
+          "mass_kg": 0.0115344,
+          "volume_mm3": 4272.0
+        }
+      },
+      "radius_m": 0.02,
+      "rod_m": null,
+      "stage_ratios": [
+        -2,
+        -2
+      ],
+      "worst_peak_torque_nm": 1.2
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.013876088417786786,
+            "peak_acceleration_m_s2": 1.0527578027828646,
+            "peak_speed_m_s": 0.13244281393976984,
+            "peak_torque_nm": 0.2110079404894114,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 4.440892098500626e-16,
+            "max_scaled_acceleration_error_per_s2": 2.7755575615628914e-15,
+            "max_scaled_jacobian_condition": 6.903501855313374,
+            "max_scaled_position_error": 1.4502288259166107e-14,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.2110079404894114,
+            "samples": 72
+          }
+        },
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.013876088417786786,
+            "peak_acceleration_m_s2": 2.368705056261446,
+            "peak_speed_m_s": 0.19866422090965474,
+            "peak_torque_nm": 0.3164000354670943,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 8.881784197001252e-16,
+            "max_scaled_acceleration_error_per_s2": 4.440892098500626e-15,
+            "max_scaled_jacobian_condition": 6.903501855313374,
+            "max_scaled_position_error": 1.4502288259166107e-14,
+            "max_scaled_velocity_error_per_s": 2.7755575615628914e-16,
+            "peak_abs_driver_torque_nm": 0.3164000354670943,
+            "samples": 72
+          }
+        }
+      ],
+      "converter": "slider_crank",
+      "failures": [
+        "nominal:peak_speed_m_s",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.013876088417786786,
+      "output_cycles": 1,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "volume_mm3": 889.6460032938488
+        },
+        "rod": {
+          "geometry": "link",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "volume_mm3": 2329.6460032938494
+        },
+        "slider": {
+          "geometry": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "volume_mm3": 1920.0
+        }
+      },
+      "radius_m": 0.02,
+      "rod_m": 0.06,
+      "stage_ratios": [],
+      "worst_peak_torque_nm": 0.3164000354670943
+    },
+    {
+      "cases": [
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.02744776868129469,
+            "peak_acceleration_m_s2": 4.211031211131458,
+            "peak_speed_m_s": 0.2648856278795397,
+            "peak_torque_nm": 0.4220036524993511,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 8.881784197001252e-16,
+            "max_scaled_acceleration_error_per_s2": 1.1102230246251565e-14,
+            "max_scaled_jacobian_condition": 9.061280080038555,
+            "max_scaled_position_error": 1.4502288259166107e-14,
+            "max_scaled_velocity_error_per_s": 8.326672684688674e-16,
+            "peak_abs_driver_torque_nm": 0.4220036524993511,
+            "samples": 144
+          }
+        },
+        {
+          "failures": [
+            "peak_speed_m_s"
+          ],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.02744776868129469,
+            "peak_acceleration_m_s2": 9.474820225045784,
+            "peak_speed_m_s": 0.3973284418193096,
+            "peak_torque_nm": 0.6327725568553776,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 1.3877787807814457e-16,
+            "max_power_error_w": 1.7763568394002505e-15,
+            "max_scaled_acceleration_error_per_s2": 3.552713678800501e-14,
+            "max_scaled_jacobian_condition": 9.061280080038555,
+            "max_scaled_position_error": 1.4502288259166107e-14,
+            "max_scaled_velocity_error_per_s": 5.551115123125783e-16,
+            "peak_abs_driver_torque_nm": 0.6327725568553776,
+            "samples": 144
+          }
+        }
+      ],
+      "converter": "slider_crank",
+      "failures": [
+        "nominal:peak_speed_m_s",
+        "loaded:peak_speed_m_s"
+      ],
+      "moving_mass_kg": 0.02744776868129469,
+      "output_cycles": 2,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "volume_mm3": 889.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "rod": {
+          "geometry": "link",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "volume_mm3": 2329.6460032938494
+        },
+        "slider": {
+          "geometry": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "volume_mm3": 1920.0
+        }
+      },
+      "radius_m": 0.02,
+      "rod_m": 0.06,
+      "stage_ratios": [
+        -2
+      ],
+      "worst_peak_torque_nm": 0.6327725568553776
+    },
+    {
+      "cases": [
+        {
+          "failures": [],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.0410194489448026,
+            "peak_acceleration_m_s2": 16.844124844525833,
+            "peak_speed_m_s": 0.5297712557590794,
+            "peak_torque_nm": 0.8441776146854841,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 4.440892098500626e-16,
+            "max_power_error_w": 1.7763568394002505e-15,
+            "max_scaled_acceleration_error_per_s2": 4.440892098500626e-14,
+            "max_scaled_jacobian_condition": 15.060200314769553,
+            "max_scaled_position_error": 1.4502288259166107e-14,
+            "max_scaled_velocity_error_per_s": 1.6653345369377348e-15,
+            "peak_abs_driver_torque_nm": 0.8441776146854841,
+            "samples": 288
+          }
+        },
+        {
+          "failures": [],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.0410194489448026,
+            "peak_acceleration_m_s2": 37.899280900183136,
+            "peak_speed_m_s": 0.7946568836386192,
+            "peak_torque_nm": 1.266441002241883,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 4.440892098500626e-16,
+            "max_power_error_w": 3.552713678800501e-15,
+            "max_scaled_acceleration_error_per_s2": 1.4210854715202004e-13,
+            "max_scaled_jacobian_condition": 15.060200314769553,
+            "max_scaled_position_error": 1.4502288259166107e-14,
+            "max_scaled_velocity_error_per_s": 1.1102230246251565e-15,
+            "peak_abs_driver_torque_nm": 1.266441002241883,
+            "samples": 288
+          }
+        }
+      ],
+      "converter": "slider_crank",
+      "failures": [],
+      "moving_mass_kg": 0.0410194489448026,
+      "output_cycles": 4,
+      "properties": {
+        "crank": {
+          "geometry": "link",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "volume_mm3": 889.6460032938488
+        },
+        "drive_0": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "drive_1": {
+          "geometry": "rotor",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "volume_mm3": 5026.548245743668
+        },
+        "rod": {
+          "geometry": "link",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "volume_mm3": 2329.6460032938494
+        },
+        "slider": {
+          "geometry": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "volume_mm3": 1920.0
+        }
+      },
+      "radius_m": 0.02,
+      "refinement": {
+        "cases": [
+          {
+            "failures": [],
+            "id": "nominal",
+            "metrics": {
+              "moving_mass_kg": 0.0410194489448026,
+              "peak_acceleration_m_s2": 16.844124844525833,
+              "peak_speed_m_s": 0.5300714668189014,
+              "peak_torque_nm": 0.8450952006575927,
+              "stroke_m": 0.04000000000000001
+            },
+            "summary": {
+              "closure_scaled": 4.440892098500626e-16,
+              "max_power_error_w": 2.6645352591003757e-15,
+              "max_scaled_acceleration_error_per_s2": 5.3290705182007514e-14,
+              "max_scaled_jacobian_condition": 15.060525888535642,
+              "max_scaled_position_error": 2.5240920464852934e-12,
+              "max_scaled_velocity_error_per_s": 1.6653345369377348e-15,
+              "peak_abs_driver_torque_nm": 0.8450952006575927,
+              "samples": 576
+            }
+          },
+          {
+            "failures": [],
+            "id": "loaded",
+            "metrics": {
+              "moving_mass_kg": 0.0410194489448026,
+              "peak_acceleration_m_s2": 37.899280900183136,
+              "peak_speed_m_s": 0.7951072002283521,
+              "peak_torque_nm": 1.2674559454928411,
+              "stroke_m": 0.04000000000000001
+            },
+            "summary": {
+              "closure_scaled": 4.440892098500626e-16,
+              "max_power_error_w": 5.329070518200751e-15,
+              "max_scaled_acceleration_error_per_s2": 1.4210854715202004e-13,
+              "max_scaled_jacobian_condition": 15.060525888535642,
+              "max_scaled_position_error": 2.5240920464852934e-12,
+              "max_scaled_velocity_error_per_s": 2.220446049250313e-15,
+              "peak_abs_driver_torque_nm": 1.2674559454928411,
+              "samples": 576
+            }
+          }
+        ],
+        "failures": [],
+        "moving_mass_kg": 0.0410194489448026,
+        "worst_peak_torque_nm": 1.2674559454928411
+      },
+      "rod_m": 0.06,
+      "stage_ratios": [
+        -2,
+        -2
+      ],
+      "worst_peak_torque_nm": 1.266441002241883
+    }
+  ],
+  "coarse_accepted": 2,
+  "limitations": [
+    "Bounded grammar: up to two ideal integer-ratio stages followed by a yoke or centered slider-crank. No arbitrary topology discovery.",
+    "CAD mass proxies for links, slider and stage rotors only; gear teeth, driven gears, pins, bearings, shafts, housing and guides omitted. Shaft spacing illustrative.",
+    "Ideal constraints, constant COM loads and speed, sampled limits and finite search. No contact, strength, tolerance, external validation or fabrication certification."
+  ],
+  "schema_version": 1,
+  "spec": {
+    "cases": [
+      {
+        "id": "nominal",
+        "limits": {
+          "peak_speed_m_s": {
+            "min": 0.4
+          },
+          "peak_torque_nm": {
+            "max": 2.0
+          },
+          "stroke_m": {
+            "max": 0.041,
+            "min": 0.039
+          }
+        },
+        "loads": [
+          {
+            "body": "slider",
+            "wrench_com": [
+              10,
+              0,
+              0
+            ]
+          }
+        ],
+        "rpm": 60
+      },
+      {
+        "id": "loaded",
+        "limits": {
+          "peak_speed_m_s": {
+            "min": 0.4
+          },
+          "peak_torque_nm": {
+            "max": 2.0
+          },
+          "stroke_m": {
+            "max": 0.041,
+            "min": 0.039
+          }
+        },
+        "loads": [
+          {
+            "body": "slider",
+            "wrench_com": [
+              15,
+              0,
+              0
+            ]
+          }
+        ],
+        "rpm": 90
+      }
+    ],
+    "converters": [
+      "yoke",
+      "slider_crank"
+    ],
+    "geometry": {
+      "density_kg_m3": 2700.0,
+      "hole_m": 0.006,
+      "link_thickness_m": 0.003,
+      "link_width_m": 0.012,
+      "rotor_radius_m": 0.02,
+      "rotor_thickness_m": 0.004,
+      "shaft_spacing_m": 0.05,
+      "slider_height_m": 0.02,
+      "slider_thickness_m": 0.004,
+      "slider_width_m": 0.024,
+      "slot_margin_m": 0.005,
+      "slot_width_m": 0.006
+    },
+    "max_stages": 2,
+    "radius_options_m": [
+      0.015,
+      0.02
+    ],
+    "rod_options_m": [
+      0.06
+    ],
+    "samples": 72,
+    "schema_version": 1,
+    "stage_ratios": [
+      -2
+    ]
+  },
+  "step": {
+    "layout": "separated illustrative Z layers, not physical assembly",
+    "parts": [
+      "drive_0",
+      "drive_1",
+      "crank",
+      "rod",
+      "slider"
+    ],
+    "path": "cad/assembly.step",
+    "solids": 5,
+    "volume_mm3": 15192.38849807315
+  },
+  "winner": {
+    "cases": [
+      {
+        "failures": [],
+        "id": "nominal",
+        "metrics": {
+          "moving_mass_kg": 0.0410194489448026,
+          "peak_acceleration_m_s2": 16.844124844525833,
+          "peak_speed_m_s": 0.5300714668189014,
+          "peak_torque_nm": 0.8450952006575927,
+          "stroke_m": 0.04000000000000001
+        },
+        "summary": {
+          "closure_scaled": 4.440892098500626e-16,
+          "max_power_error_w": 2.6645352591003757e-15,
+          "max_scaled_acceleration_error_per_s2": 5.3290705182007514e-14,
+          "max_scaled_jacobian_condition": 15.060525888535642,
+          "max_scaled_position_error": 2.5240920464852934e-12,
+          "max_scaled_velocity_error_per_s": 1.6653345369377348e-15,
+          "peak_abs_driver_torque_nm": 0.8450952006575927,
+          "samples": 576
+        }
+      },
+      {
+        "failures": [],
+        "id": "loaded",
+        "metrics": {
+          "moving_mass_kg": 0.0410194489448026,
+          "peak_acceleration_m_s2": 37.899280900183136,
+          "peak_speed_m_s": 0.7951072002283521,
+          "peak_torque_nm": 1.2674559454928411,
+          "stroke_m": 0.04000000000000001
+        },
+        "summary": {
+          "closure_scaled": 4.440892098500626e-16,
+          "max_power_error_w": 5.329070518200751e-15,
+          "max_scaled_acceleration_error_per_s2": 1.4210854715202004e-13,
+          "max_scaled_jacobian_condition": 15.060525888535642,
+          "max_scaled_position_error": 2.5240920464852934e-12,
+          "max_scaled_velocity_error_per_s": 2.220446049250313e-15,
+          "peak_abs_driver_torque_nm": 1.2674559454928411,
+          "samples": 576
+        }
+      }
+    ],
+    "converter": "slider_crank",
+    "failures": [],
+    "mechanism": {
+      "bodies": [
+        {
+          "id": "drive_0",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "pose": [
+            -0.1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "drive_1",
+          "inertia_kg_m2": 2.7143360527015965e-06,
+          "mass_kg": 0.013571680263507906,
+          "pose": [
+            -0.05,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "crank",
+          "inertia_kg_m2": 1.95016813469481e-07,
+          "mass_kg": 0.002402044208893392,
+          "pose": [
+            0.01,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "rod",
+          "inertia_kg_m2": 2.386220180584195e-06,
+          "mass_kg": 0.006290044208893394,
+          "pose": [
+            0.05,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "slider",
+          "inertia_kg_m2": 4.2163200000000005e-07,
+          "mass_kg": 0.005184,
+          "pose": [
+            0.08,
+            0,
+            0
+          ]
+        }
+      ],
+      "driver_body": "drive_0",
+      "gravity_m_s2": [
+        0,
+        -9.81
+      ],
+      "joints": [
+        {
+          "a": "ground",
+          "anchor_a_m": [
+            -0.1,
+            0
+          ],
+          "anchor_b_m": [
+            0,
+            0
+          ],
+          "b": "drive_0",
+          "kind": "revolute"
+        },
+        {
+          "a": "ground",
+          "anchor_a_m": [
+            -0.05,
+            0
+          ],
+          "anchor_b_m": [
+            0,
+            0
+          ],
+          "b": "drive_1",
+          "kind": "revolute"
+        },
+        {
+          "a": "ground",
+          "anchor_a_m": [
+            0,
+            0
+          ],
+          "anchor_b_m": [
+            -0.01,
+            0
+          ],
+          "b": "crank",
+          "kind": "revolute"
+        },
+        {
+          "a": "drive_0",
+          "b": "drive_1",
+          "kind": "angle_ratio",
+          "offset_rad": 0.0,
+          "ratio": -2
+        },
+        {
+          "a": "drive_1",
+          "b": "crank",
+          "kind": "angle_ratio",
+          "offset_rad": 0.0,
+          "ratio": -2
+        },
+        {
+          "a": "crank",
+          "anchor_a_m": [
+            0.01,
+            0
+          ],
+          "anchor_b_m": [
+            -0.03,
+            0
+          ],
+          "b": "rod",
+          "kind": "revolute"
+        },
+        {
+          "a": "rod",
+          "anchor_a_m": [
+            0.03,
+            0
+          ],
+          "anchor_b_m": [
+            0,
+            0
+          ],
+          "b": "slider",
+          "kind": "revolute"
+        },
+        {
+          "a": "ground",
+          "anchor_a_m": [
+            0,
+            0
+          ],
+          "anchor_b_m": [
+            0,
+            0
+          ],
+          "axis_a": [
+            1,
+            0
+          ],
+          "b": "slider",
+          "kind": "prismatic",
+          "relative_angle_rad": 0.0
+        }
+      ],
+      "length_scale_m": 0.1,
+      "loads": [],
+      "schema_version": 1
+    },
+    "moving_mass_kg": 0.0410194489448026,
+    "output": {
+      "axis_world": [
+        1,
+        0
+      ],
+      "body": "slider"
+    },
+    "output_cycles": 4,
+    "properties": {
+      "crank": {
+        "geometry": "link",
+        "inertia_kg_m2": 1.95016813469481e-07,
+        "mass_kg": 0.002402044208893392,
+        "volume_mm3": 889.6460032938488
+      },
+      "drive_0": {
+        "geometry": "rotor",
+        "inertia_kg_m2": 2.7143360527015965e-06,
+        "mass_kg": 0.013571680263507906,
+        "volume_mm3": 5026.548245743668
+      },
+      "drive_1": {
+        "geometry": "rotor",
+        "inertia_kg_m2": 2.7143360527015965e-06,
+        "mass_kg": 0.013571680263507906,
+        "volume_mm3": 5026.548245743668
+      },
+      "rod": {
+        "geometry": "link",
+        "inertia_kg_m2": 2.386220180584195e-06,
+        "mass_kg": 0.006290044208893394,
+        "volume_mm3": 2329.6460032938494
+      },
+      "slider": {
+        "geometry": "slider",
+        "inertia_kg_m2": 4.2163200000000005e-07,
+        "mass_kg": 0.005184,
+        "volume_mm3": 1920.0
+      }
+    },
+    "radius_m": 0.02,
+    "refinement": {
+      "cases": [
+        {
+          "failures": [],
+          "id": "nominal",
+          "metrics": {
+            "moving_mass_kg": 0.0410194489448026,
+            "peak_acceleration_m_s2": 16.844124844525833,
+            "peak_speed_m_s": 0.5300714668189014,
+            "peak_torque_nm": 0.8450952006575927,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 4.440892098500626e-16,
+            "max_power_error_w": 2.6645352591003757e-15,
+            "max_scaled_acceleration_error_per_s2": 5.3290705182007514e-14,
+            "max_scaled_jacobian_condition": 15.060525888535642,
+            "max_scaled_position_error": 2.5240920464852934e-12,
+            "max_scaled_velocity_error_per_s": 1.6653345369377348e-15,
+            "peak_abs_driver_torque_nm": 0.8450952006575927,
+            "samples": 576
+          }
+        },
+        {
+          "failures": [],
+          "id": "loaded",
+          "metrics": {
+            "moving_mass_kg": 0.0410194489448026,
+            "peak_acceleration_m_s2": 37.899280900183136,
+            "peak_speed_m_s": 0.7951072002283521,
+            "peak_torque_nm": 1.2674559454928411,
+            "stroke_m": 0.04000000000000001
+          },
+          "summary": {
+            "closure_scaled": 4.440892098500626e-16,
+            "max_power_error_w": 5.329070518200751e-15,
+            "max_scaled_acceleration_error_per_s2": 1.4210854715202004e-13,
+            "max_scaled_jacobian_condition": 15.060525888535642,
+            "max_scaled_position_error": 2.5240920464852934e-12,
+            "max_scaled_velocity_error_per_s": 2.220446049250313e-15,
+            "peak_abs_driver_torque_nm": 1.2674559454928411,
+            "samples": 576
+          }
+        }
+      ],
+      "failures": [],
+      "moving_mass_kg": 0.0410194489448026,
+      "worst_peak_torque_nm": 1.2674559454928411
+    },
+    "rod_m": 0.06,
+    "stage_ratios": [
+      -2,
+      -2
+    ],
+    "worst_peak_torque_nm": 1.2674559454928411
+  }
+}

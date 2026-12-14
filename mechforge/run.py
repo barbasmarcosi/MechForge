@@ -17,15 +17,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-ARTIFACT_TASKS=('gear_cad','components','fem_solid','collision_sweep')
-SUMMARY_TASKS=('ir_refine','ir_search','load_feedback','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo')
+ARTIFACT_TASKS=('gear_cad','components','fem_solid','collision_sweep','requirements_to_machine')
+SUMMARY_TASKS=('ir_refine','ir_search','load_feedback','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','requirements_to_machine')
 
 
 def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','load_feedback','ir_search','ir_refine'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','load_feedback','ir_search','ir_refine','requirements_to_machine'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -35,7 +35,10 @@ def execute(request, output):
         stage=Path(folder)/'run'; stage.mkdir()
         (stage/'request.json').write_bytes(input_bytes)
         sources=['run.py']
-        if task=='fourbar_integrated':
+        if task=='requirements_to_machine':
+            from .machine import search
+            sources+=['machine.py']
+        elif task=='fourbar_integrated':
             from .pipeline import search,export_winner
             sources+=['pipeline.py','fourbar.py','verify.py','dynamics.py']
         elif task=='linear_reciprocation':
@@ -55,7 +58,7 @@ def execute(request, output):
             sources+=['forward.py','planar.py']
         elif task=='physical_screen':
             from .physical import search
-            sources+=['physical.py','drivetrain.py','actuation.py','forward.py','compiler.py','graph_search.py','planar.py']
+            sources+=['physical.py','drivetrain.py','actuation.py','drive_limits.py','forward.py','compiler.py','graph_search.py','planar.py']
         elif task=='shaft_screen':
             from .shaft import search
             sources+=['shaft.py','drivetrain.py']
@@ -100,13 +103,13 @@ def execute(request, output):
             sources+=['ir.py','planar.py']
         elif task=='load_feedback':
             from .load_feedback import search
-            sources+=['load_feedback.py','assembly.py','compiler.py','graph_search.py','drivetrain.py','stage.py','shaft.py','actuation.py','forward.py','planar.py']
+            sources+=['load_feedback.py','assembly.py','compiler.py','graph_search.py','drivetrain.py','stage.py','shaft.py','actuation.py','drive_limits.py','forward.py','planar.py']
         elif task=='collision_sweep':
             from .collision import search
             sources+=['collision.py','backends.py','workers/fcl_sweep.py']
         else:
             from .assembly import search
-            sources+=['assembly.py','beam_fem.py','compiler.py','drivetrain.py','graph_search.py','stage.py','shaft.py','actuation.py','forward.py','planar.py']
+            sources+=['assembly.py','beam_fem.py','compiler.py','drivetrain.py','graph_search.py','stage.py','shaft.py','actuation.py','drive_limits.py','forward.py','planar.py']
         result=search(request['spec'],stage) if task in ARTIFACT_TASKS else search(request['spec'])
         if task in ('fourbar_integrated','compiled_chain') and result['winner'] is not None:
             step=export_winner(result,stage/'cad')

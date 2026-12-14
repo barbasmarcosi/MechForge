@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "task": "requirements_to_machine",
+  "spec": {
+    "family": "planar_reciprocating",
+    "design": {
+      "samples": 72,
+      "max_stages": 2,
+      "stage_ratios": [
+        -2
+      ],
+      "radius_options_m": [
+        0.015,
+        0.02
+      ],
+      "rod_options_m": [
+        0.06
+      ],
+      "converters": [
+        "yoke",
+        "slider_crank"
+      ],
+      "geometry": {
+        "density_kg_m3": 2700.0,
+        "link_width_m": 0.012,
+        "link_thickness_m": 0.003,
+        "hole_m": 0.006,
+        "slider_width_m": 0.024,
+        "slider_height_m": 0.02,
+        "slider_thickness_m": 0.004,
+        "slot_width_m": 0.006,
+        "slot_margin_m": 0.005,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "shaft_spacing_m": 0.05
+      },
+      "cases": [
+        {
+          "id": "nominal",
+          "rpm": 60,
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                10,
+                0,
+                0
+              ]
+            }
+          ],
+          "limits": {
+            "stroke_m": {
+              "min": 0.039,
+              "max": 0.041
+            },
+            "peak_speed_m_s": {
+              "min": 0.4
+            },
+            "peak_torque_nm": {
+              "max": 2.0
+            }
+          }
+        },
+        {
+          "id": "loaded",
+          "rpm": 90,
+          "loads": [
+            {
+              "body": "slider",
+              "wrench_com": [
+                15,
+                0,
+                0
+              ]
+            }
+          ],
+          "limits": {
+            "stroke_m": {
+              "min": 0.039,
+              "max": 0.041
+            },
+            "peak_speed_m_s": {
+              "min": 0.4
+            },
+            "peak_torque_nm": {
+              "max": 2.0
+            }
+          }
+        }
+      ]
+    },
+    "required_checks": [
+      "chrono"
+    ],
+    "chrono": {
+      "chrono": {
+        "substeps": 100,
+        "hht_alpha": -0.1,
+        "newton_abs_tol": 1e-12,
+        "newton_rel_tol": 1e-10,
+        "newton_max_iters": 50,
+        "shaft_inertia_kg_m2": 1e-12
+      },
+      "timeout_s": 120,
+      "tolerances": {
+        "position_m": 1e-06,
+        "angle_rad": 1e-05,
+        "velocity_m_s": 0.0001,
+        "omega_rad_s": 0.001,
+        "acceleration_m_s2": 0.02,
+        "alpha_rad_s2": 0.1,
+        "driver_torque_nm": 1e-05,
+        "reaction_force_n": 0.001,
+        "constraint_violation": 1e-09
+      }
+    }
+  }
+}

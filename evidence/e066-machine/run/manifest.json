@@ -1,0 +1,42 @@
+{
+  "artifacts_sha256": {
+    "01-synthesis/cad/assembly.step": "e708de3dce57f594c464c517896c6f8e1ecf6cc0927f1f1000959f92828a6cb4",
+    "01-synthesis/cad/crank.step": "3191ef7bb3022b0ef86e8c9d514815fa8ac11018ed0384b73eb9b67c5bc69849",
+    "01-synthesis/cad/drive_0.step": "9901408362f564b13422812b3513642ff5a8de5db59e2ca70461fba6e78c2dc7",
+    "01-synthesis/cad/drive_1.step": "b5389db77e1805d9222e726ff1d4e22ef16815645a66576cf07f147c2497f28f",
+    "01-synthesis/cad/rod.step": "78cc6eeb1f0ccb8dd8b68215beadd90527cffdb3b2fca422fa3a00533d95cfce",
+    "01-synthesis/cad/slider.step": "0d4e6845ca9363fcb62517a0b335af4eeedf7ba40f42a6f8f10f97de7e46c7bf",
+    "01-synthesis/manifest.json": "f418f781e64904a0710648dfea866bbdda01947809865cca0a340736c8d5edd0",
+    "01-synthesis/request.json": "452435a8931d825f1543308bc5f16db1d664148ff7d0f2f7f7957650f352a9d3",
+    "01-synthesis/result.json": "22d60fb555b7c3b5eb8e77529c8f718a1533ec10294d48969a8185cc62ed38ad",
+    "02-chrono/manifest.json": "df7d0ec6aa5487e2dc73aec0b220b56ebfb2ee1bfd3d2982e51cc401037a2523",
+    "02-chrono/request.json": "94b35717c236bd98f6afbf6140ae4b3334019fdf844743fb9e9f4549bcde7bbe",
+    "02-chrono/result.json": "486ea9cb1d6c1f151fd00065c2273fccdd7b913c97b1301124b073bdc6f6ea84",
+    "03-chrono/manifest.json": "15c6c75124d37b819b28097fba07257711ecaa458a0162a0a2e3c2bfd07a6451",
+    "03-chrono/request.json": "a7651397c3766f167fe8fe598342dbff97b8acd0856f916de6f4ecdb49a1b389",
+    "03-chrono/result.json": "179ebe7c2d09bb762ed17e80c5f32f4b6444c2828c62482b7af73ffe68d9328a",
+    "bom.json": "5a7623e0ba419aaa1dd6d3b5c633574285c7795cb8ea9d6683a2cbacae65084b",
+    "mechanism.json": "d97d90cde86cea24f585c5655376145a61202d87e3d74cfbadca6824e4208acd",
+    "report.md": "2b608413108a579d0c71a1784e171c80cfbcdd2b377a0c68a7ac2fed7d685f86",
+    "request.json": "48b2e3e1d3652aff9547be3603c2bd8ee43089f3f17826768b2f561cd82729e0",
+    "result.json": "8fbacde3d9d7d7161840dd7a88d768a4c619d0a5f32afeafa86510226b3c4ca5"
+  },
+  "backend": {
+    "cadquery": "2.8.0",
+    "numpy": "2.3.5"
+  },
+  "limitations": [
+    "V1 covers a single centered slider-crank or yoke, optionally driven through ideal ratio stages.",
+    "The analytical and independent dynamics checks use prescribed speed, ideal joints and sampled loads.",
+    "STEP contains mass proxies on illustrative axial layers. It supplies geometry and mass properties, without fit, contact, hardware ratings, or physical acceptance evidence."
+  ],
+  "platform": "Windows",
+  "python": "3.13.14",
+  "schema_version": 1,
+  "source_sha256": {
+    "machine.py": "006f6a43cbb036797c00cf52c36cec5619dd2ba33c330db5b4a38e494c491314",
+    "run.py": "ce946841e7d95e8e27ed109acb546f69d5861ed1c5175b57b2ddb368794c6ef5"
+  },
+  "status": "verified",
+  "task": "requirements_to_machine"
+}

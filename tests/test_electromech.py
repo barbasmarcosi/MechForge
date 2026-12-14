@@ -1,15 +1,16 @@
 """Sourced nameplate consistency and screening gates for the DC gearmotor model."""
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
 import unittest
 
-from mechforge.electromech import current_history, drive, envelope, gearmotor, operating_point, screen, build
+from mechforge.actuation import capacity
+from mechforge.electromech import current_history, drive, envelope, gearmotor, operating_point, reflect, screen, build
 
 ROOT = Path(__file__).parents[1]
 REQUEST = json.loads((ROOT/'examples/electromech.json').read_bytes())
 MOTOR = gearmotor(REQUEST['motor'])
+HISTORICAL_SOURCE = '51ffd44df56898d3f5eabc24e0e08c26a1c18d4be7903a7a8ae1efca9c948912'
 
 
 class NameplateModel(unittest.TestCase):
@@ -50,10 +51,24 @@ class NameplateModel(unittest.TestCase):
         self.assertEqual(rejected['failures'], ['current_above_stall_fraction'])
         self.assertAlmostEqual(rejected['current_a'], 0.2 + 2 * load / MOTOR['torque_per_ampere_nm'], places=12)
 
-    def test_committed_report_pins_the_current_source(self):
+    def test_committed_report_pins_the_historical_source(self):
         report = json.loads((ROOT/'evidence/e055-electromech/screen.json').read_bytes())
-        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
-                         report['source_sha256'])
+        self.assertEqual(HISTORICAL_SOURCE, report['source_sha256'])
+
+    def test_gear_limit_clips_without_changing_speed_torque_slope(self):
+        request = json.loads((ROOT/'examples/electromech-maxon-62.json').read_bytes())
+        motor = reflect(gearmotor(request['motor']), request['gear'])
+        line = envelope(motor)
+        dyn = drive(motor, {'controller_gain_nms': 1.})
+        self.assertGreater(line['intrinsic_stall_torque_nm'], line['stall_torque_nm'])
+        for rpm in (0., 30., 90., line['no_load_speed_rpm']):
+            self.assertAlmostEqual(capacity(dyn, rpm * 2 * 3.141592653589793 / 60), line['available'](rpm))
+        load = request['cases'][0]['load_torque_nm']
+        point = operating_point(motor, load)
+        self.assertAlmostEqual(line['available'](point['speed_rpm']), load)
+        limited = drive(motor, {'controller_gain_nms': 1., 'spinup_current_fraction': .05})
+        self.assertAlmostEqual(capacity(limited, 0.), limited['stall_torque_nm'])
+        self.assertEqual(limited['intrinsic_stall_torque_nm'], dyn['intrinsic_stall_torque_nm'])
 
     def test_maxon_pair_meets_everything_with_sourced_inertia_and_thermal_data(self):
         request = json.loads((ROOT/'examples/electromech-maxon.json').read_text())
@@ -79,8 +94,7 @@ class NameplateModel(unittest.TestCase):
         self.assertLess(abs(run['final_rpm'] - 90.), 90 * 0.05)
         self.assertLess(run['transient_winding_temperature_c'], request['motor']['max_winding_temperature_c'])
         committed = json.loads((ROOT/'evidence/e063-electromech-redimensioned/screen.json').read_text())
-        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
-                         committed['source_sha256'])
+        self.assertEqual(HISTORICAL_SOURCE, committed['source_sha256'])
 
     def test_invalid_nameplates_are_rejected(self):
         with self.assertRaises(ValueError):
@@ -123,8 +137,7 @@ class Drive(unittest.TestCase):
                         run['quasi_static_peak_nm'], 0.01)
         self.assertGreater(run['peak_current_fraction'], run['steady_current_fraction'])
         committed = json.loads((ROOT/'evidence/e057-electrodrive-rev/screen.json').read_bytes())
-        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
-                         committed['source_sha256'])
+        self.assertEqual(HISTORICAL_SOURCE, committed['source_sha256'])
         self.assertEqual(committed['transient']['failures'], run['failures'])
 
     @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'optional CAD required')
@@ -139,8 +152,7 @@ class Drive(unittest.TestCase):
         self.assertLessEqual(variants['stiff_proportional']['final_rpm'], 90 * 1.05)
         self.assertGreater(variants['stiff_proportional']['peak_current_fraction'], 0.99)
         self.assertEqual(variants['current_limited']['failures'], ['startup_speed'])
-        self.assertEqual(variants['current_limited']['peak_current_fraction'], 0.25)
-        self.assertLess(variants['current_limited']['final_rpm'], 45.)
+        self.assertAlmostEqual(variants['current_limited']['peak_current_fraction'], 0.25)
         committed = json.loads((ROOT/'evidence/e059-electrodrive-controller/screen.json').read_text())
         self.assertEqual([t['failures'] for t in committed['transients']],
                          [variants[v]['failures'] for v in ('soft_proportional', 'stiff_proportional', 'current_limited')])

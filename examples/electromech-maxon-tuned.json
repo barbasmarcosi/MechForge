@@ -33,7 +33,7 @@
     "max_continuous_power_w": 20.0,
     "max_intermittent_power_w": 25.0,
     "max_continuous_input_speed_rpm": 10000.0,
-    "gear_efficiency_note": "UP 2-stage efficiency not published in the retrieved page; 0.81 declared from the sourced GPX 22 2-stage figure (Product Range worked example), pending the UP datasheet"
+    "gear_efficiency_note": "Declared sensitivity scenario at 0.90. A GPX 22 worked example gives 0.81 for a two-stage unit. The retrieved UP product page does not publish efficiency."
   },
   "stated_max_power_tolerance": 0.05,
   "cases": [
