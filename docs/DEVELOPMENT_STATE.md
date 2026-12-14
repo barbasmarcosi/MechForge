@@ -105,9 +105,10 @@ where the table lists missing obligations.
 5. **E026 benchmark sources.** The frozen protocol reserves source selection for the owner
    (section 6: the code-writing agent must not choose its own exam). The storage layout and
    the selection request now exist so the owner only has to point at sources.
-6. **E025 sourced fits and assembly instructions.** The shaft and the gears are now drawn;
-   fits, tolerances, finish and material stay NOT SPECIFIED, and the machine package needs
-   assembly instructions and traceable sourcing.
+6. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
+   seat fits are now sourced from ISO 286 (Ø5 k6 / Ø5 h6); the modelled geometry is still one
+   uniform cylinder, so the stepped seats the fits require, the assembly instructions and the
+   machine package remain.
 7. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
    uncertainty.
 

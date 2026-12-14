@@ -31,12 +31,17 @@
   30.0,
   39.0
  ],
+ "fit_callouts_in_notes": {
+  "\u00d85 k6": true,
+  "\u00d85 h6": true
+ },
  "checks": {
   "bbox": true,
   "seats": true,
   "dimensions": true,
   "units": true,
-  "audit": true
+  "audit": true,
+  "fits": true
  },
  "valid": true
 }

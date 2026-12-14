@@ -11,7 +11,7 @@
   18.0
  ],
  "bearing_designation": "625",
- "layout_sha256": "f2bc2454b4a56af82349d4822fa237771dbfacd43f7d78c4361a2d099c4d66f7",
+ "layout_sha256": "09afbe4d96bc0190c16738cadae3972b71deef691fcd94f1cedca6abf1908ab1",
  "expected_dimensions_mm": [
   2.0,
   5.0,
@@ -29,5 +29,34 @@
   20.5
  ],
  "file": "driven_shaft_drawing.dxf",
+ "fits": {
+  "bearing_seat": {
+   "callout": "\u00d85 k6",
+   "class": "k6",
+   "deviations_um": [
+    1,
+    9
+   ],
+   "limits_mm": [
+    5.001,
+    5.009
+   ],
+   "reason": "rotating inner ring on a shaft, standard transition fit"
+  },
+  "gear_seat": {
+   "callout": "\u00d85 h6",
+   "class": "h6",
+   "deviations_um": [
+    -8,
+    0
+   ],
+   "limits_mm": [
+    4.992,
+    5.0
+   ],
+   "reason": "nominal line-to-line gear seat, as the stage model uses"
+  },
+  "standard": "ISO 286-1:2010 and ISO 286-2:2010, size band over 3 up to 6 mm; IT6 = 8 \u00b5m"
+ },
  "ezdxf": "1.4.5"
 }

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461388.9625810185
+2461388.9783564815
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461388.9625810185
+2461388.9783564815
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{B25CCC1C-567A-4F32-8800-BF52DFEC8A48}
+{DBE961DC-7A99-49FA-ABCF-73E81165C207}
   9
 $VERSIONGUID
   2
-{672A1735-EB7A-4579-B1B8-AD1CC72B7C92}
+{34C5EC00-885E-46C9-833B-C21DFEB6750F}
   9
 $EXTNAMES
 290
@@ -7615,9 +7615,11 @@ AcDbMText
   3
 MechForge E058 - driven shaft (from evidence/e053-layout/layout.json (accepted layout))\PUniform cylinder dia 5 mm, length 39 mm, centred 3 mm from the gear midplane\PBearing seats 5 mm wide at -12 / 18 mm (625), gear seat 4 mm wide at the midplane\P
   3
-No shoulders, keys, retainers or snap rings in the model. Seats are nominal line-to-line.\PFits, tolerances, finish, heat treatment: NOT SPECIFIED (no sourced data)\PMaterial: NOT SPECIFIED (screens assumed steel, 7850 kg/m3, E 200 GPa)\PPreliminary 
+No shoulders, keys, retainers or snap rings in the model. Seats are nominal line-to-line.\PBearing seat fit Ø5 k6 (limits 5.001 / 5.009 mm); gear seat fit Ø5 h6 (limits 4.992 / 5.000 mm) per ISO 286-1:2010 and ISO 286-2:2010, size band over 3 up to 6
+  3
+ mm; IT6 = 8 µm\PThe modelled geometry is one uniform cylinder: realizing these fits needs stepped seats and shoulders, not yet modelled.\PMaterial: NOT SPECIFIED (screens assumed steel, 7850 kg/m3, E 200 GPa). Heat treatment: NOT SPECIFIED.\PPrelimi
   1
-drawing from a computational layout. Not for manufacture; needs engineering review.
+nary drawing from a computational layout. Not for manufacture; needs engineering review.
   0
 ENDSEC
   0
@@ -8721,7 +8723,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T02:06:07.676164+00:00
+1.4.5 @ 2026-12-14T02:28:50.916579+00:00
   0
 VISUALSTYLE
   5
@@ -9433,7 +9435,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T02:06:07.680691+00:00
+1.4.5 @ 2026-12-14T02:28:50.921921+00:00
   0
 ENDSEC
   0

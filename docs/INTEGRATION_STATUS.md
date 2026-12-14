@@ -123,6 +123,10 @@ layout with its bearing seats, gear seat and the 39 / 30 / 5 / 5 / 18 / 2 mm dim
 and the DXF is re-measured with ezdxf against the declared checks (bounding box, six seat
 faces, dimension values, units, audit). The drawing says plainly that the modelled shaft has
 no shoulders, keys or retention and that fits, tolerances and material are NOT SPECIFIED.
+After the first run the seat fits were specified from a sourced standard: ISO 286-1/-2, band
+3-6 mm, cross-checked against two published tables and internally consistent with IT6 = 8 µm
+- bearing seats Ø5 k6 (5.001 / 5.009 mm), gear seat Ø5 h6 (4.992 / 5.000 mm) - while the
+drawing states that realizing those fits needs stepped seats and shoulders the model lacks.
 
 ## Typed-port IR and search (evidence/e045-ir)
 

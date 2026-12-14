@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parents[1]
 LAYOUT = ROOT / 'evidence/e053-layout/layout.json'
 SIDE = 'driven'
 TOL = {'dimension_mm': 1e-6, 'position_mm': 1e-6}  # declared before the E058 run
+# Seat fits from ISO 286-1/-2, size band 3-6 mm, cross-checked against two published tables
+# (TUKE "ISO Tolerances for Shafts and Holes", RoyMech ISO 286-2): h6 = 0/-8 µm, k6 = +9/+1 µm,
+# both consistent with IT6 = 8 µm in that band. Source-of-truth citation, not a copy of tables.
+FITS = {
+    'bearing_seat': {'callout': 'Ø5 k6', 'class': 'k6', 'deviations_um': [1, 9], 'limits_mm': [5.001, 5.009],
+                     'reason': 'rotating inner ring on a shaft, standard transition fit'},
+    'gear_seat': {'callout': 'Ø5 h6', 'class': 'h6', 'deviations_um': [-8, 0], 'limits_mm': [4.992, 5.0],
+                  'reason': 'nominal line-to-line gear seat, as the stage model uses'},
+    'standard': 'ISO 286-1:2010 and ISO 286-2:2010, size band over 3 up to 6 mm; IT6 = 8 µm',
+}
 
 
 def params():
@@ -90,8 +100,12 @@ def make(out):
         f'{p["bearing_centres_mm"][1]:g} mm ({p["bearing_designation"]}), gear seat '
         f'{p["gear_width_mm"]:g} mm wide at the midplane',
         'No shoulders, keys, retainers or snap rings in the model. Seats are nominal line-to-line.',
-        'Fits, tolerances, finish, heat treatment: NOT SPECIFIED (no sourced data)',
-        'Material: NOT SPECIFIED (screens assumed steel, 7850 kg/m3, E 200 GPa)',
+        f'Bearing seat fit {FITS["bearing_seat"]["callout"]} (limits {FITS["bearing_seat"]["limits_mm"][0]:.3f} / '
+        f'{FITS["bearing_seat"]["limits_mm"][1]:.3f} mm); gear seat fit {FITS["gear_seat"]["callout"]} '
+        f'(limits {FITS["gear_seat"]["limits_mm"][0]:.3f} / {FITS["gear_seat"]["limits_mm"][1]:.3f} mm) per '
+        f'{FITS["standard"]}',
+        'The modelled geometry is one uniform cylinder: realizing these fits needs stepped seats and shoulders, not yet modelled.',
+        'Material: NOT SPECIFIED (screens assumed steel, 7850 kg/m3, E 200 GPa). Heat treatment: NOT SPECIFIED.',
         'Preliminary drawing from a computational layout. Not for manufacture; needs engineering review.'])
     msp.add_mtext(notes, dxfattribs={'layer': 'NOTES', 'char_height': .7, 'insert': (left, -radius - 5)})
     file = out / f'{SIDE}_shaft_drawing.dxf'
@@ -101,7 +115,7 @@ def make(out):
                                                       p['diameter_mm'], p['bearing_width_mm'],
                                                       p['bearing_centres_mm'][1], right - (centres[1] + half_bearing)]),
               'seat_faces_mm': sorted(round(x, 9) for x in faces), 'file': file.name,
-              'ezdxf': ezdxf.__version__}
+              'fits': FITS, 'ezdxf': ezdxf.__version__}
     (out / 'make.json').write_text(json.dumps(report, indent=1) + '\n')
     return report
 
@@ -123,17 +137,21 @@ def verify(out):
     left = made['origin_mm'] - made['length_mm'] / 2
     right = made['origin_mm'] + made['length_mm'] / 2
     radius = made['diameter_mm'] / 2
+    notes = ' '.join(mtext.text for mtext in draw.modelspace().query('MTEXT'))
     result = {'insunits': draw.header.get('$INSUNITS'), 'audit_errors': audit.has_errors,
               'shaft_bbox_mm': box,
               'expected_bbox_mm': [left, -radius, right, radius],
               'seat_lines': seats, 'expected_seat_lines': len(made['seat_faces_mm']),
               'dimension_text_shown': shown,
-              'expected_dimensions_mm': [round(v, 9) for v in made['expected_dimensions_mm']]}
+              'expected_dimensions_mm': [round(v, 9) for v in made['expected_dimensions_mm']],
+              'fit_callouts_in_notes': {callout: (callout in notes) for callout in
+                                        (made['fits']['bearing_seat']['callout'], made['fits']['gear_seat']['callout'])}}
     result['checks'] = {
         'bbox': all(abs(a - b) <= TOL['position_mm'] for a, b in zip(result['shaft_bbox_mm'], result['expected_bbox_mm'])),
         'seats': seats == len(made['seat_faces_mm']),
         'dimensions': all(abs(a - b) <= TOL['dimension_mm'] for a, b in zip(shown, result['expected_dimensions_mm'])),
-        'units': result['insunits'] == 4, 'audit': not audit.has_errors}
+        'units': result['insunits'] == 4, 'audit': not audit.has_errors,
+        'fits': all(result['fit_callouts_in_notes'].values())}
     result['valid'] = all(result['checks'].values())
     (out / 'verify.json').write_text(json.dumps(result, indent=1) + '\n')
     return result
