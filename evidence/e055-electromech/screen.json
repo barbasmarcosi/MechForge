@@ -41,8 +41,7 @@
     "Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.",
     "Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.",
     "The current guideline is the manufacturer recommendation, not a measured thermal limit.",
-    "Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.",
-    "The transient rotor inertia and controller gain are declared assumptions; the source publishes neither. The proportional drive saturates at the envelope, so spin-up draws up to the stall current briefly."
+    "Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only."
   ],
   "motor": {
     "continuous_torque_nm": 0.980665,
@@ -65,8 +64,8 @@
     "torque_per_ampere_nm": 0.2590435849056604
   },
   "schema_version": 1,
-  "source_sha256": "e4f879d060db61dfd05f21100bc8d376d30ad2f5869123adaee9f5d6989cf4e5",
+  "source_sha256": "d50943b4a8a36bcfddb311d22e428099df5bfc644de14e437c80ad007b70f40c",
   "transient": null,
   "voltage_scale_check": "nameplate reproduced at rated voltage",
-  "wall_s": 0.00017179999849759042
+  "wall_s": 0.00016029999824240804
 }

@@ -224,8 +224,9 @@ def build(request, out):
                   limitations=['Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.',
                                'Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.',
                                'The current guideline is the manufacturer recommendation, not a measured thermal limit.',
-                               'Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.',
-                               'The transient rotor inertia and controller gain are declared assumptions; the source publishes neither. The proportional drive saturates at the envelope, so spin-up draws up to the stall current briefly.'])
+                               'Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.']
+                  + (['The transient rotor inertia and controller gain are declared assumptions; the source publishes neither. The proportional drive saturates at the envelope, so spin-up draws up to the stall current briefly.']
+                     if run else []))
     if out is not None:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=False)

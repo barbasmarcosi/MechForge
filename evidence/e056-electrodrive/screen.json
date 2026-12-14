@@ -65,7 +65,7 @@
     "torque_per_ampere_nm": 0.2590435849056604
   },
   "schema_version": 1,
-  "source_sha256": "e4f879d060db61dfd05f21100bc8d376d30ad2f5869123adaee9f5d6989cf4e5",
+  "source_sha256": "d50943b4a8a36bcfddb311d22e428099df5bfc644de14e437c80ad007b70f40c",
   "transient": {
     "case": "e043_direct_drive",
     "failures": [
@@ -91,5 +91,5 @@
     }
   },
   "voltage_scale_check": "nameplate reproduced at rated voltage",
-  "wall_s": 13.227387699997053
+  "wall_s": 10.277243899996392
 }
