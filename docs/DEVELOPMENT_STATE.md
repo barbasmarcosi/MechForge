@@ -100,8 +100,21 @@ where the table lists missing obligations.
    with ezdxf (evidence/e058-shaft-drawing). Seat fits are sourced from ISO 286 (Ø5 k6 / Ø5 h6);
    the stepped seat geometry those fits require is still unmodelled, and material stays
    unsourced.
-4. **E023 residuals.** Controller hardware beyond the declared proportional law, longer settled
-   runs, and physical measurements.
+4. **E064 controller tuning - partially blocked on solver stiffness, precise state recorded.**
+   The re-dimensioned maxon drive passes the static screen completely (E063: the E043 crank
+   demand and its double). The coupled mechanism-level transient is blocked at the declared
+   step budget: with the SOURCED reflected rotor inertia (9.82e-8 x 62^2 = 3.8e-4 kg·m²) and
+   the gearhead-capped torque, the motor spin-up lasts ~0.2 ms while the solver's step is
+   1.2-2.4 ms - the RK4 angular-step guard trips ('Angular step too large'). Declared paths
+   forward: (a) timescale separation - run the mechanism transient at prescribed speed and
+   verify the motor spin-up analytically with the sourced mechanical time constant (3.17 ms,
+   ~380x faster than the 1.2 s mechanism run); (b) motor-side simulation at motor dt.
+   `actuation.motor_model` now accepts zero rotor inertia for the timescale-separated mode,
+   `electromech.drive` accepts `rotor_inertia_mode: mechanism_only`, and
+   examples/electromech-maxon-tuned.json holds the prepared request with three controller
+   variants.
+    variants. The E023 residual list (controller hardware, longer settled runs, physical
+    measurements) still stands.
 5. **E022/E021 held-out comparison.** Once the owner names the E026 benchmark sources, the
    grammar runs against them under the frozen protocol; until then it stays on declared
    development cases.

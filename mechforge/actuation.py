@@ -7,7 +7,12 @@ from .drivetrain import positive
 
 
 def motor_model(motor):
-    for k in ('stall_torque_nm','no_load_rpm','continuous_torque_nm','brake_torque_nm','gain_nms','rotor_inertia_kg_m2'): positive(motor[k])
+    for k in ('stall_torque_nm','no_load_rpm','continuous_torque_nm','brake_torque_nm','gain_nms'): positive(motor[k])
+    # Rotor inertia may be zero when the drive loop is much faster than the mechanism
+    # (timescale separation): the motor's own spin-up is then verified analytically instead
+    # of being resolved inside the mechanism transient.
+    if type(motor['rotor_inertia_kg_m2']) not in (int, float) or not math.isfinite(motor['rotor_inertia_kg_m2']) or motor['rotor_inertia_kg_m2'] < 0:
+        raise ValueError('Invalid rotor inertia')
     if motor['continuous_torque_nm']>motor['stall_torque_nm']: raise ValueError('Continuous torque exceeds stall torque')
     return motor
 

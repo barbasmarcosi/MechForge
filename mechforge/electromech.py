@@ -222,7 +222,12 @@ def drive(motor, assumptions):
         if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError('Invalid drive assumption ' + key)
     inertia = assumptions.get('rotor_inertia_kg_m2', motor.get('rotor_inertia_kg_m2'))
-    if type(inertia) not in (int, float) or not math.isfinite(inertia) or inertia <= 0:
+    if assumptions.get('rotor_inertia_mode') == 'mechanism_only':
+        # Timescale separation: the motor/gearhead loop (sourced mechanical time constant
+        # ~3 ms) is orders faster than the mechanism transient, so the mechanism run uses
+        # its own inertia and the motor spin-up is verified analytically in the report.
+        inertia = 0.
+    if type(inertia) not in (int, float) or not math.isfinite(inertia) or inertia < 0:
         raise ValueError('No sourced or declared rotor inertia')
     record = dict(stall_torque_nm=motor['stall_torque_nm'], no_load_rpm=motor['no_load_speed_rpm'],
                   continuous_torque_nm=motor['continuous_torque_nm'], brake_torque_nm=motor['stall_torque_nm'],
