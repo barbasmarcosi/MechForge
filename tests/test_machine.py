@@ -38,3 +38,28 @@ class Machine(unittest.TestCase):
                     result = search({**REQUEST['spec'], 'required_checks': required}, folder)
                 self.assertEqual(result['summary']['status'], status)
                 self.assertTrue(result['summary']['design_proposed'])
+
+    def test_comparison_failure_retries_a_finalist_with_the_original_gates(self):
+        from mechforge.machine import search
+
+        body = {'id': 'crank', 'mass_kg': 1., 'inertia_kg_m2': 2., 'pose': [0, 0, 0]}
+        first = {'mechanism': {'bodies': [body]}, 'properties': {'crank': body},
+                 'output_cycles': 1, 'converter': 'yoke'}
+        second = {**first, 'converter': 'slider_crank'}
+        step = {'parts': ['crank'], 'solids': 1}
+        synthesis = {'winner': first, 'finalists': [first, second], 'candidates': [], 'backend': {}, 'step': step}
+        failure = {'summary': {'status': 'comparison_failed'}}
+        success = {'summary': {'status': 'comparison_passed'}}
+        spec = {**REQUEST['spec'], 'max_independent_candidates': 2}
+        with TemporaryDirectory() as folder, patch(
+            'mechforge.machine._run', side_effect=[synthesis, failure, success, success, success]
+        ) as runner, patch('mechforge.compiler.export_winner', return_value=step) as export:
+            result = search(spec, folder)
+            self.assertEqual(result['summary']['status'], 'verified')
+            self.assertEqual(result['winner']['converter'], 'slider_crank')
+            self.assertEqual(result['independent_attempts'][0]['checks'][0]['status'], 'failed')
+            self.assertEqual(export.call_args.args[0]['winner'], second)
+            for call in runner.call_args_list[1:]:
+                self.assertEqual(call.args[1]['tolerances'], spec['chrono']['tolerances'])
+            self.assertEqual(json.loads((Path(folder) / 'bom.json').read_bytes())[0]['step'],
+                             'candidate-02/cad/crank.step')

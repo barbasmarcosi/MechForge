@@ -16,10 +16,12 @@ added during the run passed separately.
 | Work | Evidence | Open obligation |
 |---|---|---|
 | Shared drive characteristic and reduced-coordinate adaptive startup | V65 retains the unstable RK4 run, two agreeing implicit runs, and the zero-rotor comparison | Sourced controller, braking and duty limits, longer loaded runs and independent coupled validation |
-| Requirements-to-Machine v1 | V66 connects one planar family to CAD, a proxy assembly and BOM, and two matched Chrono comparisons | Typed synthesis to physical assemblies, translation to structural and drive verifiers, bounded redesign after independent failure |
+| Requirements-to-Machine v1 | V66 connects one planar family to CAD, a proxy assembly and BOM, and two matched Chrono comparisons. V69 runs bounded redesign and retains both independent failures | Typed synthesis to physical assemblies and translation to structural and drive verifiers |
 | Continuous rotary output in typed synthesis | V67 combines a signed rotary requirement and a linear output in one graph | More output families, robust synthesis and physical constraints |
 | Interactive Codex on the local MCP | V68 records a failed proposal, a bounded revision, a beam FEM comparison and budget exhaustion | Matched assisted and unassisted evaluation on unseen cases |
 | Independent benchmark intake | Protocol-v1 runner and per-case scoring are present | Owner or independent evaluator selects five distinct sources, including at least three held out. Process-tree peak memory remains uninstrumented |
+
+After consolidation, nine focused machine and compiler tests passed for the bounded-redesign change.
 
 ## Historical checkpoint, 2026-12-13
 

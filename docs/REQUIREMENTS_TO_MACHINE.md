@@ -28,12 +28,14 @@ See the [development example](../examples/requirements-to-machine.json) for a co
 | `design.geometry` | Geometry and density used to derive mass and planar inertia. Suffixes specify SI units |
 | `required_checks` | Must include `chrono`. Additional unimplemented gates prevent acceptance |
 | `chrono` | HHT settings, timeout in seconds and explicit absolute comparison tolerances for each metric |
+| `max_independent_candidates` | Maximum number of ranked native finalists submitted to Chrono, from 1 to 8. The default is 1 |
 
 Case bounds may constrain stroke, peak slider speed and acceleration, peak absolute input torque,
 and moving mass. Torque and acceleration limits use sampled extrema. The native search ranks
 candidates by moving mass, peak torque and number of stages, then refines the best feasible options.
-The first candidate passing native refinement is submitted to Chrono. Independent failure is retained
-as a failed run.
+The best candidate passing native refinement is submitted to Chrono. If it fails a comparison,
+the runner can try another finalist under the same tolerances and load cases. Every comparison
+is retained. Backend absence, input errors and worker timeouts stop the independent search.
 
 ## Result and acceptance
 

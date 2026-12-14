@@ -28,7 +28,7 @@ def _run(task, spec, folder):
     return json.loads((folder / 'result.json').read_bytes())
 
 
-def _package(out, winner, step):
+def _package(out, winner, step, cad_path='01-synthesis/cad'):
     parts = set(step['parts'])
     bodies = {body['id']: body for body in winner['mechanism']['bodies']}
     if len(parts) != step['solids'] or parts != bodies.keys() or parts != winner['properties'].keys():
@@ -39,7 +39,7 @@ def _package(out, winner, step):
         if any(props[key] != bodies[part][key] for key in ('mass_kg', 'inertia_kg_m2')):
             raise RuntimeError('Graph and geometry-derived mass properties disagree for ' + part)
         bom.append({'id': part, 'quantity': 1, **props, 'pose_planar_si': bodies[part]['pose'],
-                    'material_grade': None, 'step': f'01-synthesis/cad/{part}.step'})
+                    'material_grade': None, 'step': f'{cad_path}/{part}.step'})
     (out / 'bom.json').write_bytes(canonical(bom))
     (out / 'mechanism.json').write_bytes(canonical(winner['mechanism']))
 
@@ -71,7 +71,7 @@ def _solve(spec, out, result):
     if fields - spec.keys():
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
-    if spec['family'] != 'planar_reciprocating' or spec.keys() - fields - {'chrono'}:
+    if spec['family'] != 'planar_reciprocating' or spec.keys() - fields - {'chrono', 'max_independent_candidates'}:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
     design, checks = spec['design'], spec['required_checks']
@@ -99,9 +99,16 @@ def _solve(spec, out, result):
     if not checks or len(checks) != len(set(checks)) or 'chrono' not in checks:
         stages.append(_stage('input', 'insufficient_data', 'Declare Chrono as a required independent check'))
         return 'insufficient_data'
+    finalists = spec.get('max_independent_candidates', 1)
+    if type(finalists) is not int or not 1 <= finalists <= 8:
+        stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
+        return 'failed'
     stages.append(_stage('input', 'verified', 'Recognized schema and SI fields. Original request retained.', 'request.json'))
+    compiler_spec = {'schema_version': 1, **design}
+    if finalists > 1:
+        compiler_spec['max_finalists'] = finalists
     try:
-        synthesis = _run('compiled_chain', {'schema_version': 1, **design}, out / '01-synthesis')
+        synthesis = _run('compiled_chain', compiler_spec, out / '01-synthesis')
     except ImportError as exc:
         stages.append(_stage('synthesis', 'backend_unavailable', str(exc)))
         return 'backend_unavailable'
@@ -126,11 +133,27 @@ def _solve(spec, out, result):
         return status
     stages.append(_stage('synthesis', 'verified', 'Bounded enumeration, mass ranking and refined native checks passed.',
                          '01-synthesis/result.json'))
-    _package(out, winner, synthesis['step'])
+    winner, comparisons, attempt, folder = _select_for_package(spec, out, synthesis, result)
+    result['winner'] = winner
+    cad_path = '01-synthesis/cad' if attempt == 1 else f'{folder}/cad'
+    step = synthesis['step']
+    try:
+        if attempt != 1:
+            from .compiler import export_winner
+            step = export_winner({**synthesis, 'winner': winner}, out / cad_path)
+        _package(out, winner, step, cad_path)
+    except RuntimeError as exc:
+        stages.append(_stage('package', 'numerical_failure', str(exc)))
+        stages.extend(comparisons)
+        return 'numerical_failure'
     stages.append(_stage('package', 'verified', 'STEP re-import and BOM-to-graph identity and mass checks passed.',
                          'bom.json'))
-    for index, case in enumerate(design['cases'], start=1):
-        stages.append(_chrono(spec.get('chrono'), design['samples'], winner, case, index, out))
+    stages.extend(comparisons)
+    tried = len(result.get('independent_attempts', []))
+    if tried > 1:
+        passed = all(s['status'] == 'verified' for s in comparisons)
+        stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
+                             f'Independent checks considered {tried} ranked candidates.', 'result.json'))
     for check in sorted(set(checks) - {'chrono'}):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
@@ -143,13 +166,37 @@ def _solve(spec, out, result):
     return 'verified' if outcomes == {'verified'} else 'verification_pending'
 
 
-def _chrono(config, samples, winner, case, index, out):
+def _select_for_package(spec, out, synthesis, result):
+    design = spec['design']
+    candidates = synthesis.get('finalists', [synthesis['winner']])
+    attempts = []
+    for attempt, candidate in enumerate(candidates, start=1):
+        folder = '' if attempt == 1 else f'candidate-{attempt:02d}'
+        comparisons = [_chrono(spec.get('chrono'), design['samples'], candidate, case, index, out, folder)
+                       for index, case in enumerate(design['cases'], start=1)]
+        attempts.append({'rank': attempt, 'candidate': {k: candidate[k] for k in
+                         ('radius_m', 'rod_m', 'converter', 'stage_ratios') if k in candidate},
+                         'checks': comparisons})
+        retryable = all(s['status'] in ('verified', 'numerical_failure') or s['reason'] == 'comparison_failed'
+                        for s in comparisons)
+        if all(s['status'] == 'verified' for s in comparisons) or not retryable:
+            break
+    if 'finalists' in synthesis:
+        result['independent_attempts'] = attempts
+    if all(s['status'] == 'verified' for s in comparisons):
+        return candidate, comparisons, attempt, folder
+    if not retryable:
+        return candidate, comparisons, attempt, folder
+    return candidates[0], attempts[0]['checks'], 1, ''
+
+
+def _chrono(config, samples, winner, case, index, out, prefix=''):
     name = f'chrono_case_{index}'
     if config is None:
         return _stage(name, 'insufficient_data', 'Chrono solver settings and tolerances are required.')
     if not isinstance(config, dict) or config.keys() != {'chrono', 'tolerances', 'timeout_s'}:
         return _stage(name, 'failed', 'Invalid Chrono configuration fields.')
-    folder = f'{index + 1:02d}-chrono'
+    folder = (Path(prefix) / f'{index + 1:02d}-chrono').as_posix()
     try:
         comparison = _run('chrono_dynamics', {
             **config, 'mode': 'prescribed_speed', 'rpm': case['rpm'],

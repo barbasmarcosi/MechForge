@@ -74,6 +74,9 @@ def search(spec):
     if type(spec['schema_version']) is not int or spec['schema_version']!=1: raise ValueError('Unsupported compiler schema')
     n=spec['samples']; cases=spec['cases']; stages=spec['max_stages']; ratios=spec['stage_ratios']; radii=spec['radius_options_m']; rods=spec['rod_options_m']; kinds=spec['converters']
     if type(n) is not int or not 72<=n<=360 or not 1<=len(cases)<=4 or type(stages) is not int or not 0<=stages<=2: raise ValueError('Invalid budget')
+    max_finalists = spec.get('max_finalists', 1)
+    if type(max_finalists) is not int or not 1 <= max_finalists <= 8:
+        raise ValueError('max_finalists must be in 1..8')
     if not radii or not kinds or len(set(kinds))!=len(kinds) or set(kinds)-{'yoke','slider_crank'} or ('slider_crank' in kinds and not rods): raise ValueError('Invalid library')
     if any(type(k) is not int or not 2<=abs(k)<=4 for k in ratios) or len(set(ratios))!=len(ratios): raise ValueError('Invalid stage options')
     for x in radii+rods: positive(x)
@@ -97,16 +100,21 @@ def search(spec):
             rows.append({**row,**result,'properties':props,'output_cycles':cycles})
         except (ValueError,np.linalg.LinAlgError) as exc: rows.append({**row,'failures':['compile_or_solve'],'error':str(exc)})
     accepted=sorted((r for r in rows if not r['failures']),key=lambda r:(r['moving_mass_kg'],r['worst_peak_torque_nm'],len(r['stage_ratios'])))
-    winner=None
+    finalists = []
     for row in accepted:
         graph,_,_=compile_chain(row['radius_m'],row['rod_m'],row['stage_ratios'],spec['geometry'])
         try: refined=evaluate(graph,output,cases,2*n*row['output_cycles'])
         except (ValueError,np.linalg.LinAlgError) as exc: refined={'failures':['graph_solve'],'error':str(exc)}
         row['refinement']=refined
         if not refined['failures']:
-            winner={**row,**refined,'mechanism':graph,'output':output}; break
-    return {'schema_version':1,'backend':{'numpy':np.__version__,'cadquery':cq.__version__},'spec':spec,'candidates':rows,'coarse_accepted':len(accepted),'winner':winner,
+            finalists.append({**row, **refined, 'mechanism': graph, 'output': output})
+            if len(finalists) == max_finalists:
+                break
+    result = {'schema_version':1,'backend':{'numpy':np.__version__,'cadquery':cq.__version__},'spec':spec,'candidates':rows,'coarse_accepted':len(accepted),'winner':finalists[0] if finalists else None,
             'limitations':['Bounded grammar: up to two ideal integer-ratio stages followed by a yoke or centered slider-crank. No arbitrary topology discovery.','CAD mass proxies for links, slider and stage rotors only; gear teeth, driven gears, pins, bearings, shafts, housing and guides omitted. Shaft spacing illustrative.','Ideal constraints, constant COM loads and speed, sampled limits and finite search. No contact, strength, tolerance, external validation or fabrication certification.']}
+    if 'max_finalists' in spec:
+        result['finalists'] = finalists
+    return result
 
 
 def export_winner(result,folder):

@@ -1,0 +1,151 @@
+{
+  "attempts": [
+    {
+      "candidate": {
+        "converter": "slider_crank",
+        "radius_m": 0.02,
+        "rod_m": 0.06,
+        "stage_ratios": [
+          -2,
+          -2
+        ]
+      },
+      "checks": [
+        {
+          "evidence": "02-chrono/result.json",
+          "failed_metrics": [],
+          "max_errors": {
+            "acceleration_m_s2": 0.0008310721133790722,
+            "alpha_rad_s2": 0.008183287692935082,
+            "angle_rad": 8.646093618835948e-08,
+            "constraint_violation": 4.440892098500626e-16,
+            "driver_torque_nm": 2.200869440860398e-08,
+            "omega_rad_s": 2.379127845841822e-07,
+            "position_m": 4.2461004157168247e-10,
+            "reaction_force_n": 1.1591188098236671e-07,
+            "velocity_m_s": 1.911426344980427e-08
+          },
+          "reason": "comparison_passed",
+          "stage": "chrono_case_1",
+          "status": "verified"
+        },
+        {
+          "evidence": "03-chrono/result.json",
+          "failed_metrics": [
+            "acceleration_m_s2"
+          ],
+          "max_errors": {
+            "acceleration_m_s2": 0.0018742749994071772,
+            "alpha_rad_s2": 0.018713038809167415,
+            "angle_rad": 1.724155573867847e-07,
+            "constraint_violation": 4.440892098500626e-16,
+            "driver_torque_nm": 3.0791509397776196e-08,
+            "omega_rad_s": 4.963200659346967e-07,
+            "position_m": 3.0847194243399656e-10,
+            "reaction_force_n": 2.444794784395299e-07,
+            "velocity_m_s": 2.519064423722739e-08
+          },
+          "reason": "comparison_failed",
+          "stage": "chrono_case_2",
+          "status": "failed"
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "candidate": {
+        "converter": "yoke",
+        "radius_m": 0.02,
+        "rod_m": null,
+        "stage_ratios": [
+          -2,
+          -2
+        ]
+      },
+      "checks": [
+        {
+          "evidence": "candidate-02/02-chrono/result.json",
+          "failed_metrics": [],
+          "max_errors": {
+            "acceleration_m_s2": 0.0005525109702027233,
+            "alpha_rad_s2": 8.280160032825279e-05,
+            "angle_rad": 1.750554314838837e-07,
+            "constraint_violation": 4.440892098500626e-16,
+            "driver_torque_nm": 1.1160352031414078e-08,
+            "omega_rad_s": 3.8877034391759935e-07,
+            "position_m": 2.682726447673228e-10,
+            "reaction_force_n": 6.073902447667479e-08,
+            "velocity_m_s": 1.0773298197985781e-08
+          },
+          "reason": "comparison_passed",
+          "stage": "chrono_case_1",
+          "status": "verified"
+        },
+        {
+          "evidence": "candidate-02/03-chrono/result.json",
+          "failed_metrics": [
+            "acceleration_m_s2"
+          ],
+          "max_errors": {
+            "acceleration_m_s2": 0.0012447857328060363,
+            "alpha_rad_s2": 0.001008231250558822,
+            "angle_rad": 1.7212310687853005e-07,
+            "constraint_violation": 4.440892098500626e-16,
+            "driver_torque_nm": 2.3600323473260687e-08,
+            "omega_rad_s": 4.953672636531792e-07,
+            "position_m": 2.906566311418335e-10,
+            "reaction_force_n": 2.3382226466139855e-07,
+            "velocity_m_s": 1.731771259727566e-08
+          },
+          "reason": "comparison_failed",
+          "stage": "chrono_case_2",
+          "status": "failed"
+        }
+      ],
+      "rank": 2
+    }
+  ],
+  "candidates": 12,
+  "design_proposed": true,
+  "manifest_sha256": "814f611a81757704e91e7712f072fed8eff670caeef7eac6a5710fa1bc508cc1",
+  "stages": [
+    {
+      "evidence": "request.json",
+      "reason": "Recognized schema and SI fields. Original request retained.",
+      "stage": "input",
+      "status": "verified"
+    },
+    {
+      "evidence": "01-synthesis/result.json",
+      "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+      "stage": "synthesis",
+      "status": "verified"
+    },
+    {
+      "evidence": "bom.json",
+      "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+      "stage": "package",
+      "status": "verified"
+    },
+    {
+      "evidence": "02-chrono/result.json",
+      "reason": "comparison_passed",
+      "stage": "chrono_case_1",
+      "status": "verified"
+    },
+    {
+      "evidence": "03-chrono/result.json",
+      "reason": "comparison_failed",
+      "stage": "chrono_case_2",
+      "status": "failed"
+    },
+    {
+      "evidence": "result.json",
+      "reason": "Independent checks considered 2 ranked candidates.",
+      "stage": "redesign",
+      "status": "verification_pending"
+    }
+  ],
+  "status": "failed",
+  "winner": "slider_crank"
+}
