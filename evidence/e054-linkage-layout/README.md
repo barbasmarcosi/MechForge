@@ -30,8 +30,10 @@ on the 3D distance; only pairs sharing a z band use exact solids.
 
 - One declared stack per layout; no pin, key or guide hardware, and the slider has no guide.
 - The plates are the compiler's CAD mass proxies, not manufactured brackets.
-- The minimum distance is exact at each checked sample, or an axial lower bound; it is not a
-  continuous bound over the cycle.
+- For pairs separated along z the axial lower bound holds over the whole cycle: the plates
+  rotate about z inside their bands, so the separation is a pose-independent geometric
+  invariant, not a sampling artifact. Sampling limits only pairs sharing a band, which is
+  where the coplanar layout was rejected.
 - Dynamic poses come from the ideal planar solver; no gravity deflection or clearance of the
   linkage to itself through the pin hardware is modelled.
 
@@ -49,7 +51,9 @@ its plates share the gear band and each other, the maximum common volume is 889.
 exactly 0 at pose 0, and the stack also falls outside the free span. The stacked layout
 passes everything: zero common volume in all pairs and poses checked, and a minimum
 distance of 0.6 mm as a certified axial lower bound (rod face to slider face), above the
-declared 0.5 mm. Its extent, 2.8 mm to 14.0 mm above the gear midplane, sits inside the
+declared 0.5 mm. Because the plates rotate about z inside their bands, that bound holds
+over the entire cycle, not only at the checked samples. Its extent, 2.8 mm to 14.0 mm
+above the gear midplane, sits inside the
 free span 2.5 mm to 15.0 mm between the gear face and the upper bearing inner face. The
 intended gear mesh has zero common volume at its static pose.
 

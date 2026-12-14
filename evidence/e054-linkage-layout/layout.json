@@ -52,7 +52,7 @@
         "rod": 0.0,
         "slider": 0.0
       },
-      "sha256": "3b54954b23abfd8b6fcccc3fd45727b02def8cfb222933561fbd0856c8a6ccd1",
+      "sha256": "78f096cfe72c68f198f2dcdde68d8b2ba6c5d3a750c73ad40a63526b8fa9af12",
       "stack": [
         {
           "body": "crank",
@@ -110,7 +110,7 @@
         "rod": 0.0064,
         "slider": 0.01
       },
-      "sha256": "0f609556a1bdca4819279da86646f2ae1bbc2df0027bb4322c76f8244cb4607a",
+      "sha256": "57412a53b362761a143f7b9b9947af8dc0be270c70af9c1d84def2e27a25574f",
       "stack": [
         {
           "body": "crank",
@@ -135,9 +135,8 @@
     }
   ],
   "limitations": [
-    "One declared stack per layout, checked at sampled crank angles only; no pin, key or guide hardware.",
-    "Plates are the compiler CAD mass proxies, not manufactured brackets; the slider has no guide.",
-    "The minimum distance is exact at each sample, not a continuous bound between samples."
+    "One declared stack per layout, checked with exact solids where bands share z; the axial lower bound covers the whole cycle for separated pairs because plates rotate about z inside their bands.",
+    "No pin, key or guide hardware; the plates are the compiler CAD mass proxies and the slider has no guide."
   ],
   "obstacles": [
     {
@@ -160,7 +159,7 @@
   "schema_version": 1,
   "source_sha256": {
     "compiler.py": "3ac4dceab28e1bad6c142ecb47506d12024490ec180568b38ea3edf91b63f1a5",
-    "linkage_layout.py": "273b36dd2ca8dc3b6174241fb99d96a83c2ab73aba931ae0d5c5331e9f5c2203",
+    "linkage_layout.py": "2a5e11f8987d6187bae67f034110074a78f0a40f42989edba3c39d028289120c",
     "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26"
   },
   "spec": {
@@ -211,5 +210,5 @@
     "side": "driven",
     "span_m": 0.03
   },
-  "wall_s": 28.804348299992853
+  "wall_s": 26.770395300001837
 }

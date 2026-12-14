@@ -191,9 +191,8 @@ def build(root, spec, out):
                                  (Path(__file__), Path(__file__).with_name('compiler.py'), Path(__file__).with_name('planar.py'))},
                   input_manifests={name: digest((root / name / 'manifest.json').read_bytes()) for name in inputs},
                   wall_s=time.perf_counter() - start,
-                  limitations=['One declared stack per layout, checked at sampled crank angles only; no pin, key or guide hardware.',
-                               'Plates are the compiler CAD mass proxies, not manufactured brackets; the slider has no guide.',
-                               'The minimum distance is exact at each sample, not a continuous bound between samples.'])
+                  limitations=['One declared stack per layout, checked with exact solids where bands share z; the axial lower bound covers the whole cycle for separated pairs because plates rotate about z inside their bands.',
+                               'No pin, key or guide hardware; the plates are the compiler CAD mass proxies and the slider has no guide.'])
     (out / 'layout.json').write_bytes(canonical(report))
     return report
 

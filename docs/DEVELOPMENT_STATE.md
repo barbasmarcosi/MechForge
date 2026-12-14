@@ -80,11 +80,10 @@ where the table lists missing obligations.
 
 ## Next actions, in order of impact
 
-1. **E019 continuous clearance.** E054 bounds pair distances by axial separation and checks
-   exact solids at sampled poses. The next step is a declared bound over the whole cycle
-   (maximum plate-tip travel per sample step, monotone sweep width) plus a clearance check of
-   the linkage against the shaft and supports it now sits next to, then the pin/key hardware
-   the plates need.
+1. **E019 assembled linkage.** E054's axial bounds are cycle-continuous for separated pairs;
+   the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
+   clearance check of the linkage against the shaft and supports it now sits beside, plus
+   assembly-derived dynamics with the placed linkage masses.
 2. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
    a typed graph grammar over the existing port vocabulary, with validity, mobility and
    duplicate filtering before any simulation, measured against the E045/E052 search baseline
