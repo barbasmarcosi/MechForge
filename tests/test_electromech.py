@@ -100,6 +100,24 @@ class Drive(unittest.TestCase):
                          committed['source_sha256'])
         self.assertEqual(committed['transient']['failures'], run['failures'])
 
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'optional CAD required')
+    def test_controller_variants_settle_the_structural_verdict(self):
+        request = json.loads((ROOT/'examples/electrodrive-variants.json').read_bytes())
+        report = build(request, None)
+        variants = {t['variant']: t for t in report['transients']}
+        # The stiff controller meets the speed band but saturates at stall current on every
+        # reversal and fails the declared energy gate; the current-limited drive proves the
+        # guideline failure is structural: 38 rpm against a 90 rpm target.
+        self.assertEqual(variants['stiff_proportional']['failures'], ['energy_residual', 'steady_current_above_guideline'])
+        self.assertLessEqual(variants['stiff_proportional']['final_rpm'], 90 * 1.05)
+        self.assertGreater(variants['stiff_proportional']['peak_current_fraction'], 0.99)
+        self.assertEqual(variants['current_limited']['failures'], ['startup_speed'])
+        self.assertEqual(variants['current_limited']['peak_current_fraction'], 0.25)
+        self.assertLess(variants['current_limited']['final_rpm'], 45.)
+        committed = json.loads((ROOT/'evidence/e059-electrodrive-controller/screen.json').read_text())
+        self.assertEqual([t['failures'] for t in committed['transients']],
+                         [variants[v]['failures'] for v in ('soft_proportional', 'stiff_proportional', 'current_limited')])
+
 
 if __name__ == '__main__':
     unittest.main()

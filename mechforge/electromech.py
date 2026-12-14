@@ -125,9 +125,27 @@ def drive(motor, assumptions):
     for key in ('rotor_inertia_kg_m2', 'controller_gain_nms'):
         if type(assumptions.get(key)) not in (int, float) or not math.isfinite(assumptions[key]) or assumptions[key] <= 0:
             raise ValueError('Invalid drive assumption ' + key)
-    return dict(stall_torque_nm=motor['stall_torque_nm'], no_load_rpm=motor['no_load_speed_rpm'],
-                continuous_torque_nm=motor['continuous_torque_nm'], brake_torque_nm=motor['stall_torque_nm'],
-                gain_nms=assumptions['controller_gain_nms'], rotor_inertia_kg_m2=assumptions['rotor_inertia_kg_m2'])
+    record = dict(stall_torque_nm=motor['stall_torque_nm'], no_load_rpm=motor['no_load_speed_rpm'],
+                  continuous_torque_nm=motor['continuous_torque_nm'], brake_torque_nm=motor['stall_torque_nm'],
+                  gain_nms=assumptions['controller_gain_nms'], rotor_inertia_kg_m2=assumptions['rotor_inertia_kg_m2'])
+    fraction = assumptions.get('spinup_current_fraction')
+    if fraction is not None:
+        if type(fraction) not in (int, float) or not math.isfinite(fraction) or not 0 < fraction <= 1:
+            raise ValueError('spinup_current_fraction must be in (0, 1]')
+        # A current-limited drive, without touching the solver: capping the stall torque of the
+        # record at the guideline-equivalent torque keeps armature current at or below
+        # fraction * I_stall at every speed, because current is torque-proportional above the
+        # no-load draw. The solver's envelope cap then enforces the manufacturer guideline.
+        limited = max(0., motor['torque_per_ampere_nm'] * (fraction * motor['stall_current_a'] - motor['no_load_current_a']))
+        if limited <= 0:
+            raise ValueError('The declared current fraction cannot even cover the no-load draw')
+        record['stall_torque_nm'] = record['brake_torque_nm'] = limited
+        # The published continuous limit (10 kg·cm) is a gearbox load limit - it draws about
+        # 72 % of stall current. Under a current-limited drive the effective continuous
+        # capability is the smaller of the two, which is derived here, not invented.
+        record['continuous_torque_nm'] = min(record['continuous_torque_nm'], limited)
+        record['current_limited_fraction'] = fraction
+    return record
 
 
 def current_history(motor, rows):
@@ -238,14 +256,20 @@ def build(request, out):
         implied = motor['stall_torque_nm'] / (net_motor_torque * motor['gear_ratio'])
     transient = request.get('transient')
     run = None
+    transients = []
     if transient:
         from .compiler import compile_chain
         graph, _, _ = compile_chain(transient['graph']['radius_m'], transient['graph']['rod_m'],
                                     transient['graph']['ratios'], transient['graph']['geometry'])
-        run = startup(motor, graph, transient['case'], transient['spec'], transient['assumptions'])
+        variants = transient.get('variants') or [{'id': 'declared', 'assumptions': transient['assumptions']}]
+        for variant in variants:
+            result = startup(motor, graph, transient['case'], transient['spec'], variant['assumptions'])
+            result['variant'] = variant['id']
+            transients.append(result)
+        run = transients[-1]
     report = dict(schema_version=1, motor=motor, voltage_scale_check='nameplate reproduced at rated voltage',
                   identity_check=identity, implied_drivetrain_efficiency=implied,
-                  cases=screen(motor, request['cases']), transient=run,
+                  cases=screen(motor, request['cases']), transient=run, transients=transients,
                   source_sha256=digest(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
                   wall_s=time.perf_counter() - start,
                   limitations=['Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.',

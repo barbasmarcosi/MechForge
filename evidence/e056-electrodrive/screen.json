@@ -65,7 +65,7 @@
     "torque_per_ampere_nm": 0.2590435849056604
   },
   "schema_version": 1,
-  "source_sha256": "d083778bcf9f7a6ddf92722ab56a4e3caaa0122e2a9994fb27548736c55ea5b4",
+  "source_sha256": "0bca34e68d50ed43286fe2aa69447518bd2a48c9a02f4886ea71dfd324b37b47",
   "transient": {
     "case": "e043_direct_drive",
     "failures": [
@@ -91,8 +91,39 @@
       "max_scaled_jacobian_condition": 6.903630546904506,
       "max_scaled_position_error": 9.959420441130185e-12,
       "steps": 2000
-    }
+    },
+    "variant": "declared"
   },
+  "transients": [
+    {
+      "case": "e043_direct_drive",
+      "failures": [
+        "startup_speed",
+        "steady_current_above_guideline"
+      ],
+      "final_rpm": 99.6025986329476,
+      "peak_current_fraction": 0.697872391151455,
+      "peak_torque_nm": 0.9424777960769379,
+      "quasi_static_agreement_fraction": 0.001923192174947082,
+      "quasi_static_current_fraction": 0.25843931214918364,
+      "quasi_static_peak_nm": 0.3164000354670943,
+      "revolutions": 1.5948086621173339,
+      "settled_revolutions": 1,
+      "steady_current_fraction": 0.25801221794726675,
+      "steady_torque_nm": 0.315791537394731,
+      "summary": {
+        "dt_s": 0.0006,
+        "duration_s": 1.2,
+        "final_omega_rad_s": 10.430359738124032,
+        "final_theta_rad": 10.020478353578365,
+        "max_energy_balance_error_j": 1.2895153500558365e-08,
+        "max_scaled_jacobian_condition": 6.903630546904506,
+        "max_scaled_position_error": 9.959420441130185e-12,
+        "steps": 2000
+      },
+      "variant": "declared"
+    }
+  ],
   "voltage_scale_check": "nameplate reproduced at rated voltage",
-  "wall_s": 12.694993199998862
+  "wall_s": 13.434595600003377
 }

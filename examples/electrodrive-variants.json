@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "motor": {
+    "manufacturer": "Pololu Corporation",
+    "item": "4742",
+    "description": "30:1 Metal Gearmotor 37Dx52L mm 12V (Helical Pinion)",
+    "source": "https://www.pololu.com/product/4742",
+    "datasheet": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+    "retrieved": "2026-12-13",
+    "nominal_voltage_v": 12.0,
+    "no_load_speed_rpm": 330.0,
+    "no_load_current_a": 0.2,
+    "stall_torque_nm": 1.372931,
+    "stall_current_a": 5.5,
+    "gear_ratio": 30,
+    "continuous_torque_nm": 0.980665,
+    "instantaneous_torque_nm": 2.4516625,
+    "stall_current_fraction": 0.25,
+    "stated_max_power_w": 12.0
+  },
+  "stated_max_power_tolerance": 0.05,
+  "cases": [
+    {
+      "id": "e028_driver_shaft",
+      "load_torque_nm": 0.1583403156730755,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    },
+    {
+      "id": "doubled_load",
+      "load_torque_nm": 0.316680631346151,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    }
+  ],
+  "transient": {
+    "assumptions": {
+      "rotor_inertia_kg_m2": 0.001,
+      "controller_gain_nms": 0.1
+    },
+    "graph": {
+      "radius_m": 0.02,
+      "rod_m": 0.06,
+      "ratios": [],
+      "geometry": {
+        "density_kg_m3": 2700.0,
+        "hole_m": 0.006,
+        "link_thickness_m": 0.003,
+        "link_width_m": 0.012,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "shaft_spacing_m": 0.05,
+        "slider_height_m": 0.02,
+        "slider_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slot_margin_m": 0.005,
+        "slot_width_m": 0.006
+      }
+    },
+    "case": {
+      "id": "e043_direct_drive",
+      "rpm": 90.0,
+      "loads": [
+        {
+          "body": "slider",
+          "wrench_com": [
+            15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "spec": {
+      "dt_s": 0.0024,
+      "duration_s": 2.4,
+      "min_revolutions": 1.0,
+      "speed_tolerance_fraction": 0.05,
+      "max_energy_error_j": 0.001,
+      "max_refinement_rpm": 0.1,
+      "max_refinement_revolutions": 0.004,
+      "quasi_samples": 72,
+      "quasi_static_tolerance": 0.1
+    },
+    "variants": [
+      {
+        "id": "soft_proportional",
+        "assumptions": {
+          "rotor_inertia_kg_m2": 0.001,
+          "controller_gain_nms": 0.1
+        }
+      },
+      {
+        "id": "stiff_proportional",
+        "assumptions": {
+          "rotor_inertia_kg_m2": 0.001,
+          "controller_gain_nms": 1.0
+        }
+      },
+      {
+        "id": "current_limited",
+        "assumptions": {
+          "rotor_inertia_kg_m2": 0.001,
+          "controller_gain_nms": 1.0,
+          "spinup_current_fraction": 0.25
+        }
+      }
+    ]
+  }
+}
