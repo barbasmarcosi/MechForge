@@ -117,6 +117,13 @@ kept as a failure) nor inside a 5 % speed band (9.6 % ripple, kept). E056 is ret
 as the preserved first attempt. What remains for E023's exit is sourcing the rotor inertia,
 a controller that meets the band, the thermal model and longer settled runs.
 
+E058 (task `shaft_drawing`, evidence/e058-shaft-drawing) closes the shaft-drawing gap that the
+roadmap state recorded: the placed driven shaft is drawn to scale from the accepted E053
+layout with its bearing seats, gear seat and the 39 / 30 / 5 / 5 / 18 / 2 mm dimension chain,
+and the DXF is re-measured with ezdxf against the declared checks (bounding box, six seat
+faces, dimension values, units, audit). The drawing says plainly that the modelled shaft has
+no shoulders, keys or retention and that fits, tolerances and material are NOT SPECIFIED.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -150,6 +157,5 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13:
 124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine the same
 suite is larger: the native dynamics and structural profiles add the Windows backend environment,
-the E053 axial stage, the E054 linkage layout and the E055 sourced motor screening, the E056
-coupled startup and the E057 whole-revolution revision: 158 tests, all passed, no skips,
-207.8 s on 2026-12-13.
+the E053 axial stage, the E054 linkage layout, the E055-E057 sourced motor experiments and the
+E058 placed-shaft drawing: 160 tests, all passed, no skips, 246.6 s on 2026-12-13.

@@ -1,0 +1,33 @@
+{
+ "side": "driven",
+ "source": "evidence/e053-layout/layout.json (accepted layout)",
+ "diameter_mm": 5.0,
+ "length_mm": 38.99999999999999,
+ "origin_mm": 3.0,
+ "gear_width_mm": 4.0,
+ "bearing_width_mm": 5.0,
+ "bearing_centres_mm": [
+  -12.0,
+  18.0
+ ],
+ "bearing_designation": "625",
+ "layout_sha256": "f2bc2454b4a56af82349d4822fa237771dbfacd43f7d78c4361a2d099c4d66f7",
+ "expected_dimensions_mm": [
+  2.0,
+  5.0,
+  5.0,
+  18.0,
+  30.0,
+  39.0
+ ],
+ "seat_faces_mm": [
+  -14.5,
+  -9.5,
+  -2.0,
+  2.0,
+  15.5,
+  20.5
+ ],
+ "file": "driven_shaft_drawing.dxf",
+ "ezdxf": "1.4.5"
+}

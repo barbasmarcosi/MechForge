@@ -49,6 +49,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V55](../evidence/e055-electromech/) | electromech / electromech | core | sourced Pololu #4742 nameplate: stage demand passes at 14.75 % stall current; doubled load rejected at 25.86 %; line maximum 11.861 W vs stated 12 W | static screening, no thermal or controller dynamics |
 | [V56](../evidence/e056-electrodrive/) | electromech / electromech | core, cad | coupled startup of the E043 mechanism: speed ripple 9.6 % fails the 5 % band (kept), steady current 23.7 % passes, quasi-static agreement 9.6 % inside 10 % | rotor inertia and gain assumed, window not whole revolutions |
 | [V57](../evidence/e057-electrodrive-rev/) | electromech / electromech | core, cad | whole-revolution steady current 25.80 % exceeds the 25 % guideline (kept); quasi-static agreement 0.19 %; speed band still fails at 9.6 % | one settled revolution, inertia and gain assumed |
+| [V58](../evidence/e058-shaft-drawing/) | shaft_drawing / shaft_drawing | cad | placed shaft drawn to scale with six seat faces and the 39/30/5/5/18/2 mm chain, ezdxf readback passes all declared checks | fits and material NOT SPECIFIED, no shoulders or keys |
 
 ## Reading the evidence
 

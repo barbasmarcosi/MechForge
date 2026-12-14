@@ -74,7 +74,7 @@ Status applies to the scope in the evidence column. NOT_STARTED and REFERENCE_RE
 | R24b | BLOCKED | V40 historical model execution unavailable | Demonstrate locally authorized Codex execution, independent decision review, bounded redesign and negative stop. Reassess availability per session |
 | R24c | NOT_STARTED | R17e review only | Match assisted and unassisted held-out tasks, record provenance, retain only verified benefits in outcome or cost |
 | R24X | EXECUTED | V40 scripted success and budget exhaustion | Preserve independently checked candidate and failure logs, disclose client type |
-| R25a | EXECUTED | V28 report and BOM, V42 gear drawings | Source all parts, add shaft and assembly drawings, fits, tolerances, DXF readback and assembly instructions R18 |
+| R25a | EXECUTED | V28 report and BOM, V42 gear drawings, V58 placed-shaft drawing | Source all parts, add fits, tolerances and assembly instructions; the shaft drawing still states NOT SPECIFIED everywhere R18 |
 | R25b | EXECUTED | V25, V34 secondary readers | Assess editable FreeCAD drawings, defer build123d migration and PartCAD exchange pending identified need |
 | R25c | EXECUTED | V35 headless rendering and V27 skill review | Verify scale, transforms and frame correspondence from STEP and solver trajectories to exploded views and animation |
 | R25X | NOT_STARTED | No complete machine package | Reproduce traceable dimensions, BOM, instructions, assumptions and unresolved items L11 |
