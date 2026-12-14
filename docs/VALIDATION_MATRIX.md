@@ -64,6 +64,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V71](../evidence/e071-link-fem/) | `link_fem` on two E070 rods | core, cad, structural | archived STEP and sampled dynamics to C3D10 solid FEM, below 0.014% normalized midsection stress error and 0.017% mesh change | ideal centered pin forces, rectangular proxy and sampled nominal stress |
 | [V72](../evidence/e072-structural-machine/) | machine with required `link_fem` | core, cad, dynamics, structural | demand, synthesis, STEP, Chrono, sampled loads and solid FEM are verified in one run | same idealized rod and midsection comparison scope as V71 |
 | [V73](../evidence/e073-stepped-shaft/) | `stepped_shaft` from E053 | core, cad, ezdxf | one shoulder with two removable spacers passes nominal CAD contacts and insertion, re-imports 62 solids and includes a stepped shaft screen and dimensioned DXF | rigid isolated-shaft travel, ideal bearings, no production fit or local stress verification |
+| [V74](../evidence/e074-axial-install/) | `axial_install` from E073 | core, cad | driver-first trial has a 62.2484 mm³ collision witness. Synthesized order passes 28 moving-part bounds and 17 shaft checks | nominal axial motion, fixed phase and ideal shaft bores |
 
 ## Reading the evidence
 

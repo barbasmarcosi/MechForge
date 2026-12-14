@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "task": "axial_install",
+  "spec": {
+    "stepped_archive": "evidence/e073-stepped-shaft/run.zip",
+    "archive_sha256": "f68d3f6dbecb919332487540cfc6a564bbc53513d5745c52f804bc8f370f3771",
+    "routes": {
+      "driver_gear": "lower",
+      "driven_gear": "lower",
+      "driver_lower": "lower",
+      "driven_lower": "lower",
+      "driver_upper": "upper",
+      "driven_upper": "upper",
+      "driven_lower_spacer": "lower",
+      "driven_upper_spacer": "upper"
+    },
+    "trial_order": [
+      "driver_gear",
+      "driver_lower",
+      "driver_upper",
+      "driven_gear",
+      "driven_lower_spacer",
+      "driven_lower",
+      "driven_upper_spacer",
+      "driven_upper"
+    ],
+    "start_clearance_mm": 1.0,
+    "position_tol_mm": 0.00001,
+    "common_volume_mm3_max": 0.000001
+  }
+}

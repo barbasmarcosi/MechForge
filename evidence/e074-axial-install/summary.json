@@ -1,0 +1,643 @@
+{
+  "backend": {
+    "cadquery": "2.8.0"
+  },
+  "gear_bore_check": {
+    "bearing_seat_upper_mm": 5.009,
+    "clearance_at_nominal_bore_mm": -0.009000000000000341,
+    "modeled_gear_bore_mm": 5.0,
+    "status": "insufficient_data"
+  },
+  "limitations": [
+    "Rigid, coaxial translation only, with the two gear phases fixed at the archived pose.",
+    "The overlap bounds apply to nominal CAD solids. Bore tolerances, retainers, housing, tools and handling space require separate evidence.",
+    "An intersecting envelope without an exact collision witness remains unresolved."
+  ],
+  "manifest_sha256": "7cf5e1642c634315aed574966543c8aaddd3386151c1468aa14949c3e0490132",
+  "order": [
+    "driver_gear",
+    "driven_gear",
+    "driver_upper",
+    "driven_upper_spacer",
+    "driven_lower_spacer",
+    "driven_upper",
+    "driven_lower",
+    "driver_lower"
+  ],
+  "pair_checks": [
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_gear",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 95.50455993142516,
+      "moving": "driver_gear",
+      "obstacle": "driven_lower",
+      "status": "collision",
+      "sweep_common_mm3": 95.50455993142516,
+      "witness_common_mm3": 78.30449526115304,
+      "witness_translation_mm": -12.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_gear",
+      "obstacle": "driven_lower_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_gear",
+      "obstacle": "driven_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_gear",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 681.2902261308067,
+      "moving": "driver_gear",
+      "obstacle": "driver_lower",
+      "status": "collision",
+      "sweep_common_mm3": 681.2902261308067,
+      "witness_common_mm3": 562.5669713101564,
+      "witness_translation_mm": -18.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_gear",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 174.3172575457622,
+      "moving": "driven_gear",
+      "obstacle": "driven_lower",
+      "status": "collision",
+      "sweep_common_mm3": 174.3172575457622,
+      "witness_common_mm3": 142.62371087726845,
+      "witness_translation_mm": -12.0
+    },
+    {
+      "bound_mm3": 88.06276907094086,
+      "moving": "driven_gear",
+      "obstacle": "driven_lower_spacer",
+      "status": "collision",
+      "sweep_common_mm3": 88.06276907094086,
+      "witness_common_mm3": 46.966810171168476,
+      "witness_translation_mm": -5.75
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_gear",
+      "obstacle": "driven_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_gear",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_gear",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_gear",
+      "obstacle": "driver_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_gear",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driven_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driven_lower_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driven_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driven_lower_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driven_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 67.34736673678852,
+      "moving": "driven_lower",
+      "obstacle": "driver_lower",
+      "status": "collision",
+      "sweep_common_mm3": 67.34736673678852,
+      "witness_common_mm3": 62.24838906203758,
+      "witness_translation_mm": -6.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driven_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driven_lower_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 67.34737242092278,
+      "moving": "driver_upper",
+      "obstacle": "driven_upper",
+      "status": "collision",
+      "sweep_common_mm3": 67.34737242092278,
+      "witness_common_mm3": 62.248388247479504,
+      "witness_translation_mm": 6.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driver_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driven_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driven_lower_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driver_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 62.05173702113598,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driven_lower",
+      "status": "collision",
+      "sweep_common_mm3": 62.05173702113598,
+      "witness_common_mm3": 58.38254121388279,
+      "witness_translation_mm": -6.25
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driven_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driven_upper_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driver_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driven_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driven_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driven_lower_spacer",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 62.05173702113598,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driven_upper",
+      "status": "collision",
+      "sweep_common_mm3": 62.05173702113598,
+      "witness_common_mm3": 58.382541213882746,
+      "witness_translation_mm": 8.75
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driver_gear",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driver_lower",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driver_upper",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    }
+  ],
+  "paths": {
+    "driven_gear": {
+      "enclosure": "axially extruded gear end face",
+      "side": "lower",
+      "start_translation_mm": -25.500000099999998,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driven_lower": {
+      "enclosure": "axial cylinder envelope",
+      "side": "lower",
+      "start_translation_mm": -13.999999999999996,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driven_lower_spacer": {
+      "enclosure": "axial cylinder envelope",
+      "side": "lower",
+      "start_translation_mm": -21.499999999999996,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driven_upper": {
+      "enclosure": "axial cylinder envelope",
+      "side": "upper",
+      "start_translation_mm": 8.0,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driven_upper_spacer": {
+      "enclosure": "axial cylinder envelope",
+      "side": "upper",
+      "start_translation_mm": 20.5,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driver_gear": {
+      "enclosure": "axially extruded gear end face",
+      "side": "lower",
+      "start_translation_mm": -25.500000099999998,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driver_lower": {
+      "enclosure": "axial cylinder envelope",
+      "side": "lower",
+      "start_translation_mm": -7.9999999999999964,
+      "uncovered_volume_mm3": 0.0
+    },
+    "driver_upper": {
+      "enclosure": "axial cylinder envelope",
+      "side": "upper",
+      "start_translation_mm": 14.0,
+      "uncovered_volume_mm3": 0.0
+    }
+  },
+  "precedence_cycle": [],
+  "prepositioned_shafts": [
+    "driver_shaft",
+    "driven_shaft"
+  ],
+  "report": "assembly.md",
+  "schema_version": 1,
+  "shaft_checks": [
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driver_gear",
+      "obstacle": "driver_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_gear",
+      "obstacle": "driven_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driven_gear",
+      "obstacle": "driven_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_gear",
+      "obstacle": "driver_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driver_lower",
+      "obstacle": "driver_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_lower",
+      "obstacle": "driven_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driven_lower",
+      "obstacle": "driven_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower",
+      "obstacle": "driver_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driver_upper",
+      "obstacle": "driver_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driver_upper",
+      "obstacle": "driven_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driven_upper",
+      "obstacle": "driven_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper",
+      "obstacle": "driver_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driven_lower_spacer",
+      "obstacle": "driven_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_lower_spacer",
+      "obstacle": "driver_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "basis": "matched uniform bore or recorded E073 journal route",
+      "moving": "driven_upper_spacer",
+      "obstacle": "driven_shaft",
+      "status": "clear"
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_upper_spacer",
+      "obstacle": "driver_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    },
+    {
+      "bound_mm3": 0.0,
+      "moving": "driven_shaft",
+      "obstacle": "driver_shaft",
+      "status": "clear",
+      "sweep_common_mm3": 0.0
+    }
+  ],
+  "summary": {
+    "confirmed_moving_pair_checks": 28,
+    "max_moving_overlap_bound_mm3": 0.0,
+    "status": "nominal_sequence_verified"
+  },
+  "trial_order": [
+    "driver_gear",
+    "driver_lower",
+    "driver_upper",
+    "driven_gear",
+    "driven_lower_spacer",
+    "driven_lower",
+    "driven_upper_spacer",
+    "driven_upper"
+  ],
+  "trial_violations": [
+    {
+      "bound_mm3": 67.34736673678852,
+      "moving": "driven_lower",
+      "obstacle": "driver_lower",
+      "status": "collision",
+      "sweep_common_mm3": 67.34736673678852,
+      "witness_common_mm3": 62.24838906203758,
+      "witness_translation_mm": -6.0
+    }
+  ],
+  "witness": {
+    "bound_mm3": 67.34736673678852,
+    "moving": "driven_lower",
+    "obstacle": "driver_lower",
+    "status": "collision",
+    "step": "obstruction.step",
+    "sweep_common_mm3": 67.34736673678852,
+    "witness_common_mm3": 62.24838906203758,
+    "witness_translation_mm": -6.0
+  }
+}
