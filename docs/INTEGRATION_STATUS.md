@@ -138,6 +138,16 @@ After the first run the seat fits were specified from a sourced standard: ISO 28
 - bearing seats Ø5 k6 (5.001 / 5.009 mm), gear seat Ø5 h6 (4.992 / 5.000 mm) - while the
 drawing states that realizing those fits needs stepped seats and shoulders the model lacks.
 
+E060 (task `synthesis`, evidence/e060-synthesis) unblocks E022 without LInK or LinkD: a
+typed-graph grammar over the IR port vocabulary generates stage chains up to depth 2 with
+prefix sharing, validates all 49 generated architectures with `ir.check`, deduplicates
+canonically over components and connections, and evaluates through the same measure/verify
+acceptance path E045/E052 were verified with. On the declared development case (authored
+in-project, explicitly not an E026 held-out case) it verifies two two-stage architectures for
+a requirement the E045/E052 baseline cannot express at all - the baseline's declared space is
+empty, because each of its output paths carries at most one stage and ratio 6 needs two. The
+search reuses the IR's own physics: nothing in E060 re-derives kinematics or forces.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -172,5 +182,5 @@ Full suite with every profile installed (core, cad, dynamics, structural, optimi
 124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine the same
 suite is larger: the native dynamics and structural profiles add the Windows backend environment,
 the E053 axial stage, the E054 linkage layout, the E055-E057 sourced motor experiments, the
-E058 placed-shaft drawing and the E059 controller variants: 161 tests, all passed, no skips,
-269.2 s on 2026-12-13.
+E058 placed-shaft drawing, the E059 controller variants and the E060 architecture grammar:
+166 tests, all passed, no skips, 276.0 s on 2026-12-14.

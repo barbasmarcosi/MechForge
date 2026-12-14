@@ -12,7 +12,7 @@ Milestone obligations live in [ROADMAP](ROADMAP.md); per-requirement status, evi
 |---|---|
 | Working branch | `external-tools-integration`, ahead of `main` |
 | `main` | fast-forwarded to the Windows conda backend commit |
-| Windows suite | 161 tests, all passed, no skips, 269.2 s (cad, dynamics, structural, optimization profiles installed) |
+| Windows suite | 166 tests, all passed, no skips, 276.0 s (cad, dynamics, structural, optimization profiles installed) |
 | Linux suite | 124 tests, all passed, 165.9 s, at the revision of [integration status](INTEGRATION_STATUS.md) |
 | Backends available | 7 of 7 with only `MECHFORGE_ENV_ROOT` and the cad/optimization interpreter variables |
 | Highest experiment recorded | E053 (axial packaging), integrated |
@@ -54,7 +54,7 @@ the interpreter folder plus the existing `Library\bin` and `Library\mingw-w64\bi
 | E019 dynamics, contact | OPEN | Clearance is sampled, not a continuous guarantee; pin, key, guide and retainer hardware absent; FCL CCD stays rejected |
 | E020 structural | OPEN | Sourced material grades, fatigue, bearing and gear ratings (`R20c` BLOCKED) |
 | E021 IR and search | OPEN | Four-bar and rotary outputs, robust synthesis with sourced limits, independent generalization |
-| E022 architecture discovery | BLOCKED | No usable proposal generator: LInK rejected, LinkD weights not public. Needs a deterministic alternative |
+| E022 architecture discovery | OPEN, UNBLOCKED | Grammar implemented and verified on a development case (E060); four-bar/rotary families, more productions and the held-out comparison remain |
 | E023 multiphysics | OPEN | One coupled electromechanical system with sourced motor data |
 | E024 agent | OPEN | The loop runs with a scripted client; a language-model run is not authorized and not executed |
 | E025 deliverables | OPEN | Shaft model and drawing, fits and tolerances, assembly instructions, machine package |
@@ -84,15 +84,13 @@ where the table lists missing obligations.
    the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
    clearance check of the linkage against the shaft and supports it now sits beside, plus
    assembly-derived dynamics with the placed linkage masses.
-2. **E055-E059: sourced motor, coupled, corrected, and the controller question settled.** The
-   Pololu #4742 gearmotor nameplate is cited and modelled (`mechforge/electromech.py`), with two
-   independent identities. E056/E057 couple it dynamically with whole-revolution accounting
-   (agreement 0.19 %); E059 runs three controller variants and settles the verdict: a stiff
-   controller meets the speed band but saturates at stall and fails the energy gate, and a
-   current-limited drive proves the 25 % guideline failure is structural (38 rpm against a
-   90 rpm target). The motor/load decision now has the owner's mandate and a concrete lead, see
-   next actions (evidence/e055-electromech, e056-electrodrive, e057-electrodrive-rev,
-   e059-electrodrive-controller).
+2. **E060: E022 unblocked with a deterministic architecture grammar.** `mechforge/synthesis.py`
+   implements the typed-graph grammar (productions P1-P6 over the IR port vocabulary) with
+   series stage chains, prefix sharing, canonical dedup over components and connections, and
+   evaluation through the IR's own measure/verify acceptance path. On the declared development
+   case it verifies two two-stage architectures where the E045/E052 baseline's space is empty
+   (evidence/e060-synthesis). Integration with E021 families (four-bar, rotary outputs) is the
+   next grammar extension.
 3. **E058: the shaft gets drawn, with sourced fits.** E025's recorded gap ("no shaft drawing")
    is closed for the placed shaft: `mechforge/shaft_drawing.py` draws the driven shaft from the
    accepted E053 layout with its seat positions and the full dimension chain, measured back
@@ -110,18 +108,14 @@ where the table lists missing obligations.
    Next: pick a concrete motor+gearhead pair from the maxon catalog with published rotor
    inertia and thermal data, model the thermal check (Rth, max winding temperature) as a
    sourced gate, and re-run the E059 variant machinery.
-5. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
-   a typed graph grammar over the existing port vocabulary, with validity, mobility and
-   duplicate filtering before any simulation, measured against the E045/E052 search baseline
-   on held-out requirements. Keep proposal generation separate from acceptance.
-6. **E026 benchmark sources.** The frozen protocol reserves source selection for the owner
-   (section 6: the code-writing agent must not choose its own exam). The storage layout and
-   the selection request now exist so the owner only has to point at sources.
-7. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
+5. **E022 held-out comparison.** Once the owner names the E026 benchmark sources, the grammar
+   runs against them under the frozen protocol; until then it stays on declared development
+   cases.
+6. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
    seat fits are now sourced from ISO 286 (Ø5 k6 / Ø5 h6); the modelled geometry is still one
    uniform cylinder, so the stepped seats the fits require, the assembly instructions and the
    machine package remain.
-8. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
+7. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
    uncertainty.
 
 `benchmarks/SELECTION_REQUEST.md` is the E026 intake: the frozen protocol reserves source

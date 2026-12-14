@@ -1,0 +1,2213 @@
+{
+  "candidates": [
+    {
+      "chains": [
+        [],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              1.5,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "body": "b",
+            "wrench_com": [
+              2.866009467376818,
+              0.8865606199840186,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -2
+        ]
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "stage_-2",
+            "kind": "gear_stage",
+            "params": {
+              "position_m": [
+                0.0,
+                -0.03
+              ],
+              "ratio": -2
+            }
+          },
+          {
+            "id": "stage_-2_-3",
+            "kind": "gear_stage",
+            "params": {
+              "position_m": [
+                0.0,
+                -0.06
+              ],
+              "ratio": -3
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.02
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          },
+          {
+            "id": "crank_b",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.03
+            }
+          },
+          {
+            "id": "rod_b",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.1
+            }
+          },
+          {
+            "id": "b",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.3
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "stage_-2",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "stage_-2",
+              "out"
+            ],
+            "to": [
+              "stage_-2_-3",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "stage_-2_-3",
+              "out"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          },
+          {
+            "from": [
+              "stage_-2",
+              "out"
+            ],
+            "to": [
+              "crank_b",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_b",
+              "pin"
+            ],
+            "to": [
+              "rod_b",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_b",
+              "b"
+            ],
+            "to": [
+              "b",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [],
+      "metrics": {
+        "moving_mass_kg": 0.07343904079052373,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.776851947637803,
+            "stroke_m": 0.04000000000000001,
+            "strokes_per_min": 360.0
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.39370373441424833,
+            "stroke_m": 0.05999750927499315,
+            "strokes_per_min": 120.0
+          }
+        },
+        "peak_torque_nm": 0.33482971902972963
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            0.955336489125606,
+            0.29552020666133955
+          ],
+          "body": "b",
+          "crank": "crank_b",
+          "cycles_per_motor_rev": -2,
+          "id": "b",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            -0.03
+          ],
+          "radius_m": 0.03,
+          "rod": "rod_b",
+          "rod_m": 0.1
+        },
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 6,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            -0.06
+          ],
+          "radius_m": 0.02,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 432,
+      "verification": {
+        "failures": [],
+        "max_pose_error": 2.220446049250313e-15,
+        "max_torque_error_nm": 2.941002003563342e-10,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.7772672429407148,
+            "stroke_m": 0.04
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.3937039295027235,
+            "stroke_m": 0.06
+          }
+        }
+      }
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              1.5,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "body": "b",
+            "wrench_com": [
+              2.866009467376818,
+              0.8865606199840186,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "stage_-3",
+            "kind": "gear_stage",
+            "params": {
+              "position_m": [
+                0.0,
+                -0.03
+              ],
+              "ratio": -3
+            }
+          },
+          {
+            "id": "stage_-3_-2",
+            "kind": "gear_stage",
+            "params": {
+              "position_m": [
+                0.0,
+                -0.06
+              ],
+              "ratio": -2
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.02
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.0
+            }
+          },
+          {
+            "id": "stage_-2",
+            "kind": "gear_stage",
+            "params": {
+              "position_m": [
+                0.0,
+                -0.09
+              ],
+              "ratio": -2
+            }
+          },
+          {
+            "id": "crank_b",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.03
+            }
+          },
+          {
+            "id": "rod_b",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.1
+            }
+          },
+          {
+            "id": "b",
+            "kind": "slider",
+            "params": {
+              "axis_rad": 0.3
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "stage_-3",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "stage_-3",
+              "out"
+            ],
+            "to": [
+              "stage_-3_-2",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "stage_-3_-2",
+              "out"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          },
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "stage_-2",
+              "in"
+            ]
+          },
+          {
+            "from": [
+              "stage_-2",
+              "out"
+            ],
+            "to": [
+              "crank_b",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_b",
+              "pin"
+            ],
+            "to": [
+              "rod_b",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_b",
+              "b"
+            ],
+            "to": [
+              "b",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [],
+      "metrics": {
+        "moving_mass_kg": 0.08701072105403163,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.776851947637803,
+            "stroke_m": 0.04000000000000001,
+            "strokes_per_min": 360.0
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.39370373441424833,
+            "stroke_m": 0.05999750927499314,
+            "strokes_per_min": 120.0
+          }
+        },
+        "peak_torque_nm": 0.3348297190297296
+      },
+      "outputs": [
+        {
+          "axis_world": [
+            0.955336489125606,
+            0.29552020666133955
+          ],
+          "body": "b",
+          "crank": "crank_b",
+          "cycles_per_motor_rev": -2,
+          "id": "b",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            -0.09
+          ],
+          "radius_m": 0.03,
+          "rod": "rod_b",
+          "rod_m": 0.1
+        },
+        {
+          "axis_world": [
+            1.0,
+            0.0
+          ],
+          "body": "a",
+          "crank": "crank_a",
+          "cycles_per_motor_rev": 6,
+          "id": "a",
+          "phase_rad": 0.0,
+          "pivot_m": [
+            0.0,
+            -0.06
+          ],
+          "radius_m": 0.02,
+          "rod": "rod_a",
+          "rod_m": 0.08
+        }
+      ],
+      "samples": 432,
+      "verification": {
+        "failures": [],
+        "max_pose_error": 2.220446049250313e-15,
+        "max_torque_error_nm": 3.2480686803365577e-10,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.7772672429407148,
+            "stroke_m": 0.04
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.3937039295027235,
+            "stroke_m": 0.06
+          }
+        }
+      }
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        []
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -2,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -3,
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -3
+        ],
+        [
+          -3,
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    }
+  ],
+  "grammar": {
+    "depth_max": 2,
+    "stage_ratios": [
+      -2,
+      -3
+    ],
+    "stage_spacing_m": 0.03
+  },
+  "limitations": [
+    "Chains are shared by identical prefix; cranks sit at their feeding shaft with phase 0, as in the baseline. Analytic mass proxies, ideal joints, constant speed, sampled peaks.",
+    "No contact, strength, clearance or bearing checks here; E060 covers architecture search only.",
+    "The finite declared space is enumerated exhaustively: the winner is the best in that space."
+  ],
+  "schema_version": 1,
+  "source_sha256": "3eb463aa077a09891fe43986301f42e650d87c0dded96b2af6c1f17caf6d2a8c",
+  "summary": {
+    "candidates": 49,
+    "evaluation_wall_s": 8.672600899997633,
+    "feasible": 2,
+    "topologies": 49,
+    "verified": 2,
+    "wall_s": 8.67523280000023
+  },
+  "verified": [
+    {
+      "chains": [
+        [
+          -2,
+          -3
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.07343904079052373,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.776851947637803,
+            "stroke_m": 0.04000000000000001,
+            "strokes_per_min": 360.0
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.39370373441424833,
+            "stroke_m": 0.05999750927499315,
+            "strokes_per_min": 120.0
+          }
+        },
+        "peak_torque_nm": 0.33482971902972963
+      },
+      "verification": {
+        "failures": [],
+        "max_pose_error": 2.220446049250313e-15,
+        "max_torque_error_nm": 2.941002003563342e-10,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.7772672429407148,
+            "stroke_m": 0.04
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.3937039295027235,
+            "stroke_m": 0.06
+          }
+        }
+      }
+    },
+    {
+      "chains": [
+        [
+          -3,
+          -2
+        ],
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": 0.0,
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        },
+        {
+          "axis_rad": 0.3,
+          "radius_m": 0.03,
+          "rod_m": 0.1
+        }
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.08701072105403163,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.776851947637803,
+            "stroke_m": 0.04000000000000001,
+            "strokes_per_min": 360.0
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.39370373441424833,
+            "stroke_m": 0.05999750927499314,
+            "strokes_per_min": 120.0
+          }
+        },
+        "peak_torque_nm": 0.3348297190297296
+      },
+      "verification": {
+        "failures": [],
+        "max_pose_error": 2.220446049250313e-15,
+        "max_torque_error_nm": 3.2480686803365577e-10,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 6,
+            "peak_speed_m_s": 0.7772672429407148,
+            "stroke_m": 0.04
+          },
+          "b": {
+            "cycles_per_motor_rev": 2,
+            "peak_speed_m_s": 0.3937039295027235,
+            "stroke_m": 0.06
+          }
+        }
+      }
+    }
+  ],
+  "winner": {
+    "case": {
+      "id": "requirement",
+      "loads": [
+        {
+          "body": "a",
+          "wrench_com": [
+            1.5,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "body": "b",
+          "wrench_com": [
+            2.866009467376818,
+            0.8865606199840186,
+            0.0
+          ]
+        }
+      ],
+      "rpm": 60.0
+    },
+    "chains": [
+      [
+        -2,
+        -3
+      ],
+      [
+        -2
+      ]
+    ],
+    "design": {
+      "components": [
+        {
+          "id": "motor",
+          "kind": "motor",
+          "params": {
+            "position_m": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "stage_-2",
+          "kind": "gear_stage",
+          "params": {
+            "position_m": [
+              0.0,
+              -0.03
+            ],
+            "ratio": -2
+          }
+        },
+        {
+          "id": "stage_-2_-3",
+          "kind": "gear_stage",
+          "params": {
+            "position_m": [
+              0.0,
+              -0.06
+            ],
+            "ratio": -3
+          }
+        },
+        {
+          "id": "crank_a",
+          "kind": "crank",
+          "params": {
+            "phase_rad": 0.0,
+            "radius_m": 0.02
+          }
+        },
+        {
+          "id": "rod_a",
+          "kind": "rod",
+          "params": {
+            "length_m": 0.08
+          }
+        },
+        {
+          "id": "a",
+          "kind": "slider",
+          "params": {
+            "axis_rad": 0.0
+          }
+        },
+        {
+          "id": "crank_b",
+          "kind": "crank",
+          "params": {
+            "phase_rad": 0.0,
+            "radius_m": 0.03
+          }
+        },
+        {
+          "id": "rod_b",
+          "kind": "rod",
+          "params": {
+            "length_m": 0.1
+          }
+        },
+        {
+          "id": "b",
+          "kind": "slider",
+          "params": {
+            "axis_rad": 0.3
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": [
+            "motor",
+            "shaft"
+          ],
+          "to": [
+            "stage_-2",
+            "in"
+          ]
+        },
+        {
+          "from": [
+            "stage_-2",
+            "out"
+          ],
+          "to": [
+            "stage_-2_-3",
+            "in"
+          ]
+        },
+        {
+          "from": [
+            "stage_-2_-3",
+            "out"
+          ],
+          "to": [
+            "crank_a",
+            "shaft"
+          ]
+        },
+        {
+          "from": [
+            "crank_a",
+            "pin"
+          ],
+          "to": [
+            "rod_a",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rod_a",
+            "b"
+          ],
+          "to": [
+            "a",
+            "pin"
+          ]
+        },
+        {
+          "from": [
+            "stage_-2",
+            "out"
+          ],
+          "to": [
+            "crank_b",
+            "shaft"
+          ]
+        },
+        {
+          "from": [
+            "crank_b",
+            "pin"
+          ],
+          "to": [
+            "rod_b",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rod_b",
+            "b"
+          ],
+          "to": [
+            "b",
+            "pin"
+          ]
+        }
+      ]
+    },
+    "dims": [
+      {
+        "axis_rad": 0.0,
+        "radius_m": 0.02,
+        "rod_m": 0.08
+      },
+      {
+        "axis_rad": 0.3,
+        "radius_m": 0.03,
+        "rod_m": 0.1
+      }
+    ],
+    "failures": [],
+    "metrics": {
+      "moving_mass_kg": 0.07343904079052373,
+      "outputs": {
+        "a": {
+          "cycles_per_motor_rev": 6,
+          "peak_speed_m_s": 0.776851947637803,
+          "stroke_m": 0.04000000000000001,
+          "strokes_per_min": 360.0
+        },
+        "b": {
+          "cycles_per_motor_rev": 2,
+          "peak_speed_m_s": 0.39370373441424833,
+          "stroke_m": 0.05999750927499315,
+          "strokes_per_min": 120.0
+        }
+      },
+      "peak_torque_nm": 0.33482971902972963
+    },
+    "outputs": [
+      {
+        "axis_world": [
+          0.955336489125606,
+          0.29552020666133955
+        ],
+        "body": "b",
+        "crank": "crank_b",
+        "cycles_per_motor_rev": -2,
+        "id": "b",
+        "phase_rad": 0.0,
+        "pivot_m": [
+          0.0,
+          -0.03
+        ],
+        "radius_m": 0.03,
+        "rod": "rod_b",
+        "rod_m": 0.1
+      },
+      {
+        "axis_world": [
+          1.0,
+          0.0
+        ],
+        "body": "a",
+        "crank": "crank_a",
+        "cycles_per_motor_rev": 6,
+        "id": "a",
+        "phase_rad": 0.0,
+        "pivot_m": [
+          0.0,
+          -0.06
+        ],
+        "radius_m": 0.02,
+        "rod": "rod_a",
+        "rod_m": 0.08
+      }
+    ],
+    "samples": 432,
+    "verification": {
+      "failures": [],
+      "max_pose_error": 2.220446049250313e-15,
+      "max_torque_error_nm": 2.941002003563342e-10,
+      "outputs": {
+        "a": {
+          "cycles_per_motor_rev": 6,
+          "peak_speed_m_s": 0.7772672429407148,
+          "stroke_m": 0.04
+        },
+        "b": {
+          "cycles_per_motor_rev": 2,
+          "peak_speed_m_s": 0.3937039295027235,
+          "stroke_m": 0.06
+        }
+      }
+    }
+  }
+}

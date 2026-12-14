@@ -1,0 +1,260 @@
+"""E060: typed-graph grammar for mechanism architectures (E022). Deterministic, IR-native.
+
+Productions over the IR port vocabulary (ir.PORTS), the same one ir.search evaluates:
+
+  P1  motor            -> one rotary shaft                      (exactly one per design)
+  P2  shaft -> shaft   via gear_stage, ratio in R, |ratio| <= 4, chain length <= depth_max
+  P3  shaft -> crank -> one pin
+  P4  bare crank pin -> rod -> pin                            (at most one rod per pin)
+  P5  bare crank pin -> yoke
+  P6  pin carrying a rod -> slider
+
+An architecture is one chain of stage ratios per functional output (length 0..depth_max) plus
+the converter kind the requirement declares. Chains are shared by identical prefix, so two
+outputs may sit at different depths of one drive tree - stage chains in series, which the
+E045/E052 baseline cannot enumerate (its own limitation text says so).
+
+Everything the grammar builds is validated by ir.check(); dimensional evaluation reuses
+ir.measure and ir.verify, the same acceptance path E045/E052 were verified with. Nothing here
+re-derives physics.
+"""
+import itertools
+import json
+import math
+import time
+from pathlib import Path
+
+from . import ir
+from .planar import Mechanism
+from .run import canonical, digest
+
+
+def chains(depth_max, ratios):
+    """Every stage-ratio sequence of length 0..depth_max from the declared ratio set."""
+    seqs, frontier = [()], [()]
+    for _ in range(int(depth_max)):
+        frontier = [c + (r,) for c in frontier for r in ratios]
+        seqs += frontier
+    return seqs
+
+
+def _product(chain):
+    p = 1
+    for r in chain:
+        p *= r
+    return p
+
+
+def assemble(req, combo, grammar):
+    """One typed design: shared stages by identical chain prefix, one converter per output."""
+    spacing = grammar['stage_spacing_m']
+    comps = [{'id': 'motor', 'kind': 'motor', 'params': {'position_m': [0., 0.]}}]
+    conns = []
+    stage_nodes = {}
+    for output, chain in zip(req['outputs'], combo):
+        src = ['motor', 'shaft']
+        for depth, ratio in enumerate(chain):
+            node = 'stage_' + '_'.join(str(x) for x in chain[:depth + 1])
+            if node not in stage_nodes:
+                stage_nodes[node] = len(stage_nodes) + 1
+                comps.append({'id': node, 'kind': 'gear_stage',
+                              'params': {'ratio': ratio, 'position_m': [0., -spacing * stage_nodes[node]]}})
+                conns.append({'from': src, 'to': [node, 'in']})
+            src = [node, 'out']
+        name = output['id']
+        crank = {'id': 'crank_' + name, 'kind': 'crank',
+                 'params': {'radius_m': output['radius_m'][0], 'phase_rad': 0.}}
+        comps.append(crank)
+        conns.append({'from': src, 'to': ['crank_' + name, 'shaft']})
+        if output['kind'] == 'yoke':
+            comps.append({'id': name, 'kind': 'yoke',
+                          'params': {'axis_rad': output['axis_options_rad'][0], 'slot_length_m': output['slot_length_m'],
+                                     'pin_diameter_m': output['pin_diameter_m']}})
+            conns.append({'from': ['crank_' + name, 'pin'], 'to': [name, 'pin']})
+        else:
+            comps += [{'id': 'rod_' + name, 'kind': 'rod', 'params': {'length_m': output['rod_m'][0]}},
+                      {'id': name, 'kind': 'slider', 'params': {'axis_rad': output['axis_options_rad'][0]}}]
+            conns += [{'from': ['crank_' + name, 'pin'], 'to': ['rod_' + name, 'a']},
+                      {'from': ['rod_' + name, 'b'], 'to': [name, 'pin']}]
+    return {'components': comps, 'connections': conns}
+
+
+def topologies(req, grammar):
+    """Every per-output chain assignment, as typed designs, deduplicated canonically.
+
+    The key covers components and connections: two chain assignments can place the same
+    stage component at the same slot while feeding different cranks, and those are different
+    architectures.
+    """
+    per_output = [chains(grammar['depth_max'], grammar['stage_ratios']) for _ in req['outputs']]
+    seen, designs = set(), []
+    for combo in itertools.product(*per_output):
+        design = assemble(req, combo, grammar)
+        key = (tuple(sorted((c['id'], c['kind'], json.dumps(c['params'], sort_keys=True)) for c in design['components'])),
+               tuple(sorted((e['from'][0] + '.' + e['from'][1], e['to'][0] + '.' + e['to'][1])
+                            for e in design['connections'])))
+        if key in seen:
+            continue
+        seen.add(key)
+        designs.append(design)
+    return designs
+
+
+def _grids(req):
+    per_output = []
+    for o in req['outputs']:
+        rods = [None] if o['kind'] == 'yoke' else o['rod_m']
+        per_output.append([(r, L, ax) for r in o['radius_m'] for L in rods for ax in o['axis_options_rad']])
+    return per_output
+
+
+def evaluate(design, material, req, samples):
+    """Dimensional candidates for one architecture, gated and verified on the IR acceptance path."""
+    rows = []
+    for dims in itertools.product(*_grids(req)):
+        patched = json.loads(json.dumps(design))
+        axis = {}
+        for output, (r, L, ax) in zip(req['outputs'], dims):
+            name = output['id']
+            axis[name] = ax
+            for comp in patched['components']:
+                if comp['id'] == 'crank_' + name:
+                    comp['params']['radius_m'] = r
+                elif comp['id'] == 'rod_' + name:
+                    comp['params']['length_m'] = L
+                elif comp['id'] == name:
+                    comp['params']['axis_rad'] = ax
+        row = {'chains': None, 'dims': [dict(zip(('radius_m', 'rod_m', 'axis_rad'), d)) for d in dims]}
+        try:
+            graph, outputs = ir.compile_design(patched, material)
+            case_rpm = req['motor_rpm']
+            cyc = max(abs(o['cycles_per_motor_rev']) for o in outputs)
+            if samples * cyc > 3600:
+                raise ValueError('Sample budget exceeded')
+            loads = [{'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(axis[o['id']]),
+                                                      o['load_n'] * math.sin(axis[o['id']]), 0.]}
+                     for o in req['outputs']]
+            case = {'id': 'requirement', 'rpm': case_rpm, 'loads': loads}
+            sim = Mechanism({**graph, 'loads': loads}).simulate(case_rpm, samples * cyc)
+            rep = ir.measure(graph, outputs, case, samples * cyc)
+            failures = []
+            for o in req['outputs']:
+                m = dict(rep['outputs'][o['id']])
+                exact = next(out for out in outputs if out['id'] == o['id'])
+                # Centered converter: dead centres need not land on samples, so use the exact 2r stroke.
+                m['stroke_m'] = 2 * exact['radius_m']
+                if m['strokes_per_min'] != o['strokes_per_min']:
+                    failures.append(o['id'] + ':frequency')
+                if not o['stroke_m']['min'] <= m['stroke_m'] <= o['stroke_m']['max']:
+                    failures.append(o['id'] + ':stroke')
+            if rep['peak_torque_nm'] > req['peak_torque_nm_max']:
+                failures.append('peak_torque')
+            row.update(design=patched, graph=graph, outputs=outputs, case=case, samples=samples * cyc,
+                       metrics={k: rep[k] for k in ('peak_torque_nm', 'moving_mass_kg', 'outputs')},
+                       failures=failures)
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            rows.append({**row, 'failures': ['compile_or_solve'], 'error': str(exc)[:300]})
+            continue
+        rows.append(row)
+    return rows
+
+
+def build(request, out):
+    start = time.perf_counter()
+    spec = request
+    if spec['schema_version'] != 1:
+        raise ValueError('Unsupported synthesis schema')
+    req, grammar = spec['requirement'], spec['grammar']
+    tol = spec['verify_tolerances']
+    samples = spec['samples_per_output_cycle']
+    if type(samples) is not int or not 72 <= samples <= 360:
+        raise ValueError('samples_per_output_cycle in 72..360')
+    if type(grammar['depth_max']) is not int or not 1 <= grammar['depth_max'] <= 3:
+        raise ValueError('depth_max in 1..3')
+    if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in grammar['stage_ratios']):
+        raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
+    for o in req['outputs']:
+        if o['kind'] not in ('slider', 'yoke'):
+            raise ValueError('Converter kind must be slider or yoke')
+        if o['strokes_per_min'] % req['motor_rpm']:
+            raise ValueError('strokes_per_min must be an integer multiple of motor_rpm in this IR')
+    designs = topologies(req, grammar)
+    rows = []
+    t0 = time.perf_counter()
+    for design in designs:
+        chains_i = _chains_of(design, req)
+        # The required cycles per motor rev per output decides, before any simulation.
+        ok = all(abs(_product(chain)) * req['motor_rpm'] == o['strokes_per_min']
+                 for o, chain in zip(req['outputs'], chains_i))
+        if not ok:
+            for dims in itertools.product(*_grids(req)):
+                rows.append({'chains': [list(c) for c in chains_i],
+                             'dims': [dict(zip(('radius_m', 'rod_m', 'axis_rad'), d)) for d in dims],
+                             'failures': ['frequency']})
+            continue
+        rows += [dict(r, chains=[list(c) for c in chains_i]) for r in evaluate(design, spec['material'], req, samples)]
+    feasible = sorted((r for r in rows if not r['failures']), key=lambda r: r['metrics']['moving_mass_kg'])
+    verified = []
+    for r in feasible:
+        sim = Mechanism({**r['graph'], 'loads': r['case']['loads']}).simulate(req['motor_rpm'], r['samples'])
+        v = ir.verify(r['graph'], r['outputs'], r['case'], sim['rows'])
+        fails = []
+        if v['max_pose_error'] > tol['pose']:
+            fails.append('pose')
+        if v['max_torque_error_nm'] > tol['torque_nm']:
+            fails.append('torque')
+        for o in req['outputs']:
+            co = v['outputs'][o['id']]
+            if not o['stroke_m']['min'] <= co['stroke_m'] <= o['stroke_m']['max']:
+                fails.append(o['id'] + ':closed_form_stroke')
+            if co['cycles_per_motor_rev'] * req['motor_rpm'] != o['strokes_per_min']:
+                fails.append(o['id'] + ':closed_form_frequency')
+        r['verification'] = {k: v[k] for k in ('max_pose_error', 'max_torque_error_nm', 'outputs')}
+        r['verification']['failures'] = fails
+        if not fails:
+            verified.append(r)
+    for r in rows:
+        r.pop('graph', None)
+    winner = verified[0] if verified else None
+    report = {'schema_version': 1, 'grammar': grammar,
+              'summary': {'topologies': len(designs), 'candidates': len(rows),
+                          'feasible': len(feasible), 'verified': len(verified),
+                          'evaluation_wall_s': time.perf_counter() - t0, 'wall_s': time.perf_counter() - start},
+              'candidates': rows, 'winner': winner,
+              'verified': [{'chains': r['chains'], 'dims': r['dims'], 'metrics': r['metrics'],
+                            'verification': r['verification']} for r in verified],
+              'source_sha256': digest(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
+              'limitations': ['Chains are shared by identical prefix; cranks sit at their feeding shaft with phase 0, '
+                              'as in the baseline. Analytic mass proxies, ideal joints, constant speed, sampled peaks.',
+                              'No contact, strength, clearance or bearing checks here; E060 covers architecture search only.',
+                              'The finite declared space is enumerated exhaustively: the winner is the best in that space.']}
+    if out is not None:
+        out = Path(out)
+        out.mkdir(parents=True, exist_ok=False)
+        (out / 'result.json').write_bytes(canonical(report))
+    return report
+
+
+def _chains_of(design, req):
+    """The per-output stage chains of an assembled design, by following its connections."""
+    _, source, _, _ = ir.check(design)
+    out = []
+    for o in req['outputs']:
+        node = source[('crank_' + o['id'], 'shaft')][0]
+        chain = []
+        while node != 'motor':
+            ratio = next(c['params']['ratio'] for c in design['components'] if c['id'] == node)
+            chain.append(ratio)
+            node = source[(node, 'in')][0]
+        out.append(tuple(reversed(chain)))
+    return out
+
+
+if __name__ == '__main__':
+    import sys
+    result = build(json.loads(Path(sys.argv[1]).read_bytes()), Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+    print(json.dumps(result['summary'], indent=1))
+    if result['winner']:
+        w = result['winner']
+        print('winner chains', w['chains'], 'mass', round(w['metrics']['moving_mass_kg'], 6),
+              'peak torque', round(w['metrics']['peak_torque_nm'], 6))
