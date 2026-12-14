@@ -150,7 +150,7 @@ def build(root, spec, out):
         rows.append(dict(file=file.name, bom=bom, supports=supports, common_volume_mm3=overlaps,
                          roundtrip=check, failures=failures, sha256=digest(file.read_bytes())))
     report = dict(schema_version=1, spec=spec, cadquery=cq.__version__, ocp=version('cadquery-ocp'), layouts=rows,
-                  source_sha256={p.name:digest(p.read_bytes()) for p in
+                  source_sha256={p.name:digest(p.read_bytes().replace(b'\r\n', b'\n')) for p in
                                  (Path(__file__), Path(__file__).with_name('shaft.py'))},
                   input_manifests={name:digest((root/name/'manifest.json').read_bytes()) for name in inputs},
                   wall_s=time.perf_counter()-start,

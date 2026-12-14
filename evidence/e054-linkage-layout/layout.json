@@ -52,7 +52,7 @@
         "rod": 0.0,
         "slider": 0.0
       },
-      "sha256": "78f096cfe72c68f198f2dcdde68d8b2ba6c5d3a750c73ad40a63526b8fa9af12",
+      "sha256": "82d30da21a72d878725c92dc6c810bbf29c711a0388d6896ee5d5e7b89d63229",
       "stack": [
         {
           "body": "crank",
@@ -110,7 +110,7 @@
         "rod": 0.0064,
         "slider": 0.01
       },
-      "sha256": "57412a53b362761a143f7b9b9947af8dc0be270c70af9c1d84def2e27a25574f",
+      "sha256": "181e750ab570598b206bbfee94d8ce864ae75c8ad2215887b23622c13d0ce086",
       "stack": [
         {
           "body": "crank",
@@ -159,7 +159,7 @@
   "schema_version": 1,
   "source_sha256": {
     "compiler.py": "3ac4dceab28e1bad6c142ecb47506d12024490ec180568b38ea3edf91b63f1a5",
-    "linkage_layout.py": "2a5e11f8987d6187bae67f034110074a78f0a40f42989edba3c39d028289120c",
+    "linkage_layout.py": "65b592500d84e20a58241e1140d4d24fc9ffdb8e531c0e0ad13777ec5b7e0501",
     "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26"
   },
   "spec": {
@@ -210,5 +210,5 @@
     "side": "driven",
     "span_m": 0.03
   },
-  "wall_s": 26.770395300001837
+  "wall_s": 25.255590000000666
 }

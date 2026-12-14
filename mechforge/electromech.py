@@ -246,7 +246,7 @@ def build(request, out):
     report = dict(schema_version=1, motor=motor, voltage_scale_check='nameplate reproduced at rated voltage',
                   identity_check=identity, implied_drivetrain_efficiency=implied,
                   cases=screen(motor, request['cases']), transient=run,
-                  source_sha256=digest(Path(__file__).read_bytes()),
+                  source_sha256=digest(Path(__file__).read_bytes().replace(b'\r\n', b'\n')),
                   wall_s=time.perf_counter() - start,
                   limitations=['Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.',
                                'Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.',

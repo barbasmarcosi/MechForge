@@ -187,7 +187,7 @@ def build(root, spec, out):
                             sha256=digest(file.read_bytes())))
     report = dict(schema_version=1, spec=spec, cadquery=cq.__version__, ocp=version('cadquery-ocp'),
                   obstacles=[dict(part=a, z_low_m=b, z_high_m=c) for a, b, c in rows], layouts=reports,
-                  source_sha256={p.name: digest(p.read_bytes()) for p in
+                  source_sha256={p.name: digest(p.read_bytes().replace(b'\r\n', b'\n')) for p in
                                  (Path(__file__), Path(__file__).with_name('compiler.py'), Path(__file__).with_name('planar.py'))},
                   input_manifests={name: digest((root / name / 'manifest.json').read_bytes()) for name in inputs},
                   wall_s=time.perf_counter() - start,

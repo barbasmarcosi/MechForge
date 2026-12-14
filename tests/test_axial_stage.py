@@ -44,4 +44,5 @@ class AxialStageTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((EVIDENCE/row['file']).read_bytes()).hexdigest(), row['sha256'])
         for name, expected in report['source_sha256'].items():
             with self.subTest(source=name):
-                self.assertEqual(hashlib.sha256((ROOT/'mechforge'/name).read_bytes()).hexdigest(), expected)
+                self.assertEqual(hashlib.sha256((ROOT/'mechforge'/name).read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
+                                 expected)

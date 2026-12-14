@@ -52,7 +52,7 @@ class NameplateModel(unittest.TestCase):
 
     def test_committed_report_pins_the_current_source(self):
         report = json.loads((ROOT/'evidence/e055-electromech/screen.json').read_bytes())
-        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes()).hexdigest(),
+        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
                          report['source_sha256'])
 
     def test_invalid_nameplates_are_rejected(self):
@@ -96,7 +96,7 @@ class Drive(unittest.TestCase):
                         run['quasi_static_peak_nm'], 0.01)
         self.assertGreater(run['peak_current_fraction'], run['steady_current_fraction'])
         committed = json.loads((ROOT/'evidence/e057-electrodrive-rev/screen.json').read_bytes())
-        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes()).hexdigest(),
+        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
                          committed['source_sha256'])
         self.assertEqual(committed['transient']['failures'], run['failures'])
 

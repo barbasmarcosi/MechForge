@@ -241,7 +241,7 @@
         "solids": 60,
         "valid": true
       },
-      "sha256": "fbf0cc93b85c8b1613b7b11e62edaa0d87a5f80877c2108067c93a4eb88d7fa7",
+      "sha256": "9558933666d4e776b81a9bfa42aff7276d7787ddc021bf315d41c0ef165075e6",
       "supports": {
         "driven": {
           "request": {
@@ -605,7 +605,7 @@
         "solids": 60,
         "valid": true
       },
-      "sha256": "f2bc2454b4a56af82349d4822fa237771dbfacd43f7d78c4361a2d099c4d66f7",
+      "sha256": "09afbe4d96bc0190c16738cadae3972b71deef691fcd94f1cedca6abf1908ab1",
       "supports": {
         "driven": {
           "request": {
@@ -745,7 +745,7 @@
   "ocp": "7.9.3.1.1",
   "schema_version": 1,
   "source_sha256": {
-    "axial_stage.py": "f67098d2e383cb2b8b0ec18c8d5195a4969a7750b5669a1ce5d4dee1321c8965",
+    "axial_stage.py": "82b486528c600e26ee6c18893642410e9ea65f8d5dbc0f1cb555bdeea4a287b2",
     "shaft.py": "657ad79660c50f049a7b5fe5912c75b0e451f5778487f230ddffc9fd98ea0338"
   },
   "spec": {
@@ -766,5 +766,5 @@
     "shaft_density_kg_m3": 7850,
     "shaft_extension_m": 0.002
   },
-  "wall_s": 14.875056899996707
+  "wall_s": 13.07756230000814
 }
