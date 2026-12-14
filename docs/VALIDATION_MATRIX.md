@@ -46,6 +46,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V52](../evidence/e052-mixed/) | ir, ir_chrono / ir, ir_chrono | core, PyChrono | one verified mixed design of four, two slot geometry rejections, 240 reaction comparisons per branch | point-on-line constraint, no contact dynamics |
 | [V53](../evidence/e053-layout/) | axial_stage / axial_stage | cad | staggered bearing layout passes 28 pairwise checks and 60/60 STEP solids; coplanar layout rejected at 62.25 mm³ per pair | one static pose, nominal fits, no retainers or housing |
 | [V54](../evidence/e054-linkage-layout/) | linkage_layout / linkage_layout | cad | coplanar linkage rejected at 889.646 mm³; stacked layout passes with 0 common volume and a cycle-continuous 0.6 mm axial bound | no pin or guide hardware |
+| [V55](../evidence/e055-electromech/) | electromech / electromech | core | sourced Pololu #4742 nameplate: stage demand passes at 14.75 % stall current; doubled load rejected at 25.86 %; line maximum 11.861 W vs stated 12 W | static screening, no thermal or controller dynamics |
 
 ## Reading the evidence
 

@@ -67,9 +67,9 @@ Status applies to the scope in the evidence column. NOT_STARTED and REFERENCE_RE
 | R22c | NOT_STARTED | H06, H09, H10, V45 baselines | Separate proposals from topology, mobility, branch, singularity, path, load, clearance, manufacturing and independent acceptance checks |
 | R22X | NOT_STARTED | No inverse synthesis evaluation | Predeclare development, held-out and infeasible curves, measure incremental quality or coverage against baselines, retain failures |
 | R23a | EXTERNALLY_VERIFIED | V24 linear control, V33 and V41 mechanical model exchange | Investigate co-simulation drift, communication step, integration, coupling and stability L10 |
-| R23b | BLOCKED | H12 synthetic motor, sourced duty and motor data absent | Couple electrical, mechanical and thermal limits, controller, saturation, startup, disturbance and energy balance with unit and step checks |
+| R23b | EXECUTED | V55 sourced Pololu #4742 nameplate screening of the E028 demand, pass and rejection kept | Couple electrical, mechanical and thermal limits, controller, saturation, startup, disturbance and energy balance with unit and step checks. Thermal curve and winding data still absent |
 | R23c | NOT_STARTED | Conditional hydraulics, pneumatics, fluids and electronics | Evaluate OpenFOAM or KiCad only against evidence of domain demand |
-| R23X | NOT_STARTED | V41 exchange alone insufficient | Independently check one coupled system within explicit operating limits |
+| R23X | EXECUTED | V55 screens one sourced motor against the verified stage demand with two independent identities (nameplate power, rated-voltage reproduction) | Independently check one coupled system within explicit operating limits; a static screening is not a coupled dynamic run |
 | R24a | INTEGRATED | H04, V40 local bounded MCP | Preserve isolation, allowlist, request, output, stderr, stop reasons, immutable hard constraints and no billing |
 | R24b | BLOCKED | V40 historical model execution unavailable | Demonstrate locally authorized Codex execution, independent decision review, bounded redesign and negative stop. Reassess availability per session |
 | R24c | NOT_STARTED | R17e review only | Match assisted and unassisted held-out tasks, record provenance, retain only verified benefits in outcome or cost |

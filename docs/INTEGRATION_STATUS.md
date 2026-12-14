@@ -91,6 +91,15 @@ gear, and the 3 mm of shaft past the bearing outer face is the only room a retai
 have. Pins, keys, guides and retainers remain absent, so this is a static packaging check,
 not an assembled mechanism.
 
+E055 (task `electromech`, evidence/e055-electromech) replaces the illustrative motor records
+with a sourced one: the Pololu #4742 37D gearmotor nameplate, cited and summarised with its
+link. The standard DC line built from the published points reproduces the source's stated
+12 W maximum within 1.2 %, and the stage demand from E043 passes at 14.75 % of stall current
+(0.811 A) with 0.998 N·m available at 90 rpm; the doubled load is rejected on the
+manufacturer's 25 % current recommendation, not on the torque line. This is a static screen:
+no winding inductance, thermal rise or controller dynamics yet, so E023 stays open for a
+coupled dynamic run.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -122,6 +131,7 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 ## Tests
 
 Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13:
-124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine with the
-native dynamics and structural profiles the same suite is 151 tests in 236.6 s, no skips: the extra
-tests are the Windows backend environment, the E053 axial stage and the E054 linkage layout cases.
+124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine the same
+suite is larger: the native dynamics and structural profiles add the Windows backend environment,
+the E053 axial stage, the E054 linkage layout and the E055 sourced motor screening cases:
+156 tests, all passed, no skips, 233.3 s on 2026-12-13.

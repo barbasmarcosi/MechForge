@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "motor": {
+    "manufacturer": "Pololu Corporation",
+    "item": "4742",
+    "description": "30:1 Metal Gearmotor 37Dx52L mm 12V (Helical Pinion)",
+    "source": "https://www.pololu.com/product/4742",
+    "datasheet": "https://www.pololu.com/file/0J1736/pololu-37d-metal-gearmotors-rev-1-2.pdf",
+    "retrieved": "2026-12-13",
+    "nominal_voltage_v": 12.0,
+    "no_load_speed_rpm": 330.0,
+    "no_load_current_a": 0.2,
+    "stall_torque_nm": 1.372931,
+    "stall_current_a": 5.5,
+    "gear_ratio": 30,
+    "continuous_torque_nm": 0.980665,
+    "instantaneous_torque_nm": 2.4516625,
+    "stall_current_fraction": 0.25,
+    "stated_max_power_w": 12.0
+  },
+  "stated_max_power_tolerance": 0.05,
+  "cases": [
+    {
+      "id": "e028_driver_shaft",
+      "load_torque_nm": 0.1583403156730755,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    },
+    {
+      "id": "doubled_load",
+      "load_torque_nm": 0.316680631346151,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    }
+  ]
+}

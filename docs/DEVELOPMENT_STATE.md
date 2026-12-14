@@ -12,7 +12,7 @@ Milestone obligations live in [ROADMAP](ROADMAP.md); per-requirement status, evi
 |---|---|
 | Working branch | `external-tools-integration`, ahead of `main` |
 | `main` | fast-forwarded to the Windows conda backend commit |
-| Windows suite | 151 tests, all passed, no skips, 236.6 s (cad, dynamics, structural, optimization profiles installed) |
+| Windows suite | 156 tests, all passed, no skips, 233.3 s (cad, dynamics, structural, optimization profiles installed) |
 | Linux suite | 124 tests, all passed, 165.9 s, at the revision of [integration status](INTEGRATION_STATUS.md) |
 | Backends available | 7 of 7 with only `MECHFORGE_ENV_ROOT` and the cad/optimization interpreter variables |
 | Highest experiment recorded | E053 (axial packaging), integrated |
@@ -84,16 +84,26 @@ where the table lists missing obligations.
    the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
    clearance check of the linkage against the shaft and supports it now sits beside, plus
    assembly-derived dynamics with the placed linkage masses.
-2. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
+2. **E055: sourced motor data.** E023's data block is cleared: the Pololu #4742 gearmotor
+   nameplate is cited and modelled (`mechforge/electromech.py`), with two independent
+   identities (stated maximum power vs line maximum, rated-voltage reproduction of the
+   nameplate). The E028 stage demand passes at 14.75 % of stall current; the doubled load is
+   rejected on the manufacturer's 25 % guideline (evidence/e055-electromech).
+3. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
    a typed graph grammar over the existing port vocabulary, with validity, mobility and
    duplicate filtering before any simulation, measured against the E045/E052 search baseline
    on held-out requirements. Keep proposal generation separate from acceptance.
-3. **E026 benchmark sources.** Select five independently authored requirements with recorded
-   source, licence and missing data before running anything, per the frozen protocol.
-4. **E025 shaft drawing and fits.** The shaft is modelled but never drawn; drawings exist
+4. **E026 benchmark sources.** The frozen protocol reserves source selection for the owner
+   (section 6: the code-writing agent must not choose its own exam). The storage layout and
+   the selection request now exist so the owner only has to point at sources.
+5. **E025 shaft drawing and fits.** The shaft is modelled but never drawn; drawings exist
    only for the gears.
-5. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
+6. **E021 families.** Four-bar and rotary output ports, then robust synthesis with declared
    uncertainty.
+
+`benchmarks/SELECTION_REQUEST.md` is the E026 intake: the frozen protocol reserves source
+selection for the owner, and the request states exactly what a proposal must contain so a
+run can start the moment sources are named.
 
 ## Reproduction
 

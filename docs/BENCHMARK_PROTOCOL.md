@@ -67,4 +67,7 @@ Physical testing and review by a qualified engineer remain necessary before manu
 
 - Source selection: none chosen. MechForge's maintainers or an outside party should propose sources,
   because the agent that writes MechForge code should not also choose the cases it is judged on.
-- Storage layout `benchmarks/` is not created yet.
+  2026-12-13: the intake layout exists (`benchmarks/SELECTION_REQUEST.md`) and states what a
+  proposal must contain; the selection itself remains open and is not the code agent's to make.
+- Storage layout `benchmarks/`: created 2026-12-13 as the intake described above; no source
+  recorded yet.
