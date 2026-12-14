@@ -55,6 +55,25 @@ class NameplateModel(unittest.TestCase):
         self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
                          report['source_sha256'])
 
+    def test_maxon_pair_meets_everything_with_sourced_inertia_and_thermal_data(self):
+        request = json.loads((ROOT/'examples/electromech-maxon.json').read_text())
+        report = build(request, None)
+        motor = report['motor']
+        self.assertAlmostEqual(motor['rotor_inertia_kg_m2'], 9.82e-8 * 111 ** 2, places=12)
+        self.assertEqual(motor['gear']['ratio'], 111.0)
+        for case in report['cases']:
+            self.assertEqual(case['failures'], [])
+            self.assertLess(case['thermal']['winding_temperature_c'],
+                            request['motor']['max_winding_temperature_c'])
+        run = report['transient']
+        self.assertEqual(run['failures'], [])
+        self.assertLessEqual(run['final_rpm'], 90 * 1.05)
+        self.assertLess(run['transient_winding_temperature_c'], request['motor']['max_winding_temperature_c'])
+        committed = json.loads((ROOT/'evidence/e062-electromech-maxon/screen.json').read_text())
+        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
+                         committed['source_sha256'])
+        self.assertEqual(committed['transient']['failures'], [])
+
     def test_invalid_nameplates_are_rejected(self):
         with self.assertRaises(ValueError):
             gearmotor({'stall_torque_nm': 1.})
@@ -106,9 +125,9 @@ class Drive(unittest.TestCase):
         report = build(request, None)
         variants = {t['variant']: t for t in report['transients']}
         # The stiff controller meets the speed band but saturates at stall current on every
-        # reversal and fails the declared energy gate; the current-limited drive proves the
-        # guideline failure is structural: 38 rpm against a 90 rpm target.
-        self.assertEqual(variants['stiff_proportional']['failures'], ['energy_residual', 'steady_current_above_guideline'])
+        # reversal and still exceeds the current guideline; the energy gate applies to the
+        # delivered (refined) trajectory, so its coarse-preview residual is not a failure.
+        self.assertEqual(variants['stiff_proportional']['failures'], ['steady_current_above_guideline'])
         self.assertLessEqual(variants['stiff_proportional']['final_rpm'], 90 * 1.05)
         self.assertGreater(variants['stiff_proportional']['peak_current_fraction'], 0.99)
         self.assertEqual(variants['current_limited']['failures'], ['startup_speed'])

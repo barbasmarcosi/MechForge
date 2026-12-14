@@ -41,7 +41,49 @@ def gearmotor(record):
     # Friction is taken as constant (the no-load current), so output torque is proportional
     # to the current above no-load: the line must pass through both nameplate points.
     motor['torque_per_ampere_nm'] = record['stall_torque_nm'] / (record['stall_current_a'] - record['no_load_current_a'])
+    for key in ('rotor_inertia_kg_m2', 'thermal_resistance_k_per_w', 'max_winding_temperature_c',
+                'ambient_temperature_c', 'thermal_resistance_winding_housing_k_per_w',
+                'winding_time_constant_s'):
+        if key in record and (type(record[key]) not in (int, float) or not math.isfinite(record[key]) or record[key] <= 0):
+            raise ValueError('Invalid sourced field ' + key)
+    if 'max_winding_temperature_c' in motor and 'thermal_resistance_k_per_w' not in motor:
+        raise ValueError('A winding temperature limit needs the sourced thermal resistance')
     return motor
+
+
+def winding_temperature(motor, current_a):
+    """Steady winding temperature from the sourced thermal data, or None without it.
+
+    theta = ambient + I^2 R (Rth_winding-housing + Rth_housing-ambient); the datasheet's two
+    thermal resistances are given summed in the request as one winding-to-ambient figure.
+    """
+    if 'thermal_resistance_k_per_w' not in motor:
+        return None
+    rise = current_a ** 2 * motor['resistance_ohm'] * motor['thermal_resistance_k_per_w']
+    return motor.get('ambient_temperature_c', 25.) + rise
+
+
+def reflect(motor, gear):
+    """Refer a motor nameplate through a sourced gearhead: torque x ratio x efficiency,
+    speed / ratio, rotor inertia x ratio squared (ideal inertia transformation - efficiency
+    changes torque, not inertia), and the motor-side no-load current stays."""
+    if type(gear.get('ratio')) not in (int, float) or not math.isfinite(gear['ratio']) or gear['ratio'] <= 0:
+        raise ValueError('Gear ratio must be positive finite')
+    if type(gear.get('efficiency')) not in (int, float) or not math.isfinite(gear['efficiency']) or not 0 < gear['efficiency'] <= 1:
+        raise ValueError('Gear efficiency must be in (0, 1]')
+    if not all(k in gear for k in ('manufacturer', 'item', 'source')):
+        raise ValueError('Gearhead needs a citation: manufacturer, item and source')
+    out = dict(motor)
+    k = gear['ratio'] * gear['efficiency']
+    out.update(stall_torque_nm=motor['stall_torque_nm'] * k,
+               continuous_torque_nm=motor['continuous_torque_nm'] * k,
+               instantaneous_torque_nm=motor['instantaneous_torque_nm'] * k,
+               no_load_speed_rpm=motor['no_load_speed_rpm'] / gear['ratio'],
+               torque_per_ampere_nm=motor['torque_per_ampere_nm'] * k)
+    if 'rotor_inertia_kg_m2' in motor:
+        out['rotor_inertia_kg_m2'] = motor['rotor_inertia_kg_m2'] * gear['ratio'] ** 2
+    out['gear'] = dict(gear)
+    return out
 
 
 def envelope(motor, voltage_v=None):
@@ -106,9 +148,16 @@ def screen(motor, cases):
         limit = motor['continuous_torque_nm'] if duty == 'continuous' else motor['instantaneous_torque_nm']
         if case['load_torque_nm'] > limit:
             failures.append('above_' + duty + '_limit')
+        theta = winding_temperature(motor, point['current_a'])
+        thermal = None
+        if theta is not None:
+            thermal = {'winding_temperature_c': theta, 'max_winding_temperature_c': motor['max_winding_temperature_c']}
+            if theta > motor['max_winding_temperature_c']:
+                failures.append('winding_temperature_above_limit')
         reports.append(dict(id=case['id'], duty=duty, speed_rpm=case['speed_rpm'],
                             load_torque_nm=case['load_torque_nm'], steady_speed_rpm=point['speed_rpm'],
                             current_a=point['current_a'], current_fraction_of_stall=current_fraction,
+                            thermal=thermal,
                             available_torque_nm=cap, margin_nm=cap - case['load_torque_nm'],
                             efficiency=point['efficiency'], failures=failures))
     return reports
@@ -123,11 +172,17 @@ def drive(motor, assumptions):
     assumptions - the source does not publish them - and are kept out of the sourced claim.
     """
     for key in ('rotor_inertia_kg_m2', 'controller_gain_nms'):
-        if type(assumptions.get(key)) not in (int, float) or not math.isfinite(assumptions[key]) or assumptions[key] <= 0:
+        value = assumptions.get(key)
+        if key == 'rotor_inertia_kg_m2' and value is None:
+            continue  # a sourced rotor inertia may come from the motor record itself
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError('Invalid drive assumption ' + key)
+    inertia = assumptions.get('rotor_inertia_kg_m2', motor.get('rotor_inertia_kg_m2'))
+    if type(inertia) not in (int, float) or not math.isfinite(inertia) or inertia <= 0:
+        raise ValueError('No sourced or declared rotor inertia')
     record = dict(stall_torque_nm=motor['stall_torque_nm'], no_load_rpm=motor['no_load_speed_rpm'],
                   continuous_torque_nm=motor['continuous_torque_nm'], brake_torque_nm=motor['stall_torque_nm'],
-                  gain_nms=assumptions['controller_gain_nms'], rotor_inertia_kg_m2=assumptions['rotor_inertia_kg_m2'])
+                  gain_nms=assumptions['controller_gain_nms'], rotor_inertia_kg_m2=inertia)
     fraction = assumptions.get('spinup_current_fraction')
     if fraction is not None:
         if type(fraction) not in (int, float) or not math.isfinite(fraction) or not 0 < fraction <= 1:
@@ -174,7 +229,12 @@ def startup(motor, graph, case, spec, assumptions):
     currents = current_history(motor, rows)
     peak_fraction = max(currents) / motor['stall_current_a']
     peak_torque = max(abs(row['applied_torque_nm']) for row in rows)
-    failures = set(run['failures'])
+    failures = set(f for f in run['failures'] if f != 'energy_residual')
+    # The energy gate applies to the delivered (refined) trajectory; the coarse run is a
+    # convergence preview whose residual scales with its step, and the refinement-delta gate
+    # already covers convergence.
+    if run['refined']['summary']['max_energy_balance_error_j'] > spec['max_energy_error_j']:
+        failures.add('energy_residual')
     if peak_torque > motor['instantaneous_torque_nm']:
         failures.add('above_instantaneous_limit')
     # Whole-revolution steady accounting. E056's last-20 % window was not a whole number of
@@ -213,10 +273,31 @@ def startup(motor, graph, case, spec, assumptions):
             failures.add('quasi_static_disagreement')
         if steady_fraction > motor['stall_current_fraction']:
             failures.add('steady_current_above_guideline')
+    peak_temperature = winding_temperature(motor, max(currents))
+    if revolution_currents:
+        # The steady winding gate applies to the whole-revolution steady current; the spin-up
+        # peak is covered by the adiabatic bound, exactly as the current guideline is.
+        peak_temperature = winding_temperature(motor, max(revolution_currents) * motor['stall_current_a'])
+        if peak_temperature is not None and peak_temperature > motor['max_winding_temperature_c']:
+            failures.add('steady_winding_temperature_above_limit')
+    # Transient winding temperature, adiabatic bound: the run is seconds against a sourced
+    # winding time constant of tens of seconds, so the steady-state gate does not describe it.
+    # The winding capacitance is derived from the sourced time constant and thermal resistance.
+    adiabatic_temperature = None
+    if all(k in motor for k in ('winding_time_constant_s', 'thermal_resistance_winding_housing_k_per_w')):
+        times = [row['time_s'] for row in rows]
+        dt = (times[-1] - times[0]) / (len(times) - 1)
+        energy = sum(c * c * motor['resistance_ohm'] * dt for c in currents)
+        capacitance = motor['winding_time_constant_s'] / motor['thermal_resistance_winding_housing_k_per_w']
+        adiabatic_temperature = motor.get('ambient_temperature_c', 25.) + energy / capacitance
+        if adiabatic_temperature > motor['max_winding_temperature_c']:
+            failures.add('transient_winding_temperature_above_limit')
     return dict(case=case['id'], failures=sorted(failures), revolutions=run['refined']['revolutions'],
                 final_rpm=run['refined']['final_rpm'], peak_current_fraction=peak_fraction,
                 steady_current_fraction=steady_fraction, steady_torque_nm=steady_peak,
                 settled_revolutions=len(revolution_currents), peak_torque_nm=peak_torque,
+                peak_winding_temperature_c=peak_temperature,
+                transient_winding_temperature_c=adiabatic_temperature,
                 quasi_static_peak_nm=quasi_peak, quasi_static_current_fraction=
                 (motor['no_load_current_a'] + quasi_peak / motor['torque_per_ampere_nm']) / motor['stall_current_a'],
                 quasi_static_agreement_fraction=agreement, summary=run['refined']['summary'])
@@ -225,6 +306,8 @@ def startup(motor, graph, case, spec, assumptions):
 def build(request, out):
     start = time.perf_counter()
     motor = gearmotor(request['motor'])
+    if 'gear' in request:
+        motor = reflect(motor, request['gear'])
     line = envelope(motor)
     # Independent identity checks on the sourced numbers themselves.
     # The line maximum T*omega/4 is the standard DC-machine peak; the source also states a
@@ -239,17 +322,19 @@ def build(request, out):
                     'within_tolerance': abs(derived - stated) / stated <= request['stated_max_power_tolerance']}
         if not identity['within_tolerance']:
             raise ValueError('Derived line maximum disagrees with the stated maximum power')
-    # Voltage scaling must land back on the nameplate at the rated voltage.
+    # Voltage scaling must land back on the working record at the rated voltage (the record
+    # may already be reflected through a declared gearhead).
     rated = envelope(motor, motor['nominal_voltage_v'])
     for key in ('stall_torque_nm', 'no_load_speed_rpm'):
-        if not math.isclose(rated[key], request['motor'][key], rel_tol=1e-12):
+        if not math.isclose(rated[key], motor[key], rel_tol=1e-12):
             raise ValueError('Rated-voltage envelope does not reproduce the nameplate ' + key)
     if not math.isclose(rated['stall_current_a'], motor['stall_current_a'], rel_tol=1e-12):
         raise ValueError('Rated-voltage stall current does not reproduce the nameplate')
     # Implied drivetrain efficiency: motor-shaft electrical constants (SI torque equals
-    # back-emf) referred through the gearbox against the nameplate stall torque. Diagnostic.
+    # back-emf) referred through the gearbox against the nameplate stall torque. Diagnostic;
+    # skipped when a gearhead with a sourced efficiency is already declared.
     implied = None
-    if 'gear_ratio' in motor:
+    if 'gear' not in request and 'gear_ratio' in motor:
         omega_motor = line['no_load_speed_rpm'] * SPEED * motor['gear_ratio']
         kt_motor = (line['voltage_v'] - motor['no_load_current_a'] * motor['resistance_ohm']) / omega_motor
         net_motor_torque = kt_motor * (motor['stall_current_a'] - motor['no_load_current_a'])

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "motor": {
+    "manufacturer": "maxon group",
+    "item": "DCX 22 L, 18 V, graphite brushes, sintered bearings (DCX22L01GBSL524)",
+    "description": "Brushed DC motor, Ø22 mm, ironless winding",
+    "source": "https://www.maxongroup.com/maxon/view/product/motor/dcmotor/DCX/DCX22/DCX22L01GBSL524",
+    "retrieved": "2026-12-14",
+    "nominal_voltage_v": 18.0,
+    "no_load_speed_rpm": 11700.0,
+    "no_load_current_a": 0.0905,
+    "stall_torque_nm": 0.386,
+    "stall_current_a": 26.5,
+    "continuous_torque_nm": 0.0301,
+    "instantaneous_torque_nm": 0.386,
+    "stall_current_fraction": 1.0,
+    "rotor_inertia_kg_m2": 9.82e-08,
+    "thermal_resistance_k_per_w": 18.17,
+    "thermal_resistance_winding_housing_k_per_w": 4.57,
+    "winding_time_constant_s": 23.4,
+    "max_winding_temperature_c": 125.0,
+    "ambient_temperature_c": 25.0
+  },
+  "gear": {
+    "manufacturer": "maxon group",
+    "item": "GPX 22 UP, 3-stage, 111:1, ball bearing output",
+    "source": "https://www.maxongroup.com/maxon/view/product/gear/planetary/GPX/GPX22/GPX22-3-Stufig-UP/GPX22UPKLSL0111CPLW",
+    "retrieved": "2026-12-14",
+    "ratio": 111.0,
+    "efficiency": 0.9
+  },
+  "stated_max_power_tolerance": 0.05,
+  "cases": [
+    {
+      "id": "e043_crank",
+      "load_torque_nm": 0.3164,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    },
+    {
+      "id": "twice_the_e043_demand",
+      "load_torque_nm": 0.6328,
+      "speed_rpm": 90.0,
+      "duty": "continuous"
+    }
+  ],
+  "transient": {
+    "assumptions": {
+      "controller_gain_nms": 1.0
+    },
+    "graph": {
+      "radius_m": 0.02,
+      "rod_m": 0.06,
+      "ratios": [],
+      "geometry": {
+        "density_kg_m3": 2700.0,
+        "hole_m": 0.006,
+        "link_thickness_m": 0.003,
+        "link_width_m": 0.012,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "shaft_spacing_m": 0.05,
+        "slider_height_m": 0.02,
+        "slider_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slot_margin_m": 0.005,
+        "slot_width_m": 0.006
+      }
+    },
+    "case": {
+      "id": "e043_direct_drive",
+      "rpm": 90.0,
+      "loads": [
+        {
+          "body": "slider",
+          "wrench_com": [15, 0, 0]
+        }
+      ]
+    },
+    "spec": {
+      "dt_s": 0.0012,
+      "duration_s": 1.2,
+      "min_revolutions": 1.0,
+      "speed_tolerance_fraction": 0.05,
+      "max_energy_error_j": 0.001,
+      "max_refinement_rpm": 0.05,
+      "max_refinement_revolutions": 0.002,
+      "quasi_samples": 72,
+      "quasi_static_tolerance": 0.1
+    }
+  }
+}
