@@ -12,7 +12,7 @@ Milestone obligations live in [ROADMAP](ROADMAP.md); per-requirement status, evi
 |---|---|
 | Working branch | `external-tools-integration`, ahead of `main` |
 | `main` | fast-forwarded to the Windows conda backend commit |
-| Windows suite | 156 tests, all passed, no skips, 233.3 s (cad, dynamics, structural, optimization profiles installed) |
+| Windows suite | 158 tests, all passed, no skips, 220.5 s (cad, dynamics, structural, optimization profiles installed) |
 | Linux suite | 124 tests, all passed, 165.9 s, at the revision of [integration status](INTEGRATION_STATUS.md) |
 | Backends available | 7 of 7 with only `MECHFORGE_ENV_ROOT` and the cad/optimization interpreter variables |
 | Highest experiment recorded | E053 (axial packaging), integrated |
@@ -84,11 +84,15 @@ where the table lists missing obligations.
    the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
    clearance check of the linkage against the shaft and supports it now sits beside, plus
    assembly-derived dynamics with the placed linkage masses.
-2. **E055: sourced motor data.** E023's data block is cleared: the Pololu #4742 gearmotor
-   nameplate is cited and modelled (`mechforge/electromech.py`), with two independent
+2. **E055/E056: sourced motor, then coupled.** E023's data block is cleared: the Pololu #4742
+   gearmotor nameplate is cited and modelled (`mechforge/electromech.py`), with two independent
    identities (stated maximum power vs line maximum, rated-voltage reproduction of the
    nameplate). The E028 stage demand passes at 14.75 % of stall current; the doubled load is
-   rejected on the manufacturer's 25 % guideline (evidence/e055-electromech).
+   rejected on the manufacturer's 25 % guideline (evidence/e055-electromech). The same motor
+   then drives the E043 mechanism through the verified startup solver: steady-tail current
+   23.7 % passes, the tail agrees with a quasi-static prediction within 9.6 %, and the declared
+   5 % speed band fails at 9.6 % ripple - a preserved finding about the naive controller
+   (evidence/e056-electrodrive).
 3. **E022 deterministic proposal generator.** Unblock architecture discovery without LInK:
    a typed graph grammar over the existing port vocabulary, with validity, mobility and
    duplicate filtering before any simulation, measured against the E045/E052 search baseline

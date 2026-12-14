@@ -114,6 +114,69 @@ def screen(motor, cases):
     return reports
 
 
+def drive(motor, assumptions):
+    """Map the sourced nameplate onto the verified startup solver's motor record.
+
+    Stall torque, no-load speed and the continuous limit are the source's figures. The
+    braking limit is derived, not invented: at zero speed a full reverse armature current
+    V/R produces exactly the stall torque. Rotor inertia and controller gain are declared
+    assumptions - the source does not publish them - and are kept out of the sourced claim.
+    """
+    for key in ('rotor_inertia_kg_m2', 'controller_gain_nms'):
+        if type(assumptions.get(key)) not in (int, float) or not math.isfinite(assumptions[key]) or assumptions[key] <= 0:
+            raise ValueError('Invalid drive assumption ' + key)
+    return dict(stall_torque_nm=motor['stall_torque_nm'], no_load_rpm=motor['no_load_speed_rpm'],
+                continuous_torque_nm=motor['continuous_torque_nm'], brake_torque_nm=motor['stall_torque_nm'],
+                gain_nms=assumptions['controller_gain_nms'], rotor_inertia_kg_m2=assumptions['rotor_inertia_kg_m2'])
+
+
+def current_history(motor, rows):
+    """Armature current over a trajectory: torque-proportional above the no-load draw."""
+    return [abs(row['applied_torque_nm']) / motor['torque_per_ampere_nm'] + motor['no_load_current_a']
+            for row in rows]
+
+
+def startup(motor, graph, case, spec, assumptions):
+    """Coupled transient: the sourced motor driving a compiled mechanism to speed.
+
+    Reuses the verified startup solver, then couples the electrical side: the applied torque
+    history becomes a current history, gated in the steady tail, where the manufacturer's
+    current guideline applies. The transient peak is reported, not gated: accelerating from
+    rest needs current, and the source's warning is about sustained stall. The steady tail is
+    compared against an independent quasi-static prediction - inverse dynamics of the same
+    mechanism at the target speed - so the forward transient and the static model must agree.
+    """
+    from .actuation import startup as actuation_startup
+    from .planar import Mechanism
+    for key in ('quasi_samples', 'quasi_static_tolerance'):
+        if type(spec.get(key)) not in (int, float) or not math.isfinite(spec[key]) or spec[key] <= 0:
+            raise ValueError('Invalid startup spec field ' + key)
+    run = actuation_startup(graph, case, drive(motor, assumptions), spec)
+    rows = run['trajectory']
+    currents = current_history(motor, rows)
+    tail = currents[math.ceil(0.8 * (len(currents) - 1)):]
+    tail_fraction = max(tail) / motor['stall_current_a']
+    peak_fraction = max(currents) / motor['stall_current_a']
+    peak_torque = max(abs(row['applied_torque_nm']) for row in rows)
+    failures = set(run['failures'])
+    if tail_fraction > motor['stall_current_fraction']:
+        failures.add('steady_current_above_guideline')
+    if peak_torque > motor['instantaneous_torque_nm']:
+        failures.add('above_instantaneous_limit')
+    quasi = Mechanism({**graph, 'loads': case['loads']}).simulate(case['rpm'], int(spec['quasi_samples']))
+    quasi_peak = max(0., max(row['driver_torque_nm'] for row in quasi['rows'][:-1]))
+    tail_peak = max(abs(row['applied_torque_nm']) for row in rows[math.ceil(0.8 * (len(rows) - 1)):])
+    agreement = abs(tail_peak - quasi_peak) / max(quasi_peak, 1e-12)
+    if agreement > spec['quasi_static_tolerance']:
+        failures.add('quasi_static_disagreement')
+    return dict(case=case['id'], failures=sorted(failures), revolutions=run['refined']['revolutions'],
+                final_rpm=run['refined']['final_rpm'], peak_current_fraction=peak_fraction,
+                steady_current_fraction=tail_fraction, peak_torque_nm=peak_torque,
+                quasi_static_peak_nm=quasi_peak, quasi_static_current_fraction=
+                (motor['no_load_current_a'] + quasi_peak / motor['torque_per_ampere_nm']) / motor['stall_current_a'],
+                quasi_static_agreement_fraction=agreement, summary=run['refined']['summary'])
+
+
 def build(request, out):
     start = time.perf_counter()
     motor = gearmotor(request['motor'])
@@ -146,14 +209,23 @@ def build(request, out):
         kt_motor = (line['voltage_v'] - motor['no_load_current_a'] * motor['resistance_ohm']) / omega_motor
         net_motor_torque = kt_motor * (motor['stall_current_a'] - motor['no_load_current_a'])
         implied = motor['stall_torque_nm'] / (net_motor_torque * motor['gear_ratio'])
+    transient = request.get('transient')
+    run = None
+    if transient:
+        from .compiler import compile_chain
+        graph, _, _ = compile_chain(transient['graph']['radius_m'], transient['graph']['rod_m'],
+                                    transient['graph']['ratios'], transient['graph']['geometry'])
+        run = startup(motor, graph, transient['case'], transient['spec'], transient['assumptions'])
     report = dict(schema_version=1, motor=motor, voltage_scale_check='nameplate reproduced at rated voltage',
                   identity_check=identity, implied_drivetrain_efficiency=implied,
-                  cases=screen(motor, request['cases']), source_sha256=digest(Path(__file__).read_bytes()),
+                  cases=screen(motor, request['cases']), transient=run,
+                  source_sha256=digest(Path(__file__).read_bytes()),
                   wall_s=time.perf_counter() - start,
                   limitations=['Constant friction torque and a linear torque-speed line; no winding inductance, brush drop, temperature rise or duty-cycle thermal model.',
                                'Stall torque and current are the source extrapolations, which the manufacturer warns are not sustainable operating points.',
                                'The current guideline is the manufacturer recommendation, not a measured thermal limit.',
-                               'Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.'])
+                               'Implied drivetrain efficiency assumes SI torque and back-emf constants are equal and an ideal gearbox; it is diagnostic only.',
+                               'The transient rotor inertia and controller gain are declared assumptions; the source publishes neither. The proportional drive saturates at the envelope, so spin-up draws up to the stall current briefly.'])
     if out is not None:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=False)

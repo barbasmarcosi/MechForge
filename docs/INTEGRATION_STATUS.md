@@ -100,6 +100,15 @@ manufacturer's 25 % current recommendation, not on the torque line. This is a st
 no winding inductance, thermal rise or controller dynamics yet, so E023 stays open for a
 coupled dynamic run.
 
+E056 (evidence/e056-electrodrive) couples it dynamically through the verified startup solver:
+the sourced motor direct-drives the E043 mechanism, the applied torque history becomes an
+armature current history, and the steady tail is gated at the manufacturer's 25 % guideline
+(23.7 %, passing) while the spin-up peak (69.8 %) is reported, not gated. The steady tail peak
+agrees with an independent quasi-static prediction within 9.6 %. The declared 5 % speed band
+fails at 9.6 % ripple - the P-controlled load reverses each revolution - and that failure is
+kept: it is a finding about the naive controller, with the whole-revolution steady accounting
+and a sourced rotor inertia recorded as the next methodological steps.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -133,5 +142,5 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13:
 124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine the same
 suite is larger: the native dynamics and structural profiles add the Windows backend environment,
-the E053 axial stage, the E054 linkage layout and the E055 sourced motor screening cases:
-156 tests, all passed, no skips, 233.3 s on 2026-12-13.
+the E053 axial stage, the E054 linkage layout and the E055 sourced motor screening and E056 coupled startup cases:
+158 tests, all passed, no skips, 220.5 s on 2026-12-13.

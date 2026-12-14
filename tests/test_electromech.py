@@ -1,10 +1,11 @@
 """Sourced nameplate consistency and screening gates for the DC gearmotor model."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 import unittest
 
-from mechforge.electromech import envelope, gearmotor, operating_point, screen
+from mechforge.electromech import current_history, drive, envelope, gearmotor, operating_point, screen, build
 
 ROOT = Path(__file__).parents[1]
 REQUEST = json.loads((ROOT/'examples/electromech.json').read_bytes())
@@ -63,6 +64,36 @@ class NameplateModel(unittest.TestCase):
         uncited = {k: v for k, v in REQUEST['motor'].items() if k != 'source'}
         with self.assertRaises(ValueError):
             gearmotor(uncited)
+
+
+class Drive(unittest.TestCase):
+    def test_braking_limit_is_derived_and_assumptions_are_declared(self):
+        record = drive(MOTOR, {'rotor_inertia_kg_m2': 0.001, 'controller_gain_nms': 0.1})
+        self.assertAlmostEqual(record['brake_torque_nm'], REQUEST['motor']['stall_torque_nm'], places=12)
+        self.assertAlmostEqual(record['no_load_rpm'], 330., places=12)
+        for key in ('rotor_inertia_kg_m2', 'controller_gain_nms'):
+            bad = {'rotor_inertia_kg_m2': 0.001, 'controller_gain_nms': 0.1}
+            bad[key] = 0.
+            with self.assertRaises(ValueError):
+                drive(MOTOR, bad)
+        rows = [{'applied_torque_nm': t} for t in (0., MOTOR['stall_torque_nm'])]
+        currents = current_history(MOTOR, rows)
+        self.assertAlmostEqual(currents[0], 0.2, places=12)
+        self.assertAlmostEqual(currents[1], 5.5, places=12)
+
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'optional CAD required')
+    def test_coupled_startup_preserves_the_controller_ripple_failure(self):
+        request = json.loads((ROOT/'examples/electrodrive.json').read_bytes())
+        report = build(request, None)
+        run = report['transient']
+        self.assertEqual(run['failures'], ['startup_speed'])
+        self.assertLessEqual(run['quasi_static_agreement_fraction'], request['transient']['spec']['quasi_static_tolerance'])
+        self.assertLessEqual(run['steady_current_fraction'], MOTOR['stall_current_fraction'])
+        self.assertGreater(run['peak_current_fraction'], run['steady_current_fraction'])
+        committed = json.loads((ROOT/'evidence/e056-electrodrive/screen.json').read_bytes())
+        self.assertEqual(hashlib.sha256((ROOT/'mechforge/electromech.py').read_bytes()).hexdigest(),
+                         committed['source_sha256'])
+        self.assertEqual(committed['transient']['failures'], run['failures'])
 
 
 if __name__ == '__main__':
