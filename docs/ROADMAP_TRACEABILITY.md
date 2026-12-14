@@ -47,10 +47,10 @@ Status applies to the scope in the evidence column. NOT_STARTED and REFERENCE_RE
 | R18X | EXECUTED | V53 rejects the coplanar layout and accepts the staggered pair | Couple R18b–e for an existing stage, reject incompatible alternatives without relaxing gates. Retainers, housings and rated components stay outside the current scope |
 | R19a | EXTERNALLY_VERIFIED | V44 prescribed and motor-driven comparisons | Use actual placed joints and masses, time-dependent cases, load reversals and complete linkage and shaft load paths R18 |
 | R19b | INTERNALLY_VERIFIED | V38 native multi-phase startup and periodic cases | Compare transients, peaks, energy, load reversals and periodic convergence independently. State backlash, contact and loss assumptions L06 |
-| R19c | EXECUTED | V22, V44 gear distance bounds | Broad and narrow checks for linkage, gears, supports and fixed parts. Bound between samples and compare critical poses to exact CAD L04 |
+| R19c | EXECUTED | V22, V44 gear distance bounds, V54 linkage axial bounds and plate clearances | Broad and narrow checks for linkage, gears, supports and fixed parts. Bound between samples and compare critical poses to exact CAD L04 |
 | R19d | REJECTED_WITH_EVIDENCE | V31 FCL CCD | Keep excluded. Require translation invariance and demonstrated contact detection before reconsideration |
 | R19e | REFERENCE_REVIEWED | V26, V32 MuJoCo probes | Extend spatial and multi-DOF semantics only against a concrete requirement with references |
-| R19X | NOT_STARTED | V44 gear interference negative case | Compare common assembly dynamics, disclose discrepancies and demonstrate full linkage clearance plus adverse cases R18b |
+| R19X | NOT_STARTED | V44 gear interference negative case, V54 coplanar linkage rejection | Compare common assembly dynamics, disclose discrepancies and demonstrate full linkage clearance plus adverse cases R18b |
 | R20a | EXTERNALLY_VERIFIED | H16, V19 solid convergence and balance | Add published benchmark, shell assessment and explicit geometry-to-mesh mapping, loaded faces, constraints, element type and raw regeneration L05 |
 | R20b | EXTERNALLY_VERIFIED | V37 assembly-derived mesh load | Transfer R19 load cases with verified frames and units to placed part, distinguish discretization, model, boundary and singularity errors |
 | R20c | BLOCKED | H13 nominal capacity only, L06 missing sources | Source grades, fatigue and duty data, bearing and gear ratings, tolerances, load factors and supported limits. Report insufficient inputs explicitly |

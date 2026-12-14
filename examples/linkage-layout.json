@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "samples": 72,
+  "exact_samples": 12,
+  "side": "driven",
+  "span_m": 0.03,
+  "bearing_offset_m": 0.003,
+  "shaft_extension_m": 0.002,
+  "min_clearance_m": 0.0005,
+  "common_volume_mm3_max": 0.000001,
+  "radius_m": 0.02,
+  "rod_m": 0.06,
+  "ratios": [-2],
+  "geometry": {
+    "density_kg_m3": 2700.0,
+    "hole_m": 0.006,
+    "link_thickness_m": 0.003,
+    "link_width_m": 0.012,
+    "rotor_radius_m": 0.02,
+    "rotor_thickness_m": 0.004,
+    "shaft_spacing_m": 0.05,
+    "slider_height_m": 0.02,
+    "slider_thickness_m": 0.004,
+    "slider_width_m": 0.024,
+    "slot_margin_m": 0.005,
+    "slot_width_m": 0.006
+  },
+  "layouts": [
+    {
+      "id": "coplanar",
+      "planes_m": {"crank": 0.0, "rod": 0.0, "slider": 0.0}
+    },
+    {
+      "id": "stacked",
+      "planes_m": {"crank": 0.0028, "rod": 0.0064, "slider": 0.0100}
+    }
+  ]
+}

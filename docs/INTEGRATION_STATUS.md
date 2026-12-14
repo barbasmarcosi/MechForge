@@ -79,6 +79,18 @@ so both shaft screens are re-evaluated at the new stations with the original lim
 9.765 µm (driver, 18 mm) and 73.943 MPa and 9.765 µm (driven, 12 mm), no failures. Fits are nominal
 line-to-line, and no retainer, housing or rated catalogue part is modelled.
 
+E054 (task `linkage_layout`, evidence/e054-linkage-layout) places the E043 linkage on the
+driven shaft. The coplanar default, which is what the compiler's ideal model implies, is
+rejected: the plates share the gear band and each other, with 889.646 mm³ of measured common
+volume. The declared stacked layout (crank, rod and slider faces at 2.8, 6.4 and 10.0 mm
+above the gear midplane) passes with zero common volume and a 0.6 mm certified axial lower
+bound on every distance, above the declared 0.5 mm minimum. Pairs separated along z use that
+separation as a pose-independent bound; only pairs sharing a band use exact solids, at every
+6th of 72 poses. The lower free span is 6.5 mm wide, so the 11.2 mm stack fits only above the
+gear, and the 3 mm of shaft past the bearing outer face is the only room a retainer would
+have. Pins, keys, guides and retainers remain absent, so this is a static packaging check,
+not an assembled mechanism.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -109,4 +121,7 @@ Protocol v1 is frozen in [benchmark protocol](BENCHMARK_PROTOCOL.md). No source 
 
 ## Tests
 
-Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13: 124 tests, all passed, 165.9 s (`python -m unittest discover -s tests`).
+Full suite with every profile installed (core, cad, dynamics, structural, optimization), 2026-12-13:
+124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine with the
+native dynamics and structural profiles the same suite is 151 tests in 236.6 s, no skips: the extra
+tests are the Windows backend environment, the E053 axial stage and the E054 linkage layout cases.

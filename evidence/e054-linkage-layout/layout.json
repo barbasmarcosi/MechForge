@@ -1,0 +1,215 @@
+{
+  "cadquery": "2.8.0",
+  "input_manifests": {
+    "1_stage": "2d7b33d7e184fc0201ed8f19b2ef3f06c6c3890588fb8920d17a7081666e8cb8",
+    "2_gears": "86bb6b18df7a2f31f2532f97f35baab2167a7365dd403da4fc562d99a107f71f",
+    "3_hardware": "d386223448253b82e693aa041b2d9d7a793dd39e3c192ea7b4f10493fc0c3e56"
+  },
+  "layouts": [
+    {
+      "closest": {
+        "distance_m": 0.0,
+        "kind": "exact",
+        "pair": "crank/rod",
+        "pose": 0
+      },
+      "failures": [
+        "axial_overlap:crank/rod",
+        "axial_overlap:rod/slider",
+        "clearance_below_minimum",
+        "interference:crank/driven_gear",
+        "interference:crank/driver_gear",
+        "interference:crank/rod",
+        "interference:driven_gear/rod",
+        "interference:driver_gear/rod",
+        "interference:rod/slider",
+        "stack_outside_free_span"
+      ],
+      "file": "coplanar.step",
+      "free_spans_m": [
+        [
+          -0.015999999999999997,
+          -0.015000000000000001
+        ],
+        [
+          -0.009,
+          -0.0025
+        ],
+        [
+          0.0025,
+          0.014999999999999998
+        ],
+        [
+          0.020999999999999998,
+          0.021999999999999995
+        ]
+      ],
+      "id": "coplanar",
+      "inside_free_span": false,
+      "max_common_volume_mm3": 889.6460032938488,
+      "planes_m": {
+        "crank": 0.0,
+        "rod": 0.0,
+        "slider": 0.0
+      },
+      "sha256": "3b54954b23abfd8b6fcccc3fd45727b02def8cfb222933561fbd0856c8a6ccd1",
+      "stack": [
+        {
+          "body": "crank",
+          "z_high_m": 0.003,
+          "z_low_m": 0.0
+        },
+        {
+          "body": "rod",
+          "z_high_m": 0.003,
+          "z_low_m": 0.0
+        },
+        {
+          "body": "slider",
+          "z_high_m": 0.004,
+          "z_low_m": 0.0
+        }
+      ],
+      "stack_extent_m": [
+        0.0,
+        0.004
+      ]
+    },
+    {
+      "closest": {
+        "distance_m": 0.0005999999999999998,
+        "kind": "axial_lower_bound",
+        "pair": "rod/slider",
+        "pose": null
+      },
+      "failures": [],
+      "file": "stacked.step",
+      "free_spans_m": [
+        [
+          -0.015999999999999997,
+          -0.015000000000000001
+        ],
+        [
+          -0.009,
+          -0.0025
+        ],
+        [
+          0.0025,
+          0.014999999999999998
+        ],
+        [
+          0.020999999999999998,
+          0.021999999999999995
+        ]
+      ],
+      "id": "stacked",
+      "inside_free_span": true,
+      "max_common_volume_mm3": 0.0,
+      "planes_m": {
+        "crank": 0.0028,
+        "rod": 0.0064,
+        "slider": 0.01
+      },
+      "sha256": "0f609556a1bdca4819279da86646f2ae1bbc2df0027bb4322c76f8244cb4607a",
+      "stack": [
+        {
+          "body": "crank",
+          "z_high_m": 0.0058,
+          "z_low_m": 0.0028
+        },
+        {
+          "body": "rod",
+          "z_high_m": 0.0094,
+          "z_low_m": 0.0064
+        },
+        {
+          "body": "slider",
+          "z_high_m": 0.014,
+          "z_low_m": 0.01
+        }
+      ],
+      "stack_extent_m": [
+        0.0028,
+        0.014
+      ]
+    }
+  ],
+  "limitations": [
+    "One declared stack per layout, checked at sampled crank angles only; no pin, key or guide hardware.",
+    "Plates are the compiler CAD mass proxies, not manufactured brackets; the slider has no guide.",
+    "The minimum distance is exact at each sample, not a continuous bound between samples."
+  ],
+  "obstacles": [
+    {
+      "part": "gear",
+      "z_high_m": 0.002,
+      "z_low_m": -0.002
+    },
+    {
+      "part": "lower_bearing",
+      "z_high_m": -0.0095,
+      "z_low_m": -0.0145
+    },
+    {
+      "part": "upper_bearing",
+      "z_high_m": 0.020499999999999997,
+      "z_low_m": 0.015499999999999998
+    }
+  ],
+  "ocp": "7.9.3.1.1",
+  "schema_version": 1,
+  "source_sha256": {
+    "compiler.py": "3ac4dceab28e1bad6c142ecb47506d12024490ec180568b38ea3edf91b63f1a5",
+    "linkage_layout.py": "273b36dd2ca8dc3b6174241fb99d96a83c2ab73aba931ae0d5c5331e9f5c2203",
+    "planar.py": "da0d3d8f82f5c0832c13c7ec9c859e3b13d87e1485821648176e77ab62263b26"
+  },
+  "spec": {
+    "bearing_offset_m": 0.003,
+    "common_volume_mm3_max": 1e-06,
+    "exact_samples": 12,
+    "geometry": {
+      "density_kg_m3": 2700.0,
+      "hole_m": 0.006,
+      "link_thickness_m": 0.003,
+      "link_width_m": 0.012,
+      "rotor_radius_m": 0.02,
+      "rotor_thickness_m": 0.004,
+      "shaft_spacing_m": 0.05,
+      "slider_height_m": 0.02,
+      "slider_thickness_m": 0.004,
+      "slider_width_m": 0.024,
+      "slot_margin_m": 0.005,
+      "slot_width_m": 0.006
+    },
+    "layouts": [
+      {
+        "id": "coplanar",
+        "planes_m": {
+          "crank": 0.0,
+          "rod": 0.0,
+          "slider": 0.0
+        }
+      },
+      {
+        "id": "stacked",
+        "planes_m": {
+          "crank": 0.0028,
+          "rod": 0.0064,
+          "slider": 0.01
+        }
+      }
+    ],
+    "min_clearance_m": 0.0005,
+    "radius_m": 0.02,
+    "ratios": [
+      -2
+    ],
+    "rod_m": 0.06,
+    "samples": 72,
+    "schema_version": 1,
+    "shaft_extension_m": 0.002,
+    "side": "driven",
+    "span_m": 0.03
+  },
+  "wall_s": 28.804348299992853
+}
