@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "requirement": {
+    "motor_rpm": 60.0,
+    "outputs": [
+      {
+        "id": "a",
+        "kind": "rocker",
+        "radius_m": [0.02],
+        "rod_m": [0.08],
+        "pivot_options_m": [[0.09, 0.03]],
+        "rocker_length_m": 0.07,
+        "branch": 1,
+        "stroke_rad": {"min": 0.5, "max": 0.7},
+        "cycles_per_motor_rev": 1,
+        "load_wrench_com": [2.0, 0.0, 0.0]
+      }
+    ],
+    "peak_torque_nm_max": 0.5
+  },
+  "grammar": {
+    "depth_max": 1,
+    "stage_ratios": [-2, -3],
+    "stage_spacing_m": 0.03
+  },
+  "material": {
+    "density_kg_m3": 2700.0,
+    "link_width_m": 0.012,
+    "link_thickness_m": 0.003,
+    "rotor_radius_m": 0.02,
+    "rotor_thickness_m": 0.004,
+    "slider_width_m": 0.024,
+    "slider_height_m": 0.02,
+    "slider_thickness_m": 0.004,
+    "slot_width_m": 0.006,
+    "slot_margin_m": 0.005
+  },
+  "samples_per_output_cycle": 72,
+  "verify_tolerances": {
+    "pose": 1e-09,
+    "torque_nm": 1e-08
+  }
+}

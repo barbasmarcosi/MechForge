@@ -24,6 +24,8 @@ import math
 import time
 from pathlib import Path
 
+import numpy as np
+
 from . import ir
 from .planar import Mechanism
 from .run import canonical, digest
@@ -71,6 +73,13 @@ def assemble(req, combo, grammar):
                           'params': {'axis_rad': output['axis_options_rad'][0], 'slot_length_m': output['slot_length_m'],
                                      'pin_diameter_m': output['pin_diameter_m']}})
             conns.append({'from': ['crank_' + name, 'pin'], 'to': [name, 'pin']})
+        elif output['kind'] == 'rocker':
+            comps += [{'id': 'rod_' + name, 'kind': 'rod', 'params': {'length_m': output['rod_m'][0]}},
+                      {'id': name, 'kind': 'rocker', 'params': {'pivot_m': output['pivot_options_m'][0],
+                                                                'length_m': output['rocker_length_m'],
+                                                                'branch': output['branch']}}]
+            conns += [{'from': ['crank_' + name, 'pin'], 'to': ['rod_' + name, 'a']},
+                      {'from': ['rod_' + name, 'b'], 'to': [name, 'pin']}]
         else:
             comps += [{'id': 'rod_' + name, 'kind': 'rod', 'params': {'length_m': output['rod_m'][0]}},
                       {'id': name, 'kind': 'slider', 'params': {'axis_rad': output['axis_options_rad'][0]}}]
@@ -104,7 +113,12 @@ def _grids(req):
     per_output = []
     for o in req['outputs']:
         rods = [None] if o['kind'] == 'yoke' else o['rod_m']
-        per_output.append([(r, L, ax) for r in o['radius_m'] for L in rods for ax in o['axis_options_rad']])
+        if o['kind'] == 'rocker':
+            per_output.append([{'radius_m': r, 'rod_m': L, 'pivot_m': p}
+                               for r in o['radius_m'] for L in rods for p in o['pivot_options_m']])
+        else:
+            per_output.append([{'radius_m': r, 'rod_m': L, 'axis_rad': ax}
+                               for r in o['radius_m'] for L in rods for ax in o['axis_options_rad']])
     return per_output
 
 
@@ -114,32 +128,45 @@ def evaluate(design, material, req, samples):
     for dims in itertools.product(*_grids(req)):
         patched = json.loads(json.dumps(design))
         axis = {}
-        for output, (r, L, ax) in zip(req['outputs'], dims):
+        for output, patch in zip(req['outputs'], dims):
             name = output['id']
-            axis[name] = ax
+            axis[name] = patch.get('axis_rad', 0.)
             for comp in patched['components']:
                 if comp['id'] == 'crank_' + name:
-                    comp['params']['radius_m'] = r
+                    comp['params']['radius_m'] = patch['radius_m']
                 elif comp['id'] == 'rod_' + name:
-                    comp['params']['length_m'] = L
+                    comp['params']['length_m'] = patch['rod_m']
                 elif comp['id'] == name:
-                    comp['params']['axis_rad'] = ax
-        row = {'chains': None, 'dims': [dict(zip(('radius_m', 'rod_m', 'axis_rad'), d)) for d in dims]}
+                    if output['kind'] == 'rocker':
+                        comp['params']['pivot_m'] = patch['pivot_m']
+                    else:
+                        comp['params']['axis_rad'] = patch['axis_rad']
+        row = {'chains': None, 'dims': [dict(p) for p in dims]}
         try:
             graph, outputs = ir.compile_design(patched, material)
             case_rpm = req['motor_rpm']
             cyc = max(abs(o['cycles_per_motor_rev']) for o in outputs)
             if samples * cyc > 3600:
                 raise ValueError('Sample budget exceeded')
-            loads = [{'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(axis[o['id']]),
-                                                      o['load_n'] * math.sin(axis[o['id']]), 0.]}
-                     for o in req['outputs']]
+            loads = []
+            for o in req['outputs']:
+                if 'load_wrench_com' in o:
+                    loads.append({'body': o['id'], 'wrench_com': list(o['load_wrench_com'])})
+                else:
+                    loads.append({'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(axis[o['id']]),
+                                                                  o['load_n'] * math.sin(axis[o['id']]), 0.]})
             case = {'id': 'requirement', 'rpm': case_rpm, 'loads': loads}
             sim = Mechanism({**graph, 'loads': loads}).simulate(case_rpm, samples * cyc)
             rep = ir.measure(graph, outputs, case, samples * cyc)
             failures = []
             for o in req['outputs']:
                 m = dict(rep['outputs'][o['id']])
+                if o['kind'] == 'rocker':
+                    if m['cycles_per_motor_rev'] != o['cycles_per_motor_rev']:
+                        failures.append(o['id'] + ':frequency')
+                    if not o['stroke_rad']['min'] <= m['stroke_rad'] <= o['stroke_rad']['max']:
+                        failures.append(o['id'] + ':stroke')
+                    continue
                 exact = next(out for out in outputs if out['id'] == o['id'])
                 # Centered converter: dead centres need not land on samples, so use the exact 2r stroke.
                 m['stroke_m'] = 2 * exact['radius_m']
@@ -174,8 +201,14 @@ def build(request, out):
     if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in grammar['stage_ratios']):
         raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
     for o in req['outputs']:
-        if o['kind'] not in ('slider', 'yoke'):
-            raise ValueError('Converter kind must be slider or yoke')
+        if o['kind'] not in ('slider', 'yoke', 'rocker'):
+            raise ValueError('Converter kind must be slider, yoke or rocker')
+        if o['kind'] == 'rocker':
+            if o['branch'] not in (-1, 1):
+                raise ValueError('Rocker branch must be -1 or 1')
+            if not o['stroke_rad']['min'] <= o['stroke_rad']['max']:
+                raise ValueError('Invalid rocker stroke interval')
+            continue
         if o['strokes_per_min'] % req['motor_rpm']:
             raise ValueError('strokes_per_min must be an integer multiple of motor_rpm in this IR')
     designs = topologies(req, grammar)
@@ -183,9 +216,14 @@ def build(request, out):
     t0 = time.perf_counter()
     for design in designs:
         chains_i = _chains_of(design, req)
-        # The required cycles per motor rev per output decides, before any simulation.
-        ok = all(abs(_product(chain)) * req['motor_rpm'] == o['strokes_per_min']
-                 for o, chain in zip(req['outputs'], chains_i))
+        # The required cycles per motor rev per output decides, before any simulation. A rotary
+        # output cycles |chain product| times per motor rev; a linear one |chain product| * rpm
+        # strokes per minute.
+        def _cycles(o, chain):
+            if o['kind'] == 'rocker':
+                return abs(_product(chain)) == o['cycles_per_motor_rev']
+            return abs(_product(chain)) * req['motor_rpm'] == o['strokes_per_min']
+        ok = all(_cycles(o, chain) for o, chain in zip(req['outputs'], chains_i))
         if not ok:
             for dims in itertools.product(*_grids(req)):
                 rows.append({'chains': [list(c) for c in chains_i],
@@ -205,6 +243,12 @@ def build(request, out):
             fails.append('torque')
         for o in req['outputs']:
             co = v['outputs'][o['id']]
+            if o['kind'] == 'rocker':
+                if not o['stroke_rad']['min'] <= co['stroke_rad'] <= o['stroke_rad']['max']:
+                    fails.append(o['id'] + ':closed_form_stroke')
+                if co['cycles_per_motor_rev'] != o['cycles_per_motor_rev']:
+                    fails.append(o['id'] + ':closed_form_frequency')
+                continue
             if not o['stroke_m']['min'] <= co['stroke_m'] <= o['stroke_m']['max']:
                 fails.append(o['id'] + ':closed_form_stroke')
             if co['cycles_per_motor_rev'] * req['motor_rpm'] != o['strokes_per_min']:

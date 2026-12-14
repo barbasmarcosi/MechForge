@@ -1,0 +1,404 @@
+{
+  "candidates": [
+    {
+      "case": {
+        "id": "requirement",
+        "loads": [
+          {
+            "body": "a",
+            "wrench_com": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "rpm": 60.0
+      },
+      "chains": [
+        []
+      ],
+      "design": {
+        "components": [
+          {
+            "id": "motor",
+            "kind": "motor",
+            "params": {
+              "position_m": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "id": "crank_a",
+            "kind": "crank",
+            "params": {
+              "phase_rad": 0.0,
+              "radius_m": 0.02
+            }
+          },
+          {
+            "id": "rod_a",
+            "kind": "rod",
+            "params": {
+              "length_m": 0.08
+            }
+          },
+          {
+            "id": "a",
+            "kind": "rocker",
+            "params": {
+              "branch": 1,
+              "length_m": 0.07,
+              "pivot_m": [
+                0.09,
+                0.03
+              ]
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": [
+              "motor",
+              "shaft"
+            ],
+            "to": [
+              "crank_a",
+              "shaft"
+            ]
+          },
+          {
+            "from": [
+              "crank_a",
+              "pin"
+            ],
+            "to": [
+              "rod_a",
+              "a"
+            ]
+          },
+          {
+            "from": [
+              "rod_a",
+              "b"
+            ],
+            "to": [
+              "a",
+              "pin"
+            ]
+          }
+        ]
+      },
+      "dims": [
+        {
+          "pivot_m": [
+            0.09,
+            0.03
+          ],
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "failures": [],
+      "metrics": {
+        "moving_mass_kg": 0.030095680263507906,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_angular_speed_rad_s": 2.0297443830957325,
+            "stroke_rad": 0.5894550786899053,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.013266569688756086
+      },
+      "outputs": [
+        {
+          "body": "a",
+          "branch": 1,
+          "coupler_m": 0.08,
+          "crank": "crank_a",
+          "crank_pivot_m": [
+            0.0,
+            0.0
+          ],
+          "cycles_per_motor_rev": 1,
+          "id": "a",
+          "kind": "rocker",
+          "phase_rad": 0.0,
+          "radius_m": 0.02,
+          "rocker_len_m": 0.07,
+          "rocker_pivot_m": [
+            0.09,
+            0.03
+          ],
+          "rod": "rod_a"
+        }
+      ],
+      "samples": 72,
+      "verification": {
+        "failures": [],
+        "max_pose_error": 7.536193891155563e-13,
+        "max_torque_error_nm": 1.3188502373528976e-11,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_angular_speed_rad_s": 2.0321108824206684,
+            "stroke_rad": 0.5894914513001024
+          }
+        }
+      }
+    },
+    {
+      "chains": [
+        [
+          -2
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": "pivot_m",
+          "radius_m": "radius_m",
+          "rod_m": "rod_m"
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    },
+    {
+      "chains": [
+        [
+          -3
+        ]
+      ],
+      "dims": [
+        {
+          "axis_rad": "pivot_m",
+          "radius_m": "radius_m",
+          "rod_m": "rod_m"
+        }
+      ],
+      "failures": [
+        "frequency"
+      ]
+    }
+  ],
+  "grammar": {
+    "depth_max": 1,
+    "stage_ratios": [
+      -2,
+      -3
+    ],
+    "stage_spacing_m": 0.03
+  },
+  "limitations": [
+    "Chains are shared by identical prefix; cranks sit at their feeding shaft with phase 0, as in the baseline. Analytic mass proxies, ideal joints, constant speed, sampled peaks.",
+    "No contact, strength, clearance or bearing checks here; E060 covers architecture search only.",
+    "The finite declared space is enumerated exhaustively: the winner is the best in that space."
+  ],
+  "schema_version": 1,
+  "source_sha256": "54d9f3eb71749fa581be011a625d5ba226b71014d6a36eb5a287ba34eb4d5f92",
+  "summary": {
+    "candidates": 3,
+    "evaluation_wall_s": 0.9711905000003753,
+    "feasible": 1,
+    "topologies": 3,
+    "verified": 1,
+    "wall_s": 0.971700599999167
+  },
+  "verified": [
+    {
+      "chains": [
+        []
+      ],
+      "dims": [
+        {
+          "pivot_m": [
+            0.09,
+            0.03
+          ],
+          "radius_m": 0.02,
+          "rod_m": 0.08
+        }
+      ],
+      "metrics": {
+        "moving_mass_kg": 0.030095680263507906,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_angular_speed_rad_s": 2.0297443830957325,
+            "stroke_rad": 0.5894550786899053,
+            "strokes_per_min": 60.0
+          }
+        },
+        "peak_torque_nm": 0.013266569688756086
+      },
+      "verification": {
+        "failures": [],
+        "max_pose_error": 7.536193891155563e-13,
+        "max_torque_error_nm": 1.3188502373528976e-11,
+        "outputs": {
+          "a": {
+            "cycles_per_motor_rev": 1,
+            "peak_angular_speed_rad_s": 2.0321108824206684,
+            "stroke_rad": 0.5894914513001024
+          }
+        }
+      }
+    }
+  ],
+  "winner": {
+    "case": {
+      "id": "requirement",
+      "loads": [
+        {
+          "body": "a",
+          "wrench_com": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "rpm": 60.0
+    },
+    "chains": [
+      []
+    ],
+    "design": {
+      "components": [
+        {
+          "id": "motor",
+          "kind": "motor",
+          "params": {
+            "position_m": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "id": "crank_a",
+          "kind": "crank",
+          "params": {
+            "phase_rad": 0.0,
+            "radius_m": 0.02
+          }
+        },
+        {
+          "id": "rod_a",
+          "kind": "rod",
+          "params": {
+            "length_m": 0.08
+          }
+        },
+        {
+          "id": "a",
+          "kind": "rocker",
+          "params": {
+            "branch": 1,
+            "length_m": 0.07,
+            "pivot_m": [
+              0.09,
+              0.03
+            ]
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from": [
+            "motor",
+            "shaft"
+          ],
+          "to": [
+            "crank_a",
+            "shaft"
+          ]
+        },
+        {
+          "from": [
+            "crank_a",
+            "pin"
+          ],
+          "to": [
+            "rod_a",
+            "a"
+          ]
+        },
+        {
+          "from": [
+            "rod_a",
+            "b"
+          ],
+          "to": [
+            "a",
+            "pin"
+          ]
+        }
+      ]
+    },
+    "dims": [
+      {
+        "pivot_m": [
+          0.09,
+          0.03
+        ],
+        "radius_m": 0.02,
+        "rod_m": 0.08
+      }
+    ],
+    "failures": [],
+    "metrics": {
+      "moving_mass_kg": 0.030095680263507906,
+      "outputs": {
+        "a": {
+          "cycles_per_motor_rev": 1,
+          "peak_angular_speed_rad_s": 2.0297443830957325,
+          "stroke_rad": 0.5894550786899053,
+          "strokes_per_min": 60.0
+        }
+      },
+      "peak_torque_nm": 0.013266569688756086
+    },
+    "outputs": [
+      {
+        "body": "a",
+        "branch": 1,
+        "coupler_m": 0.08,
+        "crank": "crank_a",
+        "crank_pivot_m": [
+          0.0,
+          0.0
+        ],
+        "cycles_per_motor_rev": 1,
+        "id": "a",
+        "kind": "rocker",
+        "phase_rad": 0.0,
+        "radius_m": 0.02,
+        "rocker_len_m": 0.07,
+        "rocker_pivot_m": [
+          0.09,
+          0.03
+        ],
+        "rod": "rod_a"
+      }
+    ],
+    "samples": 72,
+    "verification": {
+      "failures": [],
+      "max_pose_error": 7.536193891155563e-13,
+      "max_torque_error_nm": 1.3188502373528976e-11,
+      "outputs": {
+        "a": {
+          "cycles_per_motor_rev": 1,
+          "peak_angular_speed_rad_s": 2.0321108824206684,
+          "stroke_rad": 0.5894914513001024
+        }
+      }
+    }
+  }
+}

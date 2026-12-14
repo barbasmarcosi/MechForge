@@ -148,6 +148,14 @@ a requirement the E045/E052 baseline cannot express at all - the baseline's decl
 empty, because each of its output paths carries at most one stage and ratio 6 needs two. The
 search reuses the IR's own physics: nothing in E060 re-derives kinematics or forces.
 
+E061 (task `synthesis` on `examples/synthesis-rocker.json`, evidence/e061-synthesis-rocker)
+adds the four-bar rocker family to the IR and the grammar: the rocker is a ground-pivoted link
+driven through a coupler, with the assembly branch declared and the closed-form circle
+intersection as the independent check. The solver and the closed form agree to pose 7.5e-13
+and torque 1.3e-11 N·m, and the closed-form stroke (0.5895 rad) matches `mechforge.fourbar`'s
+independently sampled estimate of the same linkage (0.590 rad). The grammar generates it as
+production P7, so four-bar architectures are now inside the search space of E022.
+
 ## Typed-port IR and search (evidence/e045-ir)
 
 `mechforge/ir.py` (task `ir_search`): components with rotary, pin and linear ports, branching rotary
@@ -182,5 +190,5 @@ Full suite with every profile installed (core, cad, dynamics, structural, optimi
 124 tests, all passed, 165.9 s on the Linux reference environment. On this Windows machine the same
 suite is larger: the native dynamics and structural profiles add the Windows backend environment,
 the E053 axial stage, the E054 linkage layout, the E055-E057 sourced motor experiments, the
-E058 placed-shaft drawing, the E059 controller variants and the E060 architecture grammar:
-166 tests, all passed, no skips, 276.0 s on 2026-12-14.
+E058 placed-shaft drawing, the E059 controller variants and the E060/E061 architecture grammar
+and four-bar family: 169 tests, all passed, no skips, 300.5 s on 2026-12-14.

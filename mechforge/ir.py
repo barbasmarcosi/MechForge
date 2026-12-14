@@ -28,9 +28,11 @@ PORTS = {
     'rod': ({'a': 'pin'}, {'b': 'pin'}),
     'slider': ({'pin': 'pin'}, {'out': 'linear'}),
     'yoke': ({'pin': 'pin'}, {'out': 'linear'}),
+    'rocker': ({'pin': 'pin'}, {}),
 }
 PARAMS = {'motor': {'position_m'}, 'gear_stage': {'ratio', 'position_m'}, 'crank': {'radius_m', 'phase_rad'},
-          'rod': {'length_m'}, 'slider': {'axis_rad'}, 'yoke': {'axis_rad', 'slot_length_m', 'pin_diameter_m'}}
+          'rod': {'length_m'}, 'slider': {'axis_rad'}, 'yoke': {'axis_rad', 'slot_length_m', 'pin_diameter_m'},
+          'rocker': {'pivot_m', 'length_m', 'branch'}}
 
 
 def _num(x, positive=False):
@@ -149,6 +151,33 @@ def compile_design(design, material):
             outputs.append(dict(id=cid, body=cid, axis_world=u.tolist(), crank=src['body'], kind='yoke',
                                 radius_m=src['radius'], phase_rad=src['phase'], pivot_m=src['pivot'],
                                 cycles_per_motor_rev=src['cycles']))
+        elif k == 'rocker':
+            src = pins[source[(cid, 'pin')]]
+            if 'rod' not in src:
+                raise ValueError(cid + ': rocker needs a crank and a coupler upstream')
+            if P['branch'] not in (-1, 1):
+                raise ValueError(cid + ': branch must be -1 or 1')
+            pivot = [_num(v) for v in P['pivot_m']]
+            R = _num(P['length_m'], True)
+            L = src['length']; rod = src['rod']; r = src['radius']
+            pin = np.array(src['world']); rp = np.array(pivot)
+            dvec = rp - pin; d = float(np.linalg.norm(dvec))
+            if d <= 1e-9 or d >= L + R or d <= abs(L - R):
+                raise ValueError(cid + ': no non-singular assembly at phase 0')
+            u = dvec / d; x = (L * L - R * R + d * d) / (2 * d)
+            h = math.sqrt(L * L - x * x); nperp = np.array([-u[1], u[0]])
+            B = pin + x * u + P['branch'] * h * nperp
+            bodies.append(dict(id=rod, pose=[*((pin + B) / 2).tolist(), math.atan2(*(B - pin)[::-1])],
+                               mass_kg=rho * w * t * L, inertia_kg_m2=rho * w * t * L * (L * L + w * w) / 12))
+            joints.append(dict(kind='revolute', a=src['body'], b=rod, anchor_a_m=src['anchor'], anchor_b_m=[-L / 2, 0.]))
+            bodies.append(dict(id=cid, pose=[*((rp + B) / 2).tolist(), math.atan2(*(B - rp)[::-1])],
+                               mass_kg=rho * w * t * R, inertia_kg_m2=rho * w * t * R * (R * R + w * w) / 12))
+            joints.append(dict(kind='revolute', a=rod, b=cid, anchor_a_m=[L / 2, 0.], anchor_b_m=[R / 2, 0.]))
+            joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=pivot, anchor_b_m=[-R / 2, 0.]))
+            outputs.append(dict(id=cid, body=cid, kind='rocker', crank=src['body'], rod=rod, radius_m=r,
+                                phase_rad=src['phase'], crank_pivot_m=src['pivot'], rocker_pivot_m=pivot,
+                                coupler_m=L, rocker_len_m=R, branch=P['branch'],
+                                cycles_per_motor_rev=src['cycles']))
         else:  # slider: closes the chain crank -> rod -> slider on a line through the crank pivot
             src = pins[source[(cid, 'pin')]]
             if 'rod' not in src: raise ValueError(cid + ': slider needs a crank and a rod upstream')
@@ -221,6 +250,15 @@ def measure(graph, outputs, case, samples, *, screen_pins=False):
     report = {'peak_torque_nm': res['summary']['peak_abs_driver_torque_nm'], 'moving_mass_kg': float(sum(m.mass[::3])),
               'summary': res['summary'], 'outputs': {}}
     for o in outputs:
+        if o.get('kind') == 'rocker':
+            i = m.index[o['body']]
+            ang = np.unwrap([r['q'][i + 2] for r in rows])
+            w = np.array([r['v'][i + 2] for r in rows])
+            crossings = int(sum(1 for a, b in zip(w, np.roll(w, -1)) if a > 0 >= b))
+            report['outputs'][o['id']] = {'stroke_rad': float(ang.max() - ang.min()),
+                                          'peak_angular_speed_rad_s': float(np.abs(w).max()),
+                                          'cycles_per_motor_rev': crossings, 'strokes_per_min': crossings * case['rpm']}
+            continue
         i = m.index[o['body']]; u = np.array(o['axis_world'])
         x = np.array([np.dot(r['q'][i:i + 2], u) for r in rows]); v = np.array([np.dot(r['v'][i:i + 2], u) for r in rows])
         # cycles = number of maxima of x over the closed revolution (sign changes of v from + to -)
@@ -250,6 +288,20 @@ def _poses(design_graph, outputs, theta):
         if b['id'] in shaft_ratio and not any(o['crank'] == b['id'] for o in outputs):
             poses[b['id']] = (pivots[b['id']][0], pivots[b['id']][1], shaft_ratio[b['id']] * theta)
     for o in outputs:
+        if o.get('kind') == 'rocker':
+            k = o['cycles_per_motor_rev']; psi = k * theta + o['phase_rad']; r = o['radius_m']
+            pc = np.array(o['crank_pivot_m']); rp = np.array(o['rocker_pivot_m'])
+            pin = pc + r * np.array([math.cos(psi), math.sin(psi)])
+            dvec = rp - pin; d = float(np.linalg.norm(dvec))
+            if d <= 1e-9 or d >= o['coupler_m'] + o['rocker_len_m'] or d <= abs(o['coupler_m'] - o['rocker_len_m']):
+                raise ValueError('No non-singular assembly in the closed form')
+            u = dvec / d; x = (o['coupler_m'] ** 2 - o['rocker_len_m'] ** 2 + d * d) / (2 * d)
+            h = math.sqrt(max(0., o['coupler_m'] ** 2 - x * x)); nperp = np.array([-u[1], u[0]])
+            B = pin + x * u + o['branch'] * h * nperp
+            poses[o['crank']] = (*(pc + r / 2 * np.array([math.cos(psi), math.sin(psi)])), psi)
+            poses[o['rod']] = (*((pin + B) / 2), math.atan2(*(B - pin)[::-1]))
+            poses[o['body']] = (*((rp + B) / 2), math.atan2(*(B - rp)[::-1]))
+            continue
         k = o['cycles_per_motor_rev']; psi = k * theta + o['phase_rad']; r = o['radius_m']
         px, py = o['pivot_m']; u = np.array(o['axis_world']); n = np.array([-u[1], u[0]]); piv = np.array([px, py])
         pin = piv + r * np.array([math.cos(psi), math.sin(psi)])
@@ -307,6 +359,26 @@ def verify(graph, outputs, case, rows):
         tq_err = max(tq_err, abs(tau - r['driver_torque_nm'])); peak = max(peak, abs(tau))
     out = {}
     for o in outputs:  # exact stroke and densely sampled peak speed (not limited to the solver samples)
+        if o.get('kind') == 'rocker':
+            k = abs(o['cycles_per_motor_rev']); r = o['radius_m']
+            pc = np.array(o['crank_pivot_m']); rp = np.array(o['rocker_pivot_m'])
+            psi = k * np.linspace(0, 2 * math.pi, 200001) + o['phase_rad']
+            pin = pc + r * np.stack([np.cos(psi), np.sin(psi)], axis=1)
+            dvec = rp - pin; d = np.linalg.norm(dvec, axis=1)
+            x = (o['coupler_m'] ** 2 - o['rocker_len_m'] ** 2 + d * d) / (2 * d)
+            h2 = o['coupler_m'] ** 2 - x * x
+            if (np.any(d <= 1e-9) or np.any(d >= o['coupler_m'] + o['rocker_len_m'])
+                    or np.any(d <= abs(o['coupler_m'] - o['rocker_len_m'])) or np.any(h2 < 0)):
+                raise ValueError('No non-singular closed-form assembly over the cycle')
+            u = dvec / d[:, None]; nperp = np.stack([-u[:, 1], u[:, 0]], axis=1)
+            B = pin + x[:, None] * u + (o['branch'] * np.sqrt(h2))[:, None] * nperp
+            ang = np.unwrap(np.arctan2((B - rp)[:, 1], (B - rp)[:, 0]))
+            dangle = np.gradient(ang, psi)
+            omega = case['rpm'] * 2 * math.pi / 60
+            out[o['id']] = {'stroke_rad': float(ang.max() - ang.min()),
+                            'peak_angular_speed_rad_s': float(np.abs(dangle).max() * k * omega),
+                            'cycles_per_motor_rev': k}
+            continue
         k = abs(o['cycles_per_motor_rev']); r = o['radius_m']
         if o.get('kind') == 'yoke':
             out[o['id']] = dict(stroke_m=2*r, peak_speed_m_s=r*k*omega, cycles_per_motor_rev=k)

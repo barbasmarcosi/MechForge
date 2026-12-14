@@ -52,6 +52,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V58](../evidence/e058-shaft-drawing/) | shaft_drawing / shaft_drawing | cad | placed shaft drawn to scale with six seat faces and the 39/30/5/5/18/2 mm chain, ezdxf readback passes all declared checks, seat fits sourced from ISO 286 (Ø5 k6 / Ø5 h6) | stepped seat geometry not modelled, material unsourced |
 | [V59](../evidence/e059-electrodrive-controller/) | electromech / electromech | core, cad | stiff controller meets the speed band (90.99 rpm) but saturates at stall and fails the energy gate; current-limited drive settles at 38 rpm against 90 - the guideline failure is structural | inertia and gains assumed, no thermal model |
 | [V60](../evidence/e060-synthesis/) | synthesis / synthesis | core | typed-graph grammar: 49 type-valid architectures, 2 verified two-stage designs (chains [-2,-3] and [-3,-2]) where the E045/E052 baseline space is empty | development case, slider converters only, no pin gates |
+| [V61](../evidence/e061-synthesis-rocker/) | synthesis / synthesis | core | four-bar rocker family in the IR and grammar: solver vs closed form at pose 7.5e-13 and torque 1.3e-11 N·m, stroke 0.5895 rad | development case, one pivot option, branch declared |
 
 ## Reading the evidence
 

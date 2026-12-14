@@ -12,7 +12,7 @@ Milestone obligations live in [ROADMAP](ROADMAP.md); per-requirement status, evi
 |---|---|
 | Working branch | `external-tools-integration`, ahead of `main` |
 | `main` | fast-forwarded to the Windows conda backend commit |
-| Windows suite | 166 tests, all passed, no skips, 276.0 s (cad, dynamics, structural, optimization profiles installed) |
+| Windows suite | 169 tests, all passed, no skips, 300.5 s (cad, dynamics, structural, optimization profiles installed) |
 | Linux suite | 124 tests, all passed, 165.9 s, at the revision of [integration status](INTEGRATION_STATUS.md) |
 | Backends available | 7 of 7 with only `MECHFORGE_ENV_ROOT` and the cad/optimization interpreter variables |
 | Highest experiment recorded | E053 (axial packaging), integrated |
@@ -53,9 +53,8 @@ the interpreter folder plus the existing `Library\bin` and `Library\mingw-w64\bi
 | E018 assemblies | OPEN | Retainers, spacers, supports and housings not placed; fits are nominal; no sourced ratings |
 | E019 dynamics, contact | OPEN | Clearance is sampled, not a continuous guarantee; pin, key, guide and retainer hardware absent; FCL CCD stays rejected |
 | E020 structural | OPEN | Sourced material grades, fatigue, bearing and gear ratings (`R20c` BLOCKED) |
-| E021 IR and search | OPEN | Four-bar and rotary outputs, robust synthesis with sourced limits, independent generalization |
-| E022 architecture discovery | OPEN, UNBLOCKED | Grammar implemented and verified on a development case (E060); four-bar/rotary families, more productions and the held-out comparison remain |
-| E023 multiphysics | OPEN | One coupled electromechanical system with sourced motor data |
+| E021 IR and search | OPEN, narrowed | Four-bar rocker family done (E061); continuous-rotation outputs, robust synthesis with sourced limits, independent generalization |
+| E022 architecture discovery | OPEN, UNBLOCKED | Grammar implemented and verified on development cases (E060, E061); more productions, and the held-out comparison remain || E023 multiphysics | OPEN | One coupled electromechanical system with sourced motor data |
 | E024 agent | OPEN | The loop runs with a scripted client; a language-model run is not authorized and not executed |
 | E025 deliverables | OPEN | Shaft model and drawing, fits and tolerances, assembly instructions, machine package |
 | E026+ benchmarks | OPEN | No source selected; only the frozen protocol exists |
@@ -84,13 +83,14 @@ where the table lists missing obligations.
    the remaining work is the hardware the plates need (pins, keys, guides, retainers) and a
    clearance check of the linkage against the shaft and supports it now sits beside, plus
    assembly-derived dynamics with the placed linkage masses.
-2. **E060: E022 unblocked with a deterministic architecture grammar.** `mechforge/synthesis.py`
+2. **E060/E061: E022 unblocked, and the four-bar family is inside it.** `mechforge/synthesis.py`
    implements the typed-graph grammar (productions P1-P6 over the IR port vocabulary) with
    series stage chains, prefix sharing, canonical dedup over components and connections, and
-   evaluation through the IR's own measure/verify acceptance path. On the declared development
-   case it verifies two two-stage architectures where the E045/E052 baseline's space is empty
-   (evidence/e060-synthesis). Integration with E021 families (four-bar, rotary outputs) is the
-   next grammar extension.
+   evaluation through the IR's own measure/verify acceptance path; E061 adds the four-bar
+   rocker converter to the IR (assembly branch declared, closed-form circle intersection as
+   the independent check, solver-vs-closed-form pose 7.5e-13) and the grammar production P7
+   (evidence/e060-synthesis, e061-synthesis-rocker). Remaining in both: continuous-rotation
+   shaft outputs, more grid options, robust synthesis with sourced limits.
 3. **E058: the shaft gets drawn, with sourced fits.** E025's recorded gap ("no shaft drawing")
    is closed for the placed shaft: `mechforge/shaft_drawing.py` draws the driven shaft from the
    accepted E053 layout with its seat positions and the full dimension chain, measured back
@@ -108,9 +108,9 @@ where the table lists missing obligations.
    Next: pick a concrete motor+gearhead pair from the maxon catalog with published rotor
    inertia and thermal data, model the thermal check (Rth, max winding temperature) as a
    sourced gate, and re-run the E059 variant machinery.
-5. **E022 held-out comparison.** Once the owner names the E026 benchmark sources, the grammar
-   runs against them under the frozen protocol; until then it stays on declared development
-   cases.
+5. **E022/E021 held-out comparison.** Once the owner names the E026 benchmark sources, the
+   grammar runs against them under the frozen protocol; until then it stays on declared
+   development cases.
 6. **E025 stepped seats and assembly instructions.** The shaft and gears are drawn and the
    seat fits are now sourced from ISO 286 (Ø5 k6 / Ø5 h6); the modelled geometry is still one
    uniform cylinder, so the stepped seats the fits require, the assembly instructions and the
