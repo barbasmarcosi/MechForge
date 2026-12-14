@@ -33,6 +33,73 @@ from .planar import Mechanism
 from .run import canonical, digest
 
 
+def validate_fields(design):
+    """Reject unconsumed fields at the typed machine boundary."""
+    def keys(value, required, optional=()):
+        if not isinstance(value, dict):
+            raise ValueError('Expected a typed design object')
+        missing = required - value.keys()
+        extra = value.keys() - required - set(optional)
+        if missing:
+            raise KeyError(', '.join(sorted(missing)))
+        if extra:
+            raise NotImplementedError('Unrecognized typed fields ' + ', '.join(sorted(extra)))
+
+    keys(design, {'schema_version', 'requirement', 'grammar', 'material', 'samples_per_output_cycle',
+                  'verify_tolerances'}, {'max_candidates'})
+    req = design['requirement']
+    keys(req, {'motor_rpm', 'outputs', 'peak_torque_nm_max'})
+    ir._num(req['peak_torque_nm_max'], positive=True)
+    keys(design['grammar'], {'depth_max', 'stage_ratios', 'stage_spacing_m'})
+    ir._num(design['grammar']['stage_spacing_m'], positive=True)
+    keys(design['material'], {'density_kg_m3', 'link_width_m', 'link_thickness_m', 'rotor_radius_m',
+                              'rotor_thickness_m', 'slider_width_m', 'slider_height_m', 'slider_thickness_m'})
+    for value in design['material'].values():
+        ir._num(value, positive=True)
+    keys(design['verify_tolerances'], {'pose', 'torque_nm'})
+    for value in design['verify_tolerances'].values():
+        ir._num(value, positive=True)
+    if not isinstance(req['outputs'], list) or not req['outputs']:
+        raise ValueError('Declare at least one typed output')
+    for output in req['outputs']:
+        if not isinstance(output, dict):
+            raise ValueError('Expected a typed output object')
+        kind = output['kind']
+        common = {'kind', 'id'}
+        if kind == 'rotary_output':
+            keys(output, common | {'speed_rpm', 'load_torque_nm'})
+            continue
+        if kind == 'rocker':
+            keys(output, common | {'radius_m', 'rod_m', 'pivot_options_m', 'rocker_length_m', 'branch',
+                                   'stroke_rad', 'cycles_per_motor_rev', 'load_wrench_com'})
+            interval = output['stroke_rad']
+            ir._num(output['cycles_per_motor_rev'], positive=True)
+        elif kind in ('slider', 'yoke'):
+            geometry = {'rod_m'} if kind == 'slider' else {'slot_length_m', 'pin_diameter_m'}
+            keys(output, common | geometry | {'radius_m', 'axis_options_rad', 'stroke_m', 'strokes_per_min'},
+                 {'load_n', 'load_wrench_com'})
+            loads = {'load_n', 'load_wrench_com'} & output.keys()
+            if not loads:
+                raise KeyError('load_n or load_wrench_com')
+            if len(loads) != 1:
+                raise ValueError('Declare one load representation per output')
+            interval = output['stroke_m']
+            ir._num(output['strokes_per_min'], positive=True)
+        else:
+            raise NotImplementedError('Unsupported typed output ' + str(kind))
+        keys(interval, {'min', 'max'})
+        low, high = (ir._num(interval[k]) for k in ('min', 'max'))
+        if not 0 <= low <= high:
+            raise ValueError('Expected finite, ordered nonnegative stroke bounds')
+        if 'load_wrench_com' in output:
+            if not isinstance(output['load_wrench_com'], list) or len(output['load_wrench_com']) != 3:
+                raise ValueError('Expected a three-component COM wrench')
+            for value in output['load_wrench_com']:
+                ir._num(value)
+        else:
+            ir._num(output['load_n'])
+
+
 def chains(depth_max, ratios):
     """Every stage-ratio sequence of length 0..depth_max from the declared ratio set."""
     seqs, frontier = [()], [()]
@@ -203,7 +270,7 @@ def evaluate(design, material, req, samples):
     return rows
 
 
-def build(request, out):
+def build(request, out, *, max_finalists=None):
     start = time.perf_counter()
     spec = request
     if spec['schema_version'] != 1:
@@ -279,13 +346,19 @@ def build(request, out):
     feasible = sorted((r for r in rows if not r['failures']), key=lambda r: r['metrics']['moving_mass_kg'])
     verified = []
     for r in feasible:
-        sim = Mechanism({**r['graph'], 'loads': r['case']['loads']}).simulate(req['motor_rpm'], r['samples'])
-        v = ir.verify(r['graph'], r['outputs'], r['case'], sim['rows'])
+        try:
+            sim = Mechanism({**r['graph'], 'loads': r['case']['loads']}).simulate(req['motor_rpm'], r['samples'])
+            v = ir.verify(r['graph'], r['outputs'], r['case'], sim['rows'])
+        except (ValueError, np.linalg.LinAlgError) as exc:
+            r['verification'] = {'failures': ['verification_solve'], 'error': str(exc)}
+            continue
         fails = []
         if v['max_pose_error'] > tol['pose']:
             fails.append('pose')
         if v['max_torque_error_nm'] > tol['torque_nm']:
             fails.append('torque')
+        if v['peak_torque_nm'] > req['peak_torque_nm_max']:
+            fails.append('closed_form_peak_torque')
         for o in req['outputs']:
             co = v['outputs'][o['id']]
             if o['kind'] == 'rotary_output':
@@ -306,6 +379,13 @@ def build(request, out):
         r['verification']['failures'] = fails
         if not fails:
             verified.append(r)
+    finalists = []
+    if max_finalists is not None:
+        for row in verified[:max_finalists]:
+            finalists.append({**row, 'mechanism': row['graph'], 'cases': [
+                {'id': row['case']['id'], 'metrics': row['metrics'], 'failures': []},
+            ]})
+            del finalists[-1]['graph']
     for r in rows:
         r.pop('graph', None)
     winner = verified[0] if verified else None
@@ -321,11 +401,24 @@ def build(request, out):
                               'as in the baseline. Analytic mass proxies, ideal joints, constant speed, sampled peaks.',
                               'No contact, strength, clearance or bearing checks here; E060 covers architecture search only.',
                               'The finite declared space is enumerated exhaustively: the winner is the best in that space.']}
+    if max_finalists is not None:
+        report.update(winner=finalists[0] if finalists else None, finalists=finalists,
+                      backend={'numpy': np.__version__}, spec=spec)
     if out is not None:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=False)
         (out / 'result.json').write_bytes(canonical(report))
     return report
+
+
+def search(spec):
+    """Run-task adapter retaining the complete graph for ranked machine finalists."""
+    limit = spec.get('max_finalists', 1)
+    if type(limit) is not int or not 1 <= limit <= 8:
+        raise ValueError('max_finalists must be in 1..8')
+    design = {k: v for k, v in spec.items() if k != 'max_finalists'}
+    validate_fields(design)
+    return build(design, None, max_finalists=limit)
 
 
 def _chains_of(design, req):

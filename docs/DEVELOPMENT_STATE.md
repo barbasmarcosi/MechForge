@@ -23,6 +23,14 @@ added during the run passed separately.
 
 After consolidation, nine focused machine and compiler tests passed for the bounded-redesign change.
 
+E070 extends the same task with branching typed synthesis, STEP from analytic mass proxies and
+per-body load records. The Chrono force gate now includes the guide and slot joints. The
+transferred loads balance each body over one sampled cycle and stay traceable to the packaged
+graph. Moving from these idealized forces to structural acceptance still requires validated
+application surfaces, physical supports, sourced materials and converged FE. [E070 evidence](../evidence/e070-typed-machine/)
+The focused E070 checks passed 35 tests across machine packaging, the legacy compiler, typed
+synthesis, Chrono, benchmark scoring and load transfer.
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

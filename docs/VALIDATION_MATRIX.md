@@ -60,6 +60,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V67](../evidence/e067-mixed-rotary/) | typed synthesis | core | signed rotary output and simultaneous linear constraint verified against closed form | ideal ratios and prescribed speed |
 | [V68](../evidence/e068-codex/) | interactive Codex via local MCP | core | initial bore rejected, bounded redesign, separate beam FEM, all manifests verified, budget stop | single development case with a shared idealized beam model |
 | [V69](../evidence/e069-independent-redesign/) | bounded independent candidate search | core, cad, dynamics | Chrono evaluates two converters against the same tighter bound and rejects both on loaded acceleration error | negative development test, with successful alternate packaging covered by a focused test |
+| [V70](../evidence/e070-typed-machine/) | typed machine and structural load transfer | core, cad, dynamics | four simultaneous output forms, STEP checks against the dynamics mass model, Chrono force comparisons and sampled per-body force and moment closure | ideal loads and joints, without physical supports or strength validation |
 
 ## Reading the evidence
 

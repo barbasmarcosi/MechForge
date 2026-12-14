@@ -5,6 +5,15 @@ from mechforge.benchmark import _check_definition, _criterion
 
 
 class BenchmarkScoring(unittest.TestCase):
+    def test_metric_can_identify_a_named_typed_output(self):
+        check = {'kind': 'metric', 'case': 'requirement', 'output': 'shaft',
+                 'metric': 'speed_rpm', 'bounds': {'min': -121., 'max': -119.}}
+        result = {'winner': {'cases': [{'id': 'requirement', 'metrics': {'outputs': {
+            'shaft': {'speed_rpm': -120.}, 'motor': {'speed_rpm': 60.},
+        }}}]}}
+        self.assertEqual(_criterion(check, result), ('verified', -120.))
+        self.assertEqual(_criterion({**check, 'output': 'missing'}, result), ('verification_pending', None))
+
     def test_missing_and_unsupported_criteria_do_not_pass(self):
         self.assertEqual(_criterion({'kind': 'unsupported', 'reason': 'spatial assembly'}, {}),
                          ('unsupported', 'spatial assembly'))

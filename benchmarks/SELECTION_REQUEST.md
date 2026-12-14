@@ -51,7 +51,7 @@ an `id`, a boolean `hard` and one of these definitions.
 
 | Kind | Fields |
 |---|---|
-| `metric` | `case`, `metric`, and `bounds` with `min` and/or `max` in the metric's declared units |
+| `metric` | `case`, `metric`, and `bounds` with `min` and/or `max` in the metric's declared units. Use `output` for a named functional port in the typed family |
 | `stage` | `stage` matching a stage ID in the versioned run |
 | `unsupported`, `insufficient_data` | `reason` with the missing capability or source information |
 

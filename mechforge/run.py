@@ -25,7 +25,7 @@ def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','load_feedback','ir_search','ir_refine','requirements_to_machine'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','load_feedback','ir_search','ir_refine','typed_synthesis','requirements_to_machine'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -38,6 +38,13 @@ def execute(request, output):
         if task=='requirements_to_machine':
             from .machine import search
             sources+=['machine.py']
+            if request['spec'].get('family') == 'typed_planar':
+                sources+=['typed_cad.py','compiler.py']
+            if 'load_balance' in request['spec']:
+                sources+=['planar_loads.py','planar.py']
+        elif task=='typed_synthesis':
+            from .synthesis import search
+            sources+=['synthesis.py','ir.py','planar.py']
         elif task=='fourbar_integrated':
             from .pipeline import search,export_winner
             sources+=['pipeline.py','fourbar.py','verify.py','dynamics.py']

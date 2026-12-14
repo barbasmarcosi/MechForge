@@ -1,5 +1,6 @@
 """Fail-closed states on the versioned Requirements-to-Machine entry point."""
 import json
+import importlib.util
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,9 +10,52 @@ from mechforge.run import execute, verify
 
 ROOT = Path(__file__).parents[1]
 REQUEST = json.loads((ROOT / 'examples/requirements-to-machine.json').read_bytes())
+TYPED = json.loads((ROOT / 'examples/requirements-to-machine-typed.json').read_bytes())
 
 
 class Machine(unittest.TestCase):
+    def test_typed_family_rejects_unconsumed_requirements(self):
+        from copy import deepcopy
+        from mechforge.machine import search
+
+        with TemporaryDirectory() as folder:
+            request = deepcopy(TYPED['spec'])
+            request['design']['requirement']['outputs'][-1]['clearance_mm'] = 1.
+            result = search(request, folder)
+            self.assertEqual(result['summary']['status'], 'unsupported')
+            self.assertIn('clearance_mm', result['stages'][-1]['reason'])
+
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'CadQuery unavailable')
+    def test_typed_package_realizes_all_bodies_and_keeps_output_ports_virtual(self):
+        from mechforge.machine import _run
+
+        def run(task, spec, folder):
+            if task == 'chrono_dynamics':
+                self.assertEqual(spec['samples'], 144)
+                self.assertIn({'body': 'stage_-2', 'wrench_com': [0., 0., .05]}, spec['mechanism']['loads'])
+                return {'summary': {'status': 'comparison_passed'}}
+            return _run(task, spec, folder)
+
+        with TemporaryDirectory() as folder, patch('mechforge.machine._run', side_effect=run):
+            out = Path(folder) / 'typed'
+            spec = {k: v for k, v in TYPED['spec'].items() if k != 'load_balance'}
+            spec['required_checks'] = ['chrono']
+            manifest = execute({**TYPED, 'spec': spec}, out)
+            self.assertEqual(manifest['status'], 'verified')
+            self.assertTrue(verify(out)['valid'])
+            result = json.loads((out / 'result.json').read_bytes())
+            bom = json.loads((out / 'bom.json').read_bytes())
+            self.assertEqual({p['id'] for p in bom}, set(result['package']['mass_properties']))
+            self.assertNotIn('shaft', {p['id'] for p in bom})
+            for row in bom:
+                self.assertTrue((out / row['step']).is_file())
+                loaded = result['package']['mass_properties'][row['id']]
+                self.assertAlmostEqual(loaded['mass_kg'], row['mass_kg'], places=9)
+                self.assertAlmostEqual(loaded['inertia_kg_m2'], row['inertia_kg_m2'], places=12)
+                self.assertAlmostEqual(loaded['center_mm'][0], row['pose_planar_si'][0]*1000, places=5)
+                self.assertAlmostEqual(loaded['center_mm'][1], row['pose_planar_si'][1]*1000, places=5)
+            self.assertTrue((out / result['package']['assembly_step']).is_file())
+
     def test_incomplete_and_unsupported_requests_produce_verifiable_records(self):
         with TemporaryDirectory() as folder:
             for spec, status in (({}, 'insufficient_data'),

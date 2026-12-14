@@ -1,5 +1,6 @@
 """Requirements-to-Machine v1 for single-output planar reciprocation."""
 import json
+import math
 from pathlib import Path
 
 from .run import canonical, execute
@@ -11,11 +12,18 @@ COMPILER_FIELDS = frozenset({
 PHYSICAL_CHECKS = frozenset({
     'component_ratings', 'structural_strength', 'assembly_clearance', 'multiphysics',
 })
+TYPED_FIELDS = frozenset({'requirement', 'grammar', 'material', 'samples_per_output_cycle',
+                          'verify_tolerances'})
 LIMITATIONS = [
     'V1 covers a single centered slider-crank or yoke, optionally driven through ideal ratio stages.',
     'The analytical and independent dynamics checks use prescribed speed, ideal joints and sampled loads.',
     'STEP contains mass proxies on illustrative axial layers. It supplies geometry and mass properties, '
     'without fit, contact, hardware ratings, or physical acceptance evidence.',
+]
+TYPED_LIMITATIONS = [
+    'Typed planar synthesis supports rotary outputs, slotted yokes, sliders and three-link rockers.',
+    'One prescribed-speed case, ideal joints and sampled dynamics. Chrono compares the existing planar graph.',
+    'STEP represents homogeneous mass proxies on separate axial layers. Hardware, fits, contact and strength require further evidence.',
 ]
 
 
@@ -36,10 +44,12 @@ def _package(out, winner, step, cad_path='01-synthesis/cad'):
     bom = []
     for part in step['parts']:
         props = winner['properties'][part]
-        if any(props[key] != bodies[part][key] for key in ('mass_kg', 'inertia_kg_m2')):
+        if any(not math.isclose(props[key], bodies[part][key], rel_tol=1e-8)
+               for key in ('mass_kg', 'inertia_kg_m2')):
             raise RuntimeError('Graph and geometry-derived mass properties disagree for ' + part)
+        filename = step.get('part_files', {}).get(part, part + '.step')
         bom.append({'id': part, 'quantity': 1, **props, 'pose_planar_si': bodies[part]['pose'],
-                    'material_grade': None, 'step': f'{cad_path}/{part}.step'})
+                    'material_grade': None, 'step': f'{cad_path}/{filename}'})
     (out / 'bom.json').write_bytes(canonical(bom))
     (out / 'mechanism.json').write_bytes(canonical(winner['mechanism']))
 
@@ -48,8 +58,9 @@ def search(spec, out):
     """Create one auditable run with child runs using the normal execution contract."""
     out = Path(out)
     stages = []
+    limitations = TYPED_LIMITATIONS if spec.get('family') == 'typed_planar' else LIMITATIONS
     result = {'schema_version': 1, 'winner': None, 'candidates': [], 'stages': stages,
-              'limitations': LIMITATIONS}
+              'limitations': limitations}
     status = _solve(spec, out, result)
     result['summary'] = {'status': status, 'candidates': len(result['candidates']),
                          'design_proposed': result['winner'] is not None}
@@ -60,7 +71,7 @@ def search(spec, out):
         evidence = stage['evidence']
         link = f'[Open]({evidence})' if evidence else ''
         lines.append(f"| {stage['stage']} | `{stage['status']}` | {reason} | {link} |")
-    lines += ['', '## Scope', '', *(f'- {limit}' for limit in LIMITATIONS), '']
+    lines += ['', '## Scope', '', *(f'- {limit}' for limit in limitations), '']
     (out / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
     return result
 
@@ -71,20 +82,24 @@ def _solve(spec, out, result):
     if fields - spec.keys():
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
-    if spec['family'] != 'planar_reciprocating' or spec.keys() - fields - {'chrono', 'max_independent_candidates'}:
+    typed = spec['family'] == 'typed_planar'
+    extras = {'chrono', 'max_independent_candidates', 'load_balance'}
+    if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
     design, checks = spec['design'], spec['required_checks']
     if not isinstance(design, dict) or not isinstance(checks, list) or any(type(c) is not str for c in checks):
         stages.append(_stage('input', 'failed', 'Expected a design object and a list of check names'))
         return 'failed'
-    if COMPILER_FIELDS - design.keys():
-        stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(COMPILER_FIELDS - design.keys()))))
+    expected = TYPED_FIELDS if typed else COMPILER_FIELDS
+    if expected - design.keys():
+        stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(expected - design.keys()))))
         return 'insufficient_data'
-    if design.keys() - COMPILER_FIELDS:
+    if design.keys() - expected - ({'max_candidates'} if typed else set()):
         stages.append(_stage('input', 'unsupported', 'Unknown design fields'))
         return 'unsupported'
-    for case in design['cases'] if isinstance(design['cases'], list) else ():
+    declared_cases = design.get('cases')
+    for case in declared_cases if isinstance(declared_cases, list) else ():
         if isinstance(case, dict) and case.keys() - {'id', 'rpm', 'loads', 'limits'}:
             stages.append(_stage('input', 'unsupported', 'Unknown load case fields'))
             return 'unsupported'
@@ -99,6 +114,19 @@ def _solve(spec, out, result):
     if not checks or len(checks) != len(set(checks)) or 'chrono' not in checks:
         stages.append(_stage('input', 'insufficient_data', 'Declare Chrono as a required independent check'))
         return 'insufficient_data'
+    if 'load_transfer' in checks:
+        from .planar_loads import validate_tolerances
+        if 'load_balance' not in spec:
+            stages.append(_stage('input', 'insufficient_data', 'Load transfer requires force and moment tolerances'))
+            return 'insufficient_data'
+        try:
+            validate_tolerances(spec['load_balance'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'load_balance' in spec:
+        stages.append(_stage('input', 'unsupported', 'load_balance requires the load_transfer check'))
+        return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
         stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
@@ -108,10 +136,13 @@ def _solve(spec, out, result):
     if finalists > 1:
         compiler_spec['max_finalists'] = finalists
     try:
-        synthesis = _run('compiled_chain', compiler_spec, out / '01-synthesis')
+        synthesis = _run('typed_synthesis' if typed else 'compiled_chain', compiler_spec, out / '01-synthesis')
     except ImportError as exc:
         stages.append(_stage('synthesis', 'backend_unavailable', str(exc)))
         return 'backend_unavailable'
+    except NotImplementedError as exc:
+        stages.append(_stage('synthesis', 'unsupported', str(exc)))
+        return 'unsupported'
     except KeyError as exc:
         stages.append(_stage('synthesis', 'insufficient_data', f'Missing design field {exc}'))
         return 'insufficient_data'
@@ -125,8 +156,9 @@ def _solve(spec, out, result):
     winner = synthesis['winner']
     result.update(winner=winner, candidates=synthesis['candidates'], backend=synthesis['backend'])
     if winner is None:
-        unresolved = any(any(f in {'compile_or_solve', 'graph_solve'}
-                             for f in row['failures'] + row.get('refinement', {}).get('failures', []))
+        unresolved = any(any(f in {'compile_or_solve', 'graph_solve', 'verification_solve'}
+                             for f in row['failures'] + row.get('refinement', {}).get('failures', [])
+                             + row.get('verification', {}).get('failures', []))
                          for row in synthesis['candidates'])
         status = 'numerical_failure' if unresolved else 'infeasible'
         stages.append(_stage('synthesis', status, 'No candidate passed the refined native gates.', '01-synthesis/result.json'))
@@ -135,13 +167,26 @@ def _solve(spec, out, result):
                          '01-synthesis/result.json'))
     winner, comparisons, attempt, folder = _select_for_package(spec, out, synthesis, result)
     result['winner'] = winner
-    cad_path = '01-synthesis/cad' if attempt == 1 else f'{folder}/cad'
-    step = synthesis['step']
+    cad_path = ('cad' if typed else '01-synthesis/cad') if attempt == 1 else f'{folder}/cad'
     try:
-        if attempt != 1:
+        if typed:
+            from .typed_cad import export_winner
+            step = export_winner({**synthesis, 'winner': winner}, out / cad_path)
+        elif attempt != 1:
             from .compiler import export_winner
             step = export_winner({**synthesis, 'winner': winner}, out / cad_path)
+        else:
+            step = synthesis['step']
         _package(out, winner, step, cad_path)
+        if 'cadquery' in step:
+            result['backend']['cadquery'] = step['cadquery']
+        result['package'] = {'assembly_step': f'{cad_path}/assembly.step',
+                             'mass_properties': step.get('step_properties'),
+                             'bom': 'bom.json', 'mechanism': 'mechanism.json'}
+    except ImportError as exc:
+        stages.append(_stage('package', 'backend_unavailable', str(exc)))
+        stages.extend(comparisons)
+        return 'backend_unavailable'
     except RuntimeError as exc:
         stages.append(_stage('package', 'numerical_failure', str(exc)))
         stages.extend(comparisons)
@@ -149,12 +194,14 @@ def _solve(spec, out, result):
     stages.append(_stage('package', 'verified', 'STEP re-import and BOM-to-graph identity and mass checks passed.',
                          'bom.json'))
     stages.extend(comparisons)
+    if 'load_transfer' in checks:
+        stages.append(_load_transfer(out, winner, comparisons, spec['load_balance']))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
-    for check in sorted(set(checks) - {'chrono'}):
+    for check in sorted(set(checks) - {'chrono', 'load_transfer'}):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
         stages.append(_stage('physical_check', 'unsupported', reason))
@@ -166,16 +213,47 @@ def _solve(spec, out, result):
     return 'verified' if outcomes == {'verified'} else 'verification_pending'
 
 
+def _load_transfer(out, winner, comparisons, limits):
+    from .planar_loads import transfer
+
+    if any(s['status'] != 'verified' for s in comparisons):
+        return _stage('load_transfer', 'verification_pending', 'Required dynamics comparison has not passed.')
+    cases = []
+    try:
+        for stage in comparisons:
+            comparison = out / stage['evidence']
+            request = json.loads((comparison.parent / 'request.json').read_bytes())['spec']
+            result = json.loads(comparison.read_bytes())
+            graph = request['mechanism']
+            if graph != {**winner['mechanism'], 'loads': graph['loads']}:
+                raise ValueError('Dynamics graph does not match the packaged candidate')
+            report = transfer(graph, result['reference']['rows'], limits)
+            cases.append({**report, 'rpm': request['rpm'], 'source': stage['evidence']})
+    except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
+        return _stage('load_transfer', 'numerical_failure', str(exc))
+    path = 'load-transfer.json'
+    (out / path).write_bytes(canonical({'schema_version': 1, 'cases': cases}))
+    if all(case['status'] == 'verified' for case in cases):
+        return _stage('load_transfer', 'verified', 'Every sampled body satisfies the declared Newton–Euler residual limits.', path)
+    return _stage('load_transfer', 'failed', 'Body force or moment balance exceeds the declared limit.', path)
+
+
 def _select_for_package(spec, out, synthesis, result):
     design = spec['design']
     candidates = synthesis.get('finalists', [synthesis['winner']])
     attempts = []
     for attempt, candidate in enumerate(candidates, start=1):
         folder = '' if attempt == 1 else f'candidate-{attempt:02d}'
-        comparisons = [_chrono(spec.get('chrono'), design['samples'], candidate, case, index, out, folder)
-                       for index, case in enumerate(design['cases'], start=1)]
+        if spec['family'] == 'typed_planar':
+            cases = [candidate['case']]
+            samples = candidate['samples']
+        else:
+            cases = design['cases']
+            samples = 2 * design['samples'] * candidate['output_cycles']
+        comparisons = [_chrono(spec.get('chrono'), samples, candidate, case, index, out, folder)
+                       for index, case in enumerate(cases, start=1)]
         attempts.append({'rank': attempt, 'candidate': {k: candidate[k] for k in
-                         ('radius_m', 'rod_m', 'converter', 'stage_ratios') if k in candidate},
+                         ('radius_m', 'rod_m', 'converter', 'stage_ratios', 'chains', 'dims') if k in candidate},
                          'checks': comparisons})
         retryable = all(s['status'] in ('verified', 'numerical_failure') or s['reason'] == 'comparison_failed'
                         for s in comparisons)
@@ -200,7 +278,7 @@ def _chrono(config, samples, winner, case, index, out, prefix=''):
     try:
         comparison = _run('chrono_dynamics', {
             **config, 'mode': 'prescribed_speed', 'rpm': case['rpm'],
-            'samples': 2 * samples * winner['output_cycles'],
+            'samples': samples,
             'mechanism': {**winner['mechanism'], 'loads': case['loads']},
         }, out / folder)
     except (KeyError, TypeError, ValueError) as exc:

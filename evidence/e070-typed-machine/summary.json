@@ -1,0 +1,272 @@
+{
+  "backend": {
+    "numpy": "2.5.5",
+    "pychrono": {
+      "build": "py312h418371c_1198",
+      "channel": "projectchrono",
+      "version": "10.0.0"
+    },
+    "python": "3.12.16"
+  },
+  "bodies": 10,
+  "candidates": 81,
+  "chrono": {
+    "chrono_model": {
+      "bilateral_constraints": 65,
+      "bodies": 10,
+      "hht_alpha": -0.1,
+      "links": 17,
+      "shafts": 5,
+      "solver": "ChSolverSparseQR",
+      "substep_s": 6.944444444444446e-05,
+      "timestepper": "HHT"
+    },
+    "chrono_wall_time_s": 32.239778899995144,
+    "excluded_from_gate": {
+      "row0_driver_torque_error_nm": 0.08407008329124942
+    },
+    "failed_metrics": [],
+    "max_errors": {
+      "acceleration_m_s2": 4.591762479388972e-05,
+      "alpha_rad_s2": 0.0009858294799194312,
+      "angle_rad": 3.3336249316562316e-09,
+      "constraint_violation": 8.881784197001252e-16,
+      "driver_torque_nm": 2.5658808411321843e-10,
+      "omega_rad_s": 5.851009321489187e-08,
+      "position_m": 5.350946075122209e-11,
+      "reaction_force_n": 1.1977676850349894e-08,
+      "velocity_m_s": 2.793886233476428e-09
+    },
+    "status": "comparison_passed",
+    "tolerances": {
+      "acceleration_m_s2": 0.02,
+      "alpha_rad_s2": 0.1,
+      "angle_rad": 1e-05,
+      "constraint_violation": 1e-09,
+      "driver_torque_nm": 1e-05,
+      "omega_rad_s": 0.001,
+      "position_m": 1e-06,
+      "reaction_force_n": 0.001,
+      "velocity_m_s": 0.0001
+    }
+  },
+  "design_proposed": true,
+  "load_transfer": [
+    {
+      "basis": "Sampled rigid planar inverse dynamics with ideal reaction points and inertia loads",
+      "failed_metrics": [],
+      "limits": {
+        "force_n": 1e-08,
+        "moment_nm": 1e-08
+      },
+      "max_balance_residual": {
+        "force_n": 1.2412670766236366e-16,
+        "moment_nm": 4.206704429243757e-17
+      },
+      "rpm": 60.0,
+      "sample_count": 145,
+      "schema_version": 1,
+      "source": "02-chrono/result.json",
+      "status": "verified"
+    }
+  ],
+  "manifest_sha256": "ffa96c98b0a95a707f929ae5b32c7bf40ac43f29e97ec4c39f7029209fc93e0c",
+  "metrics": {
+    "moving_mass_kg": 0.07169336052701583,
+    "outputs": {
+      "a": {
+        "cycles_per_motor_rev": 1,
+        "peak_speed_m_s": 0.12953047791110028,
+        "stroke_m": 0.04000000000000001,
+        "strokes_per_min": 60.0
+      },
+      "rocker": {
+        "cycles_per_motor_rev": 1,
+        "peak_angular_speed_rad_s": 2.032086373022229,
+        "stroke_rad": 0.5894550786892725,
+        "strokes_per_min": 60.0
+      },
+      "shaft": {
+        "cycles_per_motor_rev": -2,
+        "speed_range_rpm": [
+          -119.99999999999999,
+          -119.99999999999999
+        ],
+        "speed_rpm": -119.99999999999999
+      },
+      "slot": {
+        "cycles_per_motor_rev": 1,
+        "peak_speed_m_s": 0.06283017850328305,
+        "stroke_m": 0.019999466968287288,
+        "strokes_per_min": 60.0
+      }
+    },
+    "peak_torque_nm": 0.14824093220373982
+  },
+  "package": {
+    "assembly_step": "cad/assembly.step",
+    "bom": "bom.json",
+    "mass_properties": {
+      "a": {
+        "center_mm": [
+          100.0,
+          -2.7755575615628914e-16,
+          33.00000000000001
+        ],
+        "inertia_kg_m2": 1.3615559999999999e-06,
+        "mass_kg": 0.009072,
+        "volume_mm3": 3360.0
+      },
+      "crank_a": {
+        "center_mm": [
+          9.999999999999998,
+          4.440892098500627e-17,
+          11.500000000000002
+        ],
+        "inertia_kg_m2": 8.812800000000009e-08,
+        "mass_kg": 0.001944,
+        "volume_mm3": 719.9999999999999
+      },
+      "crank_rocker": {
+        "center_mm": [
+          9.999999999999998,
+          4.440892098500627e-17,
+          15.5
+        ],
+        "inertia_kg_m2": 8.812800000000009e-08,
+        "mass_kg": 0.001944,
+        "volume_mm3": 719.9999999999999
+      },
+      "crank_slot": {
+        "center_mm": [
+          4.999999999999999,
+          4.440892098500627e-17,
+          19.5
+        ],
+        "inertia_kg_m2": 1.9764000000000014e-08,
+        "mass_kg": 0.000972,
+        "volume_mm3": 359.99999999999994
+      },
+      "motor": {
+        "center_mm": [
+          1.0856293312728805e-15,
+          3.1974423109208663e-16,
+          2.0
+        ],
+        "inertia_kg_m2": 2.7143360527015965e-06,
+        "mass_kg": 0.013571680263507906,
+        "volume_mm3": 5026.548245743668
+      },
+      "rocker": {
+        "center_mm": [
+          64.40965137419404,
+          53.877480126883945,
+          41.49999999999999
+        ],
+        "inertia_kg_m2": 2.85994800000004e-06,
+        "mass_kg": 0.006804000000000021,
+        "volume_mm3": 2520.0000000000077
+      },
+      "rod_a": {
+        "center_mm": [
+          60.0,
+          4.440892098500627e-17,
+          28.5
+        ],
+        "inertia_kg_m2": 4.240512000000001e-06,
+        "mass_kg": 0.007776,
+        "volume_mm3": 2879.9999999999995
+      },
+      "rod_rocker": {
+        "center_mm": [
+          29.40965137419527,
+          38.87748012688322,
+          37.5
+        ],
+        "inertia_kg_m2": 4.24051199999993e-06,
+        "mass_kg": 0.007775999999999862,
+        "volume_mm3": 2879.9999999999486
+      },
+      "slot": {
+        "center_mm": [
+          8.483533546732662,
+          3.5867804544996833,
+          24.000000000000004
+        ],
+        "inertia_kg_m2": 1.3187609999994348e-06,
+        "mass_kg": 0.008261999999999242,
+        "volume_mm3": 3059.9999999997194
+      },
+      "stage_-2": {
+        "center_mm": [
+          1.0856293312728805e-15,
+          -30.000000000000004,
+          7.0
+        ],
+        "inertia_kg_m2": 2.714336052701595e-06,
+        "mass_kg": 0.013571680263507906,
+        "volume_mm3": 5026.548245743668
+      }
+    },
+    "mechanism": "mechanism.json"
+  },
+  "stages": [
+    {
+      "evidence": "request.json",
+      "reason": "Recognized schema and SI fields. Original request retained.",
+      "stage": "input",
+      "status": "verified"
+    },
+    {
+      "evidence": "01-synthesis/result.json",
+      "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+      "stage": "synthesis",
+      "status": "verified"
+    },
+    {
+      "evidence": "bom.json",
+      "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+      "stage": "package",
+      "status": "verified"
+    },
+    {
+      "evidence": "02-chrono/result.json",
+      "reason": "comparison_passed",
+      "stage": "chrono_case_1",
+      "status": "verified"
+    },
+    {
+      "evidence": "load-transfer.json",
+      "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+      "stage": "load_transfer",
+      "status": "verified"
+    }
+  ],
+  "status": "verified",
+  "verification": {
+    "failures": [],
+    "max_pose_error": 3.1086244689504383e-15,
+    "max_torque_error_nm": 2.6514540563127298e-11,
+    "outputs": {
+      "a": {
+        "cycles_per_motor_rev": 1,
+        "peak_speed_m_s": 0.12954454049011913,
+        "stroke_m": 0.04
+      },
+      "rocker": {
+        "cycles_per_motor_rev": 1,
+        "peak_angular_speed_rad_s": 2.0321108824206684,
+        "stroke_rad": 0.5894914513001024
+      },
+      "shaft": {
+        "cycles_per_motor_rev": -2,
+        "speed_rpm": -120.0
+      },
+      "slot": {
+        "cycles_per_motor_rev": 1,
+        "peak_speed_m_s": 0.06283185307179585,
+        "stroke_m": 0.02
+      }
+    }
+  }
+}

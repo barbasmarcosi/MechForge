@@ -118,16 +118,63 @@ def search(spec):
 
 
 def export_winner(result,folder):
+    w = result['winner']
+    graph, props, shapes = compile_chain(w['radius_m'], w['rod_m'], w['stage_ratios'], result['spec']['geometry'])
+    return export_solids(graph, props, shapes, folder)
+
+
+def export_solids(graph, props, shapes, folder, *, part_files=None):
+    """Place body-local solids at the model poses and check the STEP readback."""
     import cadquery as cq
-    w=result['winner']; folder=Path(folder); folder.mkdir(parents=True,exist_ok=True)
-    graph,props,shapes=compile_chain(w['radius_m'],w['rod_m'],w['stage_ratios'],result['spec']['geometry'])
-    solids=[]; z=0.; parts=[]
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    if part_files is None:
+        part_files = {b['id']: b['id'] + '.step' for b in graph['bodies']}
+    solids = []
+    z = 0.
+    measurements = {}
     for b in graph['bodies']:
-        name=b['id']; x,y,t=b['pose']; solid=shapes[name]; height=solid.BoundingBox().zlen
-        placed=solid.rotate((0,0,0),(0,0,1),math.degrees(t)).translate((1000*x,1000*y,z+height/2))
-        path=folder/(name+'.step'); cq.exporters.export(placed,str(path)); read=cq.importers.importStep(str(path)).val()
-        if not read.isValid() or len(read.Solids())!=1 or abs(read.Volume()-props[name]['volume_mm3'])>1e-5*props[name]['volume_mm3']: raise RuntimeError('Part STEP mismatch')
-        solids.append(placed); parts.append(name); z+=height+1
-    compound=cq.Compound.makeCompound(solids); path=folder/'assembly.step'; cq.exporters.export(compound,str(path)); read=cq.importers.importStep(str(path)).val()
-    if not read.isValid() or len(read.Solids())!=len(parts) or abs(read.Volume()-compound.Volume())>1e-5*compound.Volume(): raise RuntimeError('Assembly STEP mismatch')
-    return {'solids':len(parts),'parts':parts,'path':'cad/assembly.step','volume_mm3':read.Volume(),'layout':'separated illustrative Z layers, not physical assembly'}
+        name = b['id']
+        x, y, angle = b['pose']
+        solid = shapes[name]
+        height = solid.BoundingBox().zlen
+        placed = solid.rotate((0, 0, 0), (0, 0, 1), math.degrees(angle)).translate((1000*x, 1000*y, z+height/2))
+        path = folder / part_files[name]
+        cq.exporters.export(placed, str(path))
+        loaded = cq.importers.importStep(str(path)).val()
+        if not loaded.isValid() or len(loaded.Solids()) != 1:
+            raise RuntimeError('Invalid STEP solid: ' + name)
+        measurements[name] = _check_solid(loaded, placed, props[name], name)
+        solids.append(placed)
+        z += height + 1
+    compound = cq.Compound.makeCompound(solids)
+    path = folder / 'assembly.step'
+    cq.exporters.export(compound, str(path))
+    loaded = cq.importers.importStep(str(path)).val()
+    ordered = sorted(loaded.Solids(), key=lambda s: s.Center().z)
+    if not loaded.isValid() or len(ordered) != len(solids):
+        raise RuntimeError('Assembly STEP mismatch')
+    for b, shape, reference in zip(graph['bodies'], ordered, solids):
+        _check_solid(shape, reference, props[b['id']], b['id'])
+    return {'solids': len(solids), 'parts': list(measurements), 'part_files': part_files, 'cadquery': cq.__version__,
+            'step_properties': measurements, 'path': 'cad/assembly.step', 'volume_mm3': loaded.Volume(),
+            'layout': 'separated illustrative Z layers, not physical assembly'}
+
+
+def _check_solid(loaded, reference, props, name):
+    volume = loaded.Volume()
+    mass_per_mm3 = props['mass_kg'] / props['volume_mm3']
+    mass = volume * mass_per_mm3
+    tensor = np.asarray(loaded.matrixOfInertia(loaded))
+    expected = np.asarray(reference.matrixOfInertia(reference))
+    inertia = tensor[2, 2] * mass_per_mm3 * 1e-6
+    center = loaded.Center().toTuple()
+    a, b = loaded.BoundingBox(), reference.BoundingBox()
+    if (math.dist(center, reference.Center().toTuple()) > 1e-5
+            or any(abs(getattr(a, axis) - getattr(b, axis)) > 1e-5
+                   for axis in ('xmin', 'xmax', 'ymin', 'ymax', 'zmin', 'zmax'))
+            or not np.allclose(tensor, expected, rtol=1e-6, atol=1e-8 * expected[2, 2])
+            or not math.isclose(mass, props['mass_kg'], rel_tol=1e-6)
+            or not math.isclose(inertia, props['inertia_kg_m2'], rel_tol=1e-6)):
+        raise RuntimeError('STEP pose or mass properties disagree: ' + name)
+    return {'center_mm': center, 'volume_mm3': volume, 'mass_kg': mass, 'inertia_kg_m2': inertia}

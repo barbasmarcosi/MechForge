@@ -42,3 +42,11 @@ class TransferTests(unittest.TestCase):
         for records in ([], [good, good], [dict(good, force_on_b_n=[float('nan'), 1.])]):
             with self.assertRaises(ValueError):
                 _reaction_error([dict(kind='revolute')], [0], records, [2., 1.])
+
+    def test_transverse_reaction_uses_the_rotating_a_frame(self):
+        import math
+        joints = [{'kind': 'point_on_line', 'axis_a': [1., 0.], 'a': 'slot'}]
+        record = {'joint_index': 0, 'force_on_b_n': [-3., 0.]}
+        self.assertAlmostEqual(_reaction_error(joints, [0], [record], [3.], {'slot': math.pi / 2}), 0.)
+        with self.assertRaisesRegex(ValueError, 'Missing joint reactions'):
+            _reaction_error(joints, [0], [], [3.], {'slot': math.pi / 2})

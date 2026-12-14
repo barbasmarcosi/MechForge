@@ -35,7 +35,10 @@ def _criterion(criterion, result):
         raise ValueError('Unknown criterion kind ' + kind)
     cases = (result.get('winner') or {}).get('cases', [])
     case = next((r for r in cases if r['id'] == criterion['case']), {})
-    measurement = case.get('metrics', {}).get(criterion['metric'])
+    metrics = case.get('metrics', {})
+    if 'output' in criterion:
+        metrics = metrics.get('outputs', {}).get(criterion['output'], {})
+    measurement = metrics.get(criterion['metric'])
     if measurement is None:
         return 'verification_pending', None
     limits = criterion['bounds']
@@ -60,6 +63,8 @@ def _check_definition(record):
         if kind == 'stage' and c.get('stage'):
             continue
         if kind == 'metric' and c.get('case') and c.get('metric'):
+            if 'output' in c and (not isinstance(c['output'], str) or not c['output']):
+                raise ValueError('Invalid output for criterion ' + c['id'])
             b = c['bounds']
             if (b and b.keys() <= {'min', 'max'} and all(type(v) in (int, float) and math.isfinite(v) for v in b.values())
                     and b.get('min', -math.inf) <= b.get('max', math.inf)):

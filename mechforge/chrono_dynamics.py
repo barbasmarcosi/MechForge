@@ -114,28 +114,35 @@ def _split(m, vec):
     return vec[xy], vec[~xy]
 
 
-def _reaction_error(joints, row_of, reactions, multipliers):
-    """Compare every revolute, including the pivot replaced by a speed motor."""
+def _reaction_error(joints, row_of, reactions, multipliers, angles=None):
+    """Compare translational constraint forces on body b in world coordinates."""
     import numpy as np
-    remaining = {i for i, joint in enumerate(joints) if joint['kind'] == 'revolute'}
+    from .planar import perp, rot
+
+    kinds = {'revolute'} if angles is None else {'revolute', 'prismatic', 'point_on_line'}
+    remaining = {i for i, joint in enumerate(joints) if joint['kind'] in kinds}
     worst = 0.
     for rec in reactions:
         index = rec['joint_index']
         if type(index) is not int or not 0 <= index < len(joints):
             raise ValueError('Invalid reaction joint index')
-        if joints[index]['kind'] != 'revolute':
+        joint = joints[index]
+        if joint['kind'] not in kinds:
             continue
         if index not in remaining:
-            raise ValueError('Duplicate revolute reaction')
+            raise ValueError('Duplicate joint reaction')
         remaining.remove(index)
         i = row_of[index]
-        reference = np.asarray(multipliers[i:i + 2])
+        if joint['kind'] == 'revolute':
+            reference = np.asarray(multipliers[i:i + 2])
+        else:
+            reference = multipliers[i] * (rot(angles[joint['a']]) @ perp(joint['axis_a']))
         force = np.asarray(rec['force_on_b_n'])
         if force.shape != (2,) or reference.shape != (2,) or not np.isfinite(force-reference).all():
-            raise ValueError('Invalid revolute force vector')
+            raise ValueError('Invalid joint force vector')
         worst = max(worst, float(np.max(abs(force-reference))))
     if remaining:
-        raise ValueError('Missing revolute reactions')
+        raise ValueError('Missing joint reactions')
     return worst
 
 
@@ -239,8 +246,10 @@ def search(spec):
             vals['energy_residual_j'] = abs(ch['kinetic_j'] + ch['potential_j'] - E0 - ch['motor_net_work_j'])
         elif index > 0:
             vals['driver_torque_nm'] = abs(ch['motor_torque_nm'] - ref['driver_torque_nm'])
+            angles = {body: ref['q'][i + 2] for body, i in m.index.items()}
+            angles['ground'] = 0.
             vals['reaction_force_n'] = _reaction_error(joints, row_of, ch['reactions'],
-                                                       ref['constraint_multipliers'])
+                                                       ref['constraint_multipliers'], angles)
         for key, value in vals.items():
             value = float(value)
             if not math.isfinite(value):

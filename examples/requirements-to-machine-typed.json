@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "task": "requirements_to_machine",
+  "spec": {
+    "family": "typed_planar",
+    "design": {
+      "requirement": {
+        "motor_rpm": 60.0,
+        "outputs": [
+          {
+            "id": "shaft",
+            "kind": "rotary_output",
+            "speed_rpm": -120.0,
+            "load_torque_nm": 0.05
+          },
+          {
+            "id": "a",
+            "kind": "slider",
+            "radius_m": [
+              0.02
+            ],
+            "rod_m": [
+              0.08
+            ],
+            "axis_options_rad": [
+              0.0
+            ],
+            "stroke_m": {
+              "min": 0.039,
+              "max": 0.041
+            },
+            "strokes_per_min": 60.0,
+            "load_n": 1.5
+          },
+          {
+            "id": "rocker",
+            "kind": "rocker",
+            "radius_m": [
+              0.02
+            ],
+            "rod_m": [
+              0.08
+            ],
+            "pivot_options_m": [
+              [
+                0.09,
+                0.03
+              ]
+            ],
+            "rocker_length_m": 0.07,
+            "branch": 1,
+            "stroke_rad": {
+              "min": 0.5,
+              "max": 0.7
+            },
+            "cycles_per_motor_rev": 1,
+            "load_wrench_com": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "slot",
+            "kind": "yoke",
+            "radius_m": [
+              0.01
+            ],
+            "axis_options_rad": [
+              0.4
+            ],
+            "stroke_m": {
+              "min": 0.019,
+              "max": 0.021
+            },
+            "strokes_per_min": 60.0,
+            "load_n": 1.0,
+            "slot_length_m": 0.025,
+            "pin_diameter_m": 0.003
+          }
+        ],
+        "peak_torque_nm_max": 0.5
+      },
+      "grammar": {
+        "depth_max": 1,
+        "stage_ratios": [
+          -2,
+          -3
+        ],
+        "stage_spacing_m": 0.03
+      },
+      "material": {
+        "density_kg_m3": 2700.0,
+        "link_width_m": 0.012,
+        "link_thickness_m": 0.003,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slider_height_m": 0.035,
+        "slider_thickness_m": 0.004
+      },
+      "samples_per_output_cycle": 72,
+      "verify_tolerances": {
+        "pose": 1e-09,
+        "torque_nm": 1e-08
+      },
+      "max_candidates": 100
+    },
+    "required_checks": [
+      "chrono",
+      "load_transfer"
+    ],
+    "load_balance": {
+      "force_n": 1e-8,
+      "moment_nm": 1e-8
+    },
+    "chrono": {
+      "chrono": {
+        "substeps": 100,
+        "hht_alpha": -0.1,
+        "newton_abs_tol": 1e-12,
+        "newton_rel_tol": 1e-10,
+        "newton_max_iters": 50,
+        "shaft_inertia_kg_m2": 1e-12
+      },
+      "timeout_s": 120,
+      "tolerances": {
+        "position_m": 1e-06,
+        "angle_rad": 1e-05,
+        "velocity_m_s": 0.0001,
+        "omega_rad_s": 0.001,
+        "acceleration_m_s2": 0.02,
+        "alpha_rad_s2": 0.1,
+        "driver_torque_nm": 1e-05,
+        "reaction_force_n": 0.001,
+        "constraint_violation": 1e-09
+      }
+    }
+  }
+}

@@ -1,8 +1,9 @@
 # Requirements-to-Machine v1
 
-`requirements_to_machine` is a task of the versioned local runner. It supports one linear output
-from a centered slider-crank or Scotch yoke, with up to two ideal transmission stages. A request
-declares the allowed search space, up to four load cases, and the checks required for acceptance.
+`requirements_to_machine` is a task of the versioned local runner. The `planar_reciprocating` family
+supports one linear output from a centered slider-crank or Scotch yoke, with up to two ideal
+transmission stages and four load cases. The `typed_planar` family searches branching architectures
+with rotary, slider, yoke and rocker outputs under one simultaneous load case.
 
 ```powershell
 $env:MECHFORGE_ENV_ROOT = "$env:USERPROFILE\mamba"
@@ -29,6 +30,7 @@ See the [development example](../examples/requirements-to-machine.json) for a co
 | `required_checks` | Must include `chrono`. Additional unimplemented gates prevent acceptance |
 | `chrono` | HHT settings, timeout in seconds and explicit absolute comparison tolerances for each metric |
 | `max_independent_candidates` | Maximum number of ranked native finalists submitted to Chrono, from 1 to 8. The default is 1 |
+| `load_balance` | Positive `force_n` and `moment_nm` residual tolerances for requests with the `load_transfer` check |
 
 Case bounds may constrain stroke, peak slider speed and acceleration, peak absolute input torque,
 and moving mass. Torque and acceleration limits use sampled extrema. The native search ranks
@@ -37,13 +39,36 @@ The best candidate passing native refinement is submitted to Chrono. If it fails
 the runner can try another finalist under the same tolerances and load cases. Every comparison
 is retained. Backend absence, input errors and worker timeouts stop the independent search.
 
+### Typed planar request
+
+Set `family` to `typed_planar`. The `design` uses the typed synthesis fields `requirement`, `grammar`,
+`material`, `samples_per_output_cycle`, `verify_tolerances` and optional `max_candidates`. The
+[mixed example](../examples/requirements-to-machine-typed.json) contains a signed rotary port, a
+centered slider, a rocker and an inclined yoke with simultaneous loads. The design declares
+homogeneous proxy density and section dimensions. The native solver and the closed-form check
+evaluate the candidates, and Chrono compares the selected graph under the same case. Its force
+gate covers revolute, prismatic and slot reactions. Rotary outputs are ports on existing bodies,
+so they share the corresponding shaft's STEP part.
+
 ## Result and acceptance
 
 The parent manifest hashes the original request, the complete candidate and stage log, the native
 and Chrono child runs, and the package files. The package includes individual STEP solids, an
 illustrative compound STEP, a JSON BOM, the mechanism graph and a Markdown report. Parts are
-matched by identity between the STEP export, the BOM and the analysis graph. The CAD exporter
-reimports the solids and checks counts and volumes.
+matched by identity between the STEP export, the BOM and the analysis graph. The exporter
+reimports the individual and compound STEP solids and checks counts, centers, spatial extents,
+mass and polar inertia. The typed family also compares the analytic mass model with the CAD
+properties before export.
+
+With `load_transfer` required, `load-transfer.json` records the simultaneous forces and moments
+on each body at every sampled input angle in the selected run. Each record gives world-plane
+application points in m, forces in N and free couples in N·m. Gravity, external COM loads,
+ideal joint reactions, drive torque and inertia loads retain individual labels. The balance check
+sums each body's forces and moments about its COM. The inverse-dynamics reference and selected
+package share the same body IDs and poses. To move a world point to the body frame, first subtract
+the sampled COM and then rotate by the negative body angle. Force components use that same rotation.
+Structural boundary conditions, physical load distribution, material strength and FE results
+remain outside this artifact's scope.
 
 | Status | Meaning |
 |---|---|
