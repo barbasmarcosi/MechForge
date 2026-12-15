@@ -16,15 +16,42 @@ LIMITATIONS = [
 ]
 
 
+class LayoutBudgetError(ValueError):
+    """The declared finite grid exceeds the candidate budget."""
+
+
 def validate_config(config):
-    if not isinstance(config, dict) or config.keys() != {'offsets_z_m', 'min_gap_m'}:
-        raise ValueError('Declare support axial offsets and a positive minimum separation')
+    _options(config)
+
+
+def _options(config):
+    fixed_fields = {'offsets_z_m', 'min_gap_m'}
+    search_fields = {'offset_options_z_m', 'min_gap_m', 'max_candidates', 'objective'}
+    if not isinstance(config, dict) or config.keys() not in (fixed_fields, search_fields):
+        raise ValueError('Declare fixed offsets or a bounded axial grid and a minimum separation')
     _num(config['min_gap_m'], True)
-    offsets = config['offsets_z_m']
+    searching = config.keys() == search_fields
+    offsets = config['offset_options_z_m' if searching else 'offsets_z_m']
     if not isinstance(offsets, dict) or len(offsets) < 2 or any(type(key) is not str or not key.strip() for key in offsets):
         raise ValueError('Declare an axial offset for each of at least two support bodies')
-    for value in offsets.values():
-        _num(value)
+    if not searching:
+        return {key: (_num(value),) for key, value in sorted(offsets.items())}
+    if config['objective'] != 'min_axial_span':
+        raise ValueError('Declare min_axial_span for an axial layout search')
+    budget = config['max_candidates']
+    if type(budget) is not int or not 1 <= budget <= 32:
+        raise ValueError('Layout budget must be in 1..32')
+    options = {}
+    for key, values in sorted(offsets.items()):
+        if not isinstance(values, list) or not values:
+            raise ValueError('Declare at least one axial offset per support body')
+        converted = tuple(_num(value) for value in values)
+        if len(converted) != len(set(converted)):
+            raise ValueError('Axial offsets for each body must be distinct')
+        options[key] = converted
+    if math.prod(map(len, options.values())) > budget:
+        raise LayoutBudgetError('The declared support layout grid exceeds max_candidates')
+    return options
 
 
 def _read(out, source, *, shift=None):
@@ -43,7 +70,7 @@ def _read(out, source, *, shift=None):
     return shape, envelope, digest(path.read_bytes())
 
 
-def _groups(out, prerequisites, offsets):
+def _groups(out, prerequisites, body_ids):
     parts = []
     sources = {}
     used = set()
@@ -55,7 +82,7 @@ def _groups(out, prerequisites, offsets):
         is_linear = stage['stage'] == 'linear_guides'
         for row in result['guides' if is_linear else 'supports']:
             body = row['body']
-            if body in used or body not in offsets or row['status'] != 'verified':
+            if body in used or body not in body_ids or row['status'] != 'verified':
                 raise ValueError('Each verified support body requires exactly one own layout offset')
             used.add(body)
             if is_linear:
@@ -69,7 +96,7 @@ def _groups(out, prerequisites, offsets):
                 angle = 0.
                 shifts = None
                 moving, fixed = row['spindle_local_step'], row['sleeves']
-            translation = [1000*origin[0], 1000*origin[1], 1000*(origin[2]+offsets[body])]
+            translation = [1000*coordinate for coordinate in origin]
             items = [(body, moving, shifts), *((part['id'], part['step'], None) for part in fixed)]
             for name, path, travel in items:
                 shape, envelope, sha256 = _read(out, path, shift=travel)
@@ -78,7 +105,7 @@ def _groups(out, prerequisites, offsets):
                             'orientation_rad': math.radians(angle), 'translation_range_from_initial_mm': travel}
                 parts.append((metadata, shape.rotate((0, 0, 0), (0, 0, 1), angle).translate(translation),
                               envelope.rotate((0, 0, 0), (0, 0, 1), angle).translate(translation)))
-    if used != offsets.keys():
+    if used != set(body_ids):
         raise ValueError('Layout offsets must identify exactly the materialized support bodies')
     return parts, sources
 
@@ -119,19 +146,56 @@ def _pair(left, right, minimum):
             'continuous_distance_lower_bound_m': lower}
 
 
-def analyze(out, config, prerequisites):
-    parts, sources = _groups(out, prerequisites, config['offsets_z_m'])
-    folder = out / 'support-layout'
+def _place(parts, offsets):
+    placed = []
+    for metadata, shape, envelope in parts:
+        origin = metadata['origin_world_m']
+        offset = offsets[metadata['body']]
+        translation = (0., 0., 1000*offset)
+        placed.append(({**metadata, 'origin_world_m': [*origin[:2], origin[2]+offset]},
+                       shape.translate(translation), envelope.translate(translation)))
+    return placed
+
+
+def _evaluate(out, folder, parts, offsets, minimum, *, report_span):
     folder.mkdir()
     path = _readback(folder, parts)
-    pairs = [_pair(left, right, config['min_gap_m']) for left, right in itertools.combinations(parts, 2)
+    pairs = [_pair(left, right, minimum) for left, right in itertools.combinations(parts, 2)
              if left[0]['body'] != right[0]['body']]
     statuses = {row['status'] for row in pairs}
     status = next((state for state in ('failed', 'verification_pending') if state in statuses), 'verified')
-    report = {'schema_version': 1, 'status': status, 'minimum_gap_m': config['min_gap_m'],
-              'parts': [data for data, _, _ in parts], 'pairs': pairs,
-              'sources_sha256': sources, 'assembly_step': path.relative_to(out).as_posix(),
+    result = {'status': status, 'parts': [data for data, _, _ in parts],
+              'pairs': pairs, 'assembly_step': path.relative_to(out).as_posix()}
+    if report_span:
+        bounds = [envelope.BoundingBox() for _, _, envelope in parts]
+        result.update(offsets_z_m=offsets, axial_span_m=(max(b.zmax for b in bounds)-min(b.zmin for b in bounds))/1000)
+    return result
+
+
+def analyze(out, config, prerequisites):
+    options = _options(config)
+    parts, sources = _groups(out, prerequisites, options)
+    folder = out / 'support-layout'
+    minimum = config['min_gap_m']
+    report = {'schema_version': 1, 'minimum_gap_m': minimum, 'sources_sha256': sources,
               'readback_allowance_m': _READBACK_M, 'limitations': LIMITATIONS}
-    result = folder / 'result.json'
-    result.write_bytes(canonical(report))
-    return status, result.relative_to(out).as_posix()
+    if 'offset_options_z_m' not in config:
+        offsets = {body: values[0] for body, values in options.items()}
+        report.update(_evaluate(out, folder, _place(parts, offsets), offsets, minimum, report_span=False))
+    else:
+        folder.mkdir()
+        candidates = []
+        for index, values in enumerate(itertools.product(*options.values()), start=1):
+            offsets = dict(zip(options, values))
+            row = _evaluate(out, folder / f'layout-{index:02d}', _place(parts, offsets), offsets,
+                            minimum, report_span=True)
+            candidates.append({'rank': index, **row})
+        winner = min((row for row in candidates if row['status'] == 'verified'),
+                     key=lambda row: (row['axial_span_m'], row['rank']), default=None)
+        statuses = {row['status'] for row in candidates}
+        status = ('verified' if winner else
+                  'verification_pending' if 'verification_pending' in statuses else 'failed')
+        report.update(status=status, objective=config['objective'], candidates=candidates, winner=winner)
+    path = folder / 'result.json'
+    path.write_bytes(canonical(report))
+    return report['status'], path.relative_to(out).as_posix()

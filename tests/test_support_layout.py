@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from mechforge.machine import _support_layout
-from mechforge.support_layout import _pair, validate_config
+from mechforge.support_layout import LayoutBudgetError, _pair, validate_config
 
 
 class SupportLayout(unittest.TestCase):
@@ -17,6 +17,11 @@ class SupportLayout(unittest.TestCase):
             stage = _support_layout(Path('.'), {}, {}, [{'status': 'failed'}])
         self.assertEqual(stage['status'], 'verification_pending')
         layout.assert_not_called()
+
+    def test_cartesian_grid_requires_budget_before_evaluation(self):
+        with self.assertRaises(LayoutBudgetError):
+            validate_config({'offset_options_z_m': {'guide': [0., .01], 'motor': [0., .02]},
+                             'min_gap_m': .001, 'objective': 'min_axial_span', 'max_candidates': 3})
 
     @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'CadQuery unavailable')
     def test_initial_clearance_does_not_accept_an_intersecting_envelope(self):

@@ -111,6 +111,17 @@ solids. The slider and yoke placements pass and a coplanar placement shows
 124.350 mm³ of measured interference. The evidence covers materialized support
 groups within their declared travel. [E083 evidence](../evidence/e083-support-layout/)
 
+E084 enumerates declared axial placements under a candidate budget and
+minimizes axial span among candidates passing the same support gates.
+The yoke selects 37 mm over another verified 41 mm layout. The slider
+retains a measured collision, an unresolved envelope and its verified
+37 mm layout. [E084 evidence](../evidence/e084-support-search/)
+
+The full regression through E082 passed 215 tests with all configured
+profiles and no skips. After composing the support layout and its search,
+21 focused tests passed across machine packaging, supports, planar loads
+and typed materials.
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

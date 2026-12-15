@@ -53,6 +53,10 @@ The required layout gate accepts a conservative continuous clearance bound
 and retains actual assembled-pose interference as distinct evidence.
 [E083 evidence](../evidence/e083-support-layout/)
 
+E084 makes support placement a bounded redesign decision within the
+machine flow. It retains candidate geometry across verified, failed and
+unresolved layouts. [E084 evidence](../evidence/e084-support-search/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

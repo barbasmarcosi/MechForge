@@ -1,0 +1,90 @@
+{
+  "slider": {
+    "candidates": [
+      {
+        "assembly_step": "support-layout/layout-01/assembly.step",
+        "axial_span_m": 0.028,
+        "max_initial_overlap_mm3": 124.3498165299905,
+        "min_gap_bound_m": 0.0,
+        "offsets_z_m": {
+          "a": 0.0,
+          "motor": 0.0
+        },
+        "rank": 1,
+        "status": "failed"
+      },
+      {
+        "assembly_step": "support-layout/layout-02/assembly.step",
+        "axial_span_m": 0.033,
+        "max_initial_overlap_mm3": 0.0,
+        "min_gap_bound_m": 0.0,
+        "offsets_z_m": {
+          "a": 0.016,
+          "motor": 0.0
+        },
+        "rank": 2,
+        "status": "verification_pending"
+      },
+      {
+        "assembly_step": "support-layout/layout-03/assembly.step",
+        "axial_span_m": 0.037,
+        "max_initial_overlap_mm3": 0.0,
+        "min_gap_bound_m": 0.00399999,
+        "offsets_z_m": {
+          "a": 0.02,
+          "motor": 0.0
+        },
+        "rank": 3,
+        "status": "verified"
+      }
+    ],
+    "objective": "min_axial_span",
+    "status": "verified",
+    "verified_artifacts": 31,
+    "winner_rank": 3
+  },
+  "yoke": {
+    "candidates": [
+      {
+        "assembly_step": "support-layout/layout-01/assembly.step",
+        "axial_span_m": 0.041,
+        "max_initial_overlap_mm3": 0.0,
+        "min_gap_bound_m": 0.00799999,
+        "offsets_z_m": {
+          "motor": 0.0,
+          "slot": 0.024
+        },
+        "rank": 1,
+        "status": "verified"
+      },
+      {
+        "assembly_step": "support-layout/layout-02/assembly.step",
+        "axial_span_m": 0.037,
+        "max_initial_overlap_mm3": 0.0,
+        "min_gap_bound_m": 0.00399999,
+        "offsets_z_m": {
+          "motor": 0.0,
+          "slot": 0.02
+        },
+        "rank": 2,
+        "status": "verified"
+      },
+      {
+        "assembly_step": "support-layout/layout-03/assembly.step",
+        "axial_span_m": 0.028,
+        "max_initial_overlap_mm3": 2472.9840003986005,
+        "min_gap_bound_m": 0.0,
+        "offsets_z_m": {
+          "motor": 0.0,
+          "slot": 0.0
+        },
+        "rank": 3,
+        "status": "failed"
+      }
+    ],
+    "objective": "min_axial_span",
+    "status": "verified",
+    "verified_artifacts": 30,
+    "winner_rank": 2
+  }
+}

@@ -73,6 +73,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V81](../evidence/e081-linear-guides/) | `requirements_to_machine`, paired rail materialization | core, cad, dynamics | centered slider and inclined yoke pass nominal full-travel gaps and sampled rail-action mapping. Reduced spacing fails a mandatory check | local guide subassembly, rigid centered motion and ideal force equivalents |
 | [V82](../evidence/e082-rotary-supports/) | `requirements_to_machine`, spindle and symmetric sleeves | core, cad, dynamics | two typed rotary body kinds pass nominal fit and share STEP/solver mass properties. Reduced bore fails the required fit | local axisymmetric geometry, ideal planar load split and no loaded bearing rating |
 | [V83](../evidence/e083-support-layout/) | `requirements_to_machine`, composed support layout | core, cad, dynamics | slider and yoke support groups pass continuous nominal separation, and coplanar layout fails at 124.350 mm³ measured overlap | declared axial placements, limited scope of solids and nominal motion |
+| [V84](../evidence/e084-support-search/) | `requirements_to_machine`, bounded support placement search | core, cad, dynamics | two three-layout grids retain verified, failed and unresolved placements. The selected yoke span improves from 41 to 37 mm within the grid | explicit axial options, no global continuous optimum or loaded support verification |
 
 ## Reading the evidence
 

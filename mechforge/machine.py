@@ -180,12 +180,15 @@ def _solve(spec, out, result):
         stages.append(_stage('input', 'unsupported', 'Spindle profiles require the rotary_supports check'))
         return 'unsupported'
     if 'support_layout' in checks:
-        from .support_layout import validate_config
+        from .support_layout import LayoutBudgetError, validate_config
         if 'support_layout' not in spec or not {'linear_guides', 'rotary_supports'}.intersection(checks):
             stages.append(_stage('input', 'insufficient_data', 'Support layout requires declared materialized support groups'))
             return 'insufficient_data'
         try:
             validate_config(spec['support_layout'])
+        except LayoutBudgetError as exc:
+            stages.append(_stage('input', 'budget_exhausted', str(exc)))
+            return 'budget_exhausted'
         except ValueError as exc:
             stages.append(_stage('input', 'failed', str(exc)))
             return 'failed'
