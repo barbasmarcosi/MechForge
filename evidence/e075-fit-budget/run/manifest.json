@@ -1,0 +1,23 @@
+{
+  "artifacts_sha256": {
+    "request.json": "e13f67d57211459f9ce9307b90f6d171239da014c3f0443383bebaf43a6f86ec",
+    "result.json": "a634876314998101bb7014375527ca71e6a95df0775d4a91dc52f4eef0756463"
+  },
+  "backend": {},
+  "limitations": [
+    "The insertion bound assumes rigid coaxial passage through the driven bearing journal.",
+    "The mesh bound uses the archived nominal sweep and subtracts an explicit relative radial error budget.",
+    "Free radial motion of the wheel on the seat is bounded by half the largest diametral clearance. This assumes the archived gear phase and excludes unchecked tilt or angular error.",
+    "The scenarios allocate margin. They do not specify an actual bore tolerance or qualify retention, elastic support, assembly temperature or an operating load case."
+  ],
+  "platform": "Windows",
+  "python": "3.13.14",
+  "schema_version": 1,
+  "source_sha256": {
+    "fit_budget.py": "5c55f0c8c46334f148fe345ca7ebeba7abdaf2cf8fc5bb2571f832db69ebeec7",
+    "run.py": "05994cc6a537af3854da301e5387e94d32251af9f94f4d6ad18b98a85385609c",
+    "stepped_shaft.py": "a6ae8cc47987f90eb1042fa0aae45467ae910be8dfaad84d8165cdbeb69c6027"
+  },
+  "status": "budget_evaluated",
+  "task": "fit_budget"
+}

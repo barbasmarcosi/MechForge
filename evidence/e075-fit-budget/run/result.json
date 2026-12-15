@@ -1,0 +1,52 @@
+{
+  "bearing_journal_max_mm": 5.009,
+  "entry_margin_at_modeled_bore_mm": -0.009000000000000341,
+  "gear_clearance_lower_bound_mm": 0.009071804211017418,
+  "gear_seat_min_mm": 4.992,
+  "limitations": [
+    "The insertion bound assumes rigid coaxial passage through the driven bearing journal.",
+    "The mesh bound uses the archived nominal sweep and subtracts an explicit relative radial error budget.",
+    "Free radial motion of the wheel on the seat is bounded by half the largest diametral clearance. This assumes the archived gear phase and excludes unchecked tilt or angular error.",
+    "The scenarios allocate margin. They do not specify an actual bore tolerance or qualify retention, elastic support, assembly temperature or an operating load case."
+  ],
+  "modeled_gear_bore_mm": 5.0,
+  "scenarios": [
+    {
+      "id": "ideal_zero_reserve",
+      "installation_margin_mm": 0,
+      "max_bore_mm_exclusive": 5.010143608422035,
+      "min_bore_mm": 5.009,
+      "other_radial_error_mm": 0,
+      "radial_allowance_for_bore_mm": 0.009071804211017418,
+      "remaining_clearance_mm": 0,
+      "signed_width_mm": 0.0011436084220344256,
+      "status": "window_exists"
+    },
+    {
+      "id": "two_micrometres_diametral_entry",
+      "installation_margin_mm": 0.002,
+      "max_bore_mm_exclusive": 5.010143608422035,
+      "min_bore_mm": 5.011,
+      "other_radial_error_mm": 0,
+      "radial_allowance_for_bore_mm": 0.009071804211017418,
+      "remaining_clearance_mm": 0,
+      "signed_width_mm": -0.0008563915779653541,
+      "status": "empty_window"
+    },
+    {
+      "id": "one_micrometre_other_radial_error",
+      "installation_margin_mm": 0,
+      "max_bore_mm_exclusive": 5.008143608422035,
+      "min_bore_mm": 5.009,
+      "other_radial_error_mm": 0.001,
+      "radial_allowance_for_bore_mm": 0.008071804211017417,
+      "remaining_clearance_mm": 0,
+      "signed_width_mm": -0.0008563915779653541,
+      "status": "empty_window"
+    }
+  ],
+  "schema_version": 1,
+  "summary": {
+    "status": "budget_evaluated"
+  }
+}

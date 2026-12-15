@@ -46,6 +46,13 @@ The fit envelope still needs actual bore limits and an installation process, and
 and real shoulder stresses remain open. Seven focused shaft, drawing and axial tests passed.
 [E073 evidence](../evidence/e073-stepped-shaft/)
 
+E074 verifies a nominal axial order for both E073 shafts and teaches the runner to retain a
+STEP witness for a conflicting order. E075 connects the blocked fit envelope to the archived
+nominal gear sweep. The ideal bore interval is about 1.144 µm wide; the declared entry and
+radial error scenarios exhaust it. Production tolerances and a qualified installation process
+remain open. Eleven focused installation, axial layout and fit-budget tests passed.
+[E074 evidence](../evidence/e074-axial-install/) · [E075 evidence](../evidence/e075-fit-budget/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |
