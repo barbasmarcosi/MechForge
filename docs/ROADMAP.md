@@ -57,6 +57,13 @@ E084 makes support placement a bounded redesign decision within the
 machine flow. It retains candidate geometry across verified, failed and
 unresolved layouts. [E084 evidence](../evidence/e084-support-search/)
 
+E085 adds sourced stiffness and tolerance inputs for axial guide and
+spindle support models. E086 conditions continuous separation on these
+response bounds and declared deviations for the other packaged bodies.
+Every exported typed solid and every support part participates. Actual
+support response and additional materialized components remain open.
+[E085 evidence](../evidence/e085-support-response/) · [E086 evidence](../evidence/e086-assembly-clearance/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

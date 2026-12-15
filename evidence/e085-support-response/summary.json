@@ -1,0 +1,783 @@
+{
+  "slider": {
+    "status": "verified",
+    "supports": [
+      {
+        "body": "a",
+        "center_shift_upper_m": 9.856555555555385e-05,
+        "clearance_takeup_upper_m": 8.600999999999829e-05,
+        "elastic_travel_upper_m": [
+          1e-05,
+          1.1111111111111112e-05
+        ],
+        "failures": [],
+        "fixed_parts": [
+          "a:rail:1",
+          "a:rail:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.9480403871952487,
+          0.9480403871952487
+        ],
+        "sampled_elastic_upper_m": [
+          4.7402019359762435e-06,
+          5.266891039973604e-06
+        ],
+        "samples": 73,
+        "source": "linear-guides/result.json",
+        "station_motion_upper_m": [
+          9.800999999999828e-05,
+          9.91211111111094e-05
+        ],
+        "station_spacing_m": 0.018,
+        "status": "verified",
+        "tilt_upper_rad": 0.010951947332576796,
+        "unloaded_fit": {
+          "features": [
+            "a",
+            "a:rail:1/a:rail:2"
+          ],
+          "frame": "a:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 7.398999999999675e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "linear-guides/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      },
+      {
+        "body": "motor",
+        "center_shift_upper_m": 6.356555555555549e-05,
+        "clearance_takeup_upper_m": 5.1009999999999933e-05,
+        "elastic_travel_upper_m": [
+          1e-05,
+          1.1111111111111112e-05
+        ],
+        "failures": [],
+        "fixed_parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ],
+        "sampled_elastic_upper_m": [
+          4.127283684935389e-07,
+          4.585870761039321e-07
+        ],
+        "samples": 73,
+        "source": "rotary-supports/result.json",
+        "station_motion_upper_m": [
+          6.300999999999993e-05,
+          6.412111111111104e-05
+        ],
+        "station_spacing_m": 0.016,
+        "status": "verified",
+        "tilt_upper_rad": 0.007945778054145073,
+        "unloaded_fit": {
+          "features": [
+            "motor",
+            "motor:sleeve:1/motor:sleeve:2"
+          ],
+          "frame": "motor:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 3.89899999999999e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "rotary-supports/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      }
+    ],
+    "verified_artifacts": 32
+  },
+  "undercapped": {
+    "status": "failed",
+    "supports": [
+      {
+        "body": "a",
+        "center_shift_upper_m": 8.806277777777606e-05,
+        "clearance_takeup_upper_m": 8.600999999999829e-05,
+        "elastic_travel_upper_m": [
+          5e-08,
+          5.5555555555555555e-08
+        ],
+        "failures": [
+          "supplied_load_caps"
+        ],
+        "fixed_parts": [
+          "a:rail:1",
+          "a:rail:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            0.01,
+            0.01
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.9480403871952487,
+          0.9480403871952487
+        ],
+        "sampled_elastic_upper_m": [
+          4.7402019359762435e-06,
+          5.266891039973604e-06
+        ],
+        "samples": 73,
+        "source": "linear-guides/result.json",
+        "station_motion_upper_m": [
+          8.805999999999829e-05,
+          8.806555555555384e-05
+        ],
+        "station_spacing_m": 0.018,
+        "status": "failed",
+        "tilt_upper_rad": 0.009784909227461827,
+        "unloaded_fit": {
+          "features": [
+            "a",
+            "a:rail:1/a:rail:2"
+          ],
+          "frame": "a:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 7.398999999999675e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "linear-guides/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      },
+      {
+        "body": "motor",
+        "center_shift_upper_m": 6.356555555555549e-05,
+        "clearance_takeup_upper_m": 5.1009999999999933e-05,
+        "elastic_travel_upper_m": [
+          1e-05,
+          1.1111111111111112e-05
+        ],
+        "failures": [],
+        "fixed_parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ],
+        "sampled_elastic_upper_m": [
+          4.127283684935389e-07,
+          4.585870761039321e-07
+        ],
+        "samples": 73,
+        "source": "rotary-supports/result.json",
+        "station_motion_upper_m": [
+          6.300999999999993e-05,
+          6.412111111111104e-05
+        ],
+        "station_spacing_m": 0.016,
+        "status": "verified",
+        "tilt_upper_rad": 0.007945778054145073,
+        "unloaded_fit": {
+          "features": [
+            "motor",
+            "motor:sleeve:1/motor:sleeve:2"
+          ],
+          "frame": "motor:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 3.89899999999999e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "rotary-supports/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      }
+    ],
+    "verified_artifacts": 32
+  },
+  "weak": {
+    "status": "verification_pending",
+    "supports": [
+      {
+        "body": "a",
+        "center_shift_upper_m": 0.00020050999999999828,
+        "clearance_takeup_upper_m": 8.600999999999829e-05,
+        "elastic_travel_upper_m": [
+          0.0001,
+          0.000125
+        ],
+        "failures": [
+          "elastic_travel",
+          "center_shift"
+        ],
+        "fixed_parts": [
+          "a:rail:1",
+          "a:rail:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            20000,
+            16000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.9480403871952487,
+          0.9480403871952487
+        ],
+        "sampled_elastic_upper_m": [
+          4.7402019359762435e-05,
+          5.925252419970305e-05
+        ],
+        "samples": 73,
+        "source": "linear-guides/result.json",
+        "station_motion_upper_m": [
+          0.00018800999999999828,
+          0.0002130099999999983
+        ],
+        "station_spacing_m": 0.018,
+        "status": "verification_pending",
+        "tilt_upper_rad": 0.022280732317623297,
+        "unloaded_fit": {
+          "features": [
+            "a",
+            "a:rail:1/a:rail:2"
+          ],
+          "frame": "a:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 7.398999999999675e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "linear-guides/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      },
+      {
+        "body": "motor",
+        "center_shift_upper_m": 6.356555555555549e-05,
+        "clearance_takeup_upper_m": 5.1009999999999933e-05,
+        "elastic_travel_upper_m": [
+          1e-05,
+          1.1111111111111112e-05
+        ],
+        "failures": [],
+        "fixed_parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ],
+        "sampled_elastic_upper_m": [
+          4.127283684935389e-07,
+          4.585870761039321e-07
+        ],
+        "samples": 73,
+        "source": "rotary-supports/result.json",
+        "station_motion_upper_m": [
+          6.300999999999993e-05,
+          6.412111111111104e-05
+        ],
+        "station_spacing_m": 0.016,
+        "status": "verified",
+        "tilt_upper_rad": 0.007945778054145073,
+        "unloaded_fit": {
+          "features": [
+            "motor",
+            "motor:sleeve:1/motor:sleeve:2"
+          ],
+          "frame": "motor:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 3.89899999999999e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "rotary-supports/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      }
+    ],
+    "verified_artifacts": 32
+  },
+  "yoke": {
+    "status": "verified",
+    "supports": [
+      {
+        "body": "slot",
+        "center_shift_upper_m": 0.00013856555556155352,
+        "clearance_takeup_upper_m": 0.00012601000000599796,
+        "elastic_travel_upper_m": [
+          1e-05,
+          1.1111111111111112e-05
+        ],
+        "failures": [],
+        "fixed_parts": [
+          "slot:rail:1",
+          "slot:rail:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.6421261232300128,
+          0.6422741245981799
+        ],
+        "sampled_elastic_upper_m": [
+          3.210630616150064e-06,
+          3.5681895811009996e-06
+        ],
+        "samples": 73,
+        "source": "linear-guides/result.json",
+        "station_motion_upper_m": [
+          0.00013801000000599796,
+          0.00013912111111710908
+        ],
+        "station_spacing_m": 0.016,
+        "status": "verified",
+        "tilt_upper_rad": 0.0173215606154943,
+        "unloaded_fit": {
+          "features": [
+            "slot",
+            "slot:rail:1/slot:rail:2"
+          ],
+          "frame": "slot:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 0.00011398999999934633,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "linear-guides/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      },
+      {
+        "body": "motor",
+        "center_shift_upper_m": 6.356555555555549e-05,
+        "clearance_takeup_upper_m": 5.1009999999999933e-05,
+        "elastic_travel_upper_m": [
+          1e-05,
+          1.1111111111111112e-05
+        ],
+        "failures": [],
+        "fixed_parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "model": {
+          "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+          "force_upper_n": [
+            2,
+            2
+          ],
+          "max_center_shift_m": 0.0002,
+          "max_elastic_travel_m": 5e-05,
+          "max_tilt_rad": 0.025,
+          "min_unloaded_gap_m": 2e-05,
+          "stiffness_lower_n_m": [
+            200000,
+            180000
+          ],
+          "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+          "tolerance_m": {
+            "fixed_m": 3e-06,
+            "fixed_mount_motion_m": 2e-06,
+            "moving_m": 2e-06,
+            "relative_uncertainty_m": 1e-06
+          }
+        },
+        "observed_peak_force_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ],
+        "sampled_elastic_upper_m": [
+          4.127283684935389e-07,
+          4.585870761039321e-07
+        ],
+        "samples": 73,
+        "source": "rotary-supports/result.json",
+        "station_motion_upper_m": [
+          6.300999999999993e-05,
+          6.412111111111104e-05
+        ],
+        "station_spacing_m": 0.016,
+        "status": "verified",
+        "tilt_upper_rad": 0.007945778054145073,
+        "unloaded_fit": {
+          "features": [
+            "motor",
+            "motor:sleeve:1/motor:sleeve:2"
+          ],
+          "frame": "motor:support",
+          "limitations": [
+            "Bounds apply over the load cases and feature envelopes declared by the caller.",
+            "The support, displacement and deformation envelopes require separate evidence.",
+            "A shortfall in a sufficient lower bound leaves clearance unresolved."
+          ],
+          "load_cases": [
+            {
+              "deductions_m": {
+                "deformation_m": 0.0,
+                "rotation_m": 0.0,
+                "tolerance_m": 4.9999999999999996e-06,
+                "uncertainty_m": 1e-06
+              },
+              "id": "unloaded_dimensional_envelope",
+              "lower_bound_m": 3.89899999999999e-05,
+              "relative_translation_m": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "sources": {
+                "load": "Unloaded fit",
+                "response": "Declared dimensional tolerance envelope"
+              },
+              "status": "verified_bound",
+              "translation_contribution_m": -0.0
+            }
+          ],
+          "nominal_source": "rotary-supports/result.json",
+          "required_minimum_m": 2e-05,
+          "schema_version": 1,
+          "summary": {
+            "status": "verified_bound"
+          }
+        }
+      }
+    ],
+    "verified_artifacts": 31
+  }
+}

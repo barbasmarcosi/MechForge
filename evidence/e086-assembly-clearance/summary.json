@@ -1,0 +1,1120 @@
+{
+  "collision": {
+    "assembly_step": "assembly-clearance/assembly.step",
+    "pair_status": {
+      "failed": 1,
+      "intended_support_contact": 4,
+      "verified": 23
+    },
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.00399999,
+        "initial_distance_m": 0.0212602916254693,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0033496757864194078,
+        "parts": [
+          "a",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.0006503142135805922,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.021999989999999997,
+        "initial_distance_m": 0.034828149534535995,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0216610052079654,
+        "parts": [
+          "a",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 0.00033898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00599999,
+        "initial_distance_m": 0.02765863337187866,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.005661005207965403,
+        "parts": [
+          "a",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 0.00033898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01649999,
+        "initial_distance_m": 0.0216390850083824,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.016141005207965402,
+        "parts": [
+          "a",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00035898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01249999,
+        "initial_distance_m": 0.0125,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.012141005207965403,
+        "parts": [
+          "a",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00035898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.035159989999999995,
+        "initial_distance_m": 0.03516,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.03514998999999999,
+        "parts": [
+          "a:rail:1",
+          "a:rail:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013586083057116251,
+        "parts": [
+          "a:rail:1",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023504589720173847,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011691972737980774,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01549999,
+        "initial_distance_m": 0.019348033491804792,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01546999,
+        "parts": [
+          "a:rail:1",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01149999,
+        "initial_distance_m": 0.016320122548559492,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01146999,
+        "parts": [
+          "a:rail:1",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013586083057116251,
+        "parts": [
+          "a:rail:2",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023504589720173847,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011691972737980774,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01549999,
+        "initial_distance_m": 0.019348033491804792,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01546999,
+        "parts": [
+          "a:rail:2",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01149999,
+        "initial_distance_m": 0.016320122548559492,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01146999,
+        "parts": [
+          "a:rail:2",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.0,
+        "initial_distance_m": 0.0,
+        "initial_overlap_mm3": 709.0492973284272,
+        "loaded_distance_lower_bound_m": 0.0,
+        "parts": [
+          "motor",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00034132942154599486,
+        "status": "failed"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.02049999,
+        "initial_distance_m": 0.026004807247891688,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.020158660578454005,
+        "parts": [
+          "motor",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00034132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00799999,
+        "initial_distance_m": 0.008,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00798999,
+        "parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00249999,
+        "initial_distance_m": 0.0025,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00246999,
+        "parts": [
+          "motor:sleeve:1",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03849999,
+        "initial_distance_m": 0.04063557554655772,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.038469989999999996,
+        "parts": [
+          "motor:sleeve:1",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00249999,
+        "initial_distance_m": 0.0025,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00246999,
+        "parts": [
+          "motor:sleeve:2",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.022499989999999997,
+        "initial_distance_m": 0.025985572920372565,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.02246999,
+        "parts": [
+          "motor:sleeve:2",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03299999,
+        "initial_distance_m": 0.033,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.03294999,
+        "parts": [
+          "crank_a",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 5e-05,
+        "status": "verified"
+      }
+    ],
+    "part_count": 8,
+    "status": "failed",
+    "verified_artifacts": 34
+  },
+  "slider": {
+    "assembly_step": "assembly-clearance/assembly.step",
+    "pair_status": {
+      "intended_support_contact": 4,
+      "verified": 24
+    },
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.00399999,
+        "initial_distance_m": 0.0212602916254693,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0033496757864194078,
+        "parts": [
+          "a",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.0006503142135805922,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.021999989999999997,
+        "initial_distance_m": 0.034828149534535995,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0216610052079654,
+        "parts": [
+          "a",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 0.00033898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00599999,
+        "initial_distance_m": 0.02765863337187866,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.005661005207965403,
+        "parts": [
+          "a",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 0.00033898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00649999,
+        "initial_distance_m": 0.015435349040433132,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0061410052079654024,
+        "parts": [
+          "a",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00035898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01249999,
+        "initial_distance_m": 0.0125,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.012141005207965403,
+        "parts": [
+          "a",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00035898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.035159989999999995,
+        "initial_distance_m": 0.03516,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.03514998999999999,
+        "parts": [
+          "a:rail:1",
+          "a:rail:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013586083057116251,
+        "parts": [
+          "a:rail:1",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023504589720173847,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011691972737980774,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00549999,
+        "initial_distance_m": 0.012819765988503845,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00546999,
+        "parts": [
+          "a:rail:1",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01149999,
+        "initial_distance_m": 0.016320122548559492,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01146999,
+        "parts": [
+          "a:rail:1",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013586083057116251,
+        "parts": [
+          "a:rail:2",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023504589720173847,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011691972737980774,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00549999,
+        "initial_distance_m": 0.012819765988503845,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00546999,
+        "parts": [
+          "a:rail:2",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01149999,
+        "initial_distance_m": 0.016320122548559492,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01146999,
+        "parts": [
+          "a:rail:2",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01449999,
+        "initial_distance_m": 0.0145,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.014158660578454005,
+        "parts": [
+          "motor",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00034132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.02049999,
+        "initial_distance_m": 0.026004807247891688,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.020158660578454005,
+        "parts": [
+          "motor",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00034132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00799999,
+        "initial_distance_m": 0.008,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00798999,
+        "parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03249999,
+        "initial_distance_m": 0.0325,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.03246999,
+        "parts": [
+          "motor:sleeve:1",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03849999,
+        "initial_distance_m": 0.04063557554655772,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.038469989999999996,
+        "parts": [
+          "motor:sleeve:1",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01649999,
+        "initial_distance_m": 0.0165,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01646999,
+        "parts": [
+          "motor:sleeve:2",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.022499989999999997,
+        "initial_distance_m": 0.025985572920372565,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.02246999,
+        "parts": [
+          "motor:sleeve:2",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00299999,
+        "initial_distance_m": 0.003,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00294999,
+        "parts": [
+          "crank_a",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 5e-05,
+        "status": "verified"
+      }
+    ],
+    "part_count": 8,
+    "status": "verified",
+    "verified_artifacts": 34
+  },
+  "unresolved": {
+    "assembly_step": "assembly-clearance/assembly.step",
+    "pair_status": {
+      "intended_support_contact": 4,
+      "verification_pending": 1,
+      "verified": 23
+    },
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.00399999,
+        "initial_distance_m": 0.0212602916254693,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0033496757864194078,
+        "parts": [
+          "a",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.0006503142135805922,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.021999989999999997,
+        "initial_distance_m": 0.034828149534535995,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0216610052079654,
+        "parts": [
+          "a",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 0.00033898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00599999,
+        "initial_distance_m": 0.02765863337187866,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.005661005207965403,
+        "parts": [
+          "a",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 0.00033898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00649999,
+        "initial_distance_m": 0.015435349040433132,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0031660052079654022,
+        "parts": [
+          "a",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.0033339847920345975,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01249999,
+        "initial_distance_m": 0.0125,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.012141005207965403,
+        "parts": [
+          "a",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00035898479203459727,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.035159989999999995,
+        "initial_distance_m": 0.03516,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.03514998999999999,
+        "parts": [
+          "a:rail:1",
+          "a:rail:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013586083057116251,
+        "parts": [
+          "a:rail:1",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023504589720173847,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011691972737980774,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00549999,
+        "initial_distance_m": 0.012819765988503845,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00249499,
+        "parts": [
+          "a:rail:1",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.003005,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01149999,
+        "initial_distance_m": 0.016320122548559492,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01146999,
+        "parts": [
+          "a:rail:1",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013586083057116251,
+        "parts": [
+          "a:rail:2",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023504589720173847,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011691972737980774,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00549999,
+        "initial_distance_m": 0.012819765988503845,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00249499,
+        "parts": [
+          "a:rail:2",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.003005,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01149999,
+        "initial_distance_m": 0.016320122548559492,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01146999,
+        "parts": [
+          "a:rail:2",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01449999,
+        "initial_distance_m": 0.0145,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011183660578454005,
+        "parts": [
+          "motor",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.003316329421545995,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.02049999,
+        "initial_distance_m": 0.026004807247891688,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.020158660578454005,
+        "parts": [
+          "motor",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.00034132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00799999,
+        "initial_distance_m": 0.008,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00798999,
+        "parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03249999,
+        "initial_distance_m": 0.0325,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.02949499,
+        "parts": [
+          "motor:sleeve:1",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.003005,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03849999,
+        "initial_distance_m": 0.04063557554655772,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.038469989999999996,
+        "parts": [
+          "motor:sleeve:1",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01649999,
+        "initial_distance_m": 0.0165,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013494989999999998,
+        "parts": [
+          "motor:sleeve:2",
+          "crank_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.003005,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.022499989999999997,
+        "initial_distance_m": 0.025985572920372565,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.02246999,
+        "parts": [
+          "motor:sleeve:2",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00299999,
+        "initial_distance_m": 0.003,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.0,
+        "parts": [
+          "crank_a",
+          "rod_a"
+        ],
+        "relative_surface_deviation_upper_m": 0.003025,
+        "status": "verification_pending"
+      }
+    ],
+    "part_count": 8,
+    "status": "verification_pending",
+    "verified_artifacts": 34
+  },
+  "yoke": {
+    "assembly_step": "assembly-clearance/assembly.step",
+    "pair_status": {
+      "intended_support_contact": 4,
+      "verified": 17
+    },
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.00399999,
+        "initial_distance_m": 0.004,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.003173922765991388,
+        "parts": [
+          "slot",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.0008260672340086122,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.021999989999999997,
+        "initial_distance_m": 0.022,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.02148525218753738,
+        "parts": [
+          "slot",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 0.0005147378124626173,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00599999,
+        "initial_distance_m": 0.006,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.005485252187537383,
+        "parts": [
+          "slot",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 0.0005147378124626173,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00649999,
+        "initial_distance_m": 0.0065,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.005965252187537382,
+        "parts": [
+          "slot",
+          "crank_slot"
+        ],
+        "relative_surface_deviation_upper_m": 0.0005347378124626172,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.035239990000003,
+        "initial_distance_m": 0.035240000000003005,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.035229990000003,
+        "parts": [
+          "slot:rail:1",
+          "slot:rail:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013946473427732005,
+        "initial_distance_m": 0.013946483427732005,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01362514400618601,
+        "parts": [
+          "slot:rail:1",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023532614163063497,
+        "initial_distance_m": 0.0235326241630635,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.023522614163063497,
+        "parts": [
+          "slot:rail:1",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011738149992094165,
+        "initial_distance_m": 0.011738159992094165,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011728149992094166,
+        "parts": [
+          "slot:rail:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.008108560185384306,
+        "initial_distance_m": 0.009873246191264737,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.008078560185384305,
+        "parts": [
+          "slot:rail:1",
+          "crank_slot"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01394647342773469,
+        "initial_distance_m": 0.01394648342773469,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.013625144006188696,
+        "parts": [
+          "slot:rail:2",
+          "motor"
+        ],
+        "relative_surface_deviation_upper_m": 0.00032132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.02353261416306485,
+        "initial_distance_m": 0.023532624163064852,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.02352261416306485,
+        "parts": [
+          "slot:rail:2",
+          "motor:sleeve:1"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011738149992096877,
+        "initial_distance_m": 0.011738159992096877,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.011728149992096877,
+        "parts": [
+          "slot:rail:2",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.008108560185386507,
+        "initial_distance_m": 0.013285555471878156,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.008078560185386507,
+        "parts": [
+          "slot:rail:2",
+          "crank_slot"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01449999,
+        "initial_distance_m": 0.0145,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.014158660578454005,
+        "parts": [
+          "motor",
+          "crank_slot"
+        ],
+        "relative_surface_deviation_upper_m": 0.00034132942154599486,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00799999,
+        "initial_distance_m": 0.008,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.00798999,
+        "parts": [
+          "motor:sleeve:1",
+          "motor:sleeve:2"
+        ],
+        "relative_surface_deviation_upper_m": 9.999999999999999e-06,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.03249999,
+        "initial_distance_m": 0.0325,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.03246999,
+        "parts": [
+          "motor:sleeve:1",
+          "crank_slot"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01649999,
+        "initial_distance_m": 0.0165,
+        "initial_overlap_mm3": 0.0,
+        "loaded_distance_lower_bound_m": 0.01646999,
+        "parts": [
+          "motor:sleeve:2",
+          "crank_slot"
+        ],
+        "relative_surface_deviation_upper_m": 3e-05,
+        "status": "verified"
+      }
+    ],
+    "part_count": 7,
+    "status": "verified",
+    "verified_artifacts": 33
+  }
+}

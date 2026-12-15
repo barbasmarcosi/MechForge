@@ -48,6 +48,10 @@ def execute(request, output):
                 sources+=['linear_guide.py']
             if 'support_layout' in request['spec']:
                 sources+=['support_layout.py']
+            if 'support_response' in request['spec']:
+                sources+=['support_response.py','functional_clearance.py']
+            if 'assembly_clearance' in request['spec']:
+                sources+=['assembly_clearance.py']
         elif task=='typed_synthesis':
             from .synthesis import search
             sources+=['synthesis.py','ir.py','planar.py','speed_ratio.py','rotary_support.py']

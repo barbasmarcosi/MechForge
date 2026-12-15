@@ -87,7 +87,8 @@ def _solve(spec, out, result):
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
-    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides', 'support_layout'}
+    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides',
+              'support_layout', 'support_response', 'assembly_clearance'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
@@ -195,6 +196,32 @@ def _solve(spec, out, result):
     elif 'support_layout' in spec:
         stages.append(_stage('input', 'unsupported', 'Axial placements require the support_layout check'))
         return 'unsupported'
+    if 'support_response' in checks:
+        from .support_response import validate_config
+        if 'support_response' not in spec or not {'linear_guides', 'rotary_supports'}.intersection(checks):
+            stages.append(_stage('input', 'insufficient_data', 'Response requires declared models and materialized supports'))
+            return 'insufficient_data'
+        try:
+            validate_config(spec['support_response'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'support_response' in spec:
+        stages.append(_stage('input', 'unsupported', 'Support stiffness data require the support_response check'))
+        return 'unsupported'
+    if typed and 'assembly_clearance' in checks:
+        from .assembly_clearance import validate_config
+        if 'assembly_clearance' not in spec or not {'support_layout', 'support_response'} <= set(checks):
+            stages.append(_stage('input', 'insufficient_data', 'Assembly clearance requires layout, response and body bounds'))
+            return 'insufficient_data'
+        try:
+            validate_config(spec['assembly_clearance'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'assembly_clearance' in spec:
+        stages.append(_stage('input', 'unsupported', 'Whole-package clearance requires a typed machine and a mandatory check'))
+        return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
         stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
@@ -277,15 +304,29 @@ def _solve(spec, out, result):
         if 'rotary_supports' in checks:
             support_stages.append(_rotary_supports(out, spec, result, transfer))
         stages.extend(support_stages)
+        placement = []
         if 'support_layout' in checks:
-            stages.append(_support_layout(out, spec, result, support_stages))
+            placement.append(_support_layout(out, spec, result, support_stages))
+        if 'support_response' in checks:
+            from .support_response import analyze
+            placement.append(_support_analysis('support_response', analyze, out, spec['support_response'],
+                                               result, support_stages))
+        stages.extend(placement)
+        if typed and 'assembly_clearance' in checks:
+            from functools import partial
+            from .assembly_clearance import analyze as analyze_assembly
+            stages.append(_support_analysis('assembly_clearance', partial(analyze_assembly, winner=winner),
+                                            out, spec['assembly_clearance'], result, placement))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
-    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports',
-                                     'support_layout'}):
+    implemented = {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports',
+                   'support_layout', 'support_response'}
+    if typed:
+        implemented.add('assembly_clearance')
+    for check in sorted(set(checks) - implemented):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
         stages.append(_stage('physical_check', 'unsupported', reason))
@@ -295,6 +336,24 @@ def _solve(spec, out, result):
         if status in outcomes:
             return status
     return 'verified' if outcomes == {'verified'} else 'verification_pending'
+
+
+def _support_analysis(name, analyze, out, config, result, prerequisites):
+    if not prerequisites or any(stage['status'] != 'verified' for stage in prerequisites):
+        return _stage(name, 'verification_pending', 'Required preceding checks have not passed.')
+    try:
+        status, path = analyze(out, config, prerequisites)
+    except ImportError as exc:
+        return _stage(name, 'backend_unavailable', str(exc))
+    except (ValueError, KeyError, TypeError) as exc:
+        return _stage(name, 'failed', str(exc))
+    except (RuntimeError, ArithmeticError) as exc:
+        return _stage(name, 'numerical_failure', str(exc))
+    result[name] = {'result': path}
+    reason = {'verified': 'Declared support model bounds meet the limits.',
+              'failed': 'A declared model limit is contradicted by the evidence.',
+              'verification_pending': 'The model did not establish all requested bounds.'}[status]
+    return _stage(name, status, reason, path)
 
 
 def _linear_guides(out, spec, result, transfer):

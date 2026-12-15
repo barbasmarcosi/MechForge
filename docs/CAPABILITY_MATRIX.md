@@ -21,6 +21,8 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Typed spindle support materialization | CadQuery 2.8.0, PyChrono 10.0.0 | INTEGRATED | [V82](../evidence/e082-rotary-supports/), symmetric journal inertia and nominal sleeve fits for grounded rotary bodies |
 | Common-frame support group clearance | CadQuery 2.8.0 | INTEGRATED | [V83](../evidence/e083-support-layout/), nominal continuous envelopes and measured collisions across materialized groups |
 | Bounded axial support layout search | CadQuery 2.8.0 | INTEGRATED | [V84](../evidence/e084-support-search/), compactness among verified candidate placements within declared finite grids |
+| Effective elastic support and tolerance envelope | Python 3.13.14, PyChrono comparison | INTEGRATED | [V85](../evidence/e085-support-response/), two-station quasistatic bounds from declared stiffness and forces |
+| Continuous clearance of the typed package under declared deviations | CadQuery 2.8.0 | INTEGRATED | [V86](../evidence/e086-assembly-clearance/), moving bodies and fixed support hardware in a common frame |
 | Continuous collision API | python-fcl 0.7.0.11 | REJECTED_WITH_EVIDENCE | V31, translation dependence |
 | Solid elasticity | Gmsh 4.15.2, CalculiX 2.24 | INTEGRATED | V19, V37, simple boundary conditions |
 | Rotor modes | ROSS 3.0.0 | INTEGRATED | V20, V28–29, beam assumptions matter |

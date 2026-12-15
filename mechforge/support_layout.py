@@ -129,11 +129,20 @@ def _readback(folder, parts):
     return path
 
 
+def _overlap_mm3(left, right):
+    a, b = left.BoundingBox(), right.BoundingBox()
+    if any(getattr(a, axis+'max') <= getattr(b, axis+'min')
+           or getattr(b, axis+'max') <= getattr(a, axis+'min') for axis in 'xyz'):
+        return 0.
+    return left.intersect(right).Volume()
+
+
 def _pair(left, right, minimum):
     a, shape_a, swept_a = left
     b, shape_b, swept_b = right
-    initial = shape_a.distance(shape_b)/1000
-    envelope = swept_a.distance(swept_b)/1000
+    overlap = _overlap_mm3(shape_a, shape_b)
+    initial = 0. if overlap > 0 else shape_a.distance(shape_b)/1000
+    envelope = 0. if _overlap_mm3(swept_a, swept_b) > 0 else swept_a.distance(swept_b)/1000
     lower = max(0., envelope-_READBACK_M)
     if initial+_READBACK_M < minimum:
         status = 'failed'
@@ -142,8 +151,7 @@ def _pair(left, right, minimum):
     else:
         status = 'verification_pending'
     return {'parts': [a['part'], b['part']], 'status': status, 'initial_distance_m': initial,
-            'initial_overlap_mm3': shape_a.intersect(shape_b).Volume() if initial <= _READBACK_M else 0.,
-            'continuous_distance_lower_bound_m': lower}
+            'initial_overlap_mm3': overlap, 'continuous_distance_lower_bound_m': lower}
 
 
 def _place(parts, offsets):

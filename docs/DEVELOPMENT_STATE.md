@@ -122,6 +122,14 @@ profiles and no skips. After composing the support layout and its search,
 21 focused tests passed across machine packaging, supports, planar loads
 and typed materials.
 
+E085 checks two-station support response under declared whole-travel load
+envelopes after E078 dimensional fit verification. E086 uses those motion
+allowances to check every represented part, including the crank and rod.
+Two machines pass, a crank-to-spindle collision is measured and an
+inconclusive loaded clearance remains pending. The eight runs and 29
+focused tests verify the computational paths with synthetic fixture data.
+[E085 evidence](../evidence/e085-support-response/) · [E086 evidence](../evidence/e086-assembly-clearance/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |
