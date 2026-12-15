@@ -77,6 +77,10 @@ poses and deformation remain unverified. An analytical guide fixture gives a
 against 30 µm in the other. Three focused tests passed.
 [E078 evidence](../evidence/e078-functional-clearance/)
 
+E079 records sampled resident process-tree memory in the E026 score. The
+Windows probe includes an allocating grandchild. The frozen protocol and
+independent case intake are unchanged. [E079 evidence](../evidence/e079-benchmark-memory/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

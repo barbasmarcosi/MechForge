@@ -8,6 +8,7 @@ import subprocess
 import time
 
 from .run import canonical, digest, execute, verify
+from .process_memory import ProcessMemory
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -100,12 +101,13 @@ def run(case):
     result = {}
     integrity = None
     error = None
-    try:
-        manifest = execute(request, case / 'run')
-        integrity = verify(case / 'run')
-        result = json.loads((case / 'run' / 'result.json').read_bytes())
-    except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError) as exc:
-        error = f'{type(exc).__name__}: {exc}'
+    with ProcessMemory() as memory:
+        try:
+            manifest = execute(request, case / 'run')
+            integrity = verify(case / 'run')
+            result = json.loads((case / 'run' / 'result.json').read_bytes())
+        except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError) as exc:
+            error = f'{type(exc).__name__}: {exc}'
     rows = []
     for criterion in record['criteria']:
         status, observed = _criterion(criterion, result)
@@ -116,8 +118,9 @@ def run(case):
                                        and all(c['status'] == 'verified' for c in rows)),
         'coverage': {'evaluated': sum(c['status'] in ('verified', 'failed') for c in rows), 'total': len(rows)},
         'hard_violations': sum(c['hard'] and c['status'] == 'failed' for c in rows),
-        'wall_s': time.perf_counter() - start, 'peak_memory_bytes': None,
-        'peak_memory_reason': 'Process-tree peak memory is not currently instrumented',
+        'wall_s': time.perf_counter() - start, 'peak_memory_bytes': memory.peak_bytes,
+        'memory_measurement': memory.report(),
+        'peak_memory_reason': None if memory.peak_bytes is not None else 'No resident memory sample available',
         'candidate_count': len(result.get('candidates', [])),
         'candidate_rejections': sum(bool(c.get('failures') or c.get('refinement', {}).get('failures'))
                                     for c in result.get('candidates', [])),
@@ -141,8 +144,10 @@ def compare(paths):
     distinct = len({r['architecture'] for r in scores}) == len({r['case'] for r in scores}) == 5
     return {'protocol_v1_complete': len(scores) == 5 and held_out >= 3 and distinct,
             'held_out_count': held_out,
-            'cases': [{k: r[k] for k in ('case', 'architecture', 'split', 'verified', 'coverage',
-                                         'hard_violations', 'wall_s', 'candidate_count')} for r in scores]}
+            'cases': [{**{k: r[k] for k in ('case', 'architecture', 'split', 'verified', 'coverage',
+                                            'hard_violations', 'wall_s', 'candidate_count')},
+                       'peak_memory_bytes': r.get('peak_memory_bytes'),
+                       'memory_measurement': r.get('memory_measurement')} for r in scores]}
 
 
 def main():

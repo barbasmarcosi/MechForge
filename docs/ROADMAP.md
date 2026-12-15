@@ -216,6 +216,9 @@ MechForge owns requirements, typed mechanical semantics, candidate generation, a
 
 ### E026+ — Independent validation and generalization
 - Milestone state 2026-12-14: OPEN. Protocol v1 remains frozen. The protocol runner records one attempt per registered case, artifact hashes and coverage scores. Source selection and evaluations await the owner or an independent evaluator. [Benchmark intake](../benchmarks/SELECTION_REQUEST.md)
+- E079 records sampled resident memory across the runner and solver processes.
+  The Windows instrumentation probe passed. Independent benchmark selection
+  remains external. [E079 evidence](../evidence/e079-benchmark-memory/)
 - Define a frozen benchmark protocol early (during E017), then select five independently authored, sufficiently complete mechanical system requirements across distinct architectures (e.g. reducer, reciprocating machine, manipulator, pump, handling/classification machine). Examples are candidate domains, not selected benchmark sources. Record source/license, scope, missing data, acceptance criteria and test splits before implementation. Do not silently fill missing requirements or adapt the engine uniquely to each case.
 - Evaluate verified task coverage, hard-constraint violations, unsupported cases, candidate quality, runtime/resource cost, reproducibility, and independent solver/physical evidence. Keep development cases separate from held-out cases; report failures.
 - Exit criteria are scoped to supported domains. Physical testing and qualified engineering review remain necessary before manufacture/use.

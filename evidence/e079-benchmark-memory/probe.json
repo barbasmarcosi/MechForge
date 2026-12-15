@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scope": "instrumentation probe, no benchmark case",
+  "child_allocation_bytes": 25165824,
+  "child_hold_s": 0.8,
+  "baseline_hold_s": 0.12,
+  "baseline": {
+    "peak_memory_bytes": 17272832,
+    "method": "sampled_sum_resident_bytes",
+    "source": "Win32 working set",
+    "target_interval_s": 0.05,
+    "samples": 2,
+    "incomplete_samples": 0,
+    "max_processes_seen": 1,
+    "error": null
+  },
+  "probe": {
+    "peak_memory_bytes": 86966272,
+    "method": "sampled_sum_resident_bytes",
+    "source": "Win32 working set",
+    "target_interval_s": 0.05,
+    "samples": 13,
+    "incomplete_samples": 0,
+    "max_processes_seen": 5,
+    "error": null
+  }
+}
