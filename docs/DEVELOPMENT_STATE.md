@@ -53,6 +53,13 @@ radial error scenarios exhaust it. Production tolerances and a qualified install
 remain open. Eleven focused installation, axial layout and fit-budget tests passed.
 [E074 evidence](../evidence/e074-axial-install/) · [E075 evidence](../evidence/e075-fit-budget/)
 
+E076 checks three archived center distances against a combined 2 µm diametral
+entry margin and 1 µm relative radial error. At 13.520 mm the sufficient bore window
+is 4.704 µm wide and the rebuilt 62-solid STEP passes the nominal axial sequence.
+The original two smaller centers have empty windows. Installed alignment under
+load and retention remain open. Eight focused gear-center, bore-budget and axial
+installation tests passed. [E076 evidence](../evidence/e076-gear-center-redesign/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

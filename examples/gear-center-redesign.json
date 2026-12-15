@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "task": "gear_centers",
+  "spec": {
+    "stepped_archive": "evidence/e073-stepped-shaft/run.zip",
+    "archive_sha256": "f68d3f6dbecb919332487540cfc6a564bbc53513d5745c52f804bc8f370f3771",
+    "clearance_run": "evidence/e028-transmission/run2/5_clearance",
+    "clearance_manifest_sha256": "d24635f477f82e666080c22faa774af4a5b1a06d0eb5a3faef8ed45db4d70cc6",
+    "installation_request": "examples/axial-install.json",
+    "installation_request_sha256": "d7070d81a619a6ba7c50b8098a53035eed1194585ba2b260e165aebc18094d8d",
+    "scenarios": [
+      {
+        "id": "entry_and_radial_allowance",
+        "installation_margin_mm": 0.002,
+        "other_radial_error_mm": 0.001,
+        "remaining_clearance_mm": 0
+      }
+    ]
+  }
+}

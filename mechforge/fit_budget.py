@@ -50,7 +50,7 @@ def _verified_fit_archive(spec):
         return json.loads(z.read('request.json'))['spec'], json.loads(z.read('result.json'))
 
 
-def _clearance(spec, shaft_request):
+def verified_gear_sweeps(spec, shaft_request):
     row, _, base = _source(shaft_request)
     folder = (ROOT / spec['clearance_run']).resolve()
     if ROOT not in folder.parents or folder.parent != base:
@@ -65,12 +65,6 @@ def _clearance(spec, shaft_request):
     if manifest['status'] != 'checks_passed' or manifest['task'] != 'collision_sweep' or gear_folder != base / '2_gears':
         raise ValueError('Expected a passing bound for the archived gear pair')
     result = json.loads((folder / 'result.json').read_bytes())
-    pair = next(p for p in result['pairs'] if p['id'] == spec['clearance_pair'])
-    if pair['id'] != f'{gear_folder.name}:nominal' or pair['sweep']['status'] != 'clear':
-        raise ValueError('Only the nominal clear sweep can be used for this stack')
-    bound = pair['sweep']['certified_lower_bound_m']
-    if type(bound) not in (float, int) or not math.isfinite(bound) or bound <= 0:
-        raise ValueError('The archived sweep has no positive lower bound')
     gears = json.loads((gear_folder / 'result.json').read_bytes())
     placed = {item['id']: item for item in row['bom'] if item['id'].endswith('_gear')}
     phase = placed['driven_gear']['rotation_deg'] - placed['driver_gear']['rotation_deg']
@@ -79,7 +73,22 @@ def _clearance(spec, shaft_request):
                                           placed['driven_gear']['axis_origin_m'][:2]),
                                 gears['mesh']['nominal_center_distance_m'], abs_tol=1e-12)):
         raise ValueError('Gear phase or centers differ from the archived clearance run')
+    return row, base, gears, result['pairs']
+
+
+def clearance_mm(pair):
+    bound = pair['sweep']['certified_lower_bound_m']
+    if pair['sweep']['status'] != 'clear' or type(bound) not in (float, int) or not math.isfinite(bound) or bound <= 0:
+        raise ValueError('The archived sweep has no positive lower bound')
     return 1000 * bound
+
+
+def _clearance(spec, shaft_request):
+    _, _, _, pairs = verified_gear_sweeps(spec, shaft_request)
+    pair = next(p for p in pairs if p['id'] == spec['clearance_pair'])
+    if pair['id'] != '2_gears:nominal':
+        raise ValueError('Only the nominal clear sweep can be used for this stack')
+    return clearance_mm(pair)
 
 
 def search(spec):

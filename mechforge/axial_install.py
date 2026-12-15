@@ -4,7 +4,7 @@ import json
 import math
 from zipfile import ZipFile
 
-from .axial_stage import _solid_data
+from .axial_stage import _roundtrip, _solid_data
 from .run import digest
 from .stepped_shaft import ROOT, _place, _source
 
@@ -173,6 +173,28 @@ def _report(out, status, setup, order, paths, violations, witness):
 
 
 def search(spec, out):
+    return evaluate(spec, out)
+
+
+def _shift_driven(parts, items, center_distance_m, tol, out, cq):
+    driver, driven = (items[a+'_shaft']['axis_origin_m'] for a in ('driver', 'driven'))
+    if abs(driver[1]-driven[1]) > tol/1000 or driven[0] <= driver[0]:
+        raise ValueError('Archived shafts must be laid out along positive X')
+    delta_m = center_distance_m - (driven[0]-driver[0])
+    for name in parts:
+        if name.startswith('driven_'):
+            parts[name] = parts[name].translate((1000*delta_m, 0., 0.))
+    items['driven_shaft']['axis_origin_m'] = [driven[0] + delta_m, *driven[1:]]
+    file = out / 'adjusted_assembly.step'
+    check = _roundtrip(cq, parts, file)
+    if (not check['valid'] or check.get('max_centroid_error_mm', math.inf) > tol
+            or check['relative_volume_error'] > 1e-6):
+        raise ValueError('Adjusted assembly STEP failed roundtrip')
+    return {'step': file.name, 'roundtrip': check, 'center_distance_m': center_distance_m,
+            'driven_axis_translation_mm': [1000*delta_m, 0., 0.]}
+
+
+def evaluate(spec, out, *, center_distance_m=None):
     import cadquery as cq
 
     fields = {'stepped_archive', 'archive_sha256', 'routes', 'trial_order',
@@ -190,6 +212,7 @@ def search(spec, out):
             or not isinstance(trial_order, list) or set(trial_order) != mobile or len(trial_order) != len(mobile)):
         raise ValueError('Declare one insertion side and a complete trial order for the mobile parts')
     limit, tol = spec['common_volume_mm3_max'], spec['position_tol_mm']
+    shifted = None if center_distance_m is None else _shift_driven(parts, items, center_distance_m, tol, out, cq)
     low = min(p.BoundingBox().zmin for p in parts.values()) - spec['start_clearance_mm']
     high = max(p.BoundingBox().zmax for p in parts.values()) + spec['start_clearance_mm']
     axes = {side: tuple(1000*v for v in items[side+'_shaft']['axis_origin_m'][:2]) for side in ('driver', 'driven')}
@@ -242,4 +265,5 @@ def search(spec, out):
             'precedence_cycle': cycle, 'shaft_checks': shaft_checks, 'paths': paths, 'pair_checks': checks,
             'trial_order': trial_order, 'trial_violations': violations, 'witness': witness,
             'gear_bore_check': gear_bore_check,
+            'adjusted_assembly': shifted,
             'report': 'assembly.md', 'limitations': LIMITATIONS}

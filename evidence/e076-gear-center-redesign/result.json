@@ -1,0 +1,370 @@
+{
+  "baseline_center_m": 0.013500000000000002,
+  "candidates": [
+    {
+      "archived_clearance_lower_bound_mm": 0.009071804211017418,
+      "combined_bore_mm": {
+        "lower": 5.011,
+        "upper_exclusive": 5.008143608422035,
+        "width": -0.002856391577965134
+      },
+      "failures": [
+        "bore_window"
+      ],
+      "gates": {
+        "bore_window": false,
+        "center_distance": true,
+        "contact_ratio": true,
+        "mesh_force": true,
+        "rim_at_largest_bore": true,
+        "shaft_screens": true
+      },
+      "id": "nominal",
+      "mesh": {
+        "center_m": 0.0135,
+        "contact_ratio": 1.611106066785893,
+        "radial_force_n": 38.42077452620911,
+        "tangential_force_n": 105.56021044871703,
+        "working_pitch_radii_m": [
+          0.009,
+          0.0045
+        ],
+        "working_pressure_angle_deg": 19.999999999999975
+      },
+      "min_rim_m": 0.001370928195788983,
+      "scenarios": [
+        {
+          "id": "entry_and_radial_allowance",
+          "installation_margin_mm": 0.002,
+          "max_bore_mm_exclusive": 5.008143608422035,
+          "min_bore_mm": 5.011,
+          "other_radial_error_mm": 0.001,
+          "radial_allowance_for_bore_mm": 0.008071804211017417,
+          "remaining_clearance_mm": 0,
+          "signed_width_mm": -0.002856391577965134,
+          "status": "empty_window"
+        }
+      ],
+      "shafts": {
+        "driven": {
+          "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+          "peak_deflection_m": 9.822799183523756e-06,
+          "peak_deflection_station_m": 0.013975832742646431,
+          "peak_nominal_stress": {
+            "bending_pa": 65907831.08504021,
+            "diameter_m": 0.005,
+            "station_m": 0.012,
+            "torsional_shear_pa": 19354094.53831762,
+            "von_mises_pa": 73943120.87360528,
+            "zone": "gear_seat"
+          }
+        },
+        "driver": {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.8088107732453101,
+          "peak_deflection_m": 9.765003115306187e-06,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 94014966.3782944,
+          "required_ball_bearing_C_n": [
+            169.8396197655859,
+            254.75942964837878
+          ],
+          "support_loads_n": [
+            44.93393184696168,
+            67.4008977704425
+          ],
+          "support_reactions_n": [
+            [
+              -42.224084179486816,
+              -15.368309810483645
+            ],
+            [
+              -63.33612626923021,
+              -23.052464715725463
+            ]
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "archived_clearance_lower_bound_mm": 0.005352417583991087,
+      "combined_bore_mm": {
+        "lower": 5.011,
+        "upper_exclusive": 5.000704835167983,
+        "width": -0.010295164832017534
+      },
+      "failures": [
+        "bore_window"
+      ],
+      "gates": {
+        "bore_window": false,
+        "center_distance": true,
+        "contact_ratio": true,
+        "mesh_force": true,
+        "rim_at_largest_bore": true,
+        "shaft_screens": true
+      },
+      "id": "reduced_center",
+      "mesh": {
+        "center_m": 0.01348,
+        "contact_ratio": 1.6509466153217718,
+        "radial_force_n": 37.98771154974109,
+        "tangential_force_n": 105.71682797163795,
+        "working_pitch_radii_m": [
+          0.008986666666666667,
+          0.0044933333333333336
+        ],
+        "working_pressure_angle_deg": 19.765117437739704
+      },
+      "min_rim_m": 0.0013746475824160092,
+      "scenarios": [
+        {
+          "id": "entry_and_radial_allowance",
+          "installation_margin_mm": 0.002,
+          "max_bore_mm_exclusive": 5.000704835167983,
+          "min_bore_mm": 5.011,
+          "other_radial_error_mm": 0.001,
+          "radial_allowance_for_bore_mm": 0.004352417583991087,
+          "remaining_clearance_mm": 0,
+          "signed_width_mm": -0.010295164832017534,
+          "status": "empty_window"
+        }
+      ],
+      "shafts": {
+        "driven": {
+          "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+          "peak_deflection_m": 9.822799183523761e-06,
+          "peak_deflection_station_m": 0.013975832742646434,
+          "peak_nominal_stress": {
+            "bending_pa": 65907831.08504021,
+            "diameter_m": 0.005,
+            "station_m": 0.012,
+            "torsional_shear_pa": 19354094.53831762,
+            "von_mises_pa": 73943120.87360528,
+            "zone": "gear_seat"
+          }
+        },
+        "driver": {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.80881077324531,
+          "peak_deflection_m": 9.765003115306186e-06,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 94014966.37829438,
+          "required_ball_bearing_C_n": [
+            169.83961976558587,
+            254.75942964837878
+          ],
+          "support_loads_n": [
+            44.93393184696167,
+            67.4008977704425
+          ],
+          "support_reactions_n": [
+            [
+              -42.28673118865518,
+              -15.195084619896438
+            ],
+            [
+              -63.43009678298277,
+              -22.792626929844655
+            ]
+          ]
+        },
+        "failures": []
+      }
+    },
+    {
+      "archived_clearance_lower_bound_mm": 0.012852026346948577,
+      "combined_bore_mm": {
+        "lower": 5.011,
+        "upper_exclusive": 5.015704052693897,
+        "width": 0.004704052693896621
+      },
+      "failures": [],
+      "gates": {
+        "bore_window": true,
+        "center_distance": true,
+        "contact_ratio": true,
+        "mesh_force": true,
+        "rim_at_largest_bore": true,
+        "shaft_screens": true
+      },
+      "id": "increased_center",
+      "installation": {
+        "result": "increased_center/installation-result.json",
+        "status": "nominal_sequence_verified"
+      },
+      "mesh": {
+        "center_m": 0.013519999999999999,
+        "contact_ratio": 1.5717086390765853,
+        "radial_force_n": 38.847121676162054,
+        "tangential_force_n": 105.40405629124851,
+        "working_pitch_radii_m": [
+          0.009013333333333333,
+          0.004506666666666667
+        ],
+        "working_pressure_angle_deg": 20.231582906631708
+      },
+      "min_rim_m": 0.0013671479736530518,
+      "scenarios": [
+        {
+          "id": "entry_and_radial_allowance",
+          "installation_margin_mm": 0.002,
+          "max_bore_mm_exclusive": 5.015704052693897,
+          "min_bore_mm": 5.011,
+          "other_radial_error_mm": 0.001,
+          "radial_allowance_for_bore_mm": 0.011852026346948576,
+          "remaining_clearance_mm": 0,
+          "signed_width_mm": 0.004704052693896621,
+          "status": "window_exists"
+        }
+      ],
+      "shafts": {
+        "driven": {
+          "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+          "peak_deflection_m": 9.822799183523761e-06,
+          "peak_deflection_station_m": 0.013975832742646434,
+          "peak_nominal_stress": {
+            "bending_pa": 65907831.08504021,
+            "diameter_m": 0.005,
+            "station_m": 0.012,
+            "torsional_shear_pa": 19354094.53831762,
+            "von_mises_pa": 73943120.87360528,
+            "zone": "gear_seat"
+          }
+        },
+        "driver": {
+          "deflection_refinement_m": 0.0,
+          "diameter_m": 0.005,
+          "failures": [],
+          "peak_bending_nm": 0.80881077324531,
+          "peak_deflection_m": 9.765003115306186e-06,
+          "peak_torsion_nm": 0.950041894038453,
+          "peak_von_mises_pa": 94014966.37829438,
+          "required_ball_bearing_C_n": [
+            169.83961976558587,
+            254.75942964837878
+          ],
+          "support_loads_n": [
+            44.93393184696167,
+            67.4008977704425
+          ],
+          "support_reactions_n": [
+            [
+              -42.161622516499406,
+              -15.538848670464823
+            ],
+            [
+              -63.2424337747491,
+              -23.30827300569723
+            ]
+          ]
+        },
+        "failures": []
+      }
+    }
+  ],
+  "limitations": [
+    "Compares only archived gear sweeps at their tested centers and phases.",
+    "The bore interval is a design constraint for a future bore. The STEP retains the archived gear shape.",
+    "Operating contact and shaft forces use ideal involute geometry with the original factored torque. Bore manufacture, torque retention, load-dependent alignment and physical assembly remain open."
+  ],
+  "schema_version": 1,
+  "summary": {
+    "status": "development_candidate"
+  },
+  "winner": {
+    "archived_clearance_lower_bound_mm": 0.012852026346948577,
+    "combined_bore_mm": {
+      "lower": 5.011,
+      "upper_exclusive": 5.015704052693897,
+      "width": 0.004704052693896621
+    },
+    "failures": [],
+    "gates": {
+      "bore_window": true,
+      "center_distance": true,
+      "contact_ratio": true,
+      "mesh_force": true,
+      "rim_at_largest_bore": true,
+      "shaft_screens": true
+    },
+    "id": "increased_center",
+    "installation": {
+      "result": "increased_center/installation-result.json",
+      "status": "nominal_sequence_verified"
+    },
+    "mesh": {
+      "center_m": 0.013519999999999999,
+      "contact_ratio": 1.5717086390765853,
+      "radial_force_n": 38.847121676162054,
+      "tangential_force_n": 105.40405629124851,
+      "working_pitch_radii_m": [
+        0.009013333333333333,
+        0.004506666666666667
+      ],
+      "working_pressure_angle_deg": 20.231582906631708
+    },
+    "min_rim_m": 0.0013671479736530518,
+    "scenarios": [
+      {
+        "id": "entry_and_radial_allowance",
+        "installation_margin_mm": 0.002,
+        "max_bore_mm_exclusive": 5.015704052693897,
+        "min_bore_mm": 5.011,
+        "other_radial_error_mm": 0.001,
+        "radial_allowance_for_bore_mm": 0.011852026346948576,
+        "remaining_clearance_mm": 0,
+        "signed_width_mm": 0.004704052693896621,
+        "status": "window_exists"
+      }
+    ],
+    "shafts": {
+      "driven": {
+        "model": "piecewise circular Euler-Bernoulli beam, nominal bend and torsion",
+        "peak_deflection_m": 9.822799183523761e-06,
+        "peak_deflection_station_m": 0.013975832742646434,
+        "peak_nominal_stress": {
+          "bending_pa": 65907831.08504021,
+          "diameter_m": 0.005,
+          "station_m": 0.012,
+          "torsional_shear_pa": 19354094.53831762,
+          "von_mises_pa": 73943120.87360528,
+          "zone": "gear_seat"
+        }
+      },
+      "driver": {
+        "deflection_refinement_m": 0.0,
+        "diameter_m": 0.005,
+        "failures": [],
+        "peak_bending_nm": 0.80881077324531,
+        "peak_deflection_m": 9.765003115306186e-06,
+        "peak_torsion_nm": 0.950041894038453,
+        "peak_von_mises_pa": 94014966.37829438,
+        "required_ball_bearing_C_n": [
+          169.83961976558587,
+          254.75942964837878
+        ],
+        "support_loads_n": [
+          44.93393184696167,
+          67.4008977704425
+        ],
+        "support_reactions_n": [
+          [
+            -42.161622516499406,
+            -15.538848670464823
+          ],
+          [
+            -63.2424337747491,
+            -23.30827300569723
+          ]
+        ]
+      },
+      "failures": []
+    }
+  }
+}

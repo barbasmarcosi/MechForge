@@ -66,6 +66,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V73](../evidence/e073-stepped-shaft/) | `stepped_shaft` from E053 | core, cad, ezdxf | one shoulder with two removable spacers passes nominal CAD contacts and insertion, re-imports 62 solids and includes a stepped shaft screen and dimensioned DXF | rigid isolated-shaft travel, ideal bearings, no production fit or local stress verification |
 | [V74](../evidence/e074-axial-install/) | `axial_install` from E073 | core, cad | driver-first trial has a 62.2484 mm³ collision witness. Synthesized order passes 28 moving-part bounds and 17 shaft checks | nominal axial motion, fixed phase and ideal shaft bores |
 | [V75](../evidence/e075-fit-budget/) | `fit_budget` from E028 and E073 | core | rigid passage and nominal mesh clearance yield an ideal 1.144 µm bore interval. Both explicit margin scenarios exhaust it | sufficient clearance condition under the archived nominal model, without supplier or installed fit evidence |
+| [V76](../evidence/e076-gear-center-redesign/) | `gear_centers` from E028, E073 and E074 | core, cad | at 13.520 mm the joint margin scenario yields a 4.704 µm bore window, clears analytical mesh and shaft gates, and passes nominal CAD installation | the STEP retains the archived bore geometry. Loaded alignment, bore manufacture and retention remain open |
 
 ## Reading the evidence
 
