@@ -30,17 +30,20 @@ def export_winner(result, folder):
     graph, outputs = compile_design(design, material)
     if graph != winner['mechanism'] or outputs != winner['outputs']:
         raise RuntimeError('Typed design no longer matches the graph sent for verification')
-    density = material['density_kg_m3']
     components = {c['id']: c for c in design['components']}
     props, shapes = {}, {}
     for body in graph['bodies']:
         name = body['id']
         component = components[name]
+        record = body.get('material')
+        density = material['density_kg_m3'] if record is None else record['density_kg_m3']
         measured, shape = part(*_section(component, material), density)
         for key in ('mass_kg', 'inertia_kg_m2'):
             if not math.isclose(body[key], measured[key], rel_tol=1e-8):
                 raise RuntimeError('Analytic and solid mass properties disagree: ' + name)
         props[name] = {**measured, 'geometry': component['kind'], 'density_kg_m3': density}
+        if record is not None:
+            props[name]['material'] = record
         shapes[name] = shape
     files = {b['id']: f'part-{i:03d}.step' for i, b in enumerate(graph['bodies'], 1)}
     step = export_solids(graph, props, shapes, folder, part_files=files)

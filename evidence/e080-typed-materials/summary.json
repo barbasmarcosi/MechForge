@@ -1,0 +1,118 @@
+{
+  "machine-material-branches": {
+    "archive_artifacts_verified": 46,
+    "materials": {
+      "a": {
+        "density_kg_m3": 1800,
+        "id": "synthetic-density-1800",
+        "source": "machine-material-branches declared homogeneous density fixture, revision 1"
+      },
+      "rod_a": {
+        "density_kg_m3": 1200,
+        "id": "synthetic-density-1200",
+        "source": "machine-material-branches declared homogeneous density fixture, revision 1"
+      },
+      "stage_-1over3": {
+        "density_kg_m3": 6300,
+        "id": "synthetic-density-6300",
+        "source": "machine-material-branches declared homogeneous density fixture, revision 1"
+      },
+      "stage_3over2": {
+        "density_kg_m3": 6300,
+        "id": "synthetic-density-6300",
+        "source": "machine-material-branches declared homogeneous density fixture, revision 1"
+      }
+    },
+    "solids": 6,
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "link-fem/result.json",
+        "reason": "checks_passed",
+        "stage": "link_fem",
+        "status": "verified"
+      }
+    ],
+    "structural": {
+      "failed_checks": [],
+      "status": "checks_passed"
+    }
+  },
+  "machine-material-rotary": {
+    "archive_artifacts_verified": 15,
+    "materials": {
+      "motor": {
+        "density_kg_m3": 5100,
+        "id": "synthetic-density-5100",
+        "source": "machine-material-rotary declared homogeneous density fixture, revision 1"
+      },
+      "stage_-1.4142135623730951": {
+        "density_kg_m3": 2100,
+        "id": "synthetic-density-2100",
+        "source": "machine-material-rotary declared homogeneous density fixture, revision 1"
+      }
+    },
+    "solids": 2,
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      }
+    ]
+  }
+}

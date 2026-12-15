@@ -85,12 +85,16 @@ def _select(read, machine, request, spec):
     component = next((c for c in winner['design']['components'] if c['id'] == name), None)
     if component is None or component['kind'] != 'rod' or loads['status'] != 'verified':
         raise ValueError('Expected a verified rectangular rod')
-    material = request['design']['material']
-    if not math.isclose(material['density_kg_m3'], spec['material']['density_kg_m3'], rel_tol=1e-8):
-        raise ValueError('Material density must match the verified dynamic model')
-    dims = component['params']['length_m'], material['link_width_m'], material['link_thickness_m']
     graph = winner['mechanism']
     body = next(b for b in graph['bodies'] if b['id'] == name)
+    default = request['design']['material']
+    record = body.get('material')
+    density = default['density_kg_m3'] if record is None else record['density_kg_m3']
+    if not math.isclose(density, spec['material']['density_kg_m3'], rel_tol=1e-8):
+        raise ValueError('Material density must match the verified dynamic model')
+    if record is not None and (record != component.get('material') or record['id'] != spec['material']['label']):
+        raise ValueError('Structural material identity must match the verified dynamic model')
+    dims = component['params']['length_m'], default['link_width_m'], default['link_thickness_m']
     members = [i for i, j in enumerate(graph['joints']) if name in (j['a'], j['b'])]
     if len(members) != 2 or any(graph['joints'][i]['kind'] != 'revolute' for i in members):
         raise ValueError('Rod must connect through exactly two ideal pins')
@@ -103,14 +107,17 @@ def _select(read, machine, request, spec):
     for i, (sample, row) in enumerate(zip(loads['samples'], reference['rows'])):
         if sample['input_angle_rad'] != row['theta_rad']:
             raise ValueError('Load angle differs from the reference dynamics')
-        record = _snapshot(sample['bodies'][name], row, index, body['mass_kg'],
-                           graph['gravity_m_s2'], dims, members)
-        snapshots.append({**record, 'sample_index': i, 'input_angle_rad': row['theta_rad']})
+        evaluated = _snapshot(sample['bodies'][name], row, index, body['mass_kg'],
+                              graph['gravity_m_s2'], dims, members)
+        snapshots.append({**evaluated, 'sample_index': i, 'input_angle_rad': row['theta_rad']})
     snapshot = max(snapshots, key=lambda record: max(map(abs, record['nominal_edge_stress_pa'])))
     bom = next(part for part in json.loads(read('bom.json')) if part['id'] == name)
+    if record != bom.get('material'):
+        raise ValueError('Structural material identity differs from the verified BOM')
     step = machine['package']['mass_properties'][name]
     step_bytes = read(bom['step'])
     return {'dimensions_m': dims, 'selected': snapshot, 'samples_screened': len(snapshots),
+            **({'dynamic_material': record} if record is not None else {}),
             'step_path': bom['step'], 'step_sha256': digest(step_bytes),
             'load_transfer_sha256': digest(load_bytes), 'dynamics_reference_sha256': digest(reference_bytes),
             'center_mm': step['center_mm'], 'angle_rad': body['pose'][2]}, step_bytes

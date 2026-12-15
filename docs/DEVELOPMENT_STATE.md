@@ -81,6 +81,17 @@ E079 records sampled resident process-tree memory in the E026 score. The
 Windows probe includes an allocating grandchild. The frozen protocol and
 independent case intake are unchanged. [E079 evidence](../evidence/e079-benchmark-memory/)
 
+E080 propagates typed material identity and density through synthesis, CAD,
+Chrono, and the BOM. In the branch reference the required solid FEM checks
+the same rod identity and density. Both machine runs pass, with synthetic
+constitutive inputs and idealized geometry. Catalog material selection and
+physical hardware models remain open. [E080 evidence](../evidence/e080-typed-materials/)
+
+The consolidation suite through E078 passed 204 tests with all configured
+profiles and no skips. The regression on the changes through E080 passed
+52 focused tests across the benchmark, typed synthesis, IR, legacy
+transmission, machine packaging, link FEM and clearance.
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

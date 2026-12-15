@@ -47,7 +47,7 @@ def validate_fields(design):
             raise NotImplementedError('Unrecognized typed fields ' + ', '.join(sorted(extra)))
 
     keys(design, {'schema_version', 'requirement', 'grammar', 'material', 'samples_per_output_cycle',
-                  'verify_tolerances'}, {'max_candidates'})
+                  'verify_tolerances'}, {'max_candidates', 'component_materials'})
     req = design['requirement']
     keys(req, {'motor_rpm', 'outputs', 'peak_torque_nm_max'}, {'simulation_duration_s'})
     ir._num(req['peak_torque_nm_max'], positive=True)
@@ -288,6 +288,14 @@ def build(request, out, *, max_finalists=None):
     if spec['schema_version'] != 1:
         raise ValueError('Unsupported synthesis schema')
     req, grammar = spec['requirement'], spec['grammar']
+    materials = spec.get('component_materials', {})
+    if not isinstance(materials, dict) or not materials.keys() <= ir.PORTS.keys() - {'rotary_output'}:
+        raise ValueError('Material overrides require typed physical component kinds')
+    by_material_id = {}
+    for record in materials.values():
+        ir.material_record(record)
+        if by_material_id.setdefault(record['id'], record) != record:
+            raise ValueError('Material identity resolves to conflicting declarations')
     tol = spec['verify_tolerances']
     samples = spec['samples_per_output_cycle']
     if type(samples) is not int or not 72 <= samples <= 360:
@@ -339,6 +347,9 @@ def build(request, out, *, max_finalists=None):
     rows = []
     t0 = time.perf_counter()
     for design in designs:
+        for component in design['components']:
+            if component['kind'] in materials:
+                component['material'] = materials[component['kind']]
         chains_i = _chains_of(design, req)
         # The required cycles per motor rev per output decides, before any simulation. A rotary
         # output cycles |chain product| times per motor rev; a linear one |chain product| * rpm

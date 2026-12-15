@@ -47,6 +47,8 @@ def _package(out, winner, step, cad_path='01-synthesis/cad'):
         if any(not math.isclose(props[key], bodies[part][key], rel_tol=1e-8)
                for key in ('mass_kg', 'inertia_kg_m2')):
             raise RuntimeError('Graph and geometry-derived mass properties disagree for ' + part)
+        if props.get('material') != bodies[part].get('material'):
+            raise RuntimeError('Graph and CAD material declarations disagree for ' + part)
         filename = step.get('part_files', {}).get(part, part + '.step')
         bom.append({'id': part, 'quantity': 1, **props, 'pose_planar_si': bodies[part]['pose'],
                     'material_grade': None, 'step': f'{cad_path}/{filename}'})
@@ -95,7 +97,7 @@ def _solve(spec, out, result):
     if expected - design.keys():
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(expected - design.keys()))))
         return 'insufficient_data'
-    if design.keys() - expected - ({'max_candidates'} if typed else set()):
+    if design.keys() - expected - ({'max_candidates', 'component_materials'} if typed else set()):
         stages.append(_stage('input', 'unsupported', 'Unknown design fields'))
         return 'unsupported'
     declared_cases = design.get('cases')

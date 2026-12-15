@@ -33,6 +33,11 @@ Materialization must supply the feature-to-surface and load-response provenance
 before the verifier can act as an integrated physical gate.
 [E078 evidence](../evidence/e078-functional-clearance/)
 
+E080 carries material identity and density from typed components into
+inertias, CAD, the BOM and the structural gate. It establishes a shared
+data path for subsequent hardware materialization and catalog work.
+[E080 evidence](../evidence/e080-typed-materials/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

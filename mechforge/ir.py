@@ -15,8 +15,9 @@ Components (params in SI):
   slider       in pin 'pin', out linear 'out'          axis_rad (line through the crank pivot upstream)
   yoke         in pin 'pin', out linear 'out'          axis_rad, slot_length_m, pin_diameter_m
 
-Mass proxies are analytic (not CAD): links as bars of width x thickness, slider as a box, shaft
-rotors as discs, all at one declared density. The compiled graph is solved by planar.Mechanism.
+Mass proxies are analytic: links as bars of width x thickness, slider as a box and shaft
+rotors as discs. Density can be declared per physical component. The compiled graph is solved by
+planar.Mechanism.
 """
 import math
 import numpy as np
@@ -44,15 +45,31 @@ def _num(x, positive=False):
     return float(x)
 
 
+def material_record(record):
+    """Validate the explicitly identified density used by a typed body."""
+    if (not isinstance(record, dict) or record.keys() != {'id', 'density_kg_m3', 'source'}
+            or any(not isinstance(record[key], str) or not record[key].strip() for key in ('id', 'source'))):
+        raise ValueError('Expected material identity, density_kg_m3 and source')
+    _num(record['density_kg_m3'], True)
+    return record
+
+
 def check(design):
     """Type-check a design; return (components by id, source of each input, consumers of each output)."""
     comps = design['components']; ids = [c['id'] for c in comps]
     if not 2 <= len(comps) <= 24 or len(set(ids)) != len(ids) or any(not isinstance(i, str) or not i for i in ids):
         raise ValueError('Invalid component ids or count')
     byid = {c['id']: c for c in comps}
+    materials = {}
     for c in comps:
         if c['kind'] not in PORTS: raise ValueError('Unknown component kind ' + str(c['kind']))
         if set(c['params']) != PARAMS[c['kind']]: raise ValueError(c['id'] + ': params must be ' + ', '.join(sorted(PARAMS[c['kind']])))
+        if 'material' in c:
+            if c['kind'] == 'rotary_output':
+                raise ValueError('A rotary output marker has no physical material')
+            record = material_record(c['material'])
+            if materials.setdefault(record['id'], record) != record:
+                raise ValueError('Material identity resolves to conflicting declarations')
     if [c['kind'] for c in comps].count('motor') != 1: raise ValueError('Exactly one motor required')
     source = {}; consumers = {}
     for e in design['connections']:
@@ -87,11 +104,14 @@ def check(design):
 def compile_design(design, material):
     """Return the planar graph, the functional outputs and per-output metadata used by the verifier."""
     byid, source, consumers, motor = check(design)
-    rho = _num(material['density_kg_m3'], True); w = _num(material['link_width_m'], True); t = _num(material['link_thickness_m'], True)
+    fallback = _num(material['density_kg_m3'], True); w = _num(material['link_width_m'], True); t = _num(material['link_thickness_m'], True)
     rr = _num(material['rotor_radius_m'], True); rt = _num(material['rotor_thickness_m'], True)
     sw, sh, st = (_num(material[k], True) for k in ('slider_width_m', 'slider_height_m', 'slider_thickness_m'))
-    disc = rho * math.pi * rr * rr * rt; disc_i = .5 * disc * rr * rr
     bodies = []; joints = []; shafts = {}; outputs = []
+
+    def density(cid):
+        record = byid[cid].get('material')
+        return record['density_kg_m3'] if record is not None else fallback
 
     def shaft_of(cid):  # (body, pivot xy, speed ratio to motor, phase offset) of the rotary source feeding cid
         return shafts[source[(cid, 'shaft' if byid[cid]['kind'] == 'crank' else 'in')][0]]
@@ -104,6 +124,10 @@ def compile_design(design, material):
     pins = {}
     for cid in order:
         c = byid[cid]; k = c['kind']; P = c['params']
+        rho = density(cid)
+        if k in ('motor', 'gear_stage'):
+            disc = rho * math.pi * rr * rr * rt
+            disc_i = .5 * disc * rr * rr
         if k == 'motor':
             xy = [_num(v) for v in P['position_m']]
             bodies.append(dict(id=cid, pose=[*xy, 0.], mass_kg=disc, inertia_kg_m2=disc_i))
@@ -176,8 +200,9 @@ def compile_design(design, material):
             u = dvec / d; x = (L * L - R * R + d * d) / (2 * d)
             h = math.sqrt(L * L - x * x); nperp = np.array([-u[1], u[0]])
             B = pin + x * u + P['branch'] * h * nperp
+            mr = density(rod) * w * t * L
             bodies.append(dict(id=rod, pose=[*((pin + B) / 2).tolist(), math.atan2(*(B - pin)[::-1])],
-                               mass_kg=rho * w * t * L, inertia_kg_m2=rho * w * t * L * (L * L + w * w) / 12))
+                               mass_kg=mr, inertia_kg_m2=mr * (L * L + w * w) / 12))
             joints.append(dict(kind='revolute', a=src['body'], b=rod, anchor_a_m=src['anchor'], anchor_b_m=[-L / 2, 0.]))
             bodies.append(dict(id=cid, pose=[*((rp + B) / 2).tolist(), math.atan2(*(B - rp)[::-1])],
                                mass_kg=rho * w * t * R, inertia_kg_m2=rho * w * t * R * (R * R + w * w) / 12))
@@ -195,7 +220,7 @@ def compile_design(design, material):
             if L <= r: raise ValueError(cid + ': rod must exceed crank radius')
             s = float((pin - piv) @ u); h = float((pin - piv) @ n)
             x = s + math.sqrt(L * L - h * h); end = piv + x * u; mid = (pin + end) / 2; phi = math.atan2(*(end - pin)[::-1])
-            mr = rho * w * t * L; Ir = mr * (L * L + w * w) / 12; rod = src['rod']
+            rod = src['rod']; mr = density(rod) * w * t * L; Ir = mr * (L * L + w * w) / 12
             bodies.append(dict(id=rod, pose=[*mid.tolist(), phi], mass_kg=mr, inertia_kg_m2=Ir))
             joints.append(dict(kind='revolute', a=src['body'], b=rod, anchor_a_m=src['anchor'], anchor_b_m=[-L / 2, 0.]))
             ms = rho * sw * sh * st; Is = ms * (sw * sw + sh * sh) / 12
@@ -205,6 +230,10 @@ def compile_design(design, material):
                                axis_a=u.tolist(), relative_angle_rad=ax))
             outputs.append(dict(id=cid, body=cid, axis_world=u.tolist(), crank=src['chain'][0], rod=rod, radius_m=r, rod_m=L,
                                 phase_rad=src['phase'], pivot_m=src['pivot'], cycles_per_motor_rev=src['cycles']))
+    for body in bodies:
+        record = byid[body['id']].get('material')
+        if record is not None:
+            body['material'] = dict(record)
     scale = max(.1, max(abs(v) for b in bodies for v in b['pose'][:2]))
     graph = dict(schema_version=1, bodies=bodies, joints=joints, driver_body=motor, length_scale_m=scale, gravity_m_s2=[0., -9.81], loads=[])
     return graph, outputs
