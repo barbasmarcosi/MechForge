@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "task": "requirements_to_machine",
+  "spec": {
+    "family": "typed_planar",
+    "design": {
+      "requirement": {
+        "motor_rpm": 60.0,
+        "outputs": [
+          {
+            "id": "shaft",
+            "kind": "rotary_output",
+            "speed_rpm": -84.8528137423857,
+            "load_torque_nm": 0.05
+          }
+        ],
+        "peak_torque_nm_max": 0.5,
+        "simulation_duration_s": 1.25
+      },
+      "grammar": {
+        "depth_max": 1,
+        "stage_ratios": [
+          -1.4142135623730951,
+          -6
+        ],
+        "stage_spacing_m": 0.03
+      },
+      "material": {
+        "density_kg_m3": 2700.0,
+        "link_width_m": 0.012,
+        "link_thickness_m": 0.003,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slider_height_m": 0.035,
+        "slider_thickness_m": 0.004
+      },
+      "samples_per_output_cycle": 72,
+      "verify_tolerances": {
+        "pose": 1e-09,
+        "torque_nm": 1e-08
+      },
+      "max_candidates": 100
+    },
+    "required_checks": [
+      "chrono",
+      "load_transfer"
+    ],
+    "load_balance": {
+      "force_n": 1e-08,
+      "moment_nm": 1e-08
+    },
+    "chrono": {
+      "chrono": {
+        "substeps": 100,
+        "hht_alpha": -0.1,
+        "newton_abs_tol": 1e-12,
+        "newton_rel_tol": 1e-10,
+        "newton_max_iters": 50,
+        "shaft_inertia_kg_m2": 1e-12
+      },
+      "timeout_s": 120,
+      "tolerances": {
+        "position_m": 1e-06,
+        "angle_rad": 1e-05,
+        "velocity_m_s": 0.0001,
+        "omega_rad_s": 0.001,
+        "acceleration_m_s2": 0.02,
+        "alpha_rad_s2": 0.1,
+        "driver_torque_nm": 1e-05,
+        "reaction_force_n": 0.001,
+        "constraint_violation": 1e-09
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@
 Productions over the IR port vocabulary (ir.PORTS), the same one ir.search evaluates:
 
   P1  motor            -> one rotary shaft                      (exactly one per design)
-  P2  shaft -> shaft   via gear_stage, ratio in R, |ratio| <= 4, chain length <= depth_max
+  P2  shaft -> shaft   via gear_stage, signed speed ratio in R, chain length <= depth_max
   P3  shaft -> crank -> one pin
   P4  bare crank pin -> rod -> pin                            (at most one rod per pin)
   P5  bare crank pin -> yoke
@@ -31,6 +31,7 @@ import numpy as np
 from . import ir
 from .planar import Mechanism
 from .run import canonical, digest
+from .speed_ratio import HorizonError, window
 
 
 def validate_fields(design):
@@ -48,7 +49,7 @@ def validate_fields(design):
     keys(design, {'schema_version', 'requirement', 'grammar', 'material', 'samples_per_output_cycle',
                   'verify_tolerances'}, {'max_candidates'})
     req = design['requirement']
-    keys(req, {'motor_rpm', 'outputs', 'peak_torque_nm_max'})
+    keys(req, {'motor_rpm', 'outputs', 'peak_torque_nm_max'}, {'simulation_duration_s'})
     ir._num(req['peak_torque_nm_max'], positive=True)
     keys(design['grammar'], {'depth_max', 'stage_ratios', 'stage_spacing_m'})
     ir._num(design['grammar']['stage_spacing_m'], positive=True)
@@ -110,10 +111,16 @@ def chains(depth_max, ratios):
 
 
 def _product(chain):
-    p = 1
-    for r in chain:
-        p *= r
-    return p
+    return math.prod(ir.speed_ratio(value) for value in chain)
+
+
+def _ratio_token(value):
+    speed = ir.speed_ratio(value)
+    if type(speed) is float:
+        return repr(speed)
+    if speed.denominator == 1:
+        return str(speed.numerator)
+    return f'{speed.numerator}over{speed.denominator}'
 
 
 def assemble(req, combo, grammar):
@@ -124,8 +131,10 @@ def assemble(req, combo, grammar):
     stage_nodes = {}
     for output, chain in zip(req['outputs'], combo):
         src = ['motor', 'shaft']
-        for depth, ratio in enumerate(chain):
-            node = 'stage_' + '_'.join(str(x) for x in chain[:depth + 1])
+        tokens = []
+        for ratio in chain:
+            tokens.append(_ratio_token(ratio))
+            node = 'stage_' + '_'.join(tokens)
             if node not in stage_nodes:
                 stage_nodes[node] = len(stage_nodes) + 1
                 comps.append({'id': node, 'kind': 'gear_stage',
@@ -222,9 +231,9 @@ def evaluate(design, material, req, samples):
         try:
             graph, outputs = ir.compile_design(patched, material)
             case_rpm = req['motor_rpm']
-            cyc = max(abs(o['cycles_per_motor_rev']) for o in outputs)
-            if samples * cyc > 3600:
-                raise ValueError('Sample budget exceeded')
+            horizon, count = window(graph, case_rpm, samples, req.get('simulation_duration_s'))
+            if not horizon['periodic'] and any(o['kind'] != 'rotary_output' for o in req['outputs']):
+                raise HorizonError('unsupported', 'Nonperiodic stroke and rocker requirements are unsupported')
             loads = []
             for o in req['outputs']:
                 if o['kind'] == 'rotary_output':
@@ -236,7 +245,7 @@ def evaluate(design, material, req, samples):
                     loads.append({'body': o['id'], 'wrench_com': [o['load_n'] * math.cos(axis[o['id']]),
                                                                   o['load_n'] * math.sin(axis[o['id']]), 0.]})
             case = {'id': 'requirement', 'rpm': case_rpm, 'loads': loads}
-            rep = ir.measure(graph, outputs, case, samples * cyc)
+            rep = ir.measure(graph, outputs, case, count, horizon=horizon)
             failures = []
             for o in req['outputs']:
                 m = dict(rep['outputs'][o['id']])
@@ -246,7 +255,7 @@ def evaluate(design, material, req, samples):
                         failures.append(o['id'] + ':speed')
                     continue
                 if o['kind'] == 'rocker':
-                    if m['cycles_per_motor_rev'] != o['cycles_per_motor_rev']:
+                    if not math.isclose(m['cycles_per_motor_rev'], o['cycles_per_motor_rev'], rel_tol=1e-10):
                         failures.append(o['id'] + ':frequency')
                     if not o['stroke_rad']['min'] <= m['stroke_rad'] <= o['stroke_rad']['max']:
                         failures.append(o['id'] + ':stroke')
@@ -254,15 +263,18 @@ def evaluate(design, material, req, samples):
                 exact = next(out for out in outputs if out['id'] == o['id'])
                 # Centered converter: dead centres need not land on samples, so use the exact 2r stroke.
                 m['stroke_m'] = 2 * exact['radius_m']
-                if m['strokes_per_min'] != o['strokes_per_min']:
+                if not math.isclose(m['strokes_per_min'], o['strokes_per_min'], rel_tol=1e-10):
                     failures.append(o['id'] + ':frequency')
                 if not o['stroke_m']['min'] <= m['stroke_m'] <= o['stroke_m']['max']:
                     failures.append(o['id'] + ':stroke')
             if rep['peak_torque_nm'] > req['peak_torque_nm_max']:
                 failures.append('peak_torque')
-            row.update(design=patched, graph=graph, outputs=outputs, case=case, samples=samples * cyc,
+            row.update(design=patched, graph=graph, outputs=outputs, case=case, samples=count, horizon=horizon,
                        metrics={k: rep[k] for k in ('peak_torque_nm', 'moving_mass_kg', 'outputs')},
                        failures=failures)
+        except HorizonError as exc:
+            rows.append({**row, 'failures': [exc.status], 'error': str(exc)})
+            continue
         except (ValueError, np.linalg.LinAlgError) as exc:
             rows.append({**row, 'failures': ['compile_or_solve'], 'error': str(exc)[:300]})
             continue
@@ -282,8 +294,11 @@ def build(request, out, *, max_finalists=None):
         raise ValueError('samples_per_output_cycle in 72..360')
     if type(grammar['depth_max']) is not int or not 1 <= grammar['depth_max'] <= 3:
         raise ValueError('depth_max in 1..3')
-    if any(type(k) is not int or k in (0, 1) or abs(k) > 4 for k in grammar['stage_ratios']):
-        raise ValueError('Stage ratios: integers, not 0 or 1, |k| <= 4')
+    tokens = [_ratio_token(value) for value in grammar['stage_ratios']]
+    if 'simulation_duration_s' in req:
+        ir._num(req['simulation_duration_s'], positive=True)
+    if any(ir.speed_ratio(value) == 1 for value in grammar['stage_ratios']) or len(tokens) != len(set(tokens)):
+        raise ValueError('Grammar requires distinct non-unit stage ratios')
     outputs = req['outputs']
     rpm = ir._num(req['motor_rpm'], positive=True)
     if not outputs or len({o['id'] for o in outputs}) != len(outputs):
@@ -304,13 +319,12 @@ def build(request, out, *, max_finalists=None):
             if not o['stroke_rad']['min'] <= o['stroke_rad']['max']:
                 raise ValueError('Invalid rocker stroke interval')
             continue
-        if o['strokes_per_min'] % req['motor_rpm']:
-            raise ValueError('strokes_per_min must be an integer multiple of motor_rpm in this IR')
+        ir._num(o['strokes_per_min'], positive=True)
     # Limit both the topology product and its dimensional expansion before materializing either.
     budget = spec.get('max_candidates', 10000)
     if type(budget) is not int or not 1 <= budget <= 10000:
         raise ValueError('max_candidates must be in 1..10000')
-    topology_count = len(chains(grammar['depth_max'], grammar['stage_ratios'])) ** len(outputs)
+    topology_count = sum(len(tokens)**depth for depth in range(grammar['depth_max'] + 1)) ** len(outputs)
     dimensions = 1
     for o in outputs:
         if o['kind'] != 'rotary_output':
@@ -330,11 +344,12 @@ def build(request, out, *, max_finalists=None):
         # output cycles |chain product| times per motor rev; a linear one |chain product| * rpm
         # strokes per minute.
         def _cycles(o, chain):
+            speed = _product(chain)
             if o['kind'] == 'rotary_output':
-                return math.isclose(_product(chain) * rpm, o['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9)
+                return math.isclose(speed * rpm, o['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9)
             if o['kind'] == 'rocker':
-                return abs(_product(chain)) == o['cycles_per_motor_rev']
-            return abs(_product(chain)) * req['motor_rpm'] == o['strokes_per_min']
+                return math.isclose(abs(speed), o['cycles_per_motor_rev'], rel_tol=1e-10)
+            return math.isclose(abs(speed) * rpm, o['strokes_per_min'], rel_tol=1e-10)
         ok = all(_cycles(o, chain) for o, chain in zip(req['outputs'], chains_i))
         if not ok:
             for dims in itertools.product(*_grids(req)):
@@ -347,7 +362,8 @@ def build(request, out, *, max_finalists=None):
     verified = []
     for r in feasible:
         try:
-            sim = Mechanism({**r['graph'], 'loads': r['case']['loads']}).simulate(req['motor_rpm'], r['samples'])
+            sim = Mechanism({**r['graph'], 'loads': r['case']['loads']}).simulate(
+                req['motor_rpm'], r['samples'], **r['horizon'])
             v = ir.verify(r['graph'], r['outputs'], r['case'], sim['rows'])
         except (ValueError, np.linalg.LinAlgError) as exc:
             r['verification'] = {'failures': ['verification_solve'], 'error': str(exc)}
@@ -368,12 +384,12 @@ def build(request, out, *, max_finalists=None):
             if o['kind'] == 'rocker':
                 if not o['stroke_rad']['min'] <= co['stroke_rad'] <= o['stroke_rad']['max']:
                     fails.append(o['id'] + ':closed_form_stroke')
-                if co['cycles_per_motor_rev'] != o['cycles_per_motor_rev']:
+                if not math.isclose(co['cycles_per_motor_rev'], o['cycles_per_motor_rev'], rel_tol=1e-10):
                     fails.append(o['id'] + ':closed_form_frequency')
                 continue
             if not o['stroke_m']['min'] <= co['stroke_m'] <= o['stroke_m']['max']:
                 fails.append(o['id'] + ':closed_form_stroke')
-            if co['cycles_per_motor_rev'] * req['motor_rpm'] != o['strokes_per_min']:
+            if not math.isclose(co['cycles_per_motor_rev'] * rpm, o['strokes_per_min'], rel_tol=1e-10):
                 fails.append(o['id'] + ':closed_form_frequency')
         r['verification'] = {k: v[k] for k in ('max_pose_error', 'max_torque_error_nm', 'outputs')}
         r['verification']['failures'] = fails

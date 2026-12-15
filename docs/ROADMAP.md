@@ -1,5 +1,49 @@
 # Roadmap
 
+## Platform, reference cases and physical validation
+
+This section sets the execution order. The milestone ledger below retains the
+original obligations and evidence. A reference-case limitation can motivate a
+platform requirement with its own acceptance test and scope.
+
+### Level A — Reusable platform
+
+| Block | Priority | Exit evidence |
+|---|---|---|
+| B. Semantic core and synthesis | P0 | Typed ports and composable signed transmission ratios feed native and independent models. Exact ratios have a bounded common-period calculation. Aperiodic cases declare their own horizon. Architecture discovery starts from functional constraints, records rejected candidates and preserves provenance through conversion. |
+| C. Physical materialization | P0 | Rules map typed components and joints to parameterized physical parts, interfaces, supports, CAD, inertias and load application geometry. At least two development configurations exercise the same rules. |
+| D. Orchestration and scientific exchange | P0 | Applicable checks follow declared requirements. An unresolved mandatory check blocks integrated acceptance. Solver artifacts retain component identity, units, frames, geometry, loads, boundary conditions, provenance, and uncertainty. |
+| E. Families and physics | P1 | Add reusable primitives, including spatial motion and multiple degrees of freedom, and declare support by executable acceptance scope. Incorporate sourced material and catalog properties, life and strength models, control, fit, continuous clearance and assembly where required. |
+| F. Agent and deliverables | P1 | Matched deterministic and assisted runs quantify the agent's contribution, failed attempts and budget use. Graph-linked packages derive drawings, BOM, assembly instructions and verification evidence from shared data. |
+| G. Independent acceptance | P0 acceptance | Execute the frozen E026 protocol on five independently selected requirements, including at least three held out. Retain failed candidates and measure resource use, coverage and violations against preregistered criteria. Source selection belongs to the owner or independent evaluator. |
+
+Platform changes use versioned declarative inputs with units and assumptions.
+Verify reusable capabilities on two distinct development configurations when
+practical. The platform takes case data through its contracts; experiment paths
+and component names belong in case data or experiment adapters.
+
+E077 supplies the Block B transmission and horizon contract. Its rational
+branch and finite real-valued rotary references pass the existing machine
+gates. Spatial composition, multi-input graphs and physical materialization
+remain open. [E077 evidence](../evidence/e077-transmission-horizons/)
+
+### Level B — Bounded reference cases
+
+| Reference | Scope and exit |
+|---|---|
+| E073–E076 transmission | Preserve the stepped shaft, nominal axial path, rejected orders and bore/center comparison as development evidence. Retain 13.520 mm as a conditional computational candidate. Reuse this data for a relative-pose and functional-clearance verifier once compatible support and load evidence exists. Represent fit, torque transfer, axial retention, installation and durability through Level A interfaces and verify reuse on a second configuration. |
+| E066–E072 reciprocating and typed planar machines | Preserve the existing synthesis, CAD, dynamics, loads and FEM comparisons. Use the examples to test interchangeable materialization rules, explicit check applicability and artifact consistency. Their attained fidelity and required follow-up remain in the validation matrix. |
+| Further development references | Select by the capability exercised, such as spatial joints, independent inputs or load paths with compliant support. Freeze the units, applicable gates and scope before running. Reserve E026 for the independent protocol. |
+
+### Level C — Physical and manufacturing validation
+
+For a specific machine, record sourced materials and parts, calibrated loads,
+inspection and assembly procedures, prototype measurements, fatigue or endurance
+tests, and any applicable qualified review. E076 still requires manufactured-fit,
+retention, alignment-under-load and assembly evidence for this level. Level A
+closure uses computational evidence within its declared scope. Physical and
+manufacturing acceptance has its own evidence and authority.
+
 ## E001 — Four-bar kinematic synthesis (initial local experiment)
 - JSON requirements, analytical full-rotation feasibility and transmission-angle bound; sampled oscillation sweep; discrete exhaustive search and tests.
 - Closed-form extrema independently cross-checked on the initial grid (170 designs, no acceptance disagreements). Next: promote exact constraints to synthesis acceptance, both assembly branches, adversarial cases and external solver. Record provenance, failures and solver version in reproducible experiment manifests.

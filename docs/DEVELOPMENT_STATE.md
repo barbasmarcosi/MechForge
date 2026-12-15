@@ -60,6 +60,16 @@ The original two smaller centers have empty windows. Installed alignment under
 load and retention remain open. Eight focused gear-center, bore-budget and axial
 installation tests passed. [E076 evidence](../evidence/e076-gear-center-redesign/)
 
+## Platform consolidation on 2026-12-15
+
+The roadmap now sets separate exits for platform capabilities, development
+references and physical validation. E077 removes the typed platform's integer
+ratio bound and carries the same explicit horizon through synthesis, the native
+solver, Chrono and load transfer. Two machine runs pass the computational gates
+with a six-turn rational branch period and a 1.25 s real-ratio rotary window.
+CAD still uses mass proxies. Reusable physical materialization and independent
+E026 source selection remain open. [E077 evidence](../evidence/e077-transmission-horizons/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

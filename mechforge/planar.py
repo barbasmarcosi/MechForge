@@ -104,15 +104,19 @@ class Mechanism:
             else: raise ValueError('Position continuation failed')
         raise ValueError('Position iteration budget exceeded')
 
-    def simulate(self,rpm,samples):
+    def simulate(self,rpm,samples,*,motor_revolutions=1,periodic=True):
         if not math.isfinite(rpm) or rpm<=0 or type(samples) is not int or not 72<=samples<=3600: raise ValueError('Invalid rpm/sample budget')
+        if (type(motor_revolutions) not in (int, float) or not math.isfinite(motor_revolutions)
+                or motor_revolutions <= 0 or type(periodic) is not bool):
+            raise ValueError('Expected positive motor revolutions and an explicit periodic flag')
         omega=rpm*2*math.pi/60; theta0=self.initial[self.index[self.driver]+2]; q=self.initial.copy()
+        span=2*math.pi*motor_revolutions
         if np.linalg.norm(self.equations(q,theta0)[0]/self.row_scale,np.inf)>1e-9: raise ValueError('Initial assembly must satisfy constraints')
         force=self.external.copy()
         for i in range(0,self.n,3): force[i:i+2]+=self.mass[i]*self.gravity
         rows=[]; rhs=np.zeros(self.n); rhs[-1]=omega; vmax=0.; amax=0.
         for k in range(samples+1):
-            theta=theta0+2*math.pi*k/samples; q,err,cond=self.position(theta,q)
+            theta=theta0+span*k/samples; q,err,cond=self.position(theta,q)
             _,J,_=self.equations(q,theta); v,_=self.solve_linear(J,rhs)
             _,_,bias=self.equations(q,theta,v); acc,_=self.solve_linear(J,-bias)
             # J.T lambda = generalized constraint forces (driver last).
@@ -121,10 +125,12 @@ class Mechanism:
             vmax=max(vmax,float(np.linalg.norm((J@v-rhs)/self.row_scale,np.inf)))
             amax=max(amax,float(np.linalg.norm((J@acc+bias)/self.row_scale,np.inf)))
             rows.append({'theta_rad':theta,'q':q.tolist(),'v':v.tolist(),'a':acc.tolist(),'driver_torque_nm':torque,'constraint_multipliers':lam.tolist(),'scaled_position_error':err,'scaled_jacobian_condition':cond,'power_error_w':power_error})
-            q=q+v*(2*math.pi/samples/omega) # continuation predictor
-        diff=np.array(rows[-1]['q'])-np.array(rows[0]['q']); diff[2::3]=(diff[2::3]+math.pi)%(2*math.pi)-math.pi
-        closure=float(np.linalg.norm(diff/self.col_scale,np.inf))
-        if closure>1e-7: raise ValueError('Assembly did not close after one input revolution')
+            q=q+v*(span/samples/omega) # continuation predictor
+        closure=None
+        if periodic:
+            diff=np.array(rows[-1]['q'])-np.array(rows[0]['q']); diff[2::3]=(diff[2::3]+math.pi)%(2*math.pi)-math.pi
+            closure=float(np.linalg.norm(diff/self.col_scale,np.inf))
+            if closure>1e-7: raise ValueError('Assembly did not close over the declared periodic horizon')
         return {'body_order':self.ids,'rows':rows,'summary':{'samples':samples,'closure_scaled':closure,'max_scaled_position_error':max(r['scaled_position_error'] for r in rows),'max_scaled_velocity_error_per_s':vmax,'max_scaled_acceleration_error_per_s2':amax,'max_scaled_jacobian_condition':max(r['scaled_jacobian_condition'] for r in rows),'max_power_error_w':max(r['power_error_w'] for r in rows),'peak_abs_driver_torque_nm':max(abs(r['driver_torque_nm']) for r in rows)}}
 
 

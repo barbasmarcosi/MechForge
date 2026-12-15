@@ -157,6 +157,10 @@ def search(spec):
         metrics = FORWARD_METRICS
     elif mode == 'prescribed_speed':
         expected = {'mode', 'mechanism', 'rpm', 'samples', 'chrono', 'tolerances', 'timeout_s'}
+        if 'horizon' in spec:
+            expected.add('horizon')
+            if not isinstance(spec['horizon'], dict) or spec['horizon'].keys() != {'motor_revolutions', 'periodic'}:
+                raise ValueError('Invalid prescribed-speed horizon')
         metrics = PRESCRIBED_METRICS
     else:
         raise ValueError('mode must be forward or prescribed_speed')
@@ -188,11 +192,13 @@ def search(spec):
     else:
         from .planar import Mechanism
         rpm, samples = spec['rpm'], spec['samples']
-        reference = Mechanism(spec['mechanism']).simulate(rpm, samples)
+        horizon = spec.get('horizon', {})
+        reference = Mechanism(spec['mechanism']).simulate(rpm, samples, **horizon)
         ref_rows = reference['rows']
         omega = rpm * 2 * math.pi / 60
         m, v0 = _initial_velocity(spec['mechanism'], omega)
-        payload = {'mode': 'prescribed_speed', 'mechanism': spec['mechanism'], 'dt_s': 2 * math.pi / omega / samples,
+        payload = {'mode': 'prescribed_speed', 'mechanism': spec['mechanism'],
+                   'dt_s': 2 * math.pi * horizon.get('motor_revolutions', 1) / omega / samples,
                    'steps': samples, 'motor_torque_nm': 0.0, 'motor_damping_nms': 0.0, 'omega_rad_s': omega,
                    'initial_v': v0, 'initial_a': ref_rows[0]['a'], 'step_control': False, **spec['chrono']}
 

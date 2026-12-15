@@ -5,6 +5,7 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Function | Tool and archived version | Adoption | Evidence and boundary |
 |---|---|---|---|
 | Reference mechanics and enumeration | Python 3.13.18, NumPy 2.3.5 | INTEGRATED | H01–H16, V45, ideal planar models |
+| Typed transmission composition and horizon exchange | Python 3.13.14, NumPy 2.3.5, PyChrono 10.0.0 | INTEGRATED | [V77](../evidence/e077-transmission-horizons/), one-motor planar graphs with exact rational periods or finite real-valued rotary windows |
 | Adaptive dynamics | SciPy 1.17.0 | INTEGRATED | V17S full coordinates and V65 coupled Radau/BDF on reduced coordinates |
 | Unit audit | Pint 0.26.2 | INTEGRATED | V21, suffixes and boundaries |
 | Symbolic dynamics | SymPy 1.14.0, PyDy 0.9.4 | INTEGRATED | V23, formulation-specific singularity |

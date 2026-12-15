@@ -8,7 +8,7 @@ A design is a list of components and a list of connections between their ports. 
 
 Components (params in SI):
   motor        out rotary 'shaft'                       position_m [x, y]
-  gear_stage   in rotary 'in', out rotary 'out'        ratio (non-zero integer, out/in speed), position_m
+  gear_stage   in rotary 'in', out rotary 'out'        signed output/input speed ratio, position_m
   rotary_output in rotary 'in'                        exposes an existing shaft and its signed speed
   crank        in rotary 'shaft', out pin 'pin'        radius_m, phase_rad
   rod          in pin 'a', out pin 'b'                 length_m
@@ -21,6 +21,7 @@ rotors as discs, all at one declared density. The compiled graph is solved by pl
 import math
 import numpy as np
 from .planar import Mechanism
+from .speed_ratio import ratio as speed_ratio
 
 PORTS = {
     'motor': ({}, {'shaft': 'rotary'}),
@@ -109,17 +110,20 @@ def compile_design(design, material):
             joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[0., 0.]))
             shafts[cid] = (cid, xy, 1, 0.)
         elif k == 'gear_stage':
-            ratio = P['ratio']
-            if type(ratio) is not int or ratio == 0 or abs(ratio) > 4: raise ValueError(cid + ': ratio must be a non-zero integer, |ratio| <= 4')
+            ratio = speed_ratio(P['ratio'])
             up, uxy, uk, _ = shaft_of(cid); xy = [_num(v) for v in P['position_m']]
             if math.dist(xy, uxy) <= 0: raise ValueError(cid + ': stage shaft must not coincide with its input shaft')
             bodies.append(dict(id=cid, pose=[*xy, 0.], mass_kg=disc, inertia_kg_m2=disc_i))
             joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[0., 0.]))
-            joints.append(dict(kind='angle_ratio', a=up, b=cid, ratio=ratio, offset_rad=0.))
+            numeric = ratio.numerator if type(P['ratio']) is int else float(ratio)
+            joint = dict(kind='angle_ratio', a=up, b=cid, ratio=numeric, offset_rad=0.)
+            if isinstance(P['ratio'], dict):
+                joint['declared_ratio'] = P['ratio']
+            joints.append(joint)
             shafts[cid] = (cid, xy, uk * ratio, 0.)
         elif k == 'rotary_output':
             shaft, _, ratio, _ = shaft_of(cid)
-            outputs.append(dict(id=cid, body=shaft, kind='rotary_output', cycles_per_motor_rev=ratio))
+            outputs.append(dict(id=cid, body=shaft, kind='rotary_output', cycles_per_motor_rev=float(ratio)))
         elif k == 'crank':
             r = _num(P['radius_m'], True); ph = _num(P['phase_rad']); up, xy, uk, _ = shaft_of(cid)
             m = rho * w * t * r; I = m * (r * r + w * w) / 12
@@ -128,7 +132,7 @@ def compile_design(design, material):
             joints.append(dict(kind='revolute', a='ground', b=cid, anchor_a_m=xy, anchor_b_m=[-r / 2, 0.]))
             joints.append(dict(kind='angle_ratio', a=up, b=cid, ratio=1, offset_rad=ph))
             pins[(cid, 'pin')] = dict(body=cid, anchor=[r / 2, 0.], world=[xy[0] + r * math.cos(ph), xy[1] + r * math.sin(ph)],
-                                      pivot=xy, radius=r, phase=ph, cycles=uk, chain=[cid])
+                                      pivot=xy, radius=r, phase=ph, cycles=float(uk), chain=[cid])
         elif k == 'rod':
             L = _num(P['length_m'], True); src = pins[source[(cid, 'a')]]
             if 'rod' in src:
@@ -249,9 +253,12 @@ def _reference_force(o, bodies, gravity, rpm, load, theta):
     return fx*u + fy*normal
 
 
-def measure(graph, outputs, case, samples, *, screen_pins=False):
-    """Solve one motor revolution; per-output stroke, peak speed and cycle count, plus driver torque."""
-    m = Mechanism({**graph, 'loads': case['loads']}); res = m.simulate(case['rpm'], samples); rows = res['rows']
+def measure(graph, outputs, case, samples, *, screen_pins=False, horizon=None):
+    """Measure outputs and driver torque over the declared motor travel."""
+    m = Mechanism({**graph, 'loads': case['loads']})
+    res = m.simulate(case['rpm'], samples, **(horizon or {}))
+    rows = res['rows']
+    revolutions = (horizon or {}).get('motor_revolutions', 1)
     report = {'peak_torque_nm': res['summary']['peak_abs_driver_torque_nm'], 'moving_mass_kg': float(sum(m.mass[::3])),
               'summary': res['summary'], 'outputs': {}}
     for o in outputs:
@@ -265,15 +272,15 @@ def measure(graph, outputs, case, samples, *, screen_pins=False):
             i = m.index[o['body']]
             ang = np.unwrap([r['q'][i + 2] for r in rows])
             w = np.array([r['v'][i + 2] for r in rows])
-            crossings = int(sum(1 for a, b in zip(w, np.roll(w, -1)) if a > 0 >= b))
+            crossings = sum(1 for a, b in zip(w[:-1], np.roll(w[:-1], -1)) if a > 0 >= b) / revolutions
             report['outputs'][o['id']] = {'stroke_rad': float(ang.max() - ang.min()),
                                           'peak_angular_speed_rad_s': float(np.abs(w).max()),
                                           'cycles_per_motor_rev': crossings, 'strokes_per_min': crossings * case['rpm']}
             continue
         i = m.index[o['body']]; u = np.array(o['axis_world'])
         x = np.array([np.dot(r['q'][i:i + 2], u) for r in rows]); v = np.array([np.dot(r['v'][i:i + 2], u) for r in rows])
-        # cycles = number of maxima of x over the closed revolution (sign changes of v from + to -)
-        crossings = int(sum(1 for a, b in zip(v, np.roll(v, -1)) if a > 0 >= b))
+        # Count maxima on the closed path and normalize to one motor revolution.
+        crossings = sum(1 for a, b in zip(v[:-1], np.roll(v[:-1], -1)) if a > 0 >= b) / revolutions
         report['outputs'][o['id']] = {'stroke_m': float(x.max() - x.min()), 'peak_speed_m_s': float(np.abs(v).max()),
                                       'cycles_per_motor_rev': crossings, 'strokes_per_min': crossings * case['rpm']}
         if screen_pins:
@@ -380,7 +387,7 @@ def verify(graph, outputs, case, rows):
         if o.get('kind') == 'rocker':
             k = abs(o['cycles_per_motor_rev']); r = o['radius_m']
             pc = np.array(o['crank_pivot_m']); rp = np.array(o['rocker_pivot_m'])
-            psi = k * np.linspace(0, 2 * math.pi, 200001) + o['phase_rad']
+            psi = np.linspace(0, 2 * math.pi, 200001) + o['phase_rad']
             pin = pc + r * np.stack([np.cos(psi), np.sin(psi)], axis=1)
             dvec = rp - pin; d = np.linalg.norm(dvec, axis=1)
             x = (o['coupler_m'] ** 2 - o['rocker_len_m'] ** 2 + d * d) / (2 * d)

@@ -1,0 +1,215 @@
+{
+  "machine-rational-branches": {
+    "archive_artifacts_verified": 19,
+    "candidate_count": 16,
+    "chains": [
+      [
+        {
+          "denominator": 2,
+          "numerator": 3
+        }
+      ],
+      [
+        {
+          "denominator": 3,
+          "numerator": -1
+        }
+      ]
+    ],
+    "chrono": {
+      "chrono_model": {
+        "bilateral_constraints": 40,
+        "bodies": 6,
+        "hht_alpha": -0.1,
+        "links": 10,
+        "shafts": 4,
+        "solver": "ChSolverSparseQR",
+        "substep_s": 9.25925925925926e-05,
+        "timestepper": "HHT"
+      },
+      "chrono_wall_time_s": 54.96645659999922,
+      "excluded_from_gate": {
+        "row0_driver_torque_error_nm": 0.07468215600000001
+      },
+      "failed_metrics": [],
+      "max_errors": {
+        "acceleration_m_s2": 2.6311308029512703e-06,
+        "alpha_rad_s2": 0.0001782127503422437,
+        "angle_rad": 1.9124146888316318e-07,
+        "constraint_violation": 1.7763568394002505e-15,
+        "driver_torque_nm": 2.702683465916067e-09,
+        "omega_rad_s": 8.003389639910097e-08,
+        "position_m": 3.0510234200198383e-09,
+        "reaction_force_n": 7.234608621897731e-08,
+        "velocity_m_s": 9.99889325705098e-09
+      },
+      "status": "comparison_passed",
+      "tolerances": {
+        "acceleration_m_s2": 0.02,
+        "alpha_rad_s2": 0.1,
+        "angle_rad": 1e-05,
+        "constraint_violation": 1e-09,
+        "driver_torque_nm": 1e-05,
+        "omega_rad_s": 0.001,
+        "position_m": 1e-06,
+        "reaction_force_n": 0.001,
+        "velocity_m_s": 0.0001
+      }
+    },
+    "closure_scaled": 1.2975731600306517e-13,
+    "horizon": {
+      "motor_revolutions": 6,
+      "periodic": true
+    },
+    "machine_status": "verified",
+    "outputs": {
+      "a": {
+        "cycles_per_motor_rev": 0.3333333333333333,
+        "peak_speed_m_s": 0.04318149064819875,
+        "stroke_m": 0.04,
+        "strokes_per_min": 20.0
+      },
+      "shaft": {
+        "cycles_per_motor_rev": 1.5,
+        "speed_range_rpm": [
+          90.0,
+          90.0
+        ],
+        "speed_rpm": 90.0
+      }
+    },
+    "rejected_count": 15,
+    "samples": 648,
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      }
+    ]
+  },
+  "machine-real-ratio": {
+    "archive_artifacts_verified": 15,
+    "candidate_count": 3,
+    "chains": [
+      [
+        -1.4142135623730951
+      ]
+    ],
+    "chrono": {
+      "chrono_model": {
+        "bilateral_constraints": 14,
+        "bodies": 2,
+        "hht_alpha": -0.1,
+        "links": 3,
+        "shafts": 2,
+        "solver": "ChSolverSparseQR",
+        "substep_s": 9.765625000000002e-05,
+        "timestepper": "HHT"
+      },
+      "chrono_wall_time_s": 1.5402787000057288,
+      "excluded_from_gate": {
+        "row0_driver_torque_error_nm": 0.07071067811865477
+      },
+      "failed_metrics": [],
+      "max_errors": {
+        "acceleration_m_s2": 4.506499813701747e-22,
+        "alpha_rad_s2": 1.7965613746451226e-05,
+        "angle_rad": 5.670393932177831e-09,
+        "constraint_violation": 1.7763568394002505e-15,
+        "driver_torque_nm": 8.720271726936346e-11,
+        "omega_rad_s": 8.398252759889147e-09,
+        "position_m": 1.1007252229850345e-31,
+        "reaction_force_n": 1.0186296250935811e-13,
+        "velocity_m_s": 4.430208033908148e-27
+      },
+      "status": "comparison_passed",
+      "tolerances": {
+        "acceleration_m_s2": 0.02,
+        "alpha_rad_s2": 0.1,
+        "angle_rad": 1e-05,
+        "constraint_violation": 1e-09,
+        "driver_torque_nm": 1e-05,
+        "omega_rad_s": 0.001,
+        "position_m": 1e-06,
+        "reaction_force_n": 0.001,
+        "velocity_m_s": 0.0001
+      }
+    },
+    "closure_scaled": null,
+    "horizon": {
+      "motor_revolutions": 1.25,
+      "periodic": false
+    },
+    "machine_status": "verified",
+    "outputs": {
+      "shaft": {
+        "cycles_per_motor_rev": -1.4142135623730951,
+        "speed_range_rpm": [
+          -84.8528137423857,
+          -84.8528137423857
+        ],
+        "speed_rpm": -84.8528137423857
+      }
+    },
+    "rejected_count": 2,
+    "samples": 128,
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      }
+    ]
+  }
+}

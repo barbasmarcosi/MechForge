@@ -177,6 +177,10 @@ def _solve(spec, out, result):
                              + row.get('verification', {}).get('failures', []))
                          for row in synthesis['candidates'])
         status = 'numerical_failure' if unresolved else 'infeasible'
+        if not unresolved:
+            blockers = {f for row in synthesis['candidates'] for f in row['failures']}
+            status = next((s for s in ('insufficient_data', 'unsupported', 'budget_exhausted')
+                           if s in blockers), status)
         stages.append(_stage('synthesis', status, 'No candidate passed the refined native gates.', '01-synthesis/result.json'))
         return status
     stages.append(_stage('synthesis', 'verified', 'Bounded enumeration, mass ranking and refined native checks passed.',
@@ -317,6 +321,7 @@ def _chrono(config, samples, winner, case, index, out, prefix=''):
         comparison = _run('chrono_dynamics', {
             **config, 'mode': 'prescribed_speed', 'rpm': case['rpm'],
             'samples': samples,
+            **({'horizon': winner['horizon']} if 'horizon' in winner else {}),
             'mechanism': {**winner['mechanism'], 'loads': case['loads']},
         }, out / folder)
     except (KeyError, TypeError, ValueError) as exc:
