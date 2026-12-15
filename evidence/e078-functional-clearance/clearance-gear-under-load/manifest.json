@@ -1,0 +1,21 @@
+{
+  "artifacts_sha256": {
+    "request.json": "ffe57b13cfc3d20c0622b1b307e6f6890e85f5b56acfd54332e4008e697fb7f6",
+    "result.json": "c389f8eb750ba535067e35bb16d1670431f586c3e5aa7b4cf101187f3240d7dc"
+  },
+  "backend": {},
+  "limitations": [
+    "Bounds apply over the load cases and feature envelopes declared by the caller.",
+    "The support, displacement and deformation envelopes require separate evidence.",
+    "A shortfall in a sufficient lower bound leaves clearance unresolved."
+  ],
+  "platform": "Windows",
+  "python": "3.13.14",
+  "schema_version": 1,
+  "source_sha256": {
+    "functional_clearance.py": "92051906c832788477ac69acf3ea3dec5c026d2f60114b697ca4034910dee3a9",
+    "run.py": "453704fe21c5302d667f38dfb57e9bb4a80385cf5e746c4e86b19cea57e4f54c"
+  },
+  "status": "insufficient_data",
+  "task": "functional_clearance"
+}

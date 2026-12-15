@@ -18,14 +18,14 @@ def digest(data):
 
 
 ARTIFACT_TASKS=('gear_cad','components','fem_solid','link_fem','stepped_shaft','axial_install','gear_centers','collision_sweep','requirements_to_machine')
-SUMMARY_TASKS=('ir_refine','ir_search','load_feedback','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','link_fem','stepped_shaft','axial_install','fit_budget','gear_centers','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','requirements_to_machine')
+SUMMARY_TASKS=('ir_refine','ir_search','load_feedback','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','link_fem','stepped_shaft','axial_install','fit_budget','gear_centers','functional_clearance','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','requirements_to_machine')
 
 
 def execute(request, output):
     if not isinstance(request,dict) or set(request)!={'schema_version','task','spec'} or type(request['schema_version']) is not int or request['schema_version']!=1 or not isinstance(request['spec'],dict):
         raise ValueError('Expected schema_version=1, task, and spec object')
     task=request['task']
-    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','link_fem','stepped_shaft','axial_install','fit_budget','gear_centers','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','load_feedback','ir_search','ir_refine','typed_synthesis','requirements_to_machine'): raise ValueError('Unknown task')
+    if task not in ('fourbar_integrated','linear_reciprocation','planar_graph','graph_search','compiled_chain','forward_graph','physical_screen','shaft_screen','stage_screen','beam_fem','assembly_screen','external_dynamics','chrono_dynamics','gear_cad','components','fem_solid','link_fem','stepped_shaft','axial_install','fit_budget','gear_centers','functional_clearance','rotor_modal','collision_sweep','symbolic_crosscheck','complementary_checks','stage_moo','load_feedback','ir_search','ir_refine','typed_synthesis','requirements_to_machine'): raise ValueError('Unknown task')
     input_bytes=canonical(request)
     output=Path(output)
     if output.exists() or output.is_symlink(): raise FileExistsError('Run folder already exists')
@@ -108,6 +108,9 @@ def execute(request, output):
             from .gear_centers import search
             sources+=['gear_centers.py','fit_budget.py','axial_install.py','axial_stage.py','stepped_shaft.py',
                       'stepped_shaft_screen.py','shaft.py']
+        elif task=='functional_clearance':
+            from .functional_clearance import search
+            sources+=['functional_clearance.py']
         elif task=='rotor_modal':
             from .rotor_modal import search
             sources+=['rotor_modal.py','backends.py','workers/ross_rotor.py']

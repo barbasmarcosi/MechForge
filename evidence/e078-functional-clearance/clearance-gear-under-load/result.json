@@ -1,0 +1,43 @@
+{
+  "features": [
+    "driver_gear",
+    "driven_gear"
+  ],
+  "frame": "E076 adjusted assembly XYZ",
+  "limitations": [
+    "Bounds apply over the load cases and feature envelopes declared by the caller.",
+    "The support, displacement and deformation envelopes require separate evidence.",
+    "A shortfall in a sufficient lower bound leaves clearance unresolved."
+  ],
+  "load_cases": [
+    {
+      "id": "factored_involute_mesh",
+      "lower_bound_m": null,
+      "missing": [
+        "response_source",
+        "relative_uncertainty_m",
+        "driver_gear.deformation_m",
+        "driver_gear.radius_m",
+        "driver_gear.rotation_rad",
+        "driver_gear.tolerance_m",
+        "driver_gear.translation_m",
+        "driven_gear.deformation_m",
+        "driven_gear.radius_m",
+        "driven_gear.rotation_rad",
+        "driven_gear.tolerance_m",
+        "driven_gear.translation_m"
+      ],
+      "sources": {
+        "load": "E076 result.json (increased_center), SHA-256 1d2013b1689301cdd4f20bb3e73ff1f04e3ceade0a30612ca3426692039c22d0, mesh forces N",
+        "response": null
+      },
+      "status": "insufficient_data"
+    }
+  ],
+  "nominal_source": "E076 result.json (increased_center), SHA-256 1d2013b1689301cdd4f20bb3e73ff1f04e3ceade0a30612ca3426692039c22d0, archived_clearance_lower_bound_mm",
+  "required_minimum_m": 0.0,
+  "schema_version": 1,
+  "summary": {
+    "status": "insufficient_data"
+  }
+}

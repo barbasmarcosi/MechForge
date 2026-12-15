@@ -27,6 +27,12 @@ branch and finite real-valued rotary references pass the existing machine
 gates. Spatial composition, multi-input graphs and physical materialization
 remain open. [E077 evidence](../evidence/e077-transmission-horizons/)
 
+E078 supplies a local versioned interface-gap check for paired feature
+envelopes. The E076 reference still requires sourced coupled support response.
+Materialization must supply the feature-to-surface and load-response provenance
+before the verifier can act as an integrated physical gate.
+[E078 evidence](../evidence/e078-functional-clearance/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

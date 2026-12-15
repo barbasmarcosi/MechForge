@@ -70,6 +70,13 @@ with a six-turn rational branch period and a 1.25 s real-ratio rotary window.
 CAD still uses mass proxies. Reusable physical materialization and independent
 E026 source selection remain open. [E077 evidence](../evidence/e077-transmission-horizons/)
 
+E078 gives projected and distance-based interface checks a shared load-envelope
+contract. The gear reference reports insufficient data because loaded feature
+poses and deformation remain unverified. An analytical guide fixture gives a
+36.000 µm sufficient bound in one envelope and an unresolved 11.000 µm bound
+against 30 µm in the other. Three focused tests passed.
+[E078 evidence](../evidence/e078-functional-clearance/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

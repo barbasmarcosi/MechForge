@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "task": "functional_clearance",
+  "spec": {
+    "schema_version": 1,
+    "frame": "E076 adjusted assembly XYZ",
+    "nominal_source": "E076 result.json (increased_center), SHA-256 1d2013b1689301cdd4f20bb3e73ff1f04e3ceade0a30612ca3426692039c22d0, archived_clearance_lower_bound_mm",
+    "nominal_lower_bound_m": 1.2852026346948577e-05,
+    "required_minimum_m": 0.0,
+    "separating_normal": null,
+    "load_cases": [
+      {
+        "id": "factored_involute_mesh",
+        "load_source": "E076 result.json (increased_center), SHA-256 1d2013b1689301cdd4f20bb3e73ff1f04e3ceade0a30612ca3426692039c22d0, mesh forces N",
+        "response_source": null,
+        "relative_uncertainty_m": null,
+        "features": [
+          {
+            "id": "driver_gear",
+            "translation_m": null,
+            "rotation_rad": null,
+            "radius_m": null,
+            "deformation_m": null,
+            "tolerance_m": null
+          },
+          {
+            "id": "driven_gear",
+            "translation_m": null,
+            "rotation_rad": null,
+            "radius_m": null,
+            "deformation_m": null,
+            "tolerance_m": null
+          }
+        ]
+      }
+    ]
+  }
+}

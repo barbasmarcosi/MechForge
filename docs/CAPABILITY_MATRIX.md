@@ -15,6 +15,7 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Spur gear solids | CQ Gears 0.62 e73874c | INTEGRATED | V18G, V36, V43 |
 | Standard part solids | CQ Warehouse 0.8.0 a57bb7a | INTEGRATED | V18B, V29, separate bearing solids |
 | Clearance distance | python-fcl 0.7.0.11 | INTEGRATED | V22, V44, limited pair set |
+| Functional clearance under bounded response | Python 3.13.14 | INTEGRATED | [V78](../evidence/e078-functional-clearance/), declared shared-frame feature bounds in standalone run task |
 | Continuous collision API | python-fcl 0.7.0.11 | REJECTED_WITH_EVIDENCE | V31, translation dependence |
 | Solid elasticity | Gmsh 4.15.2, CalculiX 2.24 | INTEGRATED | V19, V37, simple boundary conditions |
 | Rotor modes | ROSS 3.0.0 | INTEGRATED | V20, V28–29, beam assumptions matter |

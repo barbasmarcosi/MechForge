@@ -68,6 +68,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V75](../evidence/e075-fit-budget/) | `fit_budget` from E028 and E073 | core | rigid passage and nominal mesh clearance yield an ideal 1.144 µm bore interval. Both explicit margin scenarios exhaust it | sufficient clearance condition under the archived nominal model, without supplier or installed fit evidence |
 | [V76](../evidence/e076-gear-center-redesign/) | `gear_centers` from E028, E073 and E074 | core, cad | at 13.520 mm the joint margin scenario yields a 4.704 µm bore window, clears analytical mesh and shaft gates, and passes nominal CAD installation | the STEP retains the archived bore geometry. Loaded alignment, bore manufacture and retention remain open |
 | [V77](../evidence/e077-transmission-horizons/) | `requirements_to_machine`, two typed transmission configurations | core, cad, dynamics | six-turn rational branches and a finite real-valued rotary run pass native, Chrono, proxy STEP and load-balance gates | ideal planar joints and proxy solids, real-valued finite runs cover rotary outputs |
+| [V78](../evidence/e078-functional-clearance/) | `functional_clearance`, E076 gear and analytical guide references | core | gear produces insufficient data, guide gives 36 and 11 µm sufficient bounds against 30 µm | declared feature envelopes require independent geometry and load-response evidence |
 
 ## Reading the evidence
 

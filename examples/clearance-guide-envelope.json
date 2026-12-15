@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task": "functional_clearance",
+  "spec": {
+    "schema_version": 1,
+    "frame": "guide-fixture XYZ",
+    "nominal_source": "Analytical development fixture: nominal y separation of plane and plate",
+    "nominal_lower_bound_m": 6e-05,
+    "required_minimum_m": 3e-05,
+    "separating_normal": [
+      0,
+      1,
+      0
+    ],
+    "load_cases": [
+      {
+        "id": "operating",
+        "load_source": "Prescribed deformation fixture, two constructed relative pose envelopes",
+        "response_source": "Paired feature envelopes defined by this development fixture",
+        "relative_uncertainty_m": 1e-06,
+        "features": [
+          {
+            "id": "guide_face",
+            "translation_m": [
+              0.003,
+              2e-05,
+              0
+            ],
+            "rotation_rad": 0,
+            "radius_m": 0.006,
+            "deformation_m": 5e-07,
+            "tolerance_m": 2e-06
+          },
+          {
+            "id": "moving_plate_face",
+            "translation_m": [
+              0.003,
+              1e-05,
+              0
+            ],
+            "rotation_rad": 0.001,
+            "radius_m": 0.005,
+            "deformation_m": 1.5e-06,
+            "tolerance_m": 4e-06
+          }
+        ]
+      },
+      {
+        "id": "second_envelope",
+        "load_source": "Prescribed deformation fixture, two constructed relative pose envelopes",
+        "response_source": "Paired feature envelopes defined by this development fixture",
+        "relative_uncertainty_m": 1e-06,
+        "features": [
+          {
+            "id": "guide_face",
+            "translation_m": [
+              0.003,
+              2e-05,
+              0
+            ],
+            "rotation_rad": 0,
+            "radius_m": 0.006,
+            "deformation_m": 5e-07,
+            "tolerance_m": 2e-06
+          },
+          {
+            "id": "moving_plate_face",
+            "translation_m": [
+              0.003,
+              -1.5e-05,
+              0
+            ],
+            "rotation_rad": 0.001,
+            "radius_m": 0.005,
+            "deformation_m": 1.5e-06,
+            "tolerance_m": 4e-06
+          }
+        ]
+      }
+    ]
+  }
+}

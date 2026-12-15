@@ -1,0 +1,62 @@
+{
+  "features": [
+    "guide_face",
+    "moving_plate_face"
+  ],
+  "frame": "guide-fixture XYZ",
+  "limitations": [
+    "Bounds apply over the load cases and feature envelopes declared by the caller.",
+    "The support, displacement and deformation envelopes require separate evidence.",
+    "A shortfall in a sufficient lower bound leaves clearance unresolved."
+  ],
+  "load_cases": [
+    {
+      "deductions_m": {
+        "deformation_m": 2e-06,
+        "rotation_m": 4.999999791666669e-06,
+        "tolerance_m": 6e-06,
+        "uncertainty_m": 1e-06
+      },
+      "id": "operating",
+      "lower_bound_m": 3.600000020833333e-05,
+      "relative_translation_m": [
+        0.0,
+        -1e-05,
+        0.0
+      ],
+      "sources": {
+        "load": "Prescribed deformation fixture, two constructed relative pose envelopes",
+        "response": "Paired feature envelopes defined by this development fixture"
+      },
+      "status": "verified_bound",
+      "translation_contribution_m": -1e-05
+    },
+    {
+      "deductions_m": {
+        "deformation_m": 2e-06,
+        "rotation_m": 4.999999791666669e-06,
+        "tolerance_m": 6e-06,
+        "uncertainty_m": 1e-06
+      },
+      "id": "second_envelope",
+      "lower_bound_m": 1.1000000208333328e-05,
+      "relative_translation_m": [
+        0.0,
+        -3.5000000000000004e-05,
+        0.0
+      ],
+      "sources": {
+        "load": "Prescribed deformation fixture, two constructed relative pose envelopes",
+        "response": "Paired feature envelopes defined by this development fixture"
+      },
+      "status": "unresolved",
+      "translation_contribution_m": -3.5000000000000004e-05
+    }
+  ],
+  "nominal_source": "Analytical development fixture: nominal y separation of plane and plate",
+  "required_minimum_m": 3e-05,
+  "schema_version": 1,
+  "summary": {
+    "status": "unresolved"
+  }
+}
