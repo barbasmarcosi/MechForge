@@ -1,0 +1,581 @@
+{
+  "rejected": {
+    "assembly_step": "support-layout/assembly.step",
+    "limitations": [
+      "Proves separation between reported materialized support groups under nominal motion.",
+      "Axisymmetric spindles occupy an invariant volume. A swept bounding solid encloses each translating body.",
+      "A close swept envelope is unresolved unless an actual assembled-pose violation is measured.",
+      "Axial mounting offsets are declared, with no fasteners, transmission teeth or unstaged machine solids."
+    ],
+    "minimum_gap_m": 0.001,
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.0,
+        "initial_distance_m": 0.014,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a",
+          "motor"
+        ],
+        "status": "verification_pending"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00199999,
+        "initial_distance_m": 0.02707397274136177,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00199999,
+        "initial_distance_m": 0.02707397274136177,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.0,
+        "initial_distance_m": 0.0,
+        "initial_overlap_mm3": 124.34981652999048,
+        "parts": [
+          "a:rail:1",
+          "motor"
+        ],
+        "status": "failed"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01062714389932789,
+        "initial_distance_m": 0.01062715389932789,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01062714389932789,
+        "initial_distance_m": 0.01062715389932789,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.0,
+        "initial_distance_m": 0.0,
+        "initial_overlap_mm3": 124.3498165299905,
+        "parts": [
+          "a:rail:2",
+          "motor"
+        ],
+        "status": "failed"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01062714389932789,
+        "initial_distance_m": 0.01062715389932789,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01062714389932789,
+        "initial_distance_m": 0.01062715389932789,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      }
+    ],
+    "parts": [
+      {
+        "body": "a",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "a",
+        "source_step": "linear-guides/guide-01/moving.step",
+        "source_step_sha256": "b79a2c2f411bd7e62e637367a30a236793f30f597ec05bfc891a434a6a275bc7",
+        "translation_range_from_initial_mm": [
+          -40.0,
+          0.0
+        ]
+      },
+      {
+        "body": "a",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "a:rail:1",
+        "source_step": "linear-guides/guide-01/rail-1.step",
+        "source_step_sha256": "45463a8d05449c412b673388afd1ba890f6312f51cd9751be7e269d5f87bed08",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "a",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "a:rail:2",
+        "source_step": "linear-guides/guide-01/rail-2.step",
+        "source_step_sha256": "561b6e78afaac9ab223f2f32f66808a51375ecc71f12084fc1a3bbfecc0ba760",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor",
+        "source_step": "rotary-supports/support-01/spindle.step",
+        "source_step_sha256": "f859770a48417f6c52808d3cb8e7abdc70cdcb4c8b2f0a067b26c2c1704fbd49",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor:sleeve:1",
+        "source_step": "rotary-supports/support-01/sleeve-1.step",
+        "source_step_sha256": "2220d6b32126aa2f0e75f98b8cf9fad849b073b0094b42da41af818c315ffd81",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor:sleeve:2",
+        "source_step": "rotary-supports/support-01/sleeve-2.step",
+        "source_step_sha256": "853b4901299eb66d261277d87ea77020f9a4dd7fa9200f0b64ef150c5a477e1a",
+        "translation_range_from_initial_mm": null
+      }
+    ],
+    "readback_allowance_m": 1e-08,
+    "schema_version": 1,
+    "sources_sha256": {
+      "linear-guides/result.json": "c102ab19000e19985a4023d745f161b7614e3d1c63aa7ab6b35135103ea623ca",
+      "rotary-supports/result.json": "9a083a526dff49b0db57ec4de9afb0560df0464cc1cd912fd10dee545c504dd1"
+    },
+    "status": "failed",
+    "verified_artifacts": 29
+  },
+  "slider": {
+    "assembly_step": "support-layout/assembly.step",
+    "limitations": [
+      "Proves separation between reported materialized support groups under nominal motion.",
+      "Axisymmetric spindles occupy an invariant volume. A swept bounding solid encloses each translating body.",
+      "A close swept envelope is unresolved unless an actual assembled-pose violation is measured.",
+      "Axial mounting offsets are declared, with no fasteners, transmission teeth or unstaged machine solids."
+    ],
+    "minimum_gap_m": 0.001,
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.00399999,
+        "initial_distance_m": 0.0212602916254693,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a",
+          "motor"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.021999989999999997,
+        "initial_distance_m": 0.034828149534535995,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00599999,
+        "initial_distance_m": 0.02765863337187866,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:1",
+          "motor"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:1",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013907412478662246,
+        "initial_distance_m": 0.013907422478662246,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:2",
+          "motor"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.023514589720173847,
+        "initial_distance_m": 0.023514599720173848,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.011701972737980773,
+        "initial_distance_m": 0.011701982737980773,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "a:rail:2",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      }
+    ],
+    "parts": [
+      {
+        "body": "a",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "part": "a",
+        "source_step": "linear-guides/guide-01/moving.step",
+        "source_step_sha256": "9dc594e3eebcb1d96ae5d8e494d68febfbbb5833b9f9c2f2a13d5f8203087b2a",
+        "translation_range_from_initial_mm": [
+          -40.0,
+          0.0
+        ]
+      },
+      {
+        "body": "a",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "part": "a:rail:1",
+        "source_step": "linear-guides/guide-01/rail-1.step",
+        "source_step_sha256": "3f2eb46fccdf9f6d2ae62e5b96213b1017d123b3d48bf86ee01ffa38465f4747",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "a",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.02
+        ],
+        "part": "a:rail:2",
+        "source_step": "linear-guides/guide-01/rail-2.step",
+        "source_step_sha256": "a08fafc3b11367e6c980d150acaeb88a735148fd80a5b128f39e35c19f10c8c9",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor",
+        "source_step": "rotary-supports/support-01/spindle.step",
+        "source_step_sha256": "ed9cbb2ba13fa8365cc7379175e0cd56223bc4443f349d728ede958bafff8c4c",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor:sleeve:1",
+        "source_step": "rotary-supports/support-01/sleeve-1.step",
+        "source_step_sha256": "512688c51adf335543e91c845bca6a02846110531940e8825b4fe460bb4dbcab",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor:sleeve:2",
+        "source_step": "rotary-supports/support-01/sleeve-2.step",
+        "source_step_sha256": "eb5a102c7064fa29cdf8983101c82b5693dffefd29c3613920844f320ac835f3",
+        "translation_range_from_initial_mm": null
+      }
+    ],
+    "readback_allowance_m": 1e-08,
+    "schema_version": 1,
+    "sources_sha256": {
+      "linear-guides/result.json": "030a046386edd8a285264dcdb78046e0f14d5f93093056ae76665465dd183084",
+      "rotary-supports/result.json": "84e3fd94e0d63ca4f505b2f1b2a2c9e879e0fa79c834bbda7de90dd1ca476d28"
+    },
+    "status": "verified",
+    "verified_artifacts": 29
+  },
+  "yoke": {
+    "assembly_step": "support-layout/assembly.step",
+    "limitations": [
+      "Proves separation between reported materialized support groups under nominal motion.",
+      "Axisymmetric spindles occupy an invariant volume. A swept bounding solid encloses each translating body.",
+      "A close swept envelope is unresolved unless an actual assembled-pose violation is measured.",
+      "Axial mounting offsets are declared, with no fasteners, transmission teeth or unstaged machine solids."
+    ],
+    "minimum_gap_m": 0.001,
+    "pairs": [
+      {
+        "continuous_distance_lower_bound_m": 0.00799999,
+        "initial_distance_m": 0.008,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot",
+          "motor"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.025999989999999997,
+        "initial_distance_m": 0.026,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.00999999,
+        "initial_distance_m": 0.01,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.015313526495532423,
+        "initial_distance_m": 0.015313536495532423,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot:rail:1",
+          "motor"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.027162176951716535,
+        "initial_distance_m": 0.027162186951716537,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot:rail:1",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013920636536709424,
+        "initial_distance_m": 0.013920646536709423,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot:rail:1",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.01531352649553487,
+        "initial_distance_m": 0.01531353649553487,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot:rail:2",
+          "motor"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.027162176951717708,
+        "initial_distance_m": 0.02716218695171771,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot:rail:2",
+          "motor:sleeve:1"
+        ],
+        "status": "verified"
+      },
+      {
+        "continuous_distance_lower_bound_m": 0.013920636536711712,
+        "initial_distance_m": 0.013920646536711712,
+        "initial_overlap_mm3": 0.0,
+        "parts": [
+          "slot:rail:2",
+          "motor:sleeve:2"
+        ],
+        "status": "verified"
+      }
+    ],
+    "parts": [
+      {
+        "body": "slot",
+        "orientation_rad": 0.4000000000000001,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.024
+        ],
+        "part": "slot",
+        "source_step": "linear-guides/guide-01/moving.step",
+        "source_step_sha256": "4494c3af519ef8eceeb44610e85f4e127bf9df05879030cfeefc248c3822b133",
+        "translation_range_from_initial_mm": [
+          -19.21060994002885,
+          0.7893900599711487
+        ]
+      },
+      {
+        "body": "slot",
+        "orientation_rad": 0.4000000000000001,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.024
+        ],
+        "part": "slot:rail:1",
+        "source_step": "linear-guides/guide-01/rail-1.step",
+        "source_step_sha256": "342dac466a86ac1d6795ca1de863d8b2073426b77cb6d71f3ab4ec0cef0e102a",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "slot",
+        "orientation_rad": 0.4000000000000001,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.024
+        ],
+        "part": "slot:rail:2",
+        "source_step": "linear-guides/guide-01/rail-2.step",
+        "source_step_sha256": "64d43c1dc4fd7a4cbeedfb88ae6331c87fecfbdef07fb18d04a71d94d8f742e6",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor",
+        "source_step": "rotary-supports/support-01/spindle.step",
+        "source_step_sha256": "e92381d7a5325a6aa7e8e455cd29958ea25fd399cc7e9eeca79b75ff2587ffd6",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor:sleeve:1",
+        "source_step": "rotary-supports/support-01/sleeve-1.step",
+        "source_step_sha256": "eb92b8d6546f5539245c8701dc20fbd3b0108857a52d3a008476972d6a6ac013",
+        "translation_range_from_initial_mm": null
+      },
+      {
+        "body": "motor",
+        "orientation_rad": 0.0,
+        "origin_world_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "part": "motor:sleeve:2",
+        "source_step": "rotary-supports/support-01/sleeve-2.step",
+        "source_step_sha256": "96f20a6eea48cc55c6b1639795ff242960110d3ea58c64976835575b00988c19",
+        "translation_range_from_initial_mm": null
+      }
+    ],
+    "readback_allowance_m": 1e-08,
+    "schema_version": 1,
+    "sources_sha256": {
+      "linear-guides/result.json": "5080425e7f56fedc3e62db51e214803f87919a63be1f6e249514d9c54d403793",
+      "rotary-supports/result.json": "e5bf843b9464dbb626aa9eee031a7ce15a9462f95c876aad40d1268881f8e45a"
+    },
+    "status": "verified",
+    "verified_artifacts": 28
+  }
+}

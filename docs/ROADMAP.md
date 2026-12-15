@@ -48,6 +48,11 @@ The journals contribute to the same inertias in native dynamics, Chrono
 and re-imported STEP. Sleeves carry nominal fit and sourced load records.
 [E082 evidence](../evidence/e082-rotary-supports/)
 
+E083 composes guides and spindle supports in a common placement frame.
+The required layout gate accepts a conservative continuous clearance bound
+and retains actual assembled-pose interference as distinct evidence.
+[E083 evidence](../evidence/e083-support-layout/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

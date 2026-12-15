@@ -166,7 +166,9 @@ def _one(config, out, folder, winner, cases, bom, limits):
                                           ('end_margin', end_margin >= config['end_margin_m']-_READBACK_ALLOWANCE_M))
                 if not passed]
     return {**trial, 'status': 'failed' if failures else 'verified', 'failures': failures,
-            'assembly_step': path.relative_to(out).as_posix(), 'nominal_gap_lower_bound_m': lower,
+            'assembly_step': path.relative_to(out).as_posix(),
+            'moving_local_step': (folder / 'moving.step').relative_to(out).as_posix(),
+            'initial_station_m': initial, 'nominal_gap_lower_bound_m': lower,
             'readback_allowance_m': _READBACK_ALLOWANCE_M, 'cad_gaps_at_travel_limits_and_initial_m': pose_gaps,
             'end_margin_m': end_margin, 'inside_planes_guide_m': inside, 'rail_parts': parts, 'loads': loads}
 

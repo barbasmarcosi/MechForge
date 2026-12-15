@@ -105,6 +105,12 @@ sleeve recipe passes on a motor and a transmission stage; reduced sleeve
 clearance fails the required radial fit. The result carries sampled ideal
 radial loads at both sleeve stations. [E082 evidence](../evidence/e082-rotary-supports/)
 
+E083 places verified support groups in one reference frame and checks continuous
+nominal separation across their motion. The combined assemblies re-import six
+solids. The slider and yoke placements pass and a coplanar placement shows
+124.350 mm³ of measured interference. The evidence covers materialized support
+groups within their declared travel. [E083 evidence](../evidence/e083-support-layout/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

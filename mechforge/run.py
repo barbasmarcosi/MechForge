@@ -46,6 +46,8 @@ def execute(request, output):
                 sources+=['link_fem.py','backends.py','workers/fem_solid.py']
             if 'linear_guides' in request['spec']:
                 sources+=['linear_guide.py']
+            if 'support_layout' in request['spec']:
+                sources+=['support_layout.py']
         elif task=='typed_synthesis':
             from .synthesis import search
             sources+=['synthesis.py','ir.py','planar.py','speed_ratio.py','rotary_support.py']

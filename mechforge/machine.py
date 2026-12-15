@@ -87,7 +87,7 @@ def _solve(spec, out, result):
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
-    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides'}
+    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides', 'support_layout'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
@@ -179,6 +179,19 @@ def _solve(spec, out, result):
     elif 'rotary_supports' in design:
         stages.append(_stage('input', 'unsupported', 'Spindle profiles require the rotary_supports check'))
         return 'unsupported'
+    if 'support_layout' in checks:
+        from .support_layout import validate_config
+        if 'support_layout' not in spec or not {'linear_guides', 'rotary_supports'}.intersection(checks):
+            stages.append(_stage('input', 'insufficient_data', 'Support layout requires declared materialized support groups'))
+            return 'insufficient_data'
+        try:
+            validate_config(spec['support_layout'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'support_layout' in spec:
+        stages.append(_stage('input', 'unsupported', 'Axial placements require the support_layout check'))
+        return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
         stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
@@ -255,16 +268,21 @@ def _solve(spec, out, result):
         stages.append(transfer)
         if 'link_fem' in checks:
             stages.append(_link_fem(out, spec, result, transfer))
+        support_stages = []
         if 'linear_guides' in checks:
-            stages.append(_linear_guides(out, spec, result, transfer))
+            support_stages.append(_linear_guides(out, spec, result, transfer))
         if 'rotary_supports' in checks:
-            stages.append(_rotary_supports(out, spec, result, transfer))
+            support_stages.append(_rotary_supports(out, spec, result, transfer))
+        stages.extend(support_stages)
+        if 'support_layout' in checks:
+            stages.append(_support_layout(out, spec, result, support_stages))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
-    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports'}):
+    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports',
+                                     'support_layout'}):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
         stages.append(_stage('physical_check', 'unsupported', reason))
@@ -313,6 +331,26 @@ def _rotary_supports(out, spec, result, transfer):
     reason = ('Nominal spindle fit and sampled sleeve resultants verified.'
               if status == 'verified' else 'A mandatory spindle support geometry check failed.')
     return _stage('rotary_supports', status, reason, path)
+
+
+def _support_layout(out, spec, result, support_stages):
+    from .support_layout import analyze
+
+    if not support_stages or any(stage['status'] != 'verified' for stage in support_stages):
+        return _stage('support_layout', 'verification_pending', 'Required support groups have not passed.')
+    try:
+        status, path = analyze(out, spec['support_layout'], support_stages)
+    except ImportError as exc:
+        return _stage('support_layout', 'backend_unavailable', str(exc))
+    except (ValueError, KeyError, TypeError) as exc:
+        return _stage('support_layout', 'failed', str(exc))
+    except RuntimeError as exc:
+        return _stage('support_layout', 'numerical_failure', str(exc))
+    result['support_layout'] = {'result': path}
+    reason = {'verified': 'Support groups remain separated over nominal travel.',
+              'failed': 'A measured assembled-pose distance violates the minimum.',
+              'verification_pending': 'A swept envelope could not establish the required separation.'}[status]
+    return _stage('support_layout', status, reason, path)
 
 
 def _link_fem(out, spec, result, transfer_stage):
