@@ -2,6 +2,7 @@
 import math
 
 from .compiler import export_solids, part
+from .rotary_support import spindle_shape
 
 
 def _section(component, material):
@@ -37,11 +38,17 @@ def export_winner(result, folder):
         component = components[name]
         record = body.get('material')
         density = material['density_kg_m3'] if record is None else record['density_kg_m3']
-        measured, shape = part(*_section(component, material), density)
+        if 'spindle' in component:
+            measured, shape = spindle_shape(material['rotor_radius_m'], material['rotor_thickness_m'],
+                                           component['spindle'], density)
+        else:
+            measured, shape = part(*_section(component, material), density)
         for key in ('mass_kg', 'inertia_kg_m2'):
             if not math.isclose(body[key], measured[key], rel_tol=1e-8):
                 raise RuntimeError('Analytic and solid mass properties disagree: ' + name)
         props[name] = {**measured, 'geometry': component['kind'], 'density_kg_m3': density}
+        if 'spindle' in body:
+            props[name]['spindle'] = body['spindle']
         if record is not None:
             props[name]['material'] = record
         shapes[name] = shape

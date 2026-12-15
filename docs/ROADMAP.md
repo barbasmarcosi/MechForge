@@ -43,6 +43,11 @@ a continuous nominal local gap check and matched ideal reaction resultants.
 The rod-driven slider and angled yoke share the same recipe.
 [E081 evidence](../evidence/e081-linear-guides/)
 
+E082 materializes coaxial spindle supports for grounded typed rotary bodies.
+The journals contribute to the same inertias in native dynamics, Chrono
+and re-imported STEP. Sleeves carry nominal fit and sourced load records.
+[E082 evidence](../evidence/e082-rotary-supports/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

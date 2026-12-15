@@ -49,6 +49,8 @@ def _package(out, winner, step, cad_path='01-synthesis/cad'):
             raise RuntimeError('Graph and geometry-derived mass properties disagree for ' + part)
         if props.get('material') != bodies[part].get('material'):
             raise RuntimeError('Graph and CAD material declarations disagree for ' + part)
+        if props.get('spindle') != bodies[part].get('spindle'):
+            raise RuntimeError('Graph and CAD spindle declarations disagree for ' + part)
         filename = step.get('part_files', {}).get(part, part + '.step')
         bom.append({'id': part, 'quantity': 1, **props, 'pose_planar_si': bodies[part]['pose'],
                     'material_grade': None, 'step': f'{cad_path}/{filename}'})
@@ -97,7 +99,7 @@ def _solve(spec, out, result):
     if expected - design.keys():
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(expected - design.keys()))))
         return 'insufficient_data'
-    if design.keys() - expected - ({'max_candidates', 'component_materials'} if typed else set()):
+    if design.keys() - expected - ({'max_candidates', 'component_materials', 'rotary_supports'} if typed else set()):
         stages.append(_stage('input', 'unsupported', 'Unknown design fields'))
         return 'unsupported'
     declared_cases = design.get('cases')
@@ -160,6 +162,22 @@ def _solve(spec, out, result):
             return 'failed'
     elif 'linear_guides' in spec:
         stages.append(_stage('input', 'unsupported', 'Guide configuration requires the linear_guides check'))
+        return 'unsupported'
+    if 'rotary_supports' in checks:
+        from .rotary_support import validate_profiles
+        if not typed:
+            stages.append(_stage('input', 'unsupported', 'Rotary supports require typed planar rotary components'))
+            return 'unsupported'
+        if 'rotary_supports' not in design or 'load_transfer' not in checks:
+            stages.append(_stage('input', 'insufficient_data', 'Rotary supports require profiles and load transfer'))
+            return 'insufficient_data'
+        try:
+            validate_profiles(design['rotary_supports'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'rotary_supports' in design:
+        stages.append(_stage('input', 'unsupported', 'Spindle profiles require the rotary_supports check'))
         return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
@@ -239,12 +257,14 @@ def _solve(spec, out, result):
             stages.append(_link_fem(out, spec, result, transfer))
         if 'linear_guides' in checks:
             stages.append(_linear_guides(out, spec, result, transfer))
+        if 'rotary_supports' in checks:
+            stages.append(_rotary_supports(out, spec, result, transfer))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
-    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem', 'linear_guides'}):
+    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports'}):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
         stages.append(_stage('physical_check', 'unsupported', reason))
@@ -273,6 +293,26 @@ def _linear_guides(out, spec, result, transfer):
     reason = ('Nominal guide gap and sampled ideal rail resultants verified.'
               if status == 'verified' else 'A mandatory guide geometry check failed.')
     return _stage('linear_guides', status, reason, path)
+
+
+def _rotary_supports(out, spec, result, transfer):
+    from .rotary_support import analyze
+
+    if transfer['status'] != 'verified':
+        return _stage('rotary_supports', 'verification_pending', 'Required load transfer has not passed.')
+    try:
+        status, path = analyze(out, result['winner'], spec['design']['rotary_supports'], transfer['evidence'],
+                               spec['load_balance'])
+    except ImportError as exc:
+        return _stage('rotary_supports', 'backend_unavailable', str(exc))
+    except (ValueError, KeyError, TypeError) as exc:
+        return _stage('rotary_supports', 'failed', str(exc))
+    except RuntimeError as exc:
+        return _stage('rotary_supports', 'numerical_failure', str(exc))
+    result['rotary_supports'] = {'result': path}
+    reason = ('Nominal spindle fit and sampled sleeve resultants verified.'
+              if status == 'verified' else 'A mandatory spindle support geometry check failed.')
+    return _stage('rotary_supports', status, reason, path)
 
 
 def _link_fem(out, spec, result, transfer_stage):

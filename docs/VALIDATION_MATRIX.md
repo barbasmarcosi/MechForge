@@ -71,6 +71,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V78](../evidence/e078-functional-clearance/) | `functional_clearance`, E076 gear and analytical guide references | core | gear produces insufficient data, guide gives 36 and 11 µm sufficient bounds against 30 µm | declared feature envelopes require independent geometry and load-response evidence |
 | [V80](../evidence/e080-typed-materials/) | `requirements_to_machine`, component material records | core, cad, dynamics, structural | re-import and per-body material agreement in two machines, with required Chrono/load checks and rod FEM for the branches | synthetic materials, ideal geometry and nominal rod stress |
 | [V81](../evidence/e081-linear-guides/) | `requirements_to_machine`, paired rail materialization | core, cad, dynamics | centered slider and inclined yoke pass nominal full-travel gaps and sampled rail-action mapping. Reduced spacing fails a mandatory check | local guide subassembly, rigid centered motion and ideal force equivalents |
+| [V82](../evidence/e082-rotary-supports/) | `requirements_to_machine`, spindle and symmetric sleeves | core, cad, dynamics | two typed rotary body kinds pass nominal fit and share STEP/solver mass properties. Reduced bore fails the required fit | local axisymmetric geometry, ideal planar load split and no loaded bearing rating |
 
 ## Reading the evidence
 

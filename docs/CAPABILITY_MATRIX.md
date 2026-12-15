@@ -18,6 +18,7 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Clearance distance | python-fcl 0.7.0.11 | INTEGRATED | V22, V44, limited pair set |
 | Functional clearance under bounded response | Python 3.13.14 | INTEGRATED | [V78](../evidence/e078-functional-clearance/), declared shared-frame feature bounds in standalone run task |
 | Typed prismatic guide materialization | CadQuery 2.8.0, PyChrono 10.0.0 | INTEGRATED | [V81](../evidence/e081-linear-guides/), fixed rail solids and sampled load introduction for centered planar outputs |
+| Typed spindle support materialization | CadQuery 2.8.0, PyChrono 10.0.0 | INTEGRATED | [V82](../evidence/e082-rotary-supports/), symmetric journal inertia and nominal sleeve fits for grounded rotary bodies |
 | Continuous collision API | python-fcl 0.7.0.11 | REJECTED_WITH_EVIDENCE | V31, translation dependence |
 | Solid elasticity | Gmsh 4.15.2, CalculiX 2.24 | INTEGRATED | V19, V37, simple boundary conditions |
 | Rotor modes | ROSS 3.0.0 | INTEGRATED | V20, V28–29, beam assumptions matter |

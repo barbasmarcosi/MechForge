@@ -39,7 +39,7 @@ def execute(request, output):
             from .machine import search
             sources+=['machine.py']
             if request['spec'].get('family') == 'typed_planar':
-                sources+=['typed_cad.py','compiler.py','synthesis.py','ir.py','speed_ratio.py','chrono_dynamics.py','planar.py']
+                sources+=['typed_cad.py','compiler.py','synthesis.py','ir.py','speed_ratio.py','rotary_support.py','chrono_dynamics.py','planar.py']
             if 'load_balance' in request['spec']:
                 sources+=['planar_loads.py']
             if 'link_structure' in request['spec']:
@@ -48,7 +48,7 @@ def execute(request, output):
                 sources+=['linear_guide.py']
         elif task=='typed_synthesis':
             from .synthesis import search
-            sources+=['synthesis.py','ir.py','planar.py','speed_ratio.py']
+            sources+=['synthesis.py','ir.py','planar.py','speed_ratio.py','rotary_support.py']
         elif task=='fourbar_integrated':
             from .pipeline import search,export_winner
             sources+=['pipeline.py','fourbar.py','verify.py','dynamics.py']
@@ -127,10 +127,10 @@ def execute(request, output):
             sources+=['moo.py','complementary.py','backends.py','workers/pymoo_loop.py','stage.py','shaft.py','drivetrain.py']
         elif task=='ir_refine':
             from .ir_refine import search
-            sources+=['ir_refine.py','ir.py','planar.py','speed_ratio.py']
+            sources+=['ir_refine.py','ir.py','planar.py','speed_ratio.py','rotary_support.py']
         elif task=='ir_search':
             from .ir import search
-            sources+=['ir.py','planar.py','speed_ratio.py']
+            sources+=['ir.py','planar.py','speed_ratio.py','rotary_support.py']
         elif task=='load_feedback':
             from .load_feedback import search
             sources+=['load_feedback.py','assembly.py','compiler.py','graph_search.py','drivetrain.py','stage.py','shaft.py','actuation.py','drive_limits.py','forward.py','planar.py']

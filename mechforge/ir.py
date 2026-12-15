@@ -22,6 +22,7 @@ planar.Mechanism.
 import math
 import numpy as np
 from .planar import Mechanism
+from .rotary_support import ROTARY_KINDS, spindle_properties, validate_profile
 from .speed_ratio import ratio as speed_ratio
 
 PORTS = {
@@ -70,6 +71,10 @@ def check(design):
             record = material_record(c['material'])
             if materials.setdefault(record['id'], record) != record:
                 raise ValueError('Material identity resolves to conflicting declarations')
+        if 'spindle' in c:
+            if c['kind'] not in ROTARY_KINDS:
+                raise ValueError('Spindles require typed rotary bodies')
+            validate_profile(c['spindle'])
     if [c['kind'] for c in comps].count('motor') != 1: raise ValueError('Exactly one motor required')
     source = {}; consumers = {}
     for e in design['connections']:
@@ -126,8 +131,11 @@ def compile_design(design, material):
         c = byid[cid]; k = c['kind']; P = c['params']
         rho = density(cid)
         if k in ('motor', 'gear_stage'):
-            disc = rho * math.pi * rr * rr * rt
-            disc_i = .5 * disc * rr * rr
+            if 'spindle' in c:
+                disc, disc_i = spindle_properties(rr, rt, c['spindle'], rho)
+            else:
+                disc = rho * math.pi * rr * rr * rt
+                disc_i = .5 * disc * rr * rr
         if k == 'motor':
             xy = [_num(v) for v in P['position_m']]
             bodies.append(dict(id=cid, pose=[*xy, 0.], mass_kg=disc, inertia_kg_m2=disc_i))
@@ -231,9 +239,13 @@ def compile_design(design, material):
             outputs.append(dict(id=cid, body=cid, axis_world=u.tolist(), crank=src['chain'][0], rod=rod, radius_m=r, rod_m=L,
                                 phase_rad=src['phase'], pivot_m=src['pivot'], cycles_per_motor_rev=src['cycles']))
     for body in bodies:
-        record = byid[body['id']].get('material')
+        component = byid[body['id']]
+        record = component.get('material')
         if record is not None:
             body['material'] = dict(record)
+        if 'spindle' in component:
+            profile = component['spindle']
+            body['spindle'] = {key: profile[key] for key in ('journal_radius_m', 'journal_length_m')}
     scale = max(.1, max(abs(v) for b in bodies for v in b['pose'][:2]))
     graph = dict(schema_version=1, bodies=bodies, joints=joints, driver_body=motor, length_scale_m=scale, gravity_m_s2=[0., -9.81], loads=[])
     return graph, outputs

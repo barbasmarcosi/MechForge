@@ -30,6 +30,7 @@ import numpy as np
 
 from . import ir
 from .planar import Mechanism
+from .rotary_support import validate_profiles
 from .run import canonical, digest
 from .speed_ratio import HorizonError, window
 
@@ -47,7 +48,7 @@ def validate_fields(design):
             raise NotImplementedError('Unrecognized typed fields ' + ', '.join(sorted(extra)))
 
     keys(design, {'schema_version', 'requirement', 'grammar', 'material', 'samples_per_output_cycle',
-                  'verify_tolerances'}, {'max_candidates', 'component_materials'})
+                  'verify_tolerances'}, {'max_candidates', 'component_materials', 'rotary_supports'})
     req = design['requirement']
     keys(req, {'motor_rpm', 'outputs', 'peak_torque_nm_max'}, {'simulation_duration_s'})
     ir._num(req['peak_torque_nm_max'], positive=True)
@@ -288,6 +289,9 @@ def build(request, out, *, max_finalists=None):
     if spec['schema_version'] != 1:
         raise ValueError('Unsupported synthesis schema')
     req, grammar = spec['requirement'], spec['grammar']
+    supports = spec.get('rotary_supports', {})
+    if 'rotary_supports' in spec:
+        validate_profiles(supports)
     materials = spec.get('component_materials', {})
     if not isinstance(materials, dict) or not materials.keys() <= ir.PORTS.keys() - {'rotary_output'}:
         raise ValueError('Material overrides require typed physical component kinds')
@@ -350,7 +354,14 @@ def build(request, out, *, max_finalists=None):
         for component in design['components']:
             if component['kind'] in materials:
                 component['material'] = materials[component['kind']]
+            if component['kind'] in supports:
+                component['spindle'] = supports[component['kind']]
         chains_i = _chains_of(design, req)
+        if not supports.keys() <= {component['kind'] for component in design['components']}:
+            for dims in itertools.product(*_grids(req)):
+                rows.append({'chains': [list(c) for c in chains_i], 'dims': list(dims),
+                             'failures': ['required_rotary_support_kind']})
+            continue
         # The required cycles per motor rev per output decides, before any simulation. A rotary
         # output cycles |chain product| times per motor rev; a linear one |chain product| * rpm
         # strokes per minute.

@@ -99,6 +99,12 @@ Two configurations passed and a reduced-gap configuration failed the
 mandatory geometry gate. Fourteen focused tests passed. Contact and
 support compliance remain open. [E081 evidence](../evidence/e081-linear-guides/)
 
+E082 adds symmetric spindle and plain-sleeve materialization. Moving journal
+mass and inertia feed synthesis and Chrono before STEP readback. The paired
+sleeve recipe passes on a motor and a transmission stage; reduced sleeve
+clearance fails the required radial fit. The result carries sampled ideal
+radial loads at both sleeve stations. [E082 evidence](../evidence/e082-rotary-supports/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

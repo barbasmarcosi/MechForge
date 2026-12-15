@@ -1,0 +1,310 @@
+{
+  "rejected": {
+    "assembly_step": "rotary-supports/support-01/assembly.step",
+    "body": "stage_-1.4142135623730951",
+    "cad_distances_m": [
+      1.199999999959801e-05,
+      1.200000000000001e-05
+    ],
+    "failures": [
+      "nominal_radial_fit"
+    ],
+    "machine_status": "failed",
+    "modeled_axial_inertia_kg_m2": 2.117562882136849e-06,
+    "modeled_mass_kg": 0.011980777743730036,
+    "nominal_radial_gap_lower_bound_m": 1.1989999999999858e-05,
+    "nominal_sleeve_axial_margin_m": 0.001999999999999943,
+    "origin_world_m": [
+      0.0,
+      -0.03,
+      0.0
+    ],
+    "peak_radial_force_per_sleeve_n": [
+      0.05876571483299583
+    ],
+    "profile": {
+      "journal_length_m": 0.012,
+      "journal_radius_m": 0.003,
+      "min_radial_gap_m": 2e-05,
+      "radial_gap_m": 1.2e-05,
+      "sleeve_length_m": 0.008,
+      "sleeve_material": {
+        "density_kg_m3": 8500,
+        "id": "sleeve-stock-reference",
+        "source": "Declared homogeneous sleeve development fixture, revision 1"
+      },
+      "sleeve_outer_radius_m": 0.007
+    },
+    "sleeves": [
+      {
+        "id": "stage_-1.4142135623730951:sleeve:1",
+        "inertia_kg_m2": 2.4766956457253133e-07,
+        "mass_kg": 0.008529720017656998,
+        "material": {
+          "density_kg_m3": 8500,
+          "id": "sleeve-stock-reference",
+          "source": "Declared homogeneous sleeve development fixture, revision 1"
+        },
+        "step": "rotary-supports/support-01/sleeve-1.step",
+        "volume_mm3": 1003.4964726655293
+      },
+      {
+        "id": "stage_-1.4142135623730951:sleeve:2",
+        "inertia_kg_m2": 2.4766956457253133e-07,
+        "mass_kg": 0.008529720017656998,
+        "material": {
+          "density_kg_m3": 8500,
+          "id": "sleeve-stock-reference",
+          "source": "Declared homogeneous sleeve development fixture, revision 1"
+        },
+        "step": "rotary-supports/support-01/sleeve-2.step",
+        "volume_mm3": 1003.4964726655293
+      }
+    ],
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "rotary-supports/result.json",
+        "reason": "A mandatory spindle support geometry check failed.",
+        "stage": "rotary_supports",
+        "status": "failed"
+      }
+    ],
+    "verified_artifacts": 20
+  },
+  "rotary": {
+    "assembly_step": "rotary-supports/support-01/assembly.step",
+    "body": "stage_-1.4142135623730951",
+    "cad_distances_m": [
+      2.999999999959804e-05,
+      2.9999999999999804e-05
+    ],
+    "failures": [],
+    "machine_status": "verified",
+    "modeled_axial_inertia_kg_m2": 2.117562882136849e-06,
+    "modeled_mass_kg": 0.011980777743730036,
+    "nominal_radial_gap_lower_bound_m": 2.9989999999999643e-05,
+    "nominal_sleeve_axial_margin_m": 0.001999999999999943,
+    "origin_world_m": [
+      0.0,
+      -0.03,
+      0.0
+    ],
+    "peak_radial_force_per_sleeve_n": [
+      0.05876571483299583
+    ],
+    "profile": {
+      "journal_length_m": 0.012,
+      "journal_radius_m": 0.003,
+      "min_radial_gap_m": 2e-05,
+      "radial_gap_m": 3e-05,
+      "sleeve_length_m": 0.008,
+      "sleeve_material": {
+        "density_kg_m3": 8500,
+        "id": "sleeve-stock-reference",
+        "source": "Declared homogeneous sleeve development fixture, revision 1"
+      },
+      "sleeve_outer_radius_m": 0.007
+    },
+    "sleeves": [
+      {
+        "id": "stage_-1.4142135623730951:sleeve:1",
+        "inertia_kg_m2": 2.474575248064399e-07,
+        "mass_kg": 0.008506486658213899,
+        "material": {
+          "density_kg_m3": 8500,
+          "id": "sleeve-stock-reference",
+          "source": "Declared homogeneous sleeve development fixture, revision 1"
+        },
+        "step": "rotary-supports/support-01/sleeve-1.step",
+        "volume_mm3": 1000.7631362604586
+      },
+      {
+        "id": "stage_-1.4142135623730951:sleeve:2",
+        "inertia_kg_m2": 2.474575248064399e-07,
+        "mass_kg": 0.008506486658213899,
+        "material": {
+          "density_kg_m3": 8500,
+          "id": "sleeve-stock-reference",
+          "source": "Declared homogeneous sleeve development fixture, revision 1"
+        },
+        "step": "rotary-supports/support-01/sleeve-2.step",
+        "volume_mm3": 1000.7631362604586
+      }
+    ],
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "rotary-supports/result.json",
+        "reason": "Nominal spindle fit and sampled sleeve resultants verified.",
+        "stage": "rotary_supports",
+        "status": "verified"
+      }
+    ],
+    "verified_artifacts": 20
+  },
+  "slider": {
+    "assembly_step": "rotary-supports/support-01/assembly.step",
+    "body": "motor",
+    "cad_distances_m": [
+      4.499999999964571e-05,
+      4.499999999999993e-05
+    ],
+    "failures": [],
+    "machine_status": "verified",
+    "modeled_axial_inertia_kg_m2": 2.7403936788075165e-06,
+    "modeled_mass_kg": 0.016828883526749803,
+    "nominal_radial_gap_lower_bound_m": 4.49899999999999e-05,
+    "nominal_sleeve_axial_margin_m": 0.0019999999999999324,
+    "origin_world_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "peak_radial_force_per_sleeve_n": [
+      0.08254567369870779
+    ],
+    "profile": {
+      "journal_length_m": 0.012,
+      "journal_radius_m": 0.004,
+      "min_radial_gap_m": 3.5e-05,
+      "radial_gap_m": 4.5e-05,
+      "sleeve_length_m": 0.008,
+      "sleeve_material": {
+        "density_kg_m3": 8500,
+        "id": "sleeve-stock-reference",
+        "source": "Declared homogeneous sleeve development fixture, revision 1"
+      },
+      "sleeve_outer_radius_m": 0.007
+    },
+    "sleeves": [
+      {
+        "id": "motor:sleeve:1",
+        "inertia_kg_m2": 2.278649323719079e-07,
+        "mass_kg": 0.006972395129187219,
+        "material": {
+          "density_kg_m3": 8500,
+          "id": "sleeve-stock-reference",
+          "source": "Declared homogeneous sleeve development fixture, revision 1"
+        },
+        "step": "rotary-supports/support-01/sleeve-1.step",
+        "volume_mm3": 820.2817799043787
+      },
+      {
+        "id": "motor:sleeve:2",
+        "inertia_kg_m2": 2.2786493237190787e-07,
+        "mass_kg": 0.006972395129187219,
+        "material": {
+          "density_kg_m3": 8500,
+          "id": "sleeve-stock-reference",
+          "source": "Declared homogeneous sleeve development fixture, revision 1"
+        },
+        "step": "rotary-supports/support-01/sleeve-2.step",
+        "volume_mm3": 820.2817799043787
+      }
+    ],
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "linear-guides/result.json",
+        "reason": "Nominal guide gap and sampled ideal rail resultants verified.",
+        "stage": "linear_guides",
+        "status": "verified"
+      },
+      {
+        "evidence": "rotary-supports/result.json",
+        "reason": "Nominal spindle fit and sampled sleeve resultants verified.",
+        "stage": "rotary_supports",
+        "status": "verified"
+      }
+    ],
+    "verified_artifacts": 27
+  }
+}
