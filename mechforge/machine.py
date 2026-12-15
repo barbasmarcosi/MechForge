@@ -85,7 +85,7 @@ def _solve(spec, out, result):
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
-    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure'}
+    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
@@ -144,6 +144,22 @@ def _solve(spec, out, result):
             return 'failed'
     elif 'link_structure' in spec:
         stages.append(_stage('input', 'unsupported', 'link_structure requires the link_fem check'))
+        return 'unsupported'
+    if 'linear_guides' in checks:
+        from .linear_guide import validate_config
+        if not typed:
+            stages.append(_stage('input', 'unsupported', 'Linear guides require typed planar outputs'))
+            return 'unsupported'
+        if 'linear_guides' not in spec or 'load_transfer' not in checks:
+            stages.append(_stage('input', 'insufficient_data', 'Linear guides require a guide configuration and load transfer'))
+            return 'insufficient_data'
+        try:
+            validate_config(spec['linear_guides'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'linear_guides' in spec:
+        stages.append(_stage('input', 'unsupported', 'Guide configuration requires the linear_guides check'))
         return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
@@ -217,15 +233,18 @@ def _solve(spec, out, result):
                          'bom.json'))
     stages.extend(comparisons)
     if 'load_transfer' in checks:
-        stages.append(_load_transfer(out, winner, comparisons, spec['load_balance']))
+        transfer = _load_transfer(out, winner, comparisons, spec['load_balance'])
+        stages.append(transfer)
         if 'link_fem' in checks:
-            stages.append(_link_fem(out, spec, result, stages[-1]))
+            stages.append(_link_fem(out, spec, result, transfer))
+        if 'linear_guides' in checks:
+            stages.append(_linear_guides(out, spec, result, transfer))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
-    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem'}):
+    for check in sorted(set(checks) - {'chrono', 'load_transfer', 'link_fem', 'linear_guides'}):
         reason = ('Requires physical assembly, component, or load-path data beyond this family.'
                   if check in PHYSICAL_CHECKS else f'Unknown check {check}')
         stages.append(_stage('physical_check', 'unsupported', reason))
@@ -235,6 +254,25 @@ def _solve(spec, out, result):
         if status in outcomes:
             return status
     return 'verified' if outcomes == {'verified'} else 'verification_pending'
+
+
+def _linear_guides(out, spec, result, transfer):
+    from .linear_guide import analyze
+
+    if transfer['status'] != 'verified':
+        return _stage('linear_guides', 'verification_pending', 'Required load transfer has not passed.')
+    try:
+        status, path = analyze(out, result['winner'], spec['linear_guides'], transfer['evidence'], spec['load_balance'])
+    except ImportError as exc:
+        return _stage('linear_guides', 'backend_unavailable', str(exc))
+    except (ValueError, KeyError, TypeError) as exc:
+        return _stage('linear_guides', 'failed', str(exc))
+    except RuntimeError as exc:
+        return _stage('linear_guides', 'numerical_failure', str(exc))
+    result['linear_guides'] = {'result': path}
+    reason = ('Nominal guide gap and sampled ideal rail resultants verified.'
+              if status == 'verified' else 'A mandatory guide geometry check failed.')
+    return _stage('linear_guides', status, reason, path)
 
 
 def _link_fem(out, spec, result, transfer_stage):

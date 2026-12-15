@@ -38,6 +38,11 @@ inertias, CAD, the BOM and the structural gate. It establishes a shared
 data path for subsequent hardware materialization and catalog work.
 [E080 evidence](../evidence/e080-typed-materials/)
 
+E081 materializes centered prismatic guides with re-imported rail solids,
+a continuous nominal local gap check and matched ideal reaction resultants.
+The rod-driven slider and angled yoke share the same recipe.
+[E081 evidence](../evidence/e081-linear-guides/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

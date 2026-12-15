@@ -1,0 +1,397 @@
+{
+  "rejected": {
+    "assembly_step": "linear-guides/guide-01/assembly.step",
+    "body": "a",
+    "cad_gaps_at_travel_limits_and_initial_m": [
+      [
+        3.999999999999915e-05,
+        3.999999999999915e-05
+      ],
+      [
+        3.999999999999915e-05,
+        3.999999999999915e-05
+      ],
+      [
+        3.999999999999915e-05,
+        3.999999999999915e-05
+      ]
+    ],
+    "configuration": {
+      "body": "a",
+      "end_margin_m": 0.003,
+      "material": {
+        "density_kg_m3": 7800,
+        "id": "guide-stock-reference",
+        "source": "Declared homogeneous development stock, fixture revision 1"
+      },
+      "min_gap_m": 6e-05,
+      "rail_height_m": 0.006,
+      "rail_width_m": 0.008,
+      "reaction_span_m": 0.018,
+      "side_gap_m": 4e-05
+    },
+    "end_margin_m": 0.0029999999999999927,
+    "failures": [
+      "nominal_gap"
+    ],
+    "frame": {
+      "axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "normal_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "origin_world_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "load_sample_count": 73,
+    "machine_status": "failed",
+    "nominal_gap_lower_bound_m": 3.998999999999837e-05,
+    "peak_rail_load_n": [
+      [
+        0.2574164837437244,
+        0.13027888374372443
+      ]
+    ],
+    "rail_parts": [
+      {
+        "ground_joint": 5,
+        "id": "a:rail:1",
+        "inertia_kg_m2": 1.0841376e-05,
+        "mass_kg": 0.026208000000000002,
+        "material": {
+          "density_kg_m3": 7800,
+          "id": "guide-stock-reference",
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        },
+        "step": "linear-guides/guide-01/rail-1.step",
+        "volume_mm3": 3360.0
+      },
+      {
+        "ground_joint": 5,
+        "id": "a:rail:2",
+        "inertia_kg_m2": 1.0841376e-05,
+        "mass_kg": 0.026208000000000002,
+        "material": {
+          "density_kg_m3": 7800,
+          "id": "guide-stock-reference",
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        },
+        "step": "linear-guides/guide-01/rail-2.step",
+        "volume_mm3": 3360.0
+      }
+    ],
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "linear-guides/result.json",
+        "reason": "A mandatory guide geometry check failed.",
+        "stage": "linear_guides",
+        "status": "failed"
+      }
+    ],
+    "travel_guide_m": [
+      0.06,
+      0.1
+    ],
+    "verified_artifacts": 22
+  },
+  "slider": {
+    "assembly_step": "linear-guides/guide-01/assembly.step",
+    "body": "a",
+    "cad_gaps_at_travel_limits_and_initial_m": [
+      [
+        7.99999999999983e-05,
+        7.99999999999983e-05
+      ],
+      [
+        7.99999999999983e-05,
+        7.99999999999983e-05
+      ],
+      [
+        7.99999999999983e-05,
+        7.99999999999983e-05
+      ]
+    ],
+    "configuration": {
+      "body": "a",
+      "end_margin_m": 0.003,
+      "material": {
+        "density_kg_m3": 7800,
+        "id": "guide-stock-reference",
+        "source": "Declared homogeneous development stock, fixture revision 1"
+      },
+      "min_gap_m": 6e-05,
+      "rail_height_m": 0.006,
+      "rail_width_m": 0.008,
+      "reaction_span_m": 0.018,
+      "side_gap_m": 8e-05
+    },
+    "end_margin_m": 0.0029999999999999927,
+    "failures": [],
+    "frame": {
+      "axis_world": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "normal_world": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "origin_world_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "load_sample_count": 73,
+    "machine_status": "verified",
+    "nominal_gap_lower_bound_m": 7.998999999999675e-05,
+    "peak_rail_load_n": [
+      [
+        0.2574164837437244,
+        0.13027888374372443
+      ]
+    ],
+    "rail_parts": [
+      {
+        "ground_joint": 5,
+        "id": "a:rail:1",
+        "inertia_kg_m2": 1.0841376e-05,
+        "mass_kg": 0.026208000000000002,
+        "material": {
+          "density_kg_m3": 7800,
+          "id": "guide-stock-reference",
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        },
+        "step": "linear-guides/guide-01/rail-1.step",
+        "volume_mm3": 3360.0
+      },
+      {
+        "ground_joint": 5,
+        "id": "a:rail:2",
+        "inertia_kg_m2": 1.0841376e-05,
+        "mass_kg": 0.026208000000000002,
+        "material": {
+          "density_kg_m3": 7800,
+          "id": "guide-stock-reference",
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        },
+        "step": "linear-guides/guide-01/rail-2.step",
+        "volume_mm3": 3360.0
+      }
+    ],
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "linear-guides/result.json",
+        "reason": "Nominal guide gap and sampled ideal rail resultants verified.",
+        "stage": "linear_guides",
+        "status": "verified"
+      }
+    ],
+    "travel_guide_m": [
+      0.06,
+      0.1
+    ],
+    "verified_artifacts": 22
+  },
+  "yoke": {
+    "assembly_step": "linear-guides/guide-01/assembly.step",
+    "body": "slot",
+    "cad_gaps_at_travel_limits_and_initial_m": [
+      [
+        0.00012000000000000099,
+        0.00012000000000599797
+      ],
+      [
+        0.00012000000000000099,
+        0.00012000000000599797
+      ],
+      [
+        0.00012000000000000099,
+        0.00012000000000599797
+      ]
+    ],
+    "configuration": {
+      "body": "slot",
+      "end_margin_m": 0.003,
+      "material": {
+        "density_kg_m3": 7800,
+        "id": "guide-stock-reference",
+        "source": "Declared homogeneous development stock, fixture revision 1"
+      },
+      "min_gap_m": 9e-05,
+      "rail_height_m": 0.006,
+      "rail_width_m": 0.01,
+      "reaction_span_m": 0.016,
+      "side_gap_m": 0.00012
+    },
+    "end_margin_m": 0.0029999999999954525,
+    "failures": [],
+    "frame": {
+      "axis_world": [
+        0.9210609940028851,
+        0.3894183423086505,
+        0.0
+      ],
+      "normal_world": [
+        -0.3894183423086505,
+        0.9210609940028851,
+        0.0
+      ],
+      "origin_world_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "load_sample_count": 73,
+    "machine_status": "verified",
+    "nominal_gap_lower_bound_m": 0.00011998999999934633,
+    "peak_rail_load_n": [
+      [
+        0.6422741245981799,
+        0.5676219284008274
+      ]
+    ],
+    "rail_parts": [
+      {
+        "ground_joint": 4,
+        "id": "slot:rail:1",
+        "inertia_kg_m2": 5.070000000002045e-06,
+        "mass_kg": 0.023400000000003227,
+        "material": {
+          "density_kg_m3": 7800,
+          "id": "guide-stock-reference",
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        },
+        "step": "linear-guides/guide-01/rail-1.step",
+        "volume_mm3": 3000.000000000414
+      },
+      {
+        "ground_joint": 4,
+        "id": "slot:rail:2",
+        "inertia_kg_m2": 5.070000000002045e-06,
+        "mass_kg": 0.023400000000003227,
+        "material": {
+          "density_kg_m3": 7800,
+          "id": "guide-stock-reference",
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        },
+        "step": "linear-guides/guide-01/rail-2.step",
+        "volume_mm3": 3000.000000000414
+      }
+    ],
+    "stages": [
+      {
+        "evidence": "request.json",
+        "reason": "Recognized schema and SI fields. Original request retained.",
+        "stage": "input",
+        "status": "verified"
+      },
+      {
+        "evidence": "01-synthesis/result.json",
+        "reason": "Bounded enumeration, mass ranking and refined native checks passed.",
+        "stage": "synthesis",
+        "status": "verified"
+      },
+      {
+        "evidence": "bom.json",
+        "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+        "stage": "package",
+        "status": "verified"
+      },
+      {
+        "evidence": "02-chrono/result.json",
+        "reason": "comparison_passed",
+        "stage": "chrono_case_1",
+        "status": "verified"
+      },
+      {
+        "evidence": "load-transfer.json",
+        "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+        "stage": "load_transfer",
+        "status": "verified"
+      },
+      {
+        "evidence": "linear-guides/result.json",
+        "reason": "Nominal guide gap and sampled ideal rail resultants verified.",
+        "stage": "linear_guides",
+        "status": "verified"
+      }
+    ],
+    "travel_guide_m": [
+      -0.01,
+      0.01
+    ],
+    "verified_artifacts": 21
+  }
+}

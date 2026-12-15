@@ -70,6 +70,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V77](../evidence/e077-transmission-horizons/) | `requirements_to_machine`, two typed transmission configurations | core, cad, dynamics | six-turn rational branches and a finite real-valued rotary run pass native, Chrono, proxy STEP and load-balance gates | ideal planar joints and proxy solids, real-valued finite runs cover rotary outputs |
 | [V78](../evidence/e078-functional-clearance/) | `functional_clearance`, E076 gear and analytical guide references | core | gear produces insufficient data, guide gives 36 and 11 µm sufficient bounds against 30 µm | declared feature envelopes require independent geometry and load-response evidence |
 | [V80](../evidence/e080-typed-materials/) | `requirements_to_machine`, component material records | core, cad, dynamics, structural | re-import and per-body material agreement in two machines, with required Chrono/load checks and rod FEM for the branches | synthetic materials, ideal geometry and nominal rod stress |
+| [V81](../evidence/e081-linear-guides/) | `requirements_to_machine`, paired rail materialization | core, cad, dynamics | centered slider and inclined yoke pass nominal full-travel gaps and sampled rail-action mapping. Reduced spacing fails a mandatory check | local guide subassembly, rigid centered motion and ideal force equivalents |
 
 ## Reading the evidence
 

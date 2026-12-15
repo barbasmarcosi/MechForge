@@ -92,6 +92,13 @@ profiles and no skips. The regression on the changes through E080 passed
 52 focused tests across the benchmark, typed synthesis, IR, legacy
 transmission, machine packaging, link FEM and clearance.
 
+E081 materializes a reusable paired-rail subassembly from typed prismatic
+joints. It reuses the moving STEP, checks the rigid axial gap over the
+continuous stroke, and maps sampled joint wrenches to the rail surfaces.
+Two configurations passed and a reduced-gap configuration failed the
+mandatory geometry gate. Fourteen focused tests passed. Contact and
+support compliance remain open. [E081 evidence](../evidence/e081-linear-guides/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |
