@@ -137,6 +137,12 @@ overlap. Eighteen focused regression tests passed. The detail uses
 the previous rigid-body solution and declared deviations.
 [E087 evidence](../evidence/e087-joint-pins/)
 
+E088 re-imports E087 plates and pins to build the detailed dynamic graph
+and rechecks its torque and support reactions with Chrono. Two cases
+verify. A tighter guide cap passes the nominal model and fails its
+detailed replay. Seventeen focused tests passed.
+[E088 evidence](../evidence/e088-detailed-dynamics/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

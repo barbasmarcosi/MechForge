@@ -69,6 +69,10 @@ and two drilled plates. The assembly gate checks both bore fits and
 the pin's swept envelope against the remaining hardware. The detailed
 joint geometry follows the rigid-body solve. [E087 evidence](../evidence/e087-joint-pins/)
 
+E088 replays the dynamics with measured mass properties from detailed
+plates and pins, keeps the joint locations fixed and rechecks support
+loads using the updated model. [E088 evidence](../evidence/e088-detailed-dynamics/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

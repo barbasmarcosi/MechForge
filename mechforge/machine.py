@@ -88,7 +88,7 @@ def _solve(spec, out, result):
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
     extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides',
-              'support_layout', 'support_response', 'assembly_clearance'}
+              'support_layout', 'support_response', 'assembly_clearance', 'detailed_dynamics'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
@@ -222,6 +222,23 @@ def _solve(spec, out, result):
     elif 'assembly_clearance' in spec:
         stages.append(_stage('input', 'unsupported', 'Whole-package clearance requires a typed machine and a mandatory check'))
         return 'unsupported'
+    if 'detailed_dynamics' in checks:
+        from .detailed_dynamics import validate_config
+        if ('detailed_dynamics' not in spec or 'assembly_clearance' not in checks
+                or not spec.get('assembly_clearance', {}).get('pin_joints')):
+            stages.append(_stage('input', 'insufficient_data', 'Detailed dynamics requires materialized pins and their material'))
+            return 'insufficient_data'
+        if 'link_fem' in checks:
+            stages.append(_stage('input', 'unsupported', 'The rectangular rod FEM check requires an unmodified rod'))
+            return 'unsupported'
+        try:
+            validate_config(spec['detailed_dynamics'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'detailed_dynamics' in spec:
+        stages.append(_stage('input', 'unsupported', 'Detailed pin material requires the detailed_dynamics check'))
+        return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
         stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
@@ -315,15 +332,21 @@ def _solve(spec, out, result):
         if typed and 'assembly_clearance' in checks:
             from functools import partial
             from .assembly_clearance import analyze as analyze_assembly
-            stages.append(_support_analysis('assembly_clearance', partial(analyze_assembly, winner=winner),
-                                            out, spec['assembly_clearance'], result, placement))
+            clearance_stage = _support_analysis('assembly_clearance', partial(analyze_assembly, winner=winner),
+                                                out, spec['assembly_clearance'], result, placement)
+            stages.append(clearance_stage)
+            if 'detailed_dynamics' in checks:
+                from .detailed_dynamics import analyze as replay
+                response = next(stage for stage in placement if stage['stage'] == 'support_response')
+                stages.append(_support_analysis('detailed_dynamics', partial(replay, winner=winner), out, spec, result,
+                                                [clearance_stage, response]))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
     implemented = {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports',
-                   'support_layout', 'support_response'}
+                   'support_layout', 'support_response', 'detailed_dynamics'}
     if typed:
         implemented.add('assembly_clearance')
     for check in sorted(set(checks) - implemented):
@@ -350,9 +373,9 @@ def _support_analysis(name, analyze, out, config, result, prerequisites):
     except (RuntimeError, ArithmeticError) as exc:
         return _stage(name, 'numerical_failure', str(exc))
     result[name] = {'result': path}
-    reason = {'verified': 'Declared support model bounds meet the limits.',
+    reason = {'verified': 'Required checks meet their declared limits.',
               'failed': 'A declared model limit is contradicted by the evidence.',
-              'verification_pending': 'The model did not establish all requested bounds.'}[status]
+              'verification_pending': 'The model did not establish all requested bounds.'}.get(status, status)
     return _stage(name, status, reason, path)
 
 
@@ -435,7 +458,7 @@ def _link_fem(out, spec, result, transfer_stage):
     return _stage('link_fem', status, raw, path)
 
 
-def _load_transfer(out, winner, comparisons, limits):
+def _load_transfer(out, winner, comparisons, limits, *, path='load-transfer.json'):
     from .planar_loads import transfer
 
     if any(s['status'] != 'verified' for s in comparisons):
@@ -453,7 +476,6 @@ def _load_transfer(out, winner, comparisons, limits):
             cases.append({**report, 'rpm': request['rpm'], 'source': stage['evidence']})
     except (ValueError, KeyError, TypeError, ArithmeticError) as exc:
         return _stage('load_transfer', 'numerical_failure', str(exc))
-    path = 'load-transfer.json'
     (out / path).write_bytes(canonical({'schema_version': 1, 'cases': cases}))
     if all(case['status'] == 'verified' for case in cases):
         return _stage('load_transfer', 'verified', 'Every sampled body satisfies the declared Newton–Euler residual limits.', path)

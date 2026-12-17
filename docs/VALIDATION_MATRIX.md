@@ -77,6 +77,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V85](../evidence/e085-support-response/) | `requirements_to_machine`, support response | core, cad, dynamics | input stiffness, dimensional errors and load bounds yield station travel, center shift and inclination. Weak stiffness is unresolved and a contradicted load cap fails | quasistatic envelope conditional on declared continuous force bounds and effective stiffness |
 | [V86](../evidence/e086-assembly-clearance/) | `requirements_to_machine`, whole typed-package clearance | core, cad, dynamics | 8- and 7-solid packages pass at 2.950 and 3.174 mm loaded separation bounds. Measured collision and inconclusive loaded envelopes stay distinct | materialized solids only, declared deviations and no physical calibration |
 | [V87](../evidence/e087-joint-pins/) | `requirements_to_machine`, moving revolute pins | core, cad, dynamics | pin and bore STEP readback, radial fit limits and pin clearance against other parts | declared fit and motion bounds, original rigid-body masses and ideal joints |
+| [V88](../evidence/e088-detailed-dynamics/) | `requirements_to_machine`, CAD mass feedback for detailed joints | core, cad, dynamics | both detailed machines pass Chrono with updated centers and inertia. The 0.952 N cap rejects the replay at 0.956 N | ideal planar kinematics, externally declared force envelopes and no fatigue verification |
 
 ## Reading the evidence
 

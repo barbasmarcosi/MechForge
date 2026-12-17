@@ -1,0 +1,323 @@
+{
+  "crank": {
+    "mass_changes": {
+      "crank_a": {
+        "center_world_m": [
+          0.013430955688085826,
+          -5.2808508450906385e-18,
+          0.030955341472640514
+        ],
+        "com_shift_world_xy_m": [
+          0.0034309556880858256,
+          -5.2808508450906385e-18
+        ],
+        "components": [
+          {
+            "center_world_m": [
+              0.010361650773445889,
+              -7.70111708488964e-18,
+              0.029999999999999995
+            ],
+            "density_kg_m3": 2700.0,
+            "inertia_kg_m2": 9.811995728247965e-08,
+            "mass_kg": 0.0019929216661998205,
+            "part": "crank_a",
+            "sha256": "c3fc0d42510d2318b5ed47ee1957aab583b1e39014f9f66476c87ec62a9255fc",
+            "step": "assembly-clearance/bore-01-a.step"
+          },
+          {
+            "center_world_m": [
+              0.019999999999999997,
+              -1.0090404344331855e-19,
+              0.033
+            ],
+            "density_kg_m3": 7800,
+            "inertia_kg_m2": 1.8623361250481117e-09,
+            "mass_kg": 0.0009311680625240146,
+            "part": "joint:3:pin",
+            "sha256": "354f0a285935ed2f27670b8070be2f6dbc950e4db8ec218376cd550d109f6aca",
+            "step": "assembly-clearance/pin-01.step"
+          }
+        ],
+        "inertia_kg_m2": 1.5893896012776598e-07,
+        "mass_kg": 0.002924089728723835,
+        "original_inertia_kg_m2": 8.8128e-08,
+        "original_mass_kg": 0.001944
+      },
+      "rod_a": {
+        "center_world_m": [
+          0.032663250896888686,
+          -1.3940984429215982e-17,
+          0.036
+        ],
+        "com_shift_world_xy_m": [
+          -0.0003367491031113154,
+          -1.3940984429215982e-17
+        ],
+        "components": [
+          {
+            "center_world_m": [
+              0.032663250896888686,
+              -1.3940984429215982e-17,
+              0.036
+            ],
+            "density_kg_m3": 2700.0,
+            "inertia_kg_m2": 1.8741722693989356e-07,
+            "mass_kg": 0.0025761216661998832,
+            "part": "rod_a",
+            "sha256": "ed363b0a614d2bad58c8f8430cfce4c6a84fe90cfb3050df656c9c74a187c357",
+            "step": "assembly-clearance/bore-01-b.step"
+          }
+        ],
+        "inertia_kg_m2": 1.8741722693989356e-07,
+        "mass_kg": 0.0025761216661998832,
+        "original_inertia_kg_m2": 1.7269199999999997e-07,
+        "original_mass_kg": 0.0025272
+      }
+    },
+    "nominal_peak_nm": 0.039688832421118335,
+    "peak_abs_driver_torque_nm": 0.039775776487962676,
+    "status": "verified",
+    "support_force_checks": [
+      {
+        "body": "a",
+        "declared_cap_n": [
+          2,
+          2
+        ],
+        "passed": true,
+        "peak_n": [
+          0.9479921495359903,
+          0.9479921495359903
+        ]
+      },
+      {
+        "body": "motor",
+        "declared_cap_n": [
+          2,
+          2
+        ],
+        "passed": true,
+        "peak_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ]
+      }
+    ],
+    "verified_artifacts": 43
+  },
+  "reaction-limit": {
+    "mass_changes": {
+      "a": {
+        "center_world_m": [
+          0.046,
+          -4.705398071550762e-19,
+          0.021395139398253524
+        ],
+        "com_shift_world_xy_m": [
+          0.0,
+          -4.705398071550762e-19
+        ],
+        "components": [
+          {
+            "center_world_m": [
+              0.046,
+              -5.652120571400201e-19,
+              0.020000000000000004
+            ],
+            "density_kg_m3": 2700.0,
+            "inertia_kg_m2": 1.3612563880875504e-06,
+            "mass_kg": 0.008929412534231516,
+            "part": "a",
+            "sha256": "90a88df9b10ac6abe3e67b647af201a4205312b81e2316f2b0e5f7508d8d7232",
+            "step": "assembly-clearance/bore-01-b.step"
+          },
+          {
+            "center_world_m": [
+              0.046,
+              -3.930766486079932e-20,
+              0.027750000000000007
+            ],
+            "density_kg_m3": 7800,
+            "inertia_kg_m2": 3.92070763168002e-09,
+            "mass_kg": 0.001960353815840031,
+            "part": "joint:4:pin",
+            "sha256": "a77f43f369c21eaf228303b30ea4a490812c48d5d9d9d0bb36375f5136370ed9",
+            "step": "assembly-clearance/pin-01.step"
+          }
+        ],
+        "inertia_kg_m2": 1.3651770957192304e-06,
+        "mass_kg": 0.010889766350071547,
+        "original_inertia_kg_m2": 1.3615560000000003e-06,
+        "original_mass_kg": 0.009072000000000002
+      },
+      "rod_a": {
+        "center_world_m": [
+          0.033336749103111026,
+          -5.8385319404410324e-18,
+          0.036
+        ],
+        "com_shift_world_xy_m": [
+          0.00033674910311102396,
+          -5.8385319404410324e-18
+        ],
+        "components": [
+          {
+            "center_world_m": [
+              0.033336749103111026,
+              -5.8385319404410324e-18,
+              0.036
+            ],
+            "density_kg_m3": 2700.0,
+            "inertia_kg_m2": 1.874172269398841e-07,
+            "mass_kg": 0.0025761216661998165,
+            "part": "rod_a",
+            "sha256": "f638c3cc54f75382690f31afb183859aba96dc77241d5fab4443bddaaca26f0d",
+            "step": "assembly-clearance/bore-01-a.step"
+          }
+        ],
+        "inertia_kg_m2": 1.874172269398841e-07,
+        "mass_kg": 0.0025761216661998165,
+        "original_inertia_kg_m2": 1.7269199999999997e-07,
+        "original_mass_kg": 0.0025272
+      }
+    },
+    "nominal_peak_nm": 0.039688832421118335,
+    "peak_abs_driver_torque_nm": 0.03968465116350497,
+    "status": "failed",
+    "support_force_checks": [
+      {
+        "body": "a",
+        "declared_cap_n": [
+          0.952,
+          0.952
+        ],
+        "passed": false,
+        "peak_n": [
+          0.9561573932533423,
+          0.9561573932533423
+        ]
+      },
+      {
+        "body": "motor",
+        "declared_cap_n": [
+          2,
+          2
+        ],
+        "passed": true,
+        "peak_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ]
+      }
+    ],
+    "verified_artifacts": 43
+  },
+  "slider": {
+    "mass_changes": {
+      "a": {
+        "center_world_m": [
+          0.046,
+          -4.705398071550762e-19,
+          0.021395139398253524
+        ],
+        "com_shift_world_xy_m": [
+          0.0,
+          -4.705398071550762e-19
+        ],
+        "components": [
+          {
+            "center_world_m": [
+              0.046,
+              -5.652120571400201e-19,
+              0.020000000000000004
+            ],
+            "density_kg_m3": 2700.0,
+            "inertia_kg_m2": 1.3612563880875504e-06,
+            "mass_kg": 0.008929412534231516,
+            "part": "a",
+            "sha256": "1d2f980b72bd434ace38aebb6b24f2e866c4894ab507a33254fb7df350088968",
+            "step": "assembly-clearance/bore-01-b.step"
+          },
+          {
+            "center_world_m": [
+              0.046,
+              -3.930766486079932e-20,
+              0.027750000000000007
+            ],
+            "density_kg_m3": 7800,
+            "inertia_kg_m2": 3.92070763168002e-09,
+            "mass_kg": 0.001960353815840031,
+            "part": "joint:4:pin",
+            "sha256": "ba28302e706e0d782cd0c6f13337266df0fbd351c01d664292507f814f603d13",
+            "step": "assembly-clearance/pin-01.step"
+          }
+        ],
+        "inertia_kg_m2": 1.3651770957192304e-06,
+        "mass_kg": 0.010889766350071547,
+        "original_inertia_kg_m2": 1.3615560000000003e-06,
+        "original_mass_kg": 0.009072000000000002
+      },
+      "rod_a": {
+        "center_world_m": [
+          0.033336749103111026,
+          -5.8385319404410324e-18,
+          0.036
+        ],
+        "com_shift_world_xy_m": [
+          0.00033674910311102396,
+          -5.8385319404410324e-18
+        ],
+        "components": [
+          {
+            "center_world_m": [
+              0.033336749103111026,
+              -5.8385319404410324e-18,
+              0.036
+            ],
+            "density_kg_m3": 2700.0,
+            "inertia_kg_m2": 1.874172269398841e-07,
+            "mass_kg": 0.0025761216661998165,
+            "part": "rod_a",
+            "sha256": "6e8707233ca141447b0f85ad8ad5d866582132ceb70ec6baeb574dc3ffe70274",
+            "step": "assembly-clearance/bore-01-a.step"
+          }
+        ],
+        "inertia_kg_m2": 1.874172269398841e-07,
+        "mass_kg": 0.0025761216661998165,
+        "original_inertia_kg_m2": 1.7269199999999997e-07,
+        "original_mass_kg": 0.0025272
+      }
+    },
+    "nominal_peak_nm": 0.039688832421118335,
+    "peak_abs_driver_torque_nm": 0.03968465116350497,
+    "status": "verified",
+    "support_force_checks": [
+      {
+        "body": "a",
+        "declared_cap_n": [
+          2,
+          2
+        ],
+        "passed": true,
+        "peak_n": [
+          0.9561573932533423,
+          0.9561573932533423
+        ]
+      },
+      {
+        "body": "motor",
+        "declared_cap_n": [
+          2,
+          2
+        ],
+        "passed": true,
+        "peak_n": [
+          0.08254567369870779,
+          0.08254567369870779
+        ]
+      }
+    ],
+    "verified_artifacts": 43
+  }
+}
