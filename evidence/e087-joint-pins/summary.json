@@ -1,0 +1,131 @@
+{
+  "crank": {
+    "artifacts": 37,
+    "joint": {
+      "bores": [
+        {
+          "body": "crank_a",
+          "bore_radius_m": 0.0020499999999999997,
+          "detailed_step": "assembly-clearance/bore-01-a.step",
+          "detailed_step_sha256": "71c38b6c922d4b6898ee18b0d1501f0983c4d76c2e319f23c66464e4454b702a",
+          "initial_overlap_mm3": 0.0,
+          "radial_gap_lower_m": 3.2989999999999696e-05,
+          "status": "verified",
+          "volume_change_mm3": 18.119135629563175
+        },
+        {
+          "body": "rod_a",
+          "bore_radius_m": 0.0020499999999999997,
+          "detailed_step": "assembly-clearance/bore-01-b.step",
+          "detailed_step_sha256": "e558e0f47b99c98cbcd3924f17e85678029568beccc944453687a3540b031b5d",
+          "initial_overlap_mm3": 0.0,
+          "radial_gap_lower_m": 3.2989999999999696e-05,
+          "status": "verified",
+          "volume_change_mm3": 18.119135629586367
+        }
+      ],
+      "initial_anchor_world_m": [
+        0.02,
+        0.0
+      ],
+      "joint": 3,
+      "length_m": 0.0095,
+      "pin": "joint:3:pin",
+      "radius_m": 0.002
+    },
+    "minimum_other_pair_gap_m": 0.00294999,
+    "pairs": {
+      "intended_pin_contact": 2,
+      "intended_support_contact": 4,
+      "verified": 30
+    },
+    "solids": 9,
+    "status": "verified"
+  },
+  "interference": {
+    "artifacts": 37,
+    "joint": {
+      "bores": [
+        {
+          "body": "crank_a",
+          "bore_radius_m": 0.00195,
+          "detailed_step": "assembly-clearance/bore-01-a.step",
+          "detailed_step_sha256": "97d12127b11061595f33847cb7f9a1850bff8cec9022b359c632d8bdfc690df3",
+          "initial_overlap_mm3": 1.8613936472519939,
+          "radial_gap_lower_m": -6.701000000000013e-05,
+          "status": "failed",
+          "volume_change_mm3": 21.889046813871346
+        },
+        {
+          "body": "rod_a",
+          "bore_radius_m": 0.00195,
+          "detailed_step": "assembly-clearance/bore-01-b.step",
+          "detailed_step_sha256": "931946645d1de07076c6a55cdd41e056d46c684148bb1b3f09a6eddf7231a6a4",
+          "initial_overlap_mm3": 1.8613936472519939,
+          "radial_gap_lower_m": -6.701000000000013e-05,
+          "status": "failed",
+          "volume_change_mm3": 21.889046813894083
+        }
+      ],
+      "initial_anchor_world_m": [
+        0.02,
+        0.0
+      ],
+      "joint": 3,
+      "length_m": 0.0095,
+      "pin": "joint:3:pin",
+      "radius_m": 0.002
+    },
+    "minimum_other_pair_gap_m": 0.00294999,
+    "pairs": {
+      "failed": 2,
+      "intended_support_contact": 4,
+      "verified": 30
+    },
+    "solids": 9,
+    "status": "failed"
+  },
+  "slider": {
+    "artifacts": 37,
+    "joint": {
+      "bores": [
+        {
+          "body": "rod_a",
+          "bore_radius_m": 0.0020499999999999997,
+          "detailed_step": "assembly-clearance/bore-01-a.step",
+          "detailed_step_sha256": "4936b80bf73c98f972bde357c1ec1060064dcd95b7d01170ab505524087f4389",
+          "initial_overlap_mm3": 0.0,
+          "radial_gap_lower_m": 3.2989999999999696e-05,
+          "status": "verified",
+          "volume_change_mm3": 18.119135629561697
+        },
+        {
+          "body": "a",
+          "bore_radius_m": 0.0020499999999999997,
+          "detailed_step": "assembly-clearance/bore-01-b.step",
+          "detailed_step_sha256": "a71afc06c5ba98c511764ec2d9640ef9054b9f784bdee9f07d11088b233a6b24",
+          "initial_overlap_mm3": 0.0,
+          "radial_gap_lower_m": 3.2989999999999696e-05,
+          "status": "verified",
+          "volume_change_mm3": -52.81017250684636
+        }
+      ],
+      "initial_anchor_world_m": [
+        0.046,
+        0.0
+      ],
+      "joint": 4,
+      "length_m": 0.02,
+      "pin": "joint:4:pin",
+      "radius_m": 0.002
+    },
+    "minimum_other_pair_gap_m": 0.0033496757864194078,
+    "pairs": {
+      "intended_pin_contact": 2,
+      "intended_support_contact": 4,
+      "verified": 30
+    },
+    "solids": 9,
+    "status": "verified"
+  }
+}

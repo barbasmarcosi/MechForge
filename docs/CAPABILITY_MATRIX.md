@@ -23,6 +23,7 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Bounded axial support layout search | CadQuery 2.8.0 | INTEGRATED | [V84](../evidence/e084-support-search/), compactness among verified candidate placements within declared finite grids |
 | Effective elastic support and tolerance envelope | Python 3.13.14, PyChrono comparison | INTEGRATED | [V85](../evidence/e085-support-response/), two-station quasistatic bounds from declared stiffness and forces |
 | Continuous clearance of the typed package under declared deviations | CadQuery 2.8.0 | INTEGRATED | [V86](../evidence/e086-assembly-clearance/), moving bodies and fixed support hardware in a common frame |
+| Moving revolute pin and bore materialization | CadQuery 2.8.0 | INTEGRATED | [V87](../evidence/e087-joint-pins/), measured mating geometry and bounded assembly clearance for declared joints |
 | Continuous collision API | python-fcl 0.7.0.11 | REJECTED_WITH_EVIDENCE | V31, translation dependence |
 | Solid elasticity | Gmsh 4.15.2, CalculiX 2.24 | INTEGRATED | V19, V37, simple boundary conditions |
 | Rotor modes | ROSS 3.0.0 | INTEGRATED | V20, V28–29, beam assumptions matter |

@@ -51,7 +51,7 @@ def execute(request, output):
             if 'support_response' in request['spec']:
                 sources+=['support_response.py','functional_clearance.py']
             if 'assembly_clearance' in request['spec']:
-                sources+=['assembly_clearance.py']
+                sources+=['assembly_clearance.py','joint_pins.py']
         elif task=='typed_synthesis':
             from .synthesis import search
             sources+=['synthesis.py','ir.py','planar.py','speed_ratio.py','rotary_support.py']

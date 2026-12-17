@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "task": "requirements_to_machine",
+  "spec": {
+    "family": "typed_planar",
+    "design": {
+      "requirement": {
+        "motor_rpm": 60.0,
+        "outputs": [
+          {
+            "id": "a",
+            "kind": "slider",
+            "radius_m": [
+              0.02
+            ],
+            "rod_m": [
+              0.026
+            ],
+            "axis_options_rad": [
+              0.0
+            ],
+            "stroke_m": {
+              "min": 0.039,
+              "max": 0.041
+            },
+            "strokes_per_min": 60.0,
+            "load_n": 1.5
+          }
+        ],
+        "peak_torque_nm_max": 0.5
+      },
+      "grammar": {
+        "depth_max": 1,
+        "stage_ratios": [
+          -2,
+          -3
+        ],
+        "stage_spacing_m": 0.03
+      },
+      "material": {
+        "density_kg_m3": 2700.0,
+        "link_width_m": 0.012,
+        "link_thickness_m": 0.003,
+        "rotor_radius_m": 0.02,
+        "rotor_thickness_m": 0.004,
+        "slider_width_m": 0.024,
+        "slider_height_m": 0.035,
+        "slider_thickness_m": 0.004
+      },
+      "samples_per_output_cycle": 72,
+      "verify_tolerances": {
+        "pose": 1e-09,
+        "torque_nm": 1e-08
+      },
+      "max_candidates": 100,
+      "rotary_supports": {
+        "motor": {
+          "journal_radius_m": 0.004,
+          "journal_length_m": 0.012,
+          "sleeve_length_m": 0.008,
+          "sleeve_outer_radius_m": 0.007,
+          "radial_gap_m": 4.5e-05,
+          "min_radial_gap_m": 3.5e-05,
+          "sleeve_material": {
+            "id": "sleeve-stock-reference",
+            "density_kg_m3": 8500,
+            "source": "Declared homogeneous sleeve development fixture, revision 1"
+          }
+        }
+      }
+    },
+    "required_checks": [
+      "chrono",
+      "load_transfer",
+      "linear_guides",
+      "rotary_supports",
+      "support_layout",
+      "support_response",
+      "assembly_clearance"
+    ],
+    "load_balance": {
+      "force_n": 1e-08,
+      "moment_nm": 1e-08
+    },
+    "chrono": {
+      "chrono": {
+        "substeps": 100,
+        "hht_alpha": -0.1,
+        "newton_abs_tol": 1e-12,
+        "newton_rel_tol": 1e-10,
+        "newton_max_iters": 50,
+        "shaft_inertia_kg_m2": 1e-12
+      },
+      "timeout_s": 120,
+      "tolerances": {
+        "position_m": 1e-06,
+        "angle_rad": 1e-05,
+        "velocity_m_s": 0.0001,
+        "omega_rad_s": 0.001,
+        "acceleration_m_s2": 0.02,
+        "alpha_rad_s2": 0.1,
+        "driver_torque_nm": 1e-05,
+        "reaction_force_n": 0.001,
+        "constraint_violation": 1e-09
+      }
+    },
+    "linear_guides": [
+      {
+        "body": "a",
+        "side_gap_m": 8e-05,
+        "min_gap_m": 6e-05,
+        "rail_width_m": 0.008,
+        "rail_height_m": 0.006,
+        "end_margin_m": 0.003,
+        "reaction_span_m": 0.018,
+        "material": {
+          "id": "guide-stock-reference",
+          "density_kg_m3": 7800,
+          "source": "Declared homogeneous development stock, fixture revision 1"
+        }
+      }
+    ],
+    "support_layout": {
+      "offset_options_z_m": {
+        "motor": [
+          0.0
+        ],
+        "a": [
+          0.0,
+          0.016,
+          0.02
+        ]
+      },
+      "min_gap_m": 0.001,
+      "objective": "min_axial_span",
+      "max_candidates": 3
+    },
+    "support_response": {
+      "motor": {
+        "stiffness_lower_n_m": [
+          200000,
+          180000
+        ],
+        "force_upper_n": [
+          2,
+          2
+        ],
+        "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+        "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+        "tolerance_m": {
+          "moving_m": 2e-06,
+          "fixed_m": 3e-06,
+          "relative_uncertainty_m": 1e-06,
+          "fixed_mount_motion_m": 2e-06
+        },
+        "max_center_shift_m": 0.0002,
+        "max_tilt_rad": 0.025,
+        "max_elastic_travel_m": 5e-05,
+        "min_unloaded_gap_m": 2e-05
+      },
+      "a": {
+        "stiffness_lower_n_m": [
+          200000,
+          180000
+        ],
+        "force_upper_n": [
+          2,
+          2
+        ],
+        "stiffness_source": "Declared lower secant stiffness for synthetic support fixture v1",
+        "force_source": "Declared whole-horizon station load cap for synthetic fixture v1",
+        "tolerance_m": {
+          "moving_m": 2e-06,
+          "fixed_m": 3e-06,
+          "relative_uncertainty_m": 1e-06,
+          "fixed_mount_motion_m": 2e-06
+        },
+        "max_center_shift_m": 0.0002,
+        "max_tilt_rad": 0.025,
+        "max_elastic_travel_m": 5e-05,
+        "min_unloaded_gap_m": 2e-05
+      }
+    },
+    "assembly_clearance": {
+      "other_body_z_m": {
+        "crank_a": 0.03,
+        "rod_a": 0.036
+      },
+      "other_body_deviation_upper_m": {
+        "crank_a": 2.5e-05,
+        "rod_a": 2.5e-05
+      },
+      "deviation_source": "Declared continuous synthetic deviations covering the detailed joint in this fixture",
+      "min_gap_m": 0.001,
+      "pin_joints": [
+        {
+          "a": "crank_a",
+          "b": "rod_a",
+          "pin_radius_m": 0.002,
+          "bore_radius_m": 0.00205,
+          "boss_radius_m": 0.0035,
+          "end_projection_m": 0.00025,
+          "pin_tolerance_m": 3e-06,
+          "bore_tolerance_m": 4e-06,
+          "alignment_upper_m": 1e-05,
+          "min_radial_gap_m": 2.5e-05,
+          "deviation_upper_m": 2.5e-05,
+          "source": "Synthetic planar joint geometry and continuous relative alignment envelope v1"
+        }
+      ]
+    }
+  }
+}

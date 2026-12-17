@@ -130,6 +130,13 @@ inconclusive loaded clearance remains pending. The eight runs and 29
 focused tests verify the computational paths with synthetic fixture data.
 [E085 evidence](../evidence/e085-support-response/) · [E086 evidence](../evidence/e086-assembly-clearance/)
 
+E087 adds STEP pins, bosses and paired bores for moving revolute joints.
+The crank-to-rod and rod-to-slider layouts verify their local fits and
+their nine-solid assembly. Both undersized bores produce measured
+overlap. Eighteen focused regression tests passed. The detail uses
+the previous rigid-body solution and declared deviations.
+[E087 evidence](../evidence/e087-joint-pins/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

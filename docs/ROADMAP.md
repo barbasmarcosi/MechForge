@@ -64,6 +64,11 @@ Every exported typed solid and every support part participates. Actual
 support response and additional materialized components remain open.
 [E085 evidence](../evidence/e085-support-response/) · [E086 evidence](../evidence/e086-assembly-clearance/)
 
+E087 materializes selected moving revolute joints as a cylindrical pin
+and two drilled plates. The assembly gate checks both bore fits and
+the pin's swept envelope against the remaining hardware. The detailed
+joint geometry follows the rigid-body solve. [E087 evidence](../evidence/e087-joint-pins/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

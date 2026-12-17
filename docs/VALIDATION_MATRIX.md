@@ -76,6 +76,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V84](../evidence/e084-support-search/) | `requirements_to_machine`, bounded support placement search | core, cad, dynamics | two three-layout grids retain verified, failed and unresolved placements. The selected yoke span improves from 41 to 37 mm within the grid | explicit axial options, no global continuous optimum or loaded support verification |
 | [V85](../evidence/e085-support-response/) | `requirements_to_machine`, support response | core, cad, dynamics | input stiffness, dimensional errors and load bounds yield station travel, center shift and inclination. Weak stiffness is unresolved and a contradicted load cap fails | quasistatic envelope conditional on declared continuous force bounds and effective stiffness |
 | [V86](../evidence/e086-assembly-clearance/) | `requirements_to_machine`, whole typed-package clearance | core, cad, dynamics | 8- and 7-solid packages pass at 2.950 and 3.174 mm loaded separation bounds. Measured collision and inconclusive loaded envelopes stay distinct | materialized solids only, declared deviations and no physical calibration |
+| [V87](../evidence/e087-joint-pins/) | `requirements_to_machine`, moving revolute pins | core, cad, dynamics | pin and bore STEP readback, radial fit limits and pin clearance against other parts | declared fit and motion bounds, original rigid-body masses and ideal joints |
 
 ## Reading the evidence
 

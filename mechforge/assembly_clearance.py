@@ -4,6 +4,7 @@ import json
 import math
 
 from .ir import _num
+from .joint_pins import materialize, validate as validate_pins
 from .run import canonical, digest
 from .support_layout import _groups, _pair, _place, _readback
 
@@ -12,14 +13,14 @@ LIMITATIONS = [
     'Covers all exported typed moving solids and materialized rail and sleeve solids.',
     'Nominal motion enclosures use the existing one-input centered planar grammar.',
     'Loaded clearance is conditional on the support response and declared deviations of other bodies.',
-    'Only the verified owning journal/sleeve and block/rail interface pairs permit contact.',
-    'Pins, gear teeth, housings, fasteners and other unmaterialized geometry remain outside the check.',
+    'Verified owning support pairs and declared pins with verified bore fits permit contact.',
+    'Gear teeth, housings, fasteners and other unmaterialized geometry remain outside the check.',
 ]
 
 
 def validate_config(config):
     fields = {'other_body_z_m', 'other_body_deviation_upper_m', 'deviation_source', 'min_gap_m'}
-    if not isinstance(config, dict) or config.keys() != fields:
+    if not isinstance(config, dict) or config.keys() - {'pin_joints'} != fields:
         raise ValueError('Expected axial coordinates, external body deviations and their source, and minimum gap')
     if not isinstance(config['deviation_source'], str) or not config['deviation_source'].strip():
         raise ValueError('Whole-assembly deviations require an explicit source')
@@ -32,6 +33,8 @@ def validate_config(config):
         _num(value)
         if _num(deviations[name]) < 0:
             raise ValueError('Body deviation bounds must be nonnegative')
+    if 'pin_joints' in config:
+        validate_pins(config['pin_joints'])
 
 
 def _circle_envelope(shape, local, anchor, center, attachment_orbit):
@@ -161,6 +164,11 @@ def analyze(out, config, prerequisites, winner):
     if {row['id'] for row in remaining} != config['other_body_z_m'].keys():
         raise ValueError('Loaded assembly clearance requires bounds and placement for every remaining body')
     parts.extend(_other_solids(out, winner, remaining, config))
+    folder = out / 'assembly-clearance'
+    folder.mkdir()
+    pin_results, pin_contacts = [], {}
+    if 'pin_joints' in config:
+        pin_results, pin_contacts = materialize(out, folder, winner, parts, config['pin_joints'], _nominal_envelope)
     names = [data['part'] for data, _, _ in parts]
     if len(names) != len(set(names)):
         raise ValueError('Assembly part identities must be unique')
@@ -168,18 +176,25 @@ def analyze(out, config, prerequisites, winner):
     pairs = []
     for left, right in itertools.combinations(parts, 2):
         a, b = left[0], right[0]
-        if frozenset((a['part'], b['part'])) in allowed:
+        key = frozenset((a['part'], b['part']))
+        if key in allowed:
             pairs.append({'parts': [a['part'], b['part']], 'status': 'intended_support_contact'})
             continue
+        if key in pin_contacts:
+            pairs.append({'parts': [a['part'], b['part']], 'status': pin_contacts[key], 'check': 'pin_bore_fit'})
+            continue
         pairs.append(_loaded_pair(left, right, minimum))
-    statuses = {row['status'] for row in pairs}
+    statuses = {row['status'] for row in pairs} | {bore['status'] for pin in pin_results for bore in pin['bores']}
     status = next((state for state in ('failed', 'verification_pending') if state in statuses), 'verified')
-    folder = out / 'assembly-clearance'
-    folder.mkdir()
     assembly = _readback(folder, parts)
     report = {'schema_version': 1, 'status': status, 'config': config, 'parts': [data for data, _, _ in parts],
               'pairs': pairs, 'assembly_step': assembly.relative_to(out).as_posix(),
               'sources_sha256': {evidence[key]: digest(raw) for key, raw in published.items()}, 'limitations': LIMITATIONS}
+    if pin_results:
+        report['pin_joints'] = pin_results
+        report['limitations'] = [*LIMITATIONS, 'Pin and boss geometry is evaluated after the rigid-body solve. '
+                                 'Declared deviation bounds must cover the detailed joint. Pin retention, '
+                                 'bearing pressure, strength and mass feedback remain open.']
     path = folder / 'result.json'
     path.write_bytes(canonical(report))
     return status, path.relative_to(out).as_posix()
