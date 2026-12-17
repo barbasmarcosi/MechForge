@@ -1,0 +1,223 @@
+{
+  "exhausted": {
+    "artifacts": 33,
+    "selected": null,
+    "status": "budget_exhausted",
+    "trials": [
+      {
+        "checks": [
+          {
+            "evidence": "bom.json",
+            "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+            "stage": "package",
+            "status": "verified"
+          },
+          {
+            "evidence": "02-chrono/result.json",
+            "reason": "comparison_passed",
+            "stage": "chrono_case_1",
+            "status": "verified"
+          },
+          {
+            "evidence": "load-transfer.json",
+            "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+            "stage": "load_transfer",
+            "status": "verified"
+          },
+          {
+            "evidence": "linear-guides/result.json",
+            "reason": "Nominal guide gap and sampled ideal rail resultants verified.",
+            "stage": "linear_guides",
+            "status": "verified"
+          },
+          {
+            "evidence": "rotary-supports/result.json",
+            "reason": "Nominal spindle fit and sampled sleeve resultants verified.",
+            "stage": "rotary_supports",
+            "status": "verified"
+          },
+          {
+            "evidence": "support-layout/result.json",
+            "reason": "Support groups remain separated over nominal travel.",
+            "stage": "support_layout",
+            "status": "verified"
+          },
+          {
+            "evidence": "support-response/result.json",
+            "reason": "A declared model limit is contradicted by the evidence.",
+            "stage": "support_response",
+            "status": "failed"
+          },
+          {
+            "evidence": null,
+            "reason": "Required preceding checks have not passed.",
+            "stage": "assembly_clearance",
+            "status": "verification_pending"
+          },
+          {
+            "evidence": null,
+            "reason": "Required preceding checks have not passed.",
+            "stage": "detailed_dynamics",
+            "status": "verification_pending"
+          },
+          {
+            "evidence": null,
+            "reason": "Required preceding checks have not passed.",
+            "stage": "pin_strength",
+            "status": "verification_pending"
+          }
+        ],
+        "evidence": "complete-attempts/candidate-01/result.json",
+        "max_guide_force_n": 0.9480403871952487,
+        "rank": 1,
+        "rod_m": 0.026,
+        "status": "failed"
+      }
+    ]
+  },
+  "recovery": {
+    "artifacts": 72,
+    "selected": 2,
+    "status": "verified",
+    "trials": [
+      {
+        "checks": [
+          {
+            "evidence": "bom.json",
+            "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+            "stage": "package",
+            "status": "verified"
+          },
+          {
+            "evidence": "02-chrono/result.json",
+            "reason": "comparison_passed",
+            "stage": "chrono_case_1",
+            "status": "verified"
+          },
+          {
+            "evidence": "load-transfer.json",
+            "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+            "stage": "load_transfer",
+            "status": "verified"
+          },
+          {
+            "evidence": "linear-guides/result.json",
+            "reason": "Nominal guide gap and sampled ideal rail resultants verified.",
+            "stage": "linear_guides",
+            "status": "verified"
+          },
+          {
+            "evidence": "rotary-supports/result.json",
+            "reason": "Nominal spindle fit and sampled sleeve resultants verified.",
+            "stage": "rotary_supports",
+            "status": "verified"
+          },
+          {
+            "evidence": "support-layout/result.json",
+            "reason": "Support groups remain separated over nominal travel.",
+            "stage": "support_layout",
+            "status": "verified"
+          },
+          {
+            "evidence": "support-response/result.json",
+            "reason": "A declared model limit is contradicted by the evidence.",
+            "stage": "support_response",
+            "status": "failed"
+          },
+          {
+            "evidence": null,
+            "reason": "Required preceding checks have not passed.",
+            "stage": "assembly_clearance",
+            "status": "verification_pending"
+          },
+          {
+            "evidence": null,
+            "reason": "Required preceding checks have not passed.",
+            "stage": "detailed_dynamics",
+            "status": "verification_pending"
+          },
+          {
+            "evidence": null,
+            "reason": "Required preceding checks have not passed.",
+            "stage": "pin_strength",
+            "status": "verification_pending"
+          }
+        ],
+        "evidence": "complete-attempts/candidate-01/result.json",
+        "max_guide_force_n": 0.9480403871952487,
+        "rank": 1,
+        "rod_m": 0.026,
+        "status": "failed"
+      },
+      {
+        "checks": [
+          {
+            "evidence": "bom.json",
+            "reason": "STEP re-import and BOM-to-graph identity and mass checks passed.",
+            "stage": "package",
+            "status": "verified"
+          },
+          {
+            "evidence": "02-chrono/result.json",
+            "reason": "comparison_passed",
+            "stage": "chrono_case_1",
+            "status": "verified"
+          },
+          {
+            "evidence": "load-transfer.json",
+            "reason": "Every sampled body satisfies the declared Newton\u2013Euler residual limits.",
+            "stage": "load_transfer",
+            "status": "verified"
+          },
+          {
+            "evidence": "linear-guides/result.json",
+            "reason": "Nominal guide gap and sampled ideal rail resultants verified.",
+            "stage": "linear_guides",
+            "status": "verified"
+          },
+          {
+            "evidence": "rotary-supports/result.json",
+            "reason": "Nominal spindle fit and sampled sleeve resultants verified.",
+            "stage": "rotary_supports",
+            "status": "verified"
+          },
+          {
+            "evidence": "support-layout/result.json",
+            "reason": "Support groups remain separated over nominal travel.",
+            "stage": "support_layout",
+            "status": "verified"
+          },
+          {
+            "evidence": "support-response/result.json",
+            "reason": "Required checks meet their declared limits.",
+            "stage": "support_response",
+            "status": "verified"
+          },
+          {
+            "evidence": "assembly-clearance/result.json",
+            "reason": "Required checks meet their declared limits.",
+            "stage": "assembly_clearance",
+            "status": "verified"
+          },
+          {
+            "evidence": "detailed-dynamics/result.json",
+            "reason": "Required checks meet their declared limits.",
+            "stage": "detailed_dynamics",
+            "status": "verified"
+          },
+          {
+            "evidence": "pin-strength/result.json",
+            "reason": "Required checks meet their declared limits.",
+            "stage": "pin_strength",
+            "status": "verified"
+          }
+        ],
+        "evidence": "complete-attempts/candidate-02/result.json",
+        "max_guide_force_n": 0.2574164837437244,
+        "rank": 2,
+        "rod_m": 0.08,
+        "status": "verified"
+      }
+    ]
+  }
+}

@@ -87,7 +87,7 @@ def _solve(spec, out, result):
         stages.append(_stage('input', 'insufficient_data', 'Missing ' + ', '.join(sorted(fields - spec.keys()))))
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
-    extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides',
+    extras = {'chrono', 'max_independent_candidates', 'max_complete_candidates', 'load_balance', 'link_structure', 'linear_guides',
               'support_layout', 'support_response', 'assembly_clearance', 'detailed_dynamics', 'pin_strength'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
@@ -242,7 +242,8 @@ def _solve(spec, out, result):
         return 'unsupported'
     if 'pin_strength' in checks:
         from .pin_strength import validate_config
-        if 'pin_strength' not in spec or 'detailed_dynamics' not in checks:
+        if ('pin_strength' not in spec or 'detailed_dynamics' not in checks
+                or not spec.get('assembly_clearance', {}).get('pin_joints')):
             stages.append(_stage('input', 'insufficient_data', 'Pin strength requires detailed dynamics and sourced limits'))
             return 'insufficient_data'
         try:
@@ -257,6 +258,15 @@ def _solve(spec, out, result):
     if type(finalists) is not int or not 1 <= finalists <= 8:
         stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
         return 'failed'
+    complete = spec.get('max_complete_candidates')
+    if 'max_complete_candidates' in spec:
+        if not typed or 'max_independent_candidates' in spec:
+            stages.append(_stage('input', 'unsupported', 'Complete candidate checks require their own typed shortlist'))
+            return 'unsupported'
+        if type(complete) is not int or not 1 <= complete <= 8:
+            stages.append(_stage('input', 'failed', 'max_complete_candidates must be in 1..8'))
+            return 'failed'
+        finalists = complete
     stages.append(_stage('input', 'verified', 'Recognized schema and SI fields. Original request retained.', 'request.json'))
     compiler_spec = {'schema_version': 1, **design}
     requirement = design.get('requirement')
@@ -306,14 +316,75 @@ def _solve(spec, out, result):
         return status
     stages.append(_stage('synthesis', 'verified', 'Bounded enumeration, mass ranking and refined native checks passed.',
                          '01-synthesis/result.json'))
+    if complete is not None:
+        return _verify_shortlist(spec, out, synthesis, result)
     winner, comparisons, attempt, folder = _select_for_package(spec, out, synthesis, result)
-    result['winner'] = winner
     cad_path = ('cad' if typed else '01-synthesis/cad') if attempt == 1 else f'{folder}/cad'
+    return _verify_candidate(spec, out, synthesis, result, winner, comparisons, cad_path)
+
+
+def _verify_shortlist(spec, out, synthesis, result):
+    """Keep each complete attempt isolated and expose the selected bundle."""
+    attempts = []
+    selected = None
+    for rank, candidate in enumerate(synthesis['finalists'], 1):
+        prefix = f'complete-attempts/candidate-{rank:02d}'
+        folder = out/prefix
+        folder.mkdir(parents=True)
+        local = {'schema_version': 1, 'stages': [], 'backend': dict(synthesis['backend'])}
+        comparison = _chrono(spec.get('chrono'), candidate['samples'], candidate, candidate['case'], 1, folder)
+        status = _verify_candidate(spec, folder, synthesis, local, candidate, [comparison], 'cad')
+        local['summary'] = {'status': status}
+        (folder/'result.json').write_bytes(canonical(local))
+        attempts.append({'rank': rank, 'status': status, 'evidence': f'{prefix}/result.json'})
+        record = (local, prefix, rank)
+        if selected is None:
+            selected = record
+        if status == 'verified' or status == 'backend_unavailable':
+            selected = record
+            break
+    local, prefix, rank = selected
+    result['complete_attempts'] = attempts
+    accepted = local['summary']['status'] == 'verified'
+    result['selected_candidate_rank'] = rank if accepted else None
+    result['winner'] = local['winner'] if accepted else None
+    result['selected_bundle' if accepted else 'diagnostic_bundle'] = prefix
+    result['backend'] = local['backend']
+    if accepted and 'package' in local:
+        result['package'] = {key: f'{prefix}/{value}' if isinstance(value, str) else value
+                             for key, value in local['package'].items()}
+    for key in ('linear_guides', 'rotary_supports', 'support_layout', 'support_response',
+                'assembly_clearance', 'link_fem', 'detailed_dynamics', 'pin_strength'):
+        if accepted and key in local:
+            result[key] = {**local[key], 'result': f'{prefix}/{local[key]["result"]}'}
+    for stage in local['stages']:
+        evidence = stage['evidence']
+        result['stages'].append({**stage, 'evidence': f'{prefix}/{evidence}' if evidence else None})
+    statuses = {attempt['status'] for attempt in attempts}
+    status = local['summary']['status']
+    if status != 'verified':
+        if 'backend_unavailable' in statuses:
+            status = 'backend_unavailable'
+        elif synthesis['summary']['verified'] > len(attempts):
+            status = 'budget_exhausted'
+        else:
+            status = next((state for state in ('verification_pending', 'numerical_failure', 'insufficient_data',
+                                               'unsupported', 'budget_exhausted') if state in statuses), 'failed')
+    result['stages'].append(_stage('complete_search', status,
+                                   f'Complete checks tried {len(attempts)} ranked candidates.', f'{prefix}/result.json'))
+    return status
+
+
+def _verify_candidate(spec, out, synthesis, result, winner, comparisons, cad_path):
+    stages = result['stages']
+    typed = spec['family'] == 'typed_planar'
+    checks = spec['required_checks']
+    result['winner'] = winner
     try:
         if typed:
             from .typed_cad import export_winner
             step = export_winner({**synthesis, 'winner': winner}, out / cad_path)
-        elif attempt != 1:
+        elif cad_path != '01-synthesis/cad':
             from .compiler import export_winner
             step = export_winner({**synthesis, 'winner': winner}, out / cad_path)
         else:

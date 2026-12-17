@@ -70,8 +70,13 @@ def _source(archive, spec):
     for name, hashed in hashes.items():
         if digest(archive.read(name)) != hashed:
             raise ValueError('Source artifact hash mismatch: ' + name)
-    return _select(archive.read, json.loads(archive.read('result.json')),
-                   json.loads(archive.read('request.json'))['spec'], spec)
+    machine = json.loads(archive.read('result.json'))
+    request = json.loads(archive.read('request.json'))['spec']
+    if 'selected_bundle' in machine:
+        prefix = machine['selected_bundle']
+        local = json.loads(archive.read(f'{prefix}/result.json'))
+        return _select(lambda path: archive.read(f'{prefix}/{path}'), local, request, spec)
+    return _select(archive.read, machine, request, spec)
 
 
 def _select(read, machine, request, spec):

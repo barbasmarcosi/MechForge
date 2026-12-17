@@ -160,6 +160,12 @@ Two guide orientations pass assembly, detailed dynamics and load checks.
 The enlarged pin produces measured overlap and blocks the replay.
 [E091 evidence](../evidence/e091-slot-pin/)
 
+E092 retries complete physical verification within an explicit candidate
+budget. A force-cap rejection on the first rod is recovered by the second
+candidate. Removing that second attempt produces budget exhaustion and no
+winner. Thirty-three focused tests passed through E092.
+[E092 evidence](../evidence/e092-complete-candidate-search/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

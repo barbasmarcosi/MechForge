@@ -87,6 +87,11 @@ E091 materializes the slotted converter pin. It checks the re-imported slot
 faces across the analytic pin travel and carries the pin inertia into the
 detailed dynamics replay. [E091 evidence](../evidence/e091-slot-pin/)
 
+E092 can select a ranked typed candidate after its entire verification chain.
+It retains unsuccessful attempts and reports budget exhaustion with an empty
+winner when compatible finalists remain untested.
+[E092 evidence](../evidence/e092-complete-candidate-search/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

@@ -14,6 +14,25 @@ TYPED = json.loads((ROOT / 'examples/requirements-to-machine-typed.json').read_b
 
 
 class Machine(unittest.TestCase):
+    def test_complete_budget_does_not_propose_a_failed_candidate(self):
+        from mechforge.machine import _verify_shortlist
+
+        candidate = {'samples': 72, 'case': {}}
+        synthesis = {'finalists': [candidate], 'summary': {'verified': 2}, 'backend': {}}
+        result = {'stages': []}
+
+        def reject(spec, out, synthesis, local, winner, comparisons, cad_path):
+            local['winner'] = winner
+            return 'failed'
+
+        with TemporaryDirectory() as folder, patch('mechforge.machine._chrono'), patch(
+                'mechforge.machine._verify_candidate', side_effect=reject):
+            status = _verify_shortlist({}, Path(folder), synthesis, result)
+            self.assertTrue((Path(folder) / result['complete_attempts'][0]['evidence']).is_file())
+        self.assertEqual(status, 'budget_exhausted')
+        self.assertIsNone(result['winner'])
+        self.assertIsNone(result['selected_candidate_rank'])
+
     def test_required_link_fem_cannot_skip_unverified_load_transfer(self):
         from mechforge.machine import _link_fem
 
