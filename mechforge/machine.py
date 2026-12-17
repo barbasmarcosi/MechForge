@@ -224,8 +224,9 @@ def _solve(spec, out, result):
         return 'unsupported'
     if 'detailed_dynamics' in checks:
         from .detailed_dynamics import validate_config
+        joints = spec.get('assembly_clearance', {})
         if ('detailed_dynamics' not in spec or 'assembly_clearance' not in checks
-                or not spec.get('assembly_clearance', {}).get('pin_joints')):
+                or not (joints.get('pin_joints') or joints.get('slot_pins'))):
             stages.append(_stage('input', 'insufficient_data', 'Detailed dynamics requires materialized pins and their material'))
             return 'insufficient_data'
         if 'link_fem' in checks:
@@ -266,6 +267,8 @@ def _solve(spec, out, result):
             'rod_bodies': [spec['link_structure']['body']] if 'link_fem' in checks else [],
             'revolute_pairs': [[pin['a'], pin['b']]
                                for pin in spec.get('assembly_clearance', {}).get('pin_joints', [])],
+            'slot_pairs': [[pin['yoke'], pin['crank']]
+                           for pin in spec.get('assembly_clearance', {}).get('slot_pins', [])],
         }
     if finalists > 1:
         compiler_spec['max_finalists'] = finalists

@@ -65,13 +65,12 @@ def validate_fields(design):
         raise ValueError('Declare at least one typed output')
     if 'physical_topology' in design:
         topology = design['physical_topology']
-        keys(topology, {'rod_bodies', 'revolute_pairs'})
+        keys(topology, {'rod_bodies', 'revolute_pairs'}, {'slot_pairs'})
         if (not isinstance(topology['rod_bodies'], list)
                 or any(not isinstance(name, str) or not name for name in topology['rod_bodies'])
-                or not isinstance(topology['revolute_pairs'], list)
-                or any(not isinstance(pair, list) or len(pair) != 2
-                       or any(not isinstance(name, str) or not name for name in pair)
-                       for pair in topology['revolute_pairs'])):
+                or any(not isinstance(pairs, list) or any(not isinstance(pair, list) or len(pair) != 2
+                       or any(not isinstance(name, str) or not name for name in pair) for pair in pairs)
+                       for pairs in (topology['revolute_pairs'], topology.get('slot_pairs', [])))):
             raise ValueError('Invalid physical topology constraints')
     for output in req['outputs']:
         if not isinstance(output, dict):
@@ -291,6 +290,9 @@ def evaluate(design, material, req, samples, physical=None):
                 failures = [f'required_rod:{name}' for name in physical['rod_bodies'] if name not in rods]
                 failures.extend(f'required_revolute:{a}->{b}' for a, b in physical['revolute_pairs']
                                 if (a, b) not in joints)
+                slots = {(j['a'], j['b']) for j in graph['joints'] if j['kind'] == 'point_on_line'}
+                failures.extend(f'required_slot:{a}->{b}' for a, b in physical.get('slot_pairs', [])
+                                if (a, b) not in slots)
                 if failures:
                     rows.append({**row, 'failures': failures})
                     continue

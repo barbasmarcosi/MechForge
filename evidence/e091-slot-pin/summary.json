@@ -1,0 +1,92 @@
+{
+  "inclined": {
+    "artifacts": 40,
+    "slot": {
+      "axial_engagement_lower_m": 0.00398499,
+      "carrier_overlap_mm3": 0.0,
+      "end_gap_lower_m": 0.0010449899999965832,
+      "initial_overlap_mm3": 0.0,
+      "joint": 3,
+      "nominal_half_travel_m": 0.01,
+      "pin": "joint:3:slot-pin",
+      "pin_radius_m": 0.0014399999999999999,
+      "profile": {
+        "crank": "crank_slot",
+        "deviation_upper_m": 2.5e-05,
+        "fit_allowance_m": 1.5e-05,
+        "min_end_gap_m": 0.0002,
+        "min_engagement_m": 0.0035,
+        "min_side_gap_m": 3e-05,
+        "projection_m": 0.0002,
+        "radius_m": 0.00144,
+        "source": "Synthetic slot and alignment envelope fixture",
+        "yoke": "slot"
+      },
+      "side_gap_lower_m": 4.4989999994387676e-05,
+      "slot_half_length_m": 0.012499999999996583,
+      "slot_half_width_m": 0.0014999999999943876,
+      "status": "verified"
+    },
+    "status": "verified"
+  },
+  "interference": {
+    "artifacts": 34,
+    "slot": {
+      "axial_engagement_lower_m": 0.00398499,
+      "carrier_overlap_mm3": 0.0,
+      "end_gap_lower_m": 0.0009349899999965832,
+      "initial_overlap_mm3": 0.2089545975312168,
+      "joint": 3,
+      "nominal_half_travel_m": 0.01,
+      "pin": "joint:3:slot-pin",
+      "pin_radius_m": 0.00155,
+      "profile": {
+        "crank": "crank_slot",
+        "deviation_upper_m": 2.5e-05,
+        "fit_allowance_m": 1.5e-05,
+        "min_end_gap_m": 0.0002,
+        "min_engagement_m": 0.0035,
+        "min_side_gap_m": 3e-05,
+        "projection_m": 0.0002,
+        "radius_m": 0.00155,
+        "source": "Synthetic slot and alignment envelope fixture",
+        "yoke": "slot"
+      },
+      "side_gap_lower_m": -6.50100000056124e-05,
+      "slot_half_length_m": 0.012499999999996583,
+      "slot_half_width_m": 0.0014999999999943876,
+      "status": "failed"
+    },
+    "status": "failed"
+  },
+  "reversed": {
+    "artifacts": 40,
+    "slot": {
+      "axial_engagement_lower_m": 0.00398499,
+      "carrier_overlap_mm3": 0.0,
+      "end_gap_lower_m": 0.0010449899999895593,
+      "initial_overlap_mm3": 0.0,
+      "joint": 3,
+      "nominal_half_travel_m": 0.01,
+      "pin": "joint:3:slot-pin",
+      "pin_radius_m": 0.0014399999999999999,
+      "profile": {
+        "crank": "crank_slot",
+        "deviation_upper_m": 2.5e-05,
+        "fit_allowance_m": 1.5e-05,
+        "min_end_gap_m": 0.0002,
+        "min_engagement_m": 0.0035,
+        "min_side_gap_m": 3e-05,
+        "projection_m": 0.0002,
+        "radius_m": 0.00144,
+        "source": "Synthetic slot and alignment envelope fixture",
+        "yoke": "slot"
+      },
+      "side_gap_lower_m": 4.4989999991114903e-05,
+      "slot_half_length_m": 0.01249999999998956,
+      "slot_half_width_m": 0.0014999999999911148,
+      "status": "verified"
+    },
+    "status": "verified"
+  }
+}

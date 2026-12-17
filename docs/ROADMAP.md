@@ -83,6 +83,10 @@ requirements. Mandatory rod and pin topology reaches synthesis before
 selection. The example machines carry the selected architecture through
 the applicable existing checks. [E090 evidence](../evidence/e090-architecture-discovery/)
 
+E091 materializes the slotted converter pin. It checks the re-imported slot
+faces across the analytic pin travel and carries the pin inertia into the
+detailed dynamics replay. [E091 evidence](../evidence/e091-slot-pin/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

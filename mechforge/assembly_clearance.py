@@ -6,6 +6,7 @@ import math
 from .ir import _num
 from .joint_pins import materialize, validate as validate_pins
 from .run import canonical, digest
+from .slot_pins import materialize as materialize_slots, validate as validate_slots
 from .support_layout import _groups, _pair, _place, _readback
 
 
@@ -20,7 +21,7 @@ LIMITATIONS = [
 
 def validate_config(config):
     fields = {'other_body_z_m', 'other_body_deviation_upper_m', 'deviation_source', 'min_gap_m'}
-    if not isinstance(config, dict) or config.keys() - {'pin_joints'} != fields:
+    if not isinstance(config, dict) or config.keys() - {'pin_joints', 'slot_pins'} != fields:
         raise ValueError('Expected axial coordinates, external body deviations and their source, and minimum gap')
     if not isinstance(config['deviation_source'], str) or not config['deviation_source'].strip():
         raise ValueError('Whole-assembly deviations require an explicit source')
@@ -35,6 +36,8 @@ def validate_config(config):
             raise ValueError('Body deviation bounds must be nonnegative')
     if 'pin_joints' in config:
         validate_pins(config['pin_joints'])
+    if 'slot_pins' in config:
+        validate_slots(config['slot_pins'])
 
 
 def _circle_envelope(shape, local, anchor, center, attachment_orbit):
@@ -169,6 +172,9 @@ def analyze(out, config, prerequisites, winner):
     pin_results, pin_contacts = [], {}
     if 'pin_joints' in config:
         pin_results, pin_contacts = materialize(out, folder, winner, parts, config['pin_joints'], _nominal_envelope)
+    slot_results, slot_contacts = [], {}
+    if 'slot_pins' in config:
+        slot_results, slot_contacts = materialize_slots(out, folder, winner, parts, config['slot_pins'], _nominal_envelope)
     names = [data['part'] for data, _, _ in parts]
     if len(names) != len(set(names)):
         raise ValueError('Assembly part identities must be unique')
@@ -183,6 +189,9 @@ def analyze(out, config, prerequisites, winner):
         if key in pin_contacts:
             pairs.append({'parts': [a['part'], b['part']], 'status': pin_contacts[key], 'check': 'pin_bore_fit'})
             continue
+        if key in slot_contacts:
+            pairs.append({'parts': [a['part'], b['part']], 'status': slot_contacts[key], 'check': 'slot_pin_fit'})
+            continue
         pairs.append(_loaded_pair(left, right, minimum))
     statuses = {row['status'] for row in pairs} | {bore['status'] for pin in pin_results for bore in pin['bores']}
     status = next((state for state in ('failed', 'verification_pending') if state in statuses), 'verified')
@@ -195,6 +204,8 @@ def analyze(out, config, prerequisites, winner):
         report['limitations'] = [*LIMITATIONS, 'Pin and boss geometry is evaluated after the rigid-body solve. '
                                  'Declared deviation bounds must cover the detailed joint. Pin retention, '
                                  'bearing pressure, strength and mass feedback remain open.']
+    if slot_results:
+        report['slot_pins'] = slot_results
     path = folder / 'result.json'
     path.write_bytes(canonical(report))
     return status, path.relative_to(out).as_posix()

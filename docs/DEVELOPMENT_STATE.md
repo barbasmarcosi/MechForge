@@ -155,6 +155,11 @@ pin selects a slider. A yoke-only domain with the incompatible joint
 requirement is infeasible in its grid.
 [E090 evidence](../evidence/e090-architecture-discovery/)
 
+E091 adds a crank pin and measured slot clearances to the typed yoke.
+Two guide orientations pass assembly, detailed dynamics and load checks.
+The enlarged pin produces measured overlap and blocks the replay.
+[E091 evidence](../evidence/e091-slot-pin/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

@@ -51,7 +51,7 @@ def execute(request, output):
             if 'support_response' in request['spec']:
                 sources+=['support_response.py','functional_clearance.py']
             if 'assembly_clearance' in request['spec']:
-                sources+=['assembly_clearance.py','joint_pins.py']
+                sources+=['assembly_clearance.py','joint_pins.py','slot_pins.py']
             if 'detailed_dynamics' in request['spec']:
                 sources+=['detailed_dynamics.py']
             if 'pin_strength' in request['spec']:

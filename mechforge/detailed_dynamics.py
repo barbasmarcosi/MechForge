@@ -83,11 +83,11 @@ def _measure_components(out, assembly, pin_material):
     bom = {row['id']: row for row in json.loads((out/'bom.json').read_bytes())}
     details = {row['part']: row for row in assembly['parts']}
     components = {}
-    for pin in assembly['pin_joints']:
+    for pin in [*assembly.get('pin_joints', []), *assembly.get('slot_pins', [])]:
         hardware = details[pin['pin']]
         carrier = hardware['body']
         components.setdefault(carrier, [details[carrier]]).append(hardware)
-        for bore in pin['bores']:
+        for bore in pin.get('bores', []):
             components.setdefault(bore['body'], [details[bore['body']]])
     assembled = {}
     for name, parts in components.items():

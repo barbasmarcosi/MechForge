@@ -80,6 +80,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V88](../evidence/e088-detailed-dynamics/) | `requirements_to_machine`, CAD mass feedback for detailed joints | core, cad, dynamics | both detailed machines pass Chrono with updated centers and inertia. The 0.952 N cap rejects the replay at 0.956 N | ideal planar kinematics, externally declared force envelopes and no fatigue verification |
 | [V89](../evidence/e089-pin-strength/) | `requirements_to_machine`, nominal pin strength | core, cad, dynamics | detailed joint reactions feed declared shear, bending and projected pressure checks. A reduced bending limit rejects an otherwise verified assembly | declared cantilever support, synthetic allowables and no physical qualification |
 | [V90](../evidence/e090-architecture-discovery/) | `requirements_to_machine`, functional converter discovery | core, cad, dynamics | yoke and slider selected from a shared functional input contract. Required joint rejects the incompatible architecture | finite declared planar domains and one drive input |
+| [V91](../evidence/e091-slot-pin/) | `requirements_to_machine`, centered yoke slot pin | core, cad, dynamics | two orientations verify the measured slot and detailed pin inertia. Interference blocks replay | centered planar slot, declared fit and deviation bounds |
 
 ## Reading the evidence
 
