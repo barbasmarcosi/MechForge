@@ -25,6 +25,7 @@ Snapshot at `bcd2f58`, 2026-12-13. Each decision applies only to the function in
 | Continuous clearance of the typed package under declared deviations | CadQuery 2.8.0 | INTEGRATED | [V86](../evidence/e086-assembly-clearance/), moving bodies and fixed support hardware in a common frame |
 | Moving revolute pin and bore materialization | CadQuery 2.8.0 | INTEGRATED | [V87](../evidence/e087-joint-pins/), measured mating geometry and bounded assembly clearance for declared joints |
 | CAD joint mass feedback | CadQuery 2.8.0, PyChrono | INTEGRATED | [V88](../evidence/e088-detailed-dynamics/), COM reframing and replay with updated support loads |
+| Nominal pin strength screening | CadQuery 2.8.0, Python | INTEGRATED | [V89](../evidence/e089-pin-strength/), detailed reaction transfer and sourced limits for a declared single-shear model |
 | Continuous collision API | python-fcl 0.7.0.11 | REJECTED_WITH_EVIDENCE | V31, translation dependence |
 | Solid elasticity | Gmsh 4.15.2, CalculiX 2.24 | INTEGRATED | V19, V37, simple boundary conditions |
 | Rotor modes | ROSS 3.0.0 | INTEGRATED | V20, V28–29, beam assumptions matter |

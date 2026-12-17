@@ -1,0 +1,195 @@
+{
+  "bending-limit": {
+    "joints": [
+      {
+        "contradicted_force_cap": false,
+        "engagement_lower_m": [
+          0.002979999999999999,
+          0.0029799999999999957
+        ],
+        "envelope_demand_pa": {
+          "bearing_a_pa": 336074.58167116455,
+          "bearing_b_pa": 336074.58167116495,
+          "bending_pa": 5768228.458745611,
+          "shear_pa": 319266.968739329
+        },
+        "envelope_limits_unresolved": [
+          "bending_pa"
+        ],
+        "joint": 3,
+        "lever_upper_m": 0.009019999999999997,
+        "model": {
+          "a": "crank_a",
+          "allowable_source": "Synthetic nominal stress limits for testing the strength gate",
+          "allowables_pa": {
+            "bearing_a_pa": 5000000.0,
+            "bearing_b_pa": 5000000.0,
+            "bending_pa": 100000,
+            "shear_pa": 5000000.0
+          },
+          "axial_uncertainty_m": 1e-05,
+          "b": "rod_a",
+          "force_source": "Declared whole-travel 4 N bound for the synthetic joint fixture",
+          "force_upper_n": 4
+        },
+        "peak_sample": {
+          "force_n": 2.341890212275583,
+          "input_angle_rad": 1.5707963267948966,
+          "source": "detailed-dynamics/02-chrono/result.json"
+        },
+        "peak_sample_demand_pa": {
+          "bearing_a_pa": 196762.44335257783,
+          "bearing_b_pa": 196762.44335257806,
+          "bending_pa": 3377139.4424264543,
+          "shear_pa": 186922.0472983823
+        },
+        "pin": "joint:3:pin",
+        "radius_lower_m": 0.001997,
+        "sample_demand_exceeded": [
+          "bending_pa"
+        ],
+        "status": "failed"
+      }
+    ],
+    "limitations": [
+      "Nominal single-shear circular pin and average projected bore pressure.",
+      "Bending uses a declared cantilever load model with the full plate span as the lever bound.",
+      "Allowables, whole-travel force envelope and axial positioning allowance are case inputs.",
+      "Contact stress, stress concentrations, retention capacity and fatigue remain open."
+    ],
+    "schema_version": 1,
+    "sources_sha256": {
+      "assembly-clearance/result.json": "30088416b7ceb5bfae7c4293f210203a24241d083d510967b90760913890a441",
+      "detailed-dynamics/load-transfer.json": "69f18227f24dc6c31d9dd04b4e64e6109252c306e682de40edb791dc6b7d9b56",
+      "detailed-dynamics/result.json": "38a2db3904662f196c8fc68e2ddbdeae83f87af0271c8e61f5edb85310b4a675"
+    },
+    "status": "failed",
+    "verified_artifacts": 44
+  },
+  "crank": {
+    "joints": [
+      {
+        "contradicted_force_cap": false,
+        "engagement_lower_m": [
+          0.002979999999999999,
+          0.0029799999999999957
+        ],
+        "envelope_demand_pa": {
+          "bearing_a_pa": 336074.58167116455,
+          "bearing_b_pa": 336074.58167116495,
+          "bending_pa": 5768228.458745611,
+          "shear_pa": 319266.968739329
+        },
+        "envelope_limits_unresolved": [],
+        "joint": 3,
+        "lever_upper_m": 0.009019999999999997,
+        "model": {
+          "a": "crank_a",
+          "allowable_source": "Synthetic nominal stress limits for testing the strength gate",
+          "allowables_pa": {
+            "bearing_a_pa": 5000000.0,
+            "bearing_b_pa": 5000000.0,
+            "bending_pa": 20000000.0,
+            "shear_pa": 5000000.0
+          },
+          "axial_uncertainty_m": 1e-05,
+          "b": "rod_a",
+          "force_source": "Declared whole-travel 4 N bound for the synthetic joint fixture",
+          "force_upper_n": 4
+        },
+        "peak_sample": {
+          "force_n": 2.341890212275583,
+          "input_angle_rad": 1.5707963267948966,
+          "source": "detailed-dynamics/02-chrono/result.json"
+        },
+        "peak_sample_demand_pa": {
+          "bearing_a_pa": 196762.44335257783,
+          "bearing_b_pa": 196762.44335257806,
+          "bending_pa": 3377139.4424264543,
+          "shear_pa": 186922.0472983823
+        },
+        "pin": "joint:3:pin",
+        "radius_lower_m": 0.001997,
+        "sample_demand_exceeded": [],
+        "status": "verified"
+      }
+    ],
+    "limitations": [
+      "Nominal single-shear circular pin and average projected bore pressure.",
+      "Bending uses a declared cantilever load model with the full plate span as the lever bound.",
+      "Allowables, whole-travel force envelope and axial positioning allowance are case inputs.",
+      "Contact stress, stress concentrations, retention capacity and fatigue remain open."
+    ],
+    "schema_version": 1,
+    "sources_sha256": {
+      "assembly-clearance/result.json": "46795cc983ae7e34fef8af67a962f45f7eb6fe27fe14288bdf065fb5097d7d68",
+      "detailed-dynamics/load-transfer.json": "69f18227f24dc6c31d9dd04b4e64e6109252c306e682de40edb791dc6b7d9b56",
+      "detailed-dynamics/result.json": "668cfd60d1c3c1a22d2d0976111b2f8c8b134cef619a3320c08b14b36cafefe6"
+    },
+    "status": "verified",
+    "verified_artifacts": 44
+  },
+  "slider": {
+    "joints": [
+      {
+        "contradicted_force_cap": false,
+        "engagement_lower_m": [
+          0.0029799999999999957,
+          0.00398
+        ],
+        "envelope_demand_pa": {
+          "bearing_a_pa": 336074.58167116495,
+          "bearing_b_pa": 251633.73200504275,
+          "bending_pa": 12482906.819813121,
+          "shear_pa": 319266.968739329
+        },
+        "envelope_limits_unresolved": [],
+        "joint": 4,
+        "lever_upper_m": 0.01952,
+        "model": {
+          "a": "rod_a",
+          "allowable_source": "Synthetic nominal stress limits for testing the strength gate",
+          "allowables_pa": {
+            "bearing_a_pa": 5000000.0,
+            "bearing_b_pa": 5000000.0,
+            "bending_pa": 20000000.0,
+            "shear_pa": 5000000.0
+          },
+          "axial_uncertainty_m": 1e-05,
+          "b": "a",
+          "force_source": "Declared whole-travel 4 N bound for the synthetic joint fixture",
+          "force_upper_n": 4
+        },
+        "peak_sample": {
+          "force_n": 2.340691005260637,
+          "input_angle_rad": 4.71238898038469,
+          "source": "detailed-dynamics/02-chrono/result.json"
+        },
+        "peak_sample_demand_pa": {
+          "bearing_a_pa": 196661.68760360676,
+          "bearing_b_pa": 147249.2032810923,
+          "bending_pa": 7304656.928160809,
+          "shear_pa": 186826.33050124408
+        },
+        "pin": "joint:4:pin",
+        "radius_lower_m": 0.001997,
+        "sample_demand_exceeded": [],
+        "status": "verified"
+      }
+    ],
+    "limitations": [
+      "Nominal single-shear circular pin and average projected bore pressure.",
+      "Bending uses a declared cantilever load model with the full plate span as the lever bound.",
+      "Allowables, whole-travel force envelope and axial positioning allowance are case inputs.",
+      "Contact stress, stress concentrations, retention capacity and fatigue remain open."
+    ],
+    "schema_version": 1,
+    "sources_sha256": {
+      "assembly-clearance/result.json": "93a9027bb2ba6fb9d5838110459a9c5df2ee162a902d17c5f7be6af7409446ff",
+      "detailed-dynamics/load-transfer.json": "3f99b9f39d3fda404bd12c0c4045dd4a97ec92cf128cf1858c518a8106579b25",
+      "detailed-dynamics/result.json": "da104d7081cccf3b0e93f6b53c8b7d8eda2d483d877231c6ce1912d056406846"
+    },
+    "status": "verified",
+    "verified_artifacts": 44
+  }
+}

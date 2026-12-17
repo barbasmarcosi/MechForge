@@ -143,6 +143,12 @@ verify. A tighter guide cap passes the nominal model and fails its
 detailed replay. Seventeen focused tests passed.
 [E088 evidence](../evidence/e088-detailed-dynamics/)
 
+E089 verifies preliminary pin stress demands with transferred joint forces
+and measured engagement. Both synthetic joints pass their declared limits.
+A reduced bending allowable rejects an otherwise verified assembly.
+Twenty-three focused tests passed through E089.
+[E089 evidence](../evidence/e089-pin-strength/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |

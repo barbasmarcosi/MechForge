@@ -78,6 +78,7 @@ Implementation and test stems refer to `mechforge/<stem>.py` and `tests/test_<st
 | [V86](../evidence/e086-assembly-clearance/) | `requirements_to_machine`, whole typed-package clearance | core, cad, dynamics | 8- and 7-solid packages pass at 2.950 and 3.174 mm loaded separation bounds. Measured collision and inconclusive loaded envelopes stay distinct | materialized solids only, declared deviations and no physical calibration |
 | [V87](../evidence/e087-joint-pins/) | `requirements_to_machine`, moving revolute pins | core, cad, dynamics | pin and bore STEP readback, radial fit limits and pin clearance against other parts | declared fit and motion bounds, original rigid-body masses and ideal joints |
 | [V88](../evidence/e088-detailed-dynamics/) | `requirements_to_machine`, CAD mass feedback for detailed joints | core, cad, dynamics | both detailed machines pass Chrono with updated centers and inertia. The 0.952 N cap rejects the replay at 0.956 N | ideal planar kinematics, externally declared force envelopes and no fatigue verification |
+| [V89](../evidence/e089-pin-strength/) | `requirements_to_machine`, nominal pin strength | core, cad, dynamics | detailed joint reactions feed declared shear, bending and projected pressure checks. A reduced bending limit rejects an otherwise verified assembly | declared cantilever support, synthetic allowables and no physical qualification |
 
 ## Reading the evidence
 

@@ -88,7 +88,7 @@ def _solve(spec, out, result):
         return 'insufficient_data'
     typed = spec['family'] == 'typed_planar'
     extras = {'chrono', 'max_independent_candidates', 'load_balance', 'link_structure', 'linear_guides',
-              'support_layout', 'support_response', 'assembly_clearance', 'detailed_dynamics'}
+              'support_layout', 'support_response', 'assembly_clearance', 'detailed_dynamics', 'pin_strength'}
     if (not typed and spec['family'] != 'planar_reciprocating') or spec.keys() - fields - extras:
         stages.append(_stage('input', 'unsupported', 'Unsupported family or requirement fields'))
         return 'unsupported'
@@ -239,6 +239,19 @@ def _solve(spec, out, result):
     elif 'detailed_dynamics' in spec:
         stages.append(_stage('input', 'unsupported', 'Detailed pin material requires the detailed_dynamics check'))
         return 'unsupported'
+    if 'pin_strength' in checks:
+        from .pin_strength import validate_config
+        if 'pin_strength' not in spec or 'detailed_dynamics' not in checks:
+            stages.append(_stage('input', 'insufficient_data', 'Pin strength requires detailed dynamics and sourced limits'))
+            return 'insufficient_data'
+        try:
+            validate_config(spec['pin_strength'])
+        except ValueError as exc:
+            stages.append(_stage('input', 'failed', str(exc)))
+            return 'failed'
+    elif 'pin_strength' in spec:
+        stages.append(_stage('input', 'unsupported', 'Pin limits require the pin_strength check'))
+        return 'unsupported'
     finalists = spec.get('max_independent_candidates', 1)
     if type(finalists) is not int or not 1 <= finalists <= 8:
         stages.append(_stage('input', 'failed', 'max_independent_candidates must be in 1..8'))
@@ -338,15 +351,20 @@ def _solve(spec, out, result):
             if 'detailed_dynamics' in checks:
                 from .detailed_dynamics import analyze as replay
                 response = next(stage for stage in placement if stage['stage'] == 'support_response')
-                stages.append(_support_analysis('detailed_dynamics', partial(replay, winner=winner), out, spec, result,
-                                                [clearance_stage, response]))
+                detailed_stage = _support_analysis('detailed_dynamics', partial(replay, winner=winner),
+                                                   out, spec, result, [clearance_stage, response])
+                stages.append(detailed_stage)
+                if 'pin_strength' in checks:
+                    from .pin_strength import analyze as check_pins
+                    stages.append(_support_analysis('pin_strength', check_pins, out, spec, result,
+                                                    [clearance_stage, detailed_stage]))
     tried = len(result.get('independent_attempts', []))
     if tried > 1:
         passed = all(s['status'] == 'verified' for s in comparisons)
         stages.append(_stage('redesign', 'verified' if passed else 'verification_pending',
                              f'Independent checks considered {tried} ranked candidates.', 'result.json'))
     implemented = {'chrono', 'load_transfer', 'link_fem', 'linear_guides', 'rotary_supports',
-                   'support_layout', 'support_response', 'detailed_dynamics'}
+                   'support_layout', 'support_response', 'detailed_dynamics', 'pin_strength'}
     if typed:
         implemented.add('assembly_clearance')
     for check in sorted(set(checks) - implemented):

@@ -54,6 +54,8 @@ def execute(request, output):
                 sources+=['assembly_clearance.py','joint_pins.py']
             if 'detailed_dynamics' in request['spec']:
                 sources+=['detailed_dynamics.py']
+            if 'pin_strength' in request['spec']:
+                sources+=['pin_strength.py']
         elif task=='typed_synthesis':
             from .synthesis import search
             sources+=['synthesis.py','ir.py','planar.py','speed_ratio.py','rotary_support.py']

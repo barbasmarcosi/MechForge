@@ -73,6 +73,11 @@ E088 replays the dynamics with measured mass properties from detailed
 plates and pins, keeps the joint locations fixed and rechecks support
 loads using the updated model. [E088 evidence](../evidence/e088-detailed-dynamics/)
 
+E089 carries the detailed reactions into a preliminary pin strength gate.
+It checks nominal shear, bending and projected bore pressure against
+declared limits. Retention capacity and fatigue remain open.
+[E089 evidence](../evidence/e089-pin-strength/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |
