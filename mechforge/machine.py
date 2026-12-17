@@ -258,6 +258,15 @@ def _solve(spec, out, result):
         return 'failed'
     stages.append(_stage('input', 'verified', 'Recognized schema and SI fields. Original request retained.', 'request.json'))
     compiler_spec = {'schema_version': 1, **design}
+    requirement = design.get('requirement')
+    outputs = requirement.get('outputs') if isinstance(requirement, dict) else None
+    if typed and isinstance(outputs, list) and any(isinstance(output, dict) and
+                                                   output.get('kind') == 'linear_reciprocating' for output in outputs):
+        compiler_spec['physical_topology'] = {
+            'rod_bodies': [spec['link_structure']['body']] if 'link_fem' in checks else [],
+            'revolute_pairs': [[pin['a'], pin['b']]
+                               for pin in spec.get('assembly_clearance', {}).get('pin_joints', [])],
+        }
     if finalists > 1:
         compiler_spec['max_finalists'] = finalists
     try:

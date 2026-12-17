@@ -1,0 +1,202 @@
+{
+  "incompatible": {
+    "artifacts": 6,
+    "candidates": [
+      {
+        "chains": [
+          []
+        ],
+        "converters": {
+          "a": "yoke"
+        },
+        "failures": [
+          "required_revolute:crank_a->rod_a"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -2
+          ]
+        ],
+        "converters": {
+          "a": "yoke"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -3
+          ]
+        ],
+        "converters": {
+          "a": "yoke"
+        },
+        "failures": [
+          "frequency"
+        ]
+      }
+    ],
+    "selected": null,
+    "status": "infeasible"
+  },
+  "pinned": {
+    "artifacts": 44,
+    "candidates": [
+      {
+        "chains": [
+          []
+        ],
+        "converters": {
+          "a": "slider"
+        },
+        "failures": []
+      },
+      {
+        "chains": [
+          [
+            -2
+          ]
+        ],
+        "converters": {
+          "a": "slider"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -3
+          ]
+        ],
+        "converters": {
+          "a": "slider"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          []
+        ],
+        "converters": {
+          "a": "yoke"
+        },
+        "failures": [
+          "required_revolute:crank_a->rod_a"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -2
+          ]
+        ],
+        "converters": {
+          "a": "yoke"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -3
+          ]
+        ],
+        "converters": {
+          "a": "yoke"
+        },
+        "failures": [
+          "frequency"
+        ]
+      }
+    ],
+    "selected": "slider",
+    "status": "verified"
+  },
+  "yoke": {
+    "artifacts": 28,
+    "candidates": [
+      {
+        "chains": [
+          []
+        ],
+        "converters": {
+          "slot": "slider"
+        },
+        "failures": []
+      },
+      {
+        "chains": [
+          [
+            -2
+          ]
+        ],
+        "converters": {
+          "slot": "slider"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -3
+          ]
+        ],
+        "converters": {
+          "slot": "slider"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          []
+        ],
+        "converters": {
+          "slot": "yoke"
+        },
+        "failures": []
+      },
+      {
+        "chains": [
+          [
+            -2
+          ]
+        ],
+        "converters": {
+          "slot": "yoke"
+        },
+        "failures": [
+          "frequency"
+        ]
+      },
+      {
+        "chains": [
+          [
+            -3
+          ]
+        ],
+        "converters": {
+          "slot": "yoke"
+        },
+        "failures": [
+          "frequency"
+        ]
+      }
+    ],
+    "selected": "yoke",
+    "status": "verified"
+  }
+}

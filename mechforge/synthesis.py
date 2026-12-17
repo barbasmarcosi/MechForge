@@ -11,8 +11,8 @@ Productions over the IR port vocabulary (ir.PORTS), the same one ir.search evalu
   P7  crank pin via coupler -> rocker
   P8  shaft -> functional rotary output
 
-An architecture is one chain of stage ratios per functional output (length 0..depth_max) plus
-the converter kind the requirement declares. Chains are shared by identical prefix, so two
+An architecture combines a chain of stage ratios with a compatible converter per output.
+Linear reciprocation can declare several converter domains. Chains are shared by identical prefix, so two
 outputs may sit at different depths of one drive tree - stage chains in series, which the
 E045/E052 baseline cannot enumerate (its own limitation text says so).
 
@@ -48,7 +48,7 @@ def validate_fields(design):
             raise NotImplementedError('Unrecognized typed fields ' + ', '.join(sorted(extra)))
 
     keys(design, {'schema_version', 'requirement', 'grammar', 'material', 'samples_per_output_cycle',
-                  'verify_tolerances'}, {'max_candidates', 'component_materials', 'rotary_supports'})
+                  'verify_tolerances'}, {'max_candidates', 'component_materials', 'rotary_supports', 'physical_topology'})
     req = design['requirement']
     keys(req, {'motor_rpm', 'outputs', 'peak_torque_nm_max'}, {'simulation_duration_s'})
     ir._num(req['peak_torque_nm_max'], positive=True)
@@ -63,6 +63,16 @@ def validate_fields(design):
         ir._num(value, positive=True)
     if not isinstance(req['outputs'], list) or not req['outputs']:
         raise ValueError('Declare at least one typed output')
+    if 'physical_topology' in design:
+        topology = design['physical_topology']
+        keys(topology, {'rod_bodies', 'revolute_pairs'})
+        if (not isinstance(topology['rod_bodies'], list)
+                or any(not isinstance(name, str) or not name for name in topology['rod_bodies'])
+                or not isinstance(topology['revolute_pairs'], list)
+                or any(not isinstance(pair, list) or len(pair) != 2
+                       or any(not isinstance(name, str) or not name for name in pair)
+                       for pair in topology['revolute_pairs'])):
+            raise ValueError('Invalid physical topology constraints')
     for output in req['outputs']:
         if not isinstance(output, dict):
             raise ValueError('Expected a typed output object')
@@ -76,8 +86,8 @@ def validate_fields(design):
                                    'stroke_rad', 'cycles_per_motor_rev', 'load_wrench_com'})
             interval = output['stroke_rad']
             ir._num(output['cycles_per_motor_rev'], positive=True)
-        elif kind in ('slider', 'yoke'):
-            geometry = {'rod_m'} if kind == 'slider' else {'slot_length_m', 'pin_diameter_m'}
+        elif kind in ('slider', 'yoke', 'linear_reciprocating'):
+            geometry = {'converter_options'} if kind == 'linear_reciprocating' else _converter_fields(kind)
             keys(output, common | geometry | {'radius_m', 'axis_options_rad', 'stroke_m', 'strokes_per_min'},
                  {'load_n', 'load_wrench_com'})
             loads = {'load_n', 'load_wrench_com'} & output.keys()
@@ -87,6 +97,8 @@ def validate_fields(design):
                 raise ValueError('Declare one load representation per output')
             interval = output['stroke_m']
             ir._num(output['strokes_per_min'], positive=True)
+            if kind == 'linear_reciprocating':
+                _converter_variants(output)
         else:
             raise NotImplementedError('Unsupported typed output ' + str(kind))
         keys(interval, {'min', 'max'})
@@ -109,6 +121,48 @@ def chains(depth_max, ratios):
         frontier = [c + (r,) for c in frontier for r in ratios]
         seqs += frontier
     return seqs
+
+
+def _converter_fields(kind):
+    return {'rod_m'} if kind == 'slider' else {'slot_length_m', 'pin_diameter_m'}
+
+
+def _converter_variants(output):
+    if output['kind'] != 'linear_reciprocating':
+        return (output,)
+    choices = output['converter_options']
+    if not isinstance(choices, dict) or not choices or not choices.keys() <= {'slider', 'yoke'}:
+        raise ValueError('Declare slider or yoke converter domains for linear reciprocation')
+    shared = {key: value for key, value in output.items() if key != 'converter_options'}
+    variants = []
+    for key in ('radius_m', 'axis_options_rad'):
+        values = output[key]
+        if not isinstance(values, list) or not values:
+            raise ValueError(f'Declare a nonempty {key} domain')
+        for value in values:
+            ir._num(value, positive=key == 'radius_m')
+    for kind, geometry in sorted(choices.items()):
+        if not isinstance(geometry, dict) or geometry.keys() != _converter_fields(kind):
+            raise ValueError(f'Unexpected geometry fields for {kind} converter')
+        if kind == 'slider':
+            lengths = geometry['rod_m']
+            if not isinstance(lengths, list) or not lengths:
+                raise ValueError('Declare a nonempty rod_m domain')
+            for value in lengths:
+                ir._num(value, positive=True)
+        else:
+            for value in geometry.values():
+                ir._num(value, positive=True)
+        variants.append({**shared, **geometry, 'kind': kind})
+    return variants
+
+
+def _dimension_count(output):
+    if output['kind'] == 'rotary_output':
+        return 1
+    axes = output['pivot_options_m'] if output['kind'] == 'rocker' else output['axis_options_rad']
+    rods = 1 if output['kind'] == 'yoke' else len(output['rod_m'])
+    return len(axes) * rods * len(output['radius_m'])
 
 
 def _product(chain):
@@ -207,7 +261,7 @@ def _grids(req):
     return per_output
 
 
-def evaluate(design, material, req, samples):
+def evaluate(design, material, req, samples, physical=None):
     """Dimensional candidates for one architecture, gated and verified on the IR acceptance path."""
     rows = []
     for dims in itertools.product(*_grids(req)):
@@ -231,6 +285,15 @@ def evaluate(design, material, req, samples):
         row = {'chains': None, 'dims': [dict(p) for p in dims]}
         try:
             graph, outputs = ir.compile_design(patched, material)
+            if physical:
+                rods = {c['id'] for c in patched['components'] if c['kind'] == 'rod'}
+                joints = {(j['a'], j['b']) for j in graph['joints'] if j['kind'] == 'revolute'}
+                failures = [f'required_rod:{name}' for name in physical['rod_bodies'] if name not in rods]
+                failures.extend(f'required_revolute:{a}->{b}' for a, b in physical['revolute_pairs']
+                                if (a, b) not in joints)
+                if failures:
+                    rows.append({**row, 'failures': failures})
+                    continue
             case_rpm = req['motor_rpm']
             horizon, count = window(graph, case_rpm, samples, req.get('simulation_duration_s'))
             if not horizon['periodic'] and any(o['kind'] != 'rotary_output' for o in req['outputs']):
@@ -323,7 +386,7 @@ def build(request, out, *, max_finalists=None):
                 raise ValueError('Rotary speed must be nonzero')
             ir._num(o['load_torque_nm'])
             continue
-        if o['kind'] not in ('slider', 'yoke', 'rocker'):
+        if o['kind'] not in ('slider', 'yoke', 'rocker', 'linear_reciprocating'):
             raise ValueError('Unsupported converter kind')
         if o['kind'] == 'rocker':
             if o['branch'] not in (-1, 1):
@@ -337,49 +400,24 @@ def build(request, out, *, max_finalists=None):
     if type(budget) is not int or not 1 <= budget <= 10000:
         raise ValueError('max_candidates must be in 1..10000')
     topology_count = sum(len(tokens)**depth for depth in range(grammar['depth_max'] + 1)) ** len(outputs)
-    dimensions = 1
-    for o in outputs:
-        if o['kind'] != 'rotary_output':
-            axes = o['pivot_options_m'] if o['kind'] == 'rocker' else o['axis_options_rad']
-            rods = 1 if o['kind'] == 'yoke' else len(o['rod_m'])
-            dimensions *= len(axes) * rods * len(o['radius_m'])
-    if not dimensions:
+    variants = [_converter_variants(o) for o in outputs]
+    dimensions = [_dimension_count(variant) for choices in variants for variant in choices]
+    if not all(dimensions):
         raise ValueError('Each output requires a nonempty dimensional grid')
-    if topology_count * dimensions > budget:
+    total = topology_count * math.prod(sum(_dimension_count(o) for o in choices) for choices in variants)
+    if total > budget:
         raise ValueError('Candidate budget exceeded')
-    designs = topologies(req, grammar)
     rows = []
+    design_count = 0
     t0 = time.perf_counter()
-    for design in designs:
-        for component in design['components']:
-            if component['kind'] in materials:
-                component['material'] = materials[component['kind']]
-            if component['kind'] in supports:
-                component['spindle'] = supports[component['kind']]
-        chains_i = _chains_of(design, req)
-        if not supports.keys() <= {component['kind'] for component in design['components']}:
-            for dims in itertools.product(*_grids(req)):
-                rows.append({'chains': [list(c) for c in chains_i], 'dims': list(dims),
-                             'failures': ['required_rotary_support_kind']})
-            continue
-        # The required cycles per motor rev per output decides, before any simulation. A rotary
-        # output cycles |chain product| times per motor rev; a linear one |chain product| * rpm
-        # strokes per minute.
-        def _cycles(o, chain):
-            speed = _product(chain)
-            if o['kind'] == 'rotary_output':
-                return math.isclose(speed * rpm, o['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9)
-            if o['kind'] == 'rocker':
-                return math.isclose(abs(speed), o['cycles_per_motor_rev'], rel_tol=1e-10)
-            return math.isclose(abs(speed) * rpm, o['strokes_per_min'], rel_tol=1e-10)
-        ok = all(_cycles(o, chain) for o, chain in zip(req['outputs'], chains_i))
-        if not ok:
-            for dims in itertools.product(*_grids(req)):
-                rows.append({'chains': [list(c) for c in chains_i],
-                             'dims': list(dims),
-                             'failures': ['frequency']})
-            continue
-        rows += [dict(r, chains=[list(c) for c in chains_i]) for r in evaluate(design, spec['material'], req, samples)]
+    for selection in itertools.product(*variants):
+        variant_req = {**req, 'outputs': selection}
+        designs = topologies(variant_req, grammar)
+        design_count += len(designs)
+        converters = {original['id']: selected['kind'] for original, selected in zip(outputs, selection)
+                      if original['kind'] == 'linear_reciprocating'}
+        rows.extend(_evaluate_topologies(designs, variant_req, spec['material'], samples, materials, supports,
+                                         converters, spec.get('physical_topology')))
     feasible = sorted((r for r in rows if not r['failures']), key=lambda r: r['metrics']['moving_mass_kg'])
     verified = []
     for r in feasible:
@@ -428,7 +466,7 @@ def build(request, out, *, max_finalists=None):
         r.pop('graph', None)
     winner = verified[0] if verified else None
     report = {'schema_version': 1, 'grammar': grammar,
-              'summary': {'topologies': len(designs), 'candidates': len(rows),
+              'summary': {'topologies': design_count, 'candidates': len(rows),
                           'feasible': len(feasible), 'verified': len(verified),
                           'evaluation_wall_s': time.perf_counter() - t0, 'wall_s': time.perf_counter() - start},
               'candidates': rows, 'winner': winner,
@@ -447,6 +485,42 @@ def build(request, out, *, max_finalists=None):
         out.mkdir(parents=True, exist_ok=False)
         (out / 'result.json').write_bytes(canonical(report))
     return report
+
+
+def _evaluate_topologies(designs, req, material, samples, materials, supports, converters, physical):
+    rpm = req['motor_rpm']
+
+    def _cycles(output, chain):
+        speed = _product(chain)
+        if output['kind'] == 'rotary_output':
+            return math.isclose(speed * rpm, output['speed_rpm'], rel_tol=1e-10, abs_tol=1e-9)
+        if output['kind'] == 'rocker':
+            return math.isclose(abs(speed), output['cycles_per_motor_rev'], rel_tol=1e-10)
+        return math.isclose(abs(speed) * rpm, output['strokes_per_min'], rel_tol=1e-10)
+
+    for design in designs:
+        kinds = {component['kind'] for component in design['components']}
+        for component in design['components']:
+            kind = component['kind']
+            if kind in materials:
+                component['material'] = materials[kind]
+            if kind in supports:
+                component['spindle'] = supports[kind]
+        chains_i = _chains_of(design, req)
+        metadata = {'chains': [list(chain) for chain in chains_i]}
+        if converters:
+            metadata['converters'] = converters
+        failures = []
+        if not supports.keys() <= kinds:
+            failures.append('required_rotary_support_kind')
+        elif not all(_cycles(output, chain) for output, chain in zip(req['outputs'], chains_i)):
+            failures.append('frequency')
+        if failures:
+            for dims in itertools.product(*_grids(req)):
+                yield {**metadata, 'dims': list(dims), 'failures': failures}
+        else:
+            for row in evaluate(design, material, req, samples, physical):
+                yield {**row, **metadata}
 
 
 def search(spec):

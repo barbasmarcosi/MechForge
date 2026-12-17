@@ -78,6 +78,11 @@ It checks nominal shear, bending and projected bore pressure against
 declared limits. Retention capacity and fatigue remain open.
 [E089 evidence](../evidence/e089-pin-strength/)
 
+E090 discovers slider and yoke architectures from functional reciprocating
+requirements. Mandatory rod and pin topology reaches synthesis before
+selection. The example machines carry the selected architecture through
+the applicable existing checks. [E090 evidence](../evidence/e090-architecture-discovery/)
+
 ### Level B — Bounded reference cases
 
 | Reference | Scope and exit |

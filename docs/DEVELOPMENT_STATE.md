@@ -149,6 +149,12 @@ A reduced bending allowable rejects an otherwise verified assembly.
 Twenty-three focused tests passed through E089.
 [E089 evidence](../evidence/e089-pin-strength/)
 
+E090 evaluates converter and transmission alternatives from one functional
+planar output. The free request selects a yoke and a required crank-to-rod
+pin selects a slider. A yoke-only domain with the incompatible joint
+requirement is infeasible in its grid.
+[E090 evidence](../evidence/e090-architecture-discovery/)
+
 ## Historical checkpoint, 2026-12-13
 
 | Item | Value |
